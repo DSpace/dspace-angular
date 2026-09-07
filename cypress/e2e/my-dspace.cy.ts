@@ -332,8 +332,10 @@ describe('My DSpace page', () => {
       // The external import searchbox should be visible
       cy.get('ds-submission-import-external-searchbar').should('be.visible');
 
-      // Search a value
+      // Search a value from ORCID
       cy.get('input[data-test="import-external-input"]').type('John');
+      cy.get('button[data-test="import-external-source"]').click();
+      cy.get('button[data-test="orcid"]').click();
       cy.get('button[data-test="import-external-search"]').click();
 
       // Select first item

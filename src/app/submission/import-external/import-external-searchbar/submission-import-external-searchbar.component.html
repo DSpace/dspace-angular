@@ -12,6 +12,7 @@
     <button [attr.aria-label]="'submission.import-external.search.source.hint' |translate"
       class="btn btn-outline-secondary w-fx"
       title="{{'submission.import-external.search.source.hint' |translate}}"
+      data-test="import-external-source"
       ngbDropdownToggle>
       {{'submission.import-external.source.' + selectedElement?.name | translate}}
     </button>
