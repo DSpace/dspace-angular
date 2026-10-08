@@ -144,7 +144,6 @@ describe('DsDynamicLookupRelationModalComponent', () => {
         { provide: RemoteDataBuildService, useValue: rdbService },
         {
           provide: Store, useValue: {
-            // eslint-disable-next-line no-empty, @typescript-eslint/no-empty-function
             dispatch: () => {
             },
           },

@@ -16,9 +16,7 @@ import { SidebarService } from './sidebar.service';
 describe('SidebarService', () => {
   let service: SidebarService;
   const store: Store<AppState> = jasmine.createSpyObj('store', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
     pipe: of(true),
   });
   const windowService = jasmine.createSpyObj('hostWindowService',

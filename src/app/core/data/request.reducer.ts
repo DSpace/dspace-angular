@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import { isNull } from '@dspace/shared/utils/empty.util';
 
 import {

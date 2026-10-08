@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-namespace
 import { RestRequestMethod } from '@dspace/config/rest-request-method';
 import deepFreeze from 'deep-freeze';
 

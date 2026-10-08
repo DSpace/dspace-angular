@@ -50,13 +50,11 @@ import { DsDynamicTagComponent } from './dynamic-tag.component';
 import { DynamicTagModel } from './dynamic-tag.model';
 
 function createKeyUpEvent(key: string) {
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   const event = {
     key: key, preventDefault: () => {
     }, stopPropagation: () => {
     },
   };
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
   spyOn(event, 'preventDefault');
   spyOn(event, 'stopPropagation');
   return event;

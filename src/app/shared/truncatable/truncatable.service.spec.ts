@@ -17,9 +17,7 @@ describe('TruncatableService', () => {
   const id2 = '456';
   let service: TruncatableService;
   const store: Store<TruncatablesState> = jasmine.createSpyObj('store', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
     select: of(true),
   });
   beforeEach(waitForAsync(() => {

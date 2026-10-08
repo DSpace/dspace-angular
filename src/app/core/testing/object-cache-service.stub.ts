@@ -6,7 +6,6 @@ import {
 import { CacheableObject } from '../cache/cacheable-object.model';
 import { ObjectCacheEntry } from '../cache/object-cache.reducer';
 
-/* eslint-disable @typescript-eslint/no-empty-function */
 /**
  * Stub class of {@link ObjectCacheService}
  */

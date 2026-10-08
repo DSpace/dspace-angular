@@ -23,23 +23,17 @@ describe('ObjectSelectService', () => {
   const mockObjectId = 'id1';
 
   const selectionStore: Store<ObjectSelectionListState> = jasmine.createSpyObj('selectionStore', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
     select: of(true),
   });
 
   const store: Store<ObjectSelectionsState> = jasmine.createSpyObj('store', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
     select: of(true),
   });
 
   const appStore: Store<AppState> = jasmine.createSpyObj('appStore', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
     select: of(true),
   });
 

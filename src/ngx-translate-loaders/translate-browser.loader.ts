@@ -87,7 +87,6 @@ export class TranslateBrowserLoader implements TranslateLoader {
     return this.http.get(url, { responseType: 'text' }).pipe(
       map((json: any) => JSON.parse(json)),
       catchError((error: unknown) => {
-        // eslint-disable-next-line no-console
         console.warn(`[TranslateBrowserLoader] Failed to load i18n file ${url}:`, error);
         return of({});
       }),
@@ -103,7 +102,6 @@ export class TranslateBrowserLoader implements TranslateLoader {
     return this.http.get(url, { responseType: 'text' }).pipe(
       map((text: string) => JSON5.parse(text) as Record<string, string>),
       catchError((error: unknown) => {
-        // eslint-disable-next-line no-console
         console.warn(`[TranslateBrowserLoader] Failed to load theme i18n file ${url}:`, error);
         return of({});
       }),

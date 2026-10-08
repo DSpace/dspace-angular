@@ -11,7 +11,6 @@ import {
 import { PaginationComponentOptions } from '../pagination/pagination-component-options.model';
 import { SearchFilterConfig } from '../shared/search/models/search-filter-config.model';
 
-/* eslint-disable no-empty,@typescript-eslint/no-empty-function */
 /**
  * Stub class of {@link SearchFilterService}
  */

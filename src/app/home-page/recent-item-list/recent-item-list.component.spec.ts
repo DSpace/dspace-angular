@@ -29,9 +29,7 @@ describe('RecentItemListComponent', () => {
   let paginationService;
   const searchServiceStub = Object.assign(new SearchServiceStub(), {
     search: () => of(emptyList),
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     clearDiscoveryRequests: () => {},
-    /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
   });
   paginationService = new PaginationServiceStub();
   const mockSearchOptions = of(new PaginatedSearchOptions({

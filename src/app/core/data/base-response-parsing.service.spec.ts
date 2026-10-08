@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import { CacheableObject } from '../cache/cacheable-object.model';
 import { ObjectCacheService } from '../cache/object-cache.service';
 import { DSpaceObject } from '../shared/dspace-object.model';

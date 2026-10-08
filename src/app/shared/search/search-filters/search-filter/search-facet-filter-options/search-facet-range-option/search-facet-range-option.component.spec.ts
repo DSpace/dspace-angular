@@ -89,12 +89,10 @@ describe('SearchFacetRangeOptionComponent', () => {
           provide: SearchFilterService, useValue: {
             isFilterActiveWithValue: (paramName: string, filterValue: string) => of(true),
             getPage: (paramName: string) => page,
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
             incrementPage: (filterName: string) => {
             },
             resetPage: (filterName: string) => {
             },
-            /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
           },
         },
       ],

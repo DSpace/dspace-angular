@@ -26,9 +26,7 @@ describe('LoginPageComponent', () => {
   });
 
   const store: Store<LoginPageComponent> = jasmine.createSpyObj('store', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
     select: of(true),
   });
 

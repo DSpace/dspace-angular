@@ -1,5 +1,3 @@
-/* eslint-disable max-classes-per-file */
-
 import {
   hasNoValue,
   hasValue,

@@ -134,12 +134,10 @@ class TestComponent {
     itemAlias: null,
   });
 
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   public onBeforeUpload = () => {
   };
 
   onCompleteItem(event) {
   }
 
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
 }

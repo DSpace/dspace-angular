@@ -4,7 +4,6 @@ import {
 } from 'rxjs';
 
 export const routeServiceStub: any = {
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   hasQueryParamWithValue: (param: string, value: string) => {
     return EMPTY;
   },
@@ -54,5 +53,4 @@ export const routeServiceStub: any = {
   setParameter: (key: any, value: any) => {
     return;
   },
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
 };

@@ -95,7 +95,6 @@ export class TranslateServerLoader implements TranslateLoader {
           Object.assign(overrides, themeMessages);
         } catch (e) {
           // Skip malformed theme i18n files so they don't break SSR
-          // eslint-disable-next-line no-console
           console.warn(`[TranslateServerLoader] Failed to parse theme i18n file ${filePath}:`, e);
         }
       }

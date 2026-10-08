@@ -1,4 +1,3 @@
-/* eslint-disable no-empty,@typescript-eslint/no-empty-function */
 /**
  * Stub class of {@link ServerResponseService}
  */

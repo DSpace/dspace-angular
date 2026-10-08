@@ -377,7 +377,6 @@ export class DsDynamicLookupRelationModalComponent implements OnInit, OnDestroy 
     Object.values(this.subMap).forEach((subscription) => subscription.unsubscribe());
   }
 
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   /**
    * Called when close button is clicked
    */
@@ -395,6 +394,5 @@ export class DsDynamicLookupRelationModalComponent implements OnInit, OnDestroy 
    */
   submitEv(): void {
   }
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
 
 }

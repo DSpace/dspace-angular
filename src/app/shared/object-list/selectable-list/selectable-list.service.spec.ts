@@ -43,9 +43,7 @@ describe('SelectableListService', () => {
 
   let service: SelectableListService;
   const store: Store<AppState> = jasmine.createSpyObj('store', {
-    /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
     dispatch: {},
-    /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
   });
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({

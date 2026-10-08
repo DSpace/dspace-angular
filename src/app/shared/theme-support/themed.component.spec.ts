@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import {
   Component,
   NO_ERRORS_SCHEMA,

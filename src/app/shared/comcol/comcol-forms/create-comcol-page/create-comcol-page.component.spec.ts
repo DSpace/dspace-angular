@@ -147,10 +147,8 @@ describe('CreateComColPageComponent', () => {
               url: '',
             },
             queue: [],
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
             uploadAll: () => {
             },
-            /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
           },
         };
       });
@@ -192,10 +190,8 @@ describe('CreateComColPageComponent', () => {
             queue: [
               {},
             ],
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
             uploadAll: () => {
             },
-            /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
           },
         };
       });

@@ -117,10 +117,8 @@ describe('ComColMetadataComponent', () => {
               url: '',
             },
             queue: [],
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
             uploadAll: () => {
             },
-            /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
           },
         };
         spyOn(router, 'navigate');
@@ -163,10 +161,8 @@ describe('ComColMetadataComponent', () => {
               url: '',
             },
             queue: [],
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
             uploadAll: () => {
             },
-            /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
           },
         };
         spyOn(router, 'navigate');
@@ -198,10 +194,10 @@ describe('ComColMetadataComponent', () => {
               url: '',
             },
             queue: [],
-            /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
+
             uploadAll: () => {
             },
-            /* eslint-enable no-empty,@typescript-eslint/no-empty-function */
+
           },
         };
         spyOn(router, 'navigate');

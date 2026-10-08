@@ -1,4 +1,3 @@
-/* eslint-disable no-empty,@typescript-eslint/no-empty-function */
 import {
   Observable,
   of,

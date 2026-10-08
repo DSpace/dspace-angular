@@ -46,7 +46,6 @@ describe('NotificationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     const store: Store<Notification> = jasmine.createSpyObj('store', {
-      /* eslint-disable no-empty, @typescript-eslint/no-empty-function */
       notifications: [],
     });
 

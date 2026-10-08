@@ -1,7 +1,6 @@
 import { of } from 'rxjs';
 
 export const mockTruncatableService: any = {
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   isCollapsed: (id: string) => {
     if (id === '1') {
       return of(true);
@@ -15,5 +14,4 @@ export const mockTruncatableService: any = {
   },
   toggle: (id: string) => {
   },
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
 };

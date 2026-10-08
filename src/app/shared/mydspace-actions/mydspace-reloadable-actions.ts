@@ -124,7 +124,6 @@ export abstract class MyDSpaceReloadableActionsComponent<T extends DSpaceObject,
   /**
    * Hook called on init to initialized the required information used to reload the object.
    */
-  // eslint-disable-next-line no-empty, @typescript-eslint/no-empty-function
   initReloadAnchor() {}
 
   /**

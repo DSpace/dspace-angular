@@ -21,7 +21,6 @@ export class DateFieldParser extends FieldParser {
     // Init Data and validity check
     if (isNotEmpty(inputDateModelConfig.value)) {
       // todo: model value could be object or Date according to its type annotation
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       const value = dateValueToString(inputDateModelConfig.value);
       if (value.length >= 4) {
         const valuesArray = value.split(DS_DATE_PICKER_SEPARATOR);

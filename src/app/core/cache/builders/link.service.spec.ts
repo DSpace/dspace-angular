@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import { TestBed } from '@angular/core/testing';
 import {
   isEmpty,

@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-namespace
 import deepFreeze from 'deep-freeze';
 
 import { Relationship } from '../../shared/item-relationships/relationship.model';

@@ -76,9 +76,7 @@ import { ThemedSearchSidebarComponent } from './search-sidebar/themed-search-sid
 let comp: SearchComponent;
 let fixture: ComponentFixture<SearchComponent>;
 const store: Store<SearchComponent> = jasmine.createSpyObj('store', {
-  /* eslint-disable no-empty,@typescript-eslint/no-empty-function */
   dispatch: {},
-  /* eslint-enable no-empty, @typescript-eslint/no-empty-function */
   select: of(true),
 });
 const sortConfigList: SortConfig[] = [
