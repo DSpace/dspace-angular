@@ -27,16 +27,12 @@ import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-servic
 import { HeadTagServiceMock } from '@dspace/core/testing/head-tag-service.mock';
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../environments/environment';
 // Load the implementations that should be tested
@@ -78,12 +74,6 @@ describe('App component', () => {
       imports: [
         CommonModule,
         StoreModule.forRoot(authReducer, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         { provide: NativeWindowService, useValue: new NativeWindowRef() },
@@ -102,6 +92,7 @@ describe('App component', () => {
         provideMockStore({ initialState }),
         AppComponent,
         RouteService,
+        provideTranslateService(),
       ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     };

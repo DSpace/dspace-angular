@@ -9,7 +9,7 @@ import { AuthService } from '@dspace/core/auth/auth.service';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../environments/environment';
 import { AppState } from '../../app.reducer';
@@ -18,7 +18,7 @@ import { AppState } from '../../app.reducer';
   selector: 'ds-idle-modal',
   templateUrl: 'idle-modal.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class IdleModalComponent implements OnInit {

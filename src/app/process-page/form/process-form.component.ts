@@ -23,7 +23,7 @@ import { Script } from '@dspace/core/shared/scripts/script.model';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -45,7 +45,7 @@ import { ScriptsSelectComponent } from './scripts-select/scripts-select.componen
     RouterLink,
     ScriptHelpComponent,
     ScriptsSelectComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ProcessFormComponent implements OnInit {

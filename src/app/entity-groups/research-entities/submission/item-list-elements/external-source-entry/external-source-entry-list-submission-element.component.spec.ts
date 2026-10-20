@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { ExternalSourceEntry } from '@dspace/core/shared/external-source-entry.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ExternalSourceEntryListSubmissionElementComponent } from './external-source-entry-list-submission-element.component';
 
@@ -29,8 +28,8 @@ describe('ExternalSourceEntryListSubmissionElementComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ExternalSourceEntryListSubmissionElementComponent],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [ExternalSourceEntryListSubmissionElementComponent],
+      providers: [provideTranslateService()],
     }).compileComponents();
   }));
 

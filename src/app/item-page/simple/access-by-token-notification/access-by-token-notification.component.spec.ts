@@ -15,7 +15,7 @@ import { ItemRequest } from '@dspace/core/shared/item-request.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { HALEndpointServiceStub } from '@dspace/core/testing/hal-endpoint-service.stub';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SplitPipe } from 'src/app/shared/utils/split.pipe';
@@ -47,7 +47,6 @@ describe('AccessByTokenNotificationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot(),
         AccessByTokenNotificationComponent,
         SplitPipe,
         VarDirective,
@@ -61,6 +60,7 @@ describe('AccessByTokenNotificationComponent', () => {
         ObjectCacheService,
         RemoteDataBuildService,
         provideMockStore({}),
+        provideTranslateService(),
       ],
     })
       .compileComponents();

@@ -12,7 +12,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { getItemEditRoute } from '../../../../item-page/item-page-routing-paths';
 import { AuthorizedItemSelectorComponent } from '../../dso-selector/authorized-item-selector/authorized-item-selector.component';
@@ -31,7 +31,7 @@ import {
   templateUrl: 'edit-item-selector.component.html',
   imports: [
     AuthorizedItemSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EditItemSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

@@ -28,7 +28,7 @@ import {
 import { BrowseDefinition } from '@dspace/core/shared/browse-definition.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -62,7 +62,7 @@ export interface ComColPageNavOption {
     AsyncPipe,
     FormsModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ComcolPageBrowseByComponent implements OnDestroy, OnInit {

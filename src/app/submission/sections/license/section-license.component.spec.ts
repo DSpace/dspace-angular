@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -42,7 +41,7 @@ import {
 } from '@ng-dynamic-forms/core';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   Observable,
@@ -167,7 +166,6 @@ describe('SubmissionSectionLicenseComponent test suite', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         FormComponent,
         SubmissionSectionLicenseComponent,
         TestComponent,
@@ -201,8 +199,8 @@ describe('SubmissionSectionLicenseComponent test suite', () => {
         { provide: XSRFService, useValue: {} },
         SubmissionSectionLicenseComponent,
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

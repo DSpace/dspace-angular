@@ -17,7 +17,7 @@ import { ResourceType } from '@dspace/core/shared/resource-type';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { AuthorizationDataServiceStub } from '@dspace/core/testing/authorization-service.stub';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../environments/environment.test';
@@ -63,9 +63,6 @@ describe('Footer component', () => {
     mockSiteDataService.find.and.returnValue(of(mockSite));
 
     return TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot(),
-      ],
       providers: [
         FooterComponent,
         provideMockStore({ initialState }),
@@ -76,6 +73,7 @@ describe('Footer component', () => {
         { provide: SiteDataService, useValue: mockSiteDataService },
         { provide: APP_CONFIG, useValue: environment },
         { provide: APP_DATA_SERVICES_MAP, useValue: mockDataServiceMap },
+        provideTranslateService(),
       ],
     });
   }));

@@ -18,7 +18,7 @@ import {
 } from '@angular/forms';
 import { ObjectUpdatesService } from '@dspace/core/data/object-updates/object-updates.service';
 import { MetadatumViewModel } from '@dspace/core/shared/metadata.models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ClickOutsideDirective } from '../../utils/click-outside.directive';
 import { DebounceDirective } from '../../utils/debounce.directive';
@@ -45,7 +45,7 @@ import { InputSuggestion } from '../input-suggestions.model';
     FormsModule,
     NgClass,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -16,7 +16,7 @@ import { GenericConstructor } from '@dspace/core/shared/generic-constructor';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -47,7 +47,7 @@ import { rendersSectionType } from '../sections-decorator';
     NgClass,
     NgComponentOutlet,
     SectionsDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionSectionContainerComponent implements OnInit {

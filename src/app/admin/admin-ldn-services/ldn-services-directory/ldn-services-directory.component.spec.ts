@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   EventEmitter,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -23,7 +22,7 @@ import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -55,7 +54,7 @@ describe('LdnServicesOverviewComponent', () => {
       'patch': createSuccessfulRemoteDataObject$({}),
     });
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), LdnServicesOverviewComponent],
+      imports: [LdnServicesOverviewComponent],
       providers: [
         {
           provide: LdnServicesService,
@@ -73,8 +72,8 @@ describe('LdnServicesOverviewComponent', () => {
         { provide: NotificationsService, useValue: new NotificationsServiceStub() },
         { provide: TranslateService, useValue: translateServiceStub },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(LdnServicesOverviewComponent, {
         remove: {

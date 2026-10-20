@@ -7,7 +7,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ItemOperationComponent } from '../../../../../../app/item-page/edit-item-page/item-operation/item-operation.component';
 import { ItemStatusComponent as BaseComponent } from '../../../../../../app/item-page/edit-item-page/item-status/item-status.component';
@@ -30,7 +30,7 @@ import {
     ItemOperationComponent,
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemStatusComponent extends BaseComponent {

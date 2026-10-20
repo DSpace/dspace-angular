@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { TopLevelCommunityListComponent as BaseComponent } from '../../../../../app/home-page/top-level-community-list/top-level-community-list.component';
 import { ErrorComponent } from '../../../../../app/shared/error/error.component';
@@ -19,7 +19,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     ErrorComponent,
     ObjectCollectionComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

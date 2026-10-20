@@ -22,7 +22,7 @@ import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Item } from '@dspace/core/shared/item.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   Observable,
@@ -49,7 +49,7 @@ import {
     NgClass,
     RouterLink,
     RouterOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

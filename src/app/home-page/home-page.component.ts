@@ -14,7 +14,7 @@ import {
 } from '@dspace/config/app-config.interface';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { Site } from '@dspace/core/shared/site.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   Observable,
@@ -48,7 +48,7 @@ import { ThemedTopLevelCommunityListComponent } from './top-level-community-list
     ThemedHomeNewsComponent,
     ThemedSearchFormComponent,
     ThemedTopLevelCommunityListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HomePageComponent implements OnInit {

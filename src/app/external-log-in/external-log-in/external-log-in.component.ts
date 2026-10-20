@@ -24,7 +24,7 @@ import {
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -55,7 +55,7 @@ import { ProvideEmailComponent } from '../email-confirmation/provide-email/provi
     NgComponentOutlet,
     ProvideEmailComponent,
     ThemedLogInComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

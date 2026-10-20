@@ -16,7 +16,7 @@ import {
 import { SearchManager } from '@dspace/core/browse/search-manager';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { RouteService } from '@dspace/core/services/route.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../my-dspace-page/my-dspace-configuration.service';
 import { pushInOut } from '../shared/animations/push';
@@ -55,7 +55,7 @@ import { ViewModeSwitchComponent } from '../shared/view-mode-switch/view-mode-sw
     ThemedSearchFormComponent,
     ThemedSearchResultsComponent,
     ThemedSearchSidebarComponent,
-    TranslateModule,
+    TranslatePipe,
     ViewModeSwitchComponent,
   ],
 })

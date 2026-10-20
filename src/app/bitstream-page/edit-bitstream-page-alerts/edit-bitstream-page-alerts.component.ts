@@ -10,7 +10,7 @@ import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   from,
@@ -43,7 +43,7 @@ interface RelatedBitstream {
   imports: [
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

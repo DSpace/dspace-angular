@@ -16,7 +16,7 @@ import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { NoContent } from '@dspace/core/shared/NoContent.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -41,7 +41,7 @@ import { BitstreamFormatService } from './bitstream-format.service';
     AsyncPipe,
     PaginationComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class BitstreamFormatsComponent implements OnInit, OnDestroy {

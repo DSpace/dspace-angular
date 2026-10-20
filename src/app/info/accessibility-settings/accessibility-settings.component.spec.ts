@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,7 +9,7 @@ import { OrejimeServiceStub } from '@dspace/core/cookies/orejime.service.stub';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { ContextHelpDirective } from 'src/app/shared/context-help.directive';
 
@@ -35,14 +34,13 @@ describe('AccessibilitySettingsComponent', () => {
     orejimeService = new OrejimeServiceStub();
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
         { provide: AuthService, useValue: authService },
         { provide: AccessibilitySettingsService, useValue: settingsService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: OrejimeService, useValue: orejimeService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(AccessibilitySettingsComponent, {
       remove: {
         imports: [ContextHelpDirective],

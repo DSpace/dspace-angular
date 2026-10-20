@@ -37,7 +37,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -58,7 +58,7 @@ export interface ResourcePolicyCheckboxEntry {
     AsyncPipe,
     FormsModule,
     HasValuePipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ResourcePolicyEntryComponent implements OnInit {

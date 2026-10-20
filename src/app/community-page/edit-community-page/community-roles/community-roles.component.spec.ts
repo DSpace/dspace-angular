@@ -1,15 +1,14 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RequestService } from '@dspace/core/data/request.service';
 import { GroupDataService } from '@dspace/core/eperson/group-data.service';
@@ -21,7 +20,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { CommunityRolesComponent } from './community-roles.component';
@@ -63,8 +62,7 @@ describe('CommunityRolesComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         NoopAnimationsModule,
         CommunityRolesComponent,
       ],
@@ -74,8 +72,8 @@ describe('CommunityRolesComponent', () => {
         { provide: RequestService, useValue: requestService },
         { provide: GroupDataService, useValue: groupDataService },
         { provide: NotificationsService, useClass: NotificationsServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CommunityRolesComponent);

@@ -32,7 +32,7 @@ import {
   NgbDropdown,
   NgbDropdownModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   Observable,
@@ -62,7 +62,7 @@ import { renderSectionFor } from '../sections-decorator';
     InfiniteScrollModule,
     NgbDropdownModule,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
   providers: [NgbDropdown],
 })

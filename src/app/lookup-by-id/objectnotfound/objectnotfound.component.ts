@@ -9,7 +9,7 @@ import {
   RouterLink,
 } from '@angular/router';
 import { ServerResponseService } from '@dspace/core/services/server-response.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component representing the `PageNotFound` DSpace page.
@@ -21,7 +21,7 @@ import { TranslateModule } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ObjectNotFoundComponent implements OnInit {

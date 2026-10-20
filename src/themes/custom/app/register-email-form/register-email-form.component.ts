@@ -4,7 +4,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AlertComponent } from 'src/app/shared/alert/alert.component';
 import { GoogleRecaptchaComponent } from 'src/app/shared/google-recaptcha/google-recaptcha.component';
 
@@ -22,7 +22,7 @@ import { BtnDisabledDirective } from '../../../../app/shared/btn-disabled.direct
     FormsModule,
     GoogleRecaptchaComponent,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RegisterEmailFormComponent extends BaseComponent {

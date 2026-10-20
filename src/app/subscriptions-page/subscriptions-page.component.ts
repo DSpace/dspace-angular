@@ -18,7 +18,7 @@ import { getAllCompletedRemoteData } from '@dspace/core/shared/operators';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { Subscription } from '@dspace/core/shared/subscription.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatestWith,
@@ -50,7 +50,7 @@ import { VarDirective } from '../shared/utils/var.directive';
     PaginationComponent,
     SubscriptionViewComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

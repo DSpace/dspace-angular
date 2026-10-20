@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -14,7 +13,7 @@ import { SearchFilterConfig } from '@dspace/core/shared/search/models/search-fil
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { StoreModule } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -83,13 +82,13 @@ describe('BrowseByGeospatialDataComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [ TranslateModule.forRoot(), StoreModule.forRoot(), BrowseByGeospatialDataComponent],
+      imports: [ StoreModule.forRoot(), BrowseByGeospatialDataComponent],
       providers: [
         { provide: SearchService, useValue: searchService },
         { provide: SearchConfigurationService, useValue: mockSearchConfigService },
         { provide: ActivatedRoute, useValue: activatedRouteStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

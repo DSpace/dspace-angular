@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
@@ -20,7 +17,7 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { AuthServiceMock } from '@dspace/core/testing/auth.service.mock';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getMockThemeService } from '../../../../shared/theme-support/test/theme-service.mock';
@@ -65,7 +62,7 @@ describe('JournalVolumeGridElementComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TruncatePipe, TranslateModule.forRoot(), JournalVolumeGridElementComponent],
+      imports: [NoopAnimationsModule, TruncatePipe, JournalVolumeGridElementComponent],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
@@ -74,8 +71,8 @@ describe('JournalVolumeGridElementComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: AuthService, useValue: new AuthServiceMock() },
         { provide: AuthorizationDataService, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(JournalVolumeGridElementComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

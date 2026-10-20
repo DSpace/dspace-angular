@@ -13,7 +13,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { UiSwitchModule } from 'ngx-ui-switch';
 import { of } from 'rxjs';
 
@@ -67,7 +67,6 @@ describe('AccessControlFormContainerComponent', () => {
       imports: [
         CommonModule,
         FormsModule,
-        TranslateModule.forRoot(),
         NgbDatepickerModule,
         UiSwitchModule,
         AccessControlFormContainerComponent, MockNgbModalComponent,
@@ -77,6 +76,7 @@ describe('AccessControlFormContainerComponent', () => {
         { provide: BulkAccessConfigDataService, useValue: mockBulkAccessConfigDataService },
         { provide: SelectableListService, useValue: mockSelectableListService },
         { provide: NgbModal, useValue: mockNgbModal },
+        provideTranslateService(),
       ],
     }).compileComponents();
   });

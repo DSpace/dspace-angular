@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotifyInfoService } from '@dspace/core/coar-notify/notify-info/notify-info.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   map,
   Observable,
@@ -18,7 +18,7 @@ import {
   imports: [
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -31,7 +31,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -74,7 +74,7 @@ export type VocabularyTreeItemType = FormFieldMetadataValueObject | VocabularyEn
     FormsModule,
     NgbTooltip,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class VocabularyTreeviewComponent implements OnDestroy, OnInit, OnChanges {

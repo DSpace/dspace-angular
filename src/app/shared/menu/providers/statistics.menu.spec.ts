@@ -3,7 +3,7 @@ import { AuthorizationDataService } from '@dspace/core/data/feature-authorizatio
 import { Item } from '@dspace/core/shared/item.model';
 import { ITEM } from '@dspace/core/shared/item.resource-type';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MenuItemType } from '../menu-item-type.model';
@@ -79,10 +79,10 @@ describe('StatisticsMenuProvider', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
         StatisticsMenuProvider,
         { provide: AuthorizationDataService, useValue: authorizationService },
+        provideTranslateService(),
       ],
     });
     provider = TestBed.inject(StatisticsMenuProvider);

@@ -18,7 +18,7 @@ import {
 import { FacetValues } from '@dspace/core/shared/search/models/facet-values.model';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   Observable,
@@ -44,7 +44,7 @@ import { SearchConfigurationService } from '../../shared/search/search-configura
   imports: [
     AsyncPipe,
     GeospatialMapComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -7,7 +7,7 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
 import { LogOutComponent } from 'src/app/shared/log-out/log-out.component';
 
@@ -26,7 +26,7 @@ import { UserMenuComponent as BaseComponent } from '../../../../../../app/shared
     RouterLink,
     RouterLinkActive,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class UserMenuComponent extends BaseComponent {

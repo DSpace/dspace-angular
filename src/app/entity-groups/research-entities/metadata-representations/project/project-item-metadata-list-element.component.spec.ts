@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -38,7 +35,6 @@ describe('ProjectItemMetadataListElementComponent', () => {
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ProjectItemMetadataListElementComponent, {
       remove: {
         imports: [TruncatableComponent, RouterLink],

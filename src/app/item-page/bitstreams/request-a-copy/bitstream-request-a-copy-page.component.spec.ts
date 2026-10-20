@@ -43,7 +43,7 @@ import {
 } from '@dspace/core/utilities/remote-data.utils';
 import { Store } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { BitstreamRequestACopyPageComponent } from './bitstream-request-a-copy-page.component';
@@ -138,7 +138,7 @@ describe('BitstreamRequestACopyPageComponent', () => {
 
   function initTestbed() {
     TestBed.configureTestingModule({
-      imports: [CommonModule, TranslateModule.forRoot(), FormsModule, ReactiveFormsModule, BitstreamRequestACopyPageComponent],
+      imports: [CommonModule, FormsModule, ReactiveFormsModule, BitstreamRequestACopyPageComponent],
       providers: [
         { provide: Location, useValue: location },
         { provide: ActivatedRoute, useValue: activatedRoute },
@@ -153,6 +153,7 @@ describe('BitstreamRequestACopyPageComponent', () => {
         { provide: RequestService, useValue: requestService },
         { provide: APP_DATA_SERVICES_MAP, useValue: mockDataServiceMap },
         { provide: APP_CONFIG, useValue: {   rest: { baseUrl: 'https://rest.com/server' } } },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { ModalBeforeDismiss } from '../../../shared/interfaces/modal-before-dismiss.interface';
@@ -21,7 +21,7 @@ import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.c
     AsyncPipe,
     FormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemVersionsSummaryModalComponent implements OnInit, ModalBeforeDismiss {

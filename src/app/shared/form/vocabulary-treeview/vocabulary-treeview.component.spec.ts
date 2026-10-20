@@ -2,7 +2,6 @@ import { CdkTreeModule } from '@angular/cdk/tree';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -21,7 +20,7 @@ import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabula
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { VocabularyTreeviewComponent } from './vocabulary-treeview.component';
@@ -71,7 +70,6 @@ describe('VocabularyTreeviewComponent test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         CdkTreeModule,
-        TranslateModule.forRoot(),
         VocabularyTreeviewComponent,
         TestComponent,
         NoopAnimationsModule,
@@ -82,8 +80,8 @@ describe('VocabularyTreeviewComponent test suite', () => {
         { provide: NgbActiveModal, useValue: modalStub },
         ChangeDetectorRef,
         VocabularyTreeviewComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then(() => {
       vocabularyTreeviewServiceStub.getData.and.returnValue(of([]));
       vocabularyTreeviewServiceStub.isLoading.and.returnValue(of(false));

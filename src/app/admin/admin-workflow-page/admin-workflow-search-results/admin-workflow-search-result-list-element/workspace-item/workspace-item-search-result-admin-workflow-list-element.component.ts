@@ -25,7 +25,7 @@ import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { WorkspaceItem } from '@dspace/core/submission/models/workspaceitem.model';
 import { SupervisionOrder } from '@dspace/core/supervision-order/models/supervision-order.model';
 import { SupervisionOrderDataService } from '@dspace/core/supervision-order/supervision-order-data.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -51,7 +51,7 @@ import { WorkspaceItemAdminWorkflowActionsComponent } from '../../actions/worksp
   imports: [
     AsyncPipe,
     ListableObjectComponentLoaderComponent,
-    TranslateModule,
+    TranslatePipe,
     WorkspaceItemAdminWorkflowActionsComponent,
   ],
 })

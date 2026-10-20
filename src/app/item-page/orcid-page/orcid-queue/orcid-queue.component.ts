@@ -22,7 +22,7 @@ import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -53,7 +53,7 @@ import { PaginationComponent } from '../../../shared/pagination/pagination.compo
     NgbTooltip,
     PaginationComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class OrcidQueueComponent implements OnInit, OnDestroy, OnChanges {

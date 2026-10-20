@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -11,8 +10,10 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { BrowseDefinitionDataService } from '@dspace/core/browse/browse-definition-data.service';
@@ -45,7 +46,6 @@ import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
 import { BrowseDefinitionDataServiceStub } from '@dspace/core/testing/browse-definition-data-service.stub';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { routeServiceStub } from '@dspace/core/testing/route-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import {
   compareArraysUsing,
@@ -55,10 +55,7 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -148,13 +145,7 @@ export function getItemPageFieldsTest(mockItem: Item, component) {
 
       await TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot({
-            loader: {
-              provide: TranslateLoader,
-              useClass: TranslateLoaderMock,
-            },
-          }),
-          RouterTestingModule,
+          RouterModule.forRoot([]),
           GenericItemPageFieldComponent,
           TruncatePipe,
           AsyncPipe,
@@ -195,8 +186,8 @@ export function getItemPageFieldsTest(mockItem: Item, component) {
             useValue: BrowseDefinitionDataServiceStub,
           },
           { provide: APP_CONFIG, useValue: environment },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       })
         .overrideComponent(component, {
           remove: {
@@ -497,13 +488,7 @@ describe('ItemComponent', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot({
-            loader: {
-              provide: TranslateLoader,
-              useClass: TranslateLoaderMock,
-            },
-          }),
-          RouterTestingModule,
+          RouterModule.forRoot([]),
           ItemComponent, GenericItemPageFieldComponent, TruncatePipe,
         ],
         providers: [
@@ -528,8 +513,8 @@ describe('ItemComponent', () => {
           { provide: RouteService, useValue: mockRouteService },
           { provide: AuthorizationDataService, useValue: {} },
           { provide: ResearcherProfileDataService, useValue: {} },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).overrideComponent(ItemComponent, {
         set: { changeDetection: ChangeDetectionStrategy.Default },
       });

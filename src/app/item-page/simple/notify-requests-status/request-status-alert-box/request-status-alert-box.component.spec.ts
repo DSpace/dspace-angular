@@ -5,7 +5,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { RequestStatusEnum } from '@dspace/core/coar-notify/notify-info/models/notify-status.enum';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { TruncatableComponent } from '../../../../shared/truncatable/truncatable.component';
 import { TruncatablePartComponent } from '../../../../shared/truncatable/truncatable-part/truncatable-part.component';
@@ -33,7 +33,8 @@ describe('RequestStatusAlertBoxComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RequestStatusAlertBoxComponent],
+      imports: [RequestStatusAlertBoxComponent],
+      providers: [provideTranslateService()],
     }).overrideComponent(RequestStatusAlertBoxComponent, {
       remove: {
         imports: [TruncatablePartComponent, TruncatableComponent],

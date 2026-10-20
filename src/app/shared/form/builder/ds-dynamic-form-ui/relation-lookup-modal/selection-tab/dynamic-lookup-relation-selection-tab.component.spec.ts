@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,7 +18,7 @@ import { ListableObject } from '@dspace/core/shared/object-collection/listable-o
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -59,7 +58,7 @@ describe('DsDynamicLookupRelationSelectionTabComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), DsDynamicLookupRelationSelectionTabComponent, VarDirective],
+      imports: [DsDynamicLookupRelationSelectionTabComponent, VarDirective],
       providers: [
         {
           provide: SearchConfigurationService, useValue: {
@@ -72,8 +71,8 @@ describe('DsDynamicLookupRelationSelectionTabComponent', () => {
         {
           provide: PaginationService, useValue: new PaginationServiceStub(),
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DsDynamicLookupRelationSelectionTabComponent, {
         remove: {

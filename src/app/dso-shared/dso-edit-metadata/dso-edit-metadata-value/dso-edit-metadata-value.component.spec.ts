@@ -1,14 +1,11 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RelationshipDataService } from '@dspace/core/data/relationship-data.service';
 import { MetadataField } from '@dspace/core/metadata/metadata-field.model';
@@ -25,7 +22,7 @@ import { ItemMetadataRepresentation } from '@dspace/core/shared/metadata-represe
 import { DsoEditMetadataFieldServiceStub } from '@dspace/core/testing/dso-edit-metadata-field.service.stub';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RegistryService } from 'src/app/admin/admin-registries/registry/registry.service';
 import { mockSecurityConfig } from 'src/app/submission/utils/submission.mock';
@@ -110,8 +107,7 @@ describe('DsoEditMetadataValueComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         DsoEditMetadataValueComponent,
         VarDirective,
         BtnDisabledDirective,
@@ -122,8 +118,8 @@ describe('DsoEditMetadataValueComponent', () => {
         { provide: DsoEditMetadataFieldService, useValue: dsoEditMetadataFieldService },
         { provide: RegistryService, useValue: registryService },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DsoEditMetadataValueComponent, {
         remove: {

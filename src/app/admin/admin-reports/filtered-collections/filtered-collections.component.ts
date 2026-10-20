@@ -15,7 +15,7 @@ import {
   NgbAccordion,
   NgbAccordionModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -33,7 +33,7 @@ import { FilteredCollections } from './filtered-collections.model';
     FiltersComponent,
     KeyValuePipe,
     NgbAccordionModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FilteredCollectionsComponent implements OnInit {

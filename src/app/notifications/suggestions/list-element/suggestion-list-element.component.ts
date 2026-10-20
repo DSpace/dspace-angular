@@ -9,7 +9,7 @@ import {
 import { Suggestion } from '@dspace/core/notifications/suggestions/models/suggestion.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { fadeIn } from '../../../shared/animations/fade';
 import { ItemSearchResultListElementComponent } from '../../../shared/object-list/search-result-list-element/item-search-result/item-types/item/item-search-result-list-element.component';
@@ -29,7 +29,7 @@ import { SuggestionEvidencesComponent } from './suggestion-evidences/suggestion-
     ItemSearchResultListElementComponent,
     SuggestionActionsComponent,
     SuggestionEvidencesComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SuggestionListElementComponent implements OnInit {

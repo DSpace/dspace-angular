@@ -4,7 +4,7 @@ import {
   Input,
 } from '@angular/core';
 import { Journal } from '@dspace/core/submission/models/opf-policies-details.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component represents a section that contains the journal publication information.
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './publication-information.component.html',
   styleUrls: ['./publication-information.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PublicationInformationComponent {

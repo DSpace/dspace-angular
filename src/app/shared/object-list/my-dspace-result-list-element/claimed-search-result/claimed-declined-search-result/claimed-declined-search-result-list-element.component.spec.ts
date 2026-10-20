@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -20,7 +17,7 @@ import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { getMockLinkService } from '@dspace/core/testing/link-service.mock';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../../../environments/environment';
@@ -75,7 +72,6 @@ describe('ClaimedDeclinedSearchResultListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         NoopAnimationsModule,
         VarDirective,
         ClaimedDeclinedSearchResultListElementComponent,
@@ -86,8 +82,8 @@ describe('ClaimedDeclinedSearchResultListElementComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environment },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ClaimedDeclinedSearchResultListElementComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

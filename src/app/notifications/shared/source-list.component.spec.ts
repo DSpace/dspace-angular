@@ -7,7 +7,7 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 
 import { AlertComponent } from '../../shared/alert/alert.component';
@@ -39,7 +39,6 @@ describe('SourceListComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [SourceListComponent],
       imports: [
-        TranslateModule.forRoot(),
         AlertComponent,
         AsyncPipe,
         DatePipe,
@@ -48,6 +47,7 @@ describe('SourceListComponent', () => {
       ],
       providers: [
         provideRouter([]),
+        provideTranslateService(),
       ],
     }).compileComponents();
   });

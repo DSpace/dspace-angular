@@ -15,7 +15,7 @@ import { SupervisionOrder } from '@dspace/core/supervision-order/models/supervis
 import { SupervisionOrderDataService } from '@dspace/core/supervision-order/supervision-order-data.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -37,7 +37,7 @@ import { ErrorComponent } from '../../../../../../shared/error/error.component';
     EpersonGroupListComponent,
     ErrorComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SupervisionOrderGroupSelectorComponent {

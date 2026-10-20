@@ -1,5 +1,4 @@
 import { Location } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -11,8 +10,8 @@ import {
   ActivatedRoute,
   Router,
   RouterLink,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { Audit } from '@dspace/core/audit/model/audit.model';
 import { AuditDataService } from '@dspace/core/data/audit-data.service';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
@@ -27,7 +26,7 @@ import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AuditTableComponent } from '../audit-table/audit-table.component';
@@ -72,8 +71,7 @@ describe('ObjectAuditLogsComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         AuditTableComponent,
         ObjectAuditLogsComponent,
         RouterLink,
@@ -88,8 +86,8 @@ describe('ObjectAuditLogsComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: new Map() },
         { provide: Location, useValue: locationStub },
         provideMockStore({}),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ObjectAuditLogsComponent, {
         remove: {

@@ -1,5 +1,4 @@
 import {
-  NO_ERRORS_SCHEMA,
   Pipe,
   PipeTransform,
 } from '@angular/core';
@@ -48,7 +47,6 @@ describe('ParameterSelectComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [FormsModule, ParameterSelectComponent],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ParameterSelectComponent, {
         remove: {

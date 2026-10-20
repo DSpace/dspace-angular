@@ -4,7 +4,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { CollectionPageComponent as BaseComponent } from '../../../../app/collection-page/collection-page.component';
 import {
@@ -43,7 +43,7 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
     ThemedComcolPageContentComponent,
     ThemedComcolPageHandleComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

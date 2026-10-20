@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,7 +9,7 @@ import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { ResourceType } from '@dspace/core/shared/resource-type';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../environments/environment.test';
@@ -47,7 +46,6 @@ describe('EndUserAgreementContentComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         EndUserAgreementContentComponent,
       ],
       providers: [
@@ -55,8 +53,8 @@ describe('EndUserAgreementContentComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: MOCK_DATA_MAP },
         { provide: APP_CONFIG, useValue: environment },
         { provide: LocaleService, useValue: localeServiceSpy },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(EndUserAgreementContentComponent, {
         remove: {

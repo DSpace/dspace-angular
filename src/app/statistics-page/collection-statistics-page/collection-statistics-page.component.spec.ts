@@ -17,7 +17,7 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
 import { UsageReportDataService } from '@dspace/core/statistics/usage-report-data.service';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { StatisticsTableComponent } from '../statistics-table/statistics-table.component';
@@ -70,7 +70,6 @@ describe('CollectionStatisticsPageComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         CommonModule,
         CollectionStatisticsPageComponent,
         StatisticsTableComponent,
@@ -82,6 +81,7 @@ describe('CollectionStatisticsPageComponent', () => {
         { provide: DSpaceObjectDataService, useValue: {} },
         { provide: DSONameService, useValue: nameService },
         { provide: AuthService, useValue: authService },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

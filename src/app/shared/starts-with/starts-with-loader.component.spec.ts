@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -16,7 +15,7 @@ import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { GenericConstructor } from '../../core/shared/generic-constructor';
 import { DynamicComponentLoaderDirective } from '../abstract-component-loader/dynamic-component-loader.directive';
@@ -43,7 +42,6 @@ describe('StartsWithLoaderComponent', () => {
 
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         StartsWithTextComponent,
         StartsWithLoaderComponent,
         DynamicComponentLoaderDirective,
@@ -53,8 +51,8 @@ describe('StartsWithLoaderComponent', () => {
         { provide: ActivatedRoute, useValue: route },
         { provide: Router, useValue: new RouterStub() },
         { provide: ThemeService, useValue: themeService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(StartsWithLoaderComponent, {
       set: {
         changeDetection: ChangeDetectionStrategy.Default,

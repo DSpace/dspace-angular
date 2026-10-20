@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  CUSTOM_ELEMENTS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -11,7 +8,7 @@ import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment.test';
 import { AdvancedSearchComponent } from '../advanced-search/advanced-search.component';
@@ -31,14 +28,13 @@ describe('SearchSidebarComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         NgbCollapseModule,
         SearchSidebarComponent,
       ],
       providers: [
         { provide: SearchConfigurationService, useValue: searchConfigurationService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideProvider(APP_CONFIG, {
       useValue: environment,
     }).overrideComponent(SearchSidebarComponent, {

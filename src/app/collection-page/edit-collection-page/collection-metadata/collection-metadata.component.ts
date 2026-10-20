@@ -25,7 +25,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -52,7 +52,7 @@ import { getCollectionItemTemplateRoute } from '../../collection-page-routing-pa
     AsyncPipe,
     CollectionFormComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

@@ -6,7 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../app/my-dspace-page/my-dspace-configuration.service';
 import { ConfigurationSearchPageComponent as BaseComponent } from '../../../../app/search-page/configuration-search-page.component';
@@ -41,7 +41,7 @@ import { ViewModeSwitchComponent } from '../../../../app/shared/view-mode-switch
     ThemedSearchFormComponent,
     ThemedSearchResultsComponent,
     ThemedSearchSidebarComponent,
-    TranslateModule,
+    TranslatePipe,
     ViewModeSwitchComponent,
   ],
 })

@@ -25,7 +25,7 @@ import { EPersonMock } from '@dspace/core/testing/eperson.mock';
 import { GroupMock } from '@dspace/core/testing/group-mock';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -124,7 +124,6 @@ describe('ResourcePolicyEntryComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot(),
         ResourcePolicyEntryComponent,
       ],
       providers: [
@@ -132,6 +131,7 @@ describe('ResourcePolicyEntryComponent', () => {
         { provide: Router, useValue: routerStub },
         { provide: GroupDataService, useValue: groupService },
         { provide: DSONameService, useValue: dsoNameService },
+        provideTranslateService(),
       ],
     }).compileComponents();
   });

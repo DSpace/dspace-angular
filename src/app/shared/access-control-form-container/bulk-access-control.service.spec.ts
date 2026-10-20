@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ScriptDataService } from '@dspace/core/data/processes/script-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { Process } from '@dspace/core/processes/process.model';
 import { ProcessParameter } from '@dspace/core/processes/process-parameter.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { BulkAccessControlService } from './bulk-access-control.service';
 
@@ -45,13 +45,13 @@ describe('BulkAccessControlService', () => {
     const spy = jasmine.createSpyObj('ScriptDataService', ['invoke']);
     TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule,
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
       ],
       providers: [
         BulkAccessControlService,
         { provide: ScriptDataService, useValue: spy },
         { provide: NotificationsService, useValue: NotificationsServiceStub },
+        provideTranslateService(),
       ],
     });
     service = TestBed.inject(BulkAccessControlService);

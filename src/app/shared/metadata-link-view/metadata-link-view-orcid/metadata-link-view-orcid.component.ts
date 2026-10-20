@@ -10,7 +10,7 @@ import { ConfigurationProperty } from '@dspace/core/shared/configuration-propert
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   map,
   Observable,
@@ -32,7 +32,7 @@ import {
   imports: [
     AsyncPipe,
     NgbTooltipModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MetadataLinkViewOrcidComponent implements OnInit {

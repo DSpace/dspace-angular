@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import isObject from 'lodash/isObject';
@@ -40,7 +40,7 @@ import { ChipsItem } from './models/chips-item.model';
     CdkDropList,
     NgbTooltip,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

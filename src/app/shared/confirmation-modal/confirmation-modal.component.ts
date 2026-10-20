@@ -6,14 +6,14 @@ import {
   Output,
 } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-confirmation-modal',
   templateUrl: 'confirmation-modal.component.html',
   styleUrls: ['confirmation-modal.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ConfirmationModalComponent {

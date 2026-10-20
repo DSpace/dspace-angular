@@ -16,7 +16,7 @@ import { FilterType } from '@dspace/core/shared/search/models/filter-type.model'
 import { yearFromString } from '@dspace/shared/utils/date.util';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { NouisliderComponent } from 'ng2-nouislider';
@@ -58,7 +58,7 @@ import {
     FormsModule,
     NouisliderComponent,
     SearchFacetRangeOptionComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

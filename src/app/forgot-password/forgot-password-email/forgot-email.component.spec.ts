@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ThemedRegisterEmailFormComponent } from '../../register-email-form/themed-registry-email-form.component';
 import { ForgotEmailComponent } from './forgot-email.component';
@@ -17,8 +16,8 @@ describe('ForgotEmailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, TranslateModule.forRoot(), ReactiveFormsModule, ForgotEmailComponent],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      imports: [CommonModule, ReactiveFormsModule, ForgotEmailComponent],
+      providers: [provideTranslateService()],
     })
       .overrideComponent(ForgotEmailComponent, {
         remove: {

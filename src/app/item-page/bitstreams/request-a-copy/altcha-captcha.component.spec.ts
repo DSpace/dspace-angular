@@ -2,7 +2,7 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AltchaCaptchaComponent } from './altcha-captcha.component';
 
@@ -13,9 +13,9 @@ describe('AltchaCaptchaComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         AltchaCaptchaComponent,
       ],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AltchaCaptchaComponent);

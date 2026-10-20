@@ -1,8 +1,5 @@
 /* eslint-disable max-classes-per-file */
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,7 +16,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ListableObjectComponentLoaderComponent } from '../../../../shared/object-collection/shared/listable-object/listable-object-component-loader.component';
@@ -140,13 +137,12 @@ describe('EditRelationshipComponent', () => {
     spyOn(objectUpdatesService, 'isSelectedVirtualMetadata').and.callFake((a, b, uuid) => of(itemSelection[uuid]));
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), EditRelationshipComponent],
+      imports: [EditRelationshipComponent],
       providers: [
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
         { provide: NgbModal, useValue: mockNgbModal },
         { provide: ThemeService, useValue: getMockThemeService() },
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(EditRelationshipComponent, {

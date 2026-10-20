@@ -4,7 +4,7 @@ import {
   Inject,
 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { rendersMenuItemForType } from '../menu-item.decorator';
 import { MenuItemType } from '../menu-item-type.model';
@@ -19,7 +19,7 @@ import { OnClickMenuItemModel } from './models/onclick.model';
   templateUrl: './onclick-menu-item.component.html',
   imports: [
     RouterLinkActive,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersMenuItemForType(MenuItemType.ONCLICK)

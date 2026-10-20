@@ -3,7 +3,7 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AdvancedWorkflowActionsLoaderComponent } from '../advanced-workflow-actions-loader/advanced-workflow-actions-loader.component';
 import { AdvancedWorkflowActionPageComponent } from './advanced-workflow-action-page.component';
@@ -15,7 +15,6 @@ describe('AdvancedWorkflowActionPageComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         AdvancedWorkflowActionPageComponent,
       ],
       providers: [
@@ -29,6 +28,7 @@ describe('AdvancedWorkflowActionPageComponent', () => {
             },
           },
         },
+        provideTranslateService(),
       ],
     }).overrideComponent(AdvancedWorkflowActionPageComponent, {
       remove: { imports: [AdvancedWorkflowActionsLoaderComponent] },

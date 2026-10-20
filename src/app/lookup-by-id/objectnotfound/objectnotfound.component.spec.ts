@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -7,7 +6,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { ServerResponseService } from '@dspace/core/services/server-response.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ObjectNotFoundComponent } from './objectnotfound.component';
@@ -33,13 +32,12 @@ describe('ObjectNotFoundComponent', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot(),
           ObjectNotFoundComponent,
         ], providers: [
           { provide: ServerResponseService, useValue: serverResponseServiceStub } ,
           { provide: ActivatedRoute, useValue: activatedRouteStub },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
     }));
 
@@ -68,13 +66,12 @@ describe('ObjectNotFoundComponent', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot(),
           ObjectNotFoundComponent,
         ], providers: [
           { provide: ServerResponseService, useValue: serverResponseServiceStub },
           { provide: ActivatedRoute, useValue: activatedRouteStubHandle },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
     }));
 

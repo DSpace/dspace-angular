@@ -18,7 +18,7 @@ import {
   DynamicTextAreaModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -34,7 +34,7 @@ import { RegistryService } from '../../registry/registry.service';
   imports: [
     AsyncPipe,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -2,7 +2,6 @@ import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -17,7 +16,7 @@ import { DragService } from '@dspace/core/drag.service';
 import { CookieServiceMock } from '@dspace/core/testing/cookie.service.mock';
 import { HttpXsrfTokenExtractorMock } from '@dspace/core/testing/http-xsrf-token-extractor.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { FileUploadModule } from 'ng2-file-upload';
 
 import { LiveRegionService } from '../../live-region/live-region.service';
@@ -40,7 +39,6 @@ describe('UploaderComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FileUploadModule,
-        TranslateModule.forRoot(),
         UploaderComponent,
         TestComponent,
       ],
@@ -52,8 +50,8 @@ describe('UploaderComponent', () => {
         { provide: HttpXsrfTokenExtractor, useValue: new HttpXsrfTokenExtractorMock('mock-token') },
         { provide: CookieService, useValue: new CookieServiceMock() },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

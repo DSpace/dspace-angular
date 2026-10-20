@@ -1,20 +1,17 @@
-import {
-  EventEmitter,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { EventEmitter } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
 import { EPersonDataService } from '@dspace/core/eperson/eperson-data.service';
 import { EPerson } from '@dspace/core/eperson/models/eperson.model';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import cloneDeep from 'lodash/cloneDeep';
@@ -83,15 +80,15 @@ describe('ProfilePageMetadataFormComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), ProfilePageMetadataFormComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), ProfilePageMetadataFormComponent, VarDirective],
       providers: [
         { provide: EPersonDataService, useValue: epersonService },
         { provide: TranslateService, useValue: translate },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         FormBuilderService,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ProfilePageMetadataFormComponent, {
         remove: { imports: [FormComponent] },

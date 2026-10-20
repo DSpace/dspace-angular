@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
@@ -13,7 +12,7 @@ import { BitstreamFormatSupportLevel } from '@dspace/core/shared/bitstream-forma
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataValueFilter } from '@dspace/core/shared/metadata.models';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { FileSizePipe } from '../../shared/utils/file-size-pipe';
 import { VarDirective } from '../../shared/utils/var.directive';
@@ -127,11 +126,11 @@ describe('EditBitstreamPageAlertsComponent', () => {
       });
 
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), RouterTestingModule, EditBitstreamPageAlertsComponent, FileSizePipe, VarDirective],
+        imports: [RouterModule.forRoot([]), EditBitstreamPageAlertsComponent, FileSizePipe, VarDirective],
         providers: [
           { provide: BitstreamDataService, useValue: bitstreamService },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
     }));
 
@@ -254,11 +253,11 @@ describe('EditBitstreamPageAlertsComponent', () => {
         }
       });
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), RouterTestingModule, EditBitstreamPageAlertsComponent, FileSizePipe, VarDirective],
+        imports: [RouterModule.forRoot([]), EditBitstreamPageAlertsComponent, FileSizePipe, VarDirective],
         providers: [
           { provide: BitstreamDataService, useValue: bitstreamService },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
     }));
 

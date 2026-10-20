@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -16,7 +13,7 @@ import { QueryParamsDirectiveStub } from '@dspace/core/testing/query-params-dire
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createFailedRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ErrorComponent } from '../../error/error.component';
 import { ObjectCollectionComponent } from '../../object-collection/object-collection.component';
@@ -44,13 +41,12 @@ describe('SearchResultsComponent', () => {
           provide: SearchConfigurationService,
           useValue: new SearchConfigurationServiceStub(),
         },
+        provideTranslateService(),
       ],
       imports: [
-        TranslateModule.forRoot(),
         NoopAnimationsModule,
         SearchResultsComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SearchResultsComponent, {
         remove: {

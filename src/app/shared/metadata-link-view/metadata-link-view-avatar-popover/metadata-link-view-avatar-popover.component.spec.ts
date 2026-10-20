@@ -6,7 +6,7 @@ import {
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { FileService } from '@dspace/core/shared/file.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedLoadingComponent } from '../../loading/themed-loading.component';
@@ -33,12 +33,12 @@ describe('MetadataLinkViewAvatarPopoverComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         MetadataLinkViewAvatarPopoverComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: AuthService, useValue: authService },
         { provide: AuthorizationDataService, useValue: authorizationService },
         { provide: FileService, useValue: fileService },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(MetadataLinkViewAvatarPopoverComponent, { remove: { imports: [ThemedLoadingComponent] } }).compileComponents();

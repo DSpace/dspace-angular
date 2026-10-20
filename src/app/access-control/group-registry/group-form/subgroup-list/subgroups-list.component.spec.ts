@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -46,12 +43,10 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -173,13 +168,6 @@ describe('SubgroupsListComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         BrowserModule,
-        // ContextHelpDirective,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         SubgroupsListComponent,
       ],
       providers: [
@@ -195,8 +183,8 @@ describe('SubgroupsListComponent', () => {
         { provide: Router, useValue: routerStub },
         { provide: PaginationService, useValue: paginationService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SubgroupsListComponent, {
         remove: {

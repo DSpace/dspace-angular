@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ItemAlertsComponent as BaseComponent } from '../../../../../app/item-page/alerts/item-alerts.component';
 import { AlertComponent } from '../../../../../app/shared/alert/alert.component';
@@ -16,7 +16,7 @@ import { AlertComponent } from '../../../../../app/shared/alert/alert.component'
     AlertComponent,
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemAlertsComponent extends BaseComponent {

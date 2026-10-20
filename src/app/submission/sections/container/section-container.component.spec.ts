@@ -15,7 +15,7 @@ import { SectionsServiceStub } from '@dspace/core/testing/sections-service.stub'
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { AlertComponent } from 'src/app/shared/alert/alert.component';
 
@@ -85,7 +85,6 @@ describe('SubmissionSectionContainerComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbModule,
-        TranslateModule.forRoot(),
         SubmissionSectionContainerComponent,
         SectionsDirective,
         TestComponent,
@@ -96,6 +95,7 @@ describe('SubmissionSectionContainerComponent', () => {
         { provide: SubmissionService, useValue: submissionServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
         SubmissionSectionContainerComponent,
+        provideTranslateService(),
       ],
     }).overrideComponent(SubmissionSectionContainerComponent, {
       add: {

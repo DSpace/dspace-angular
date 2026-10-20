@@ -3,7 +3,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AdvancedWorkflowActionType } from '../advanced-workflow-action-type';
 import { AdvancedWorkflowActionsLoaderComponent } from '../advanced-workflow-actions-loader/advanced-workflow-actions-loader.component';
@@ -18,7 +18,7 @@ import { AdvancedWorkflowActionsLoaderComponent } from '../advanced-workflow-act
   styleUrls: ['./advanced-workflow-action-page.component.scss'],
   imports: [
     AdvancedWorkflowActionsLoaderComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdvancedWorkflowActionPageComponent implements OnInit {

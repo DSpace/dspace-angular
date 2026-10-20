@@ -2,7 +2,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   Injector,
 } from '@angular/core';
 import {
@@ -44,7 +43,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { SubmissionService } from 'src/app/submission/submission.service';
 
@@ -98,7 +97,6 @@ describe('Dynamic Dynamic Scrollable Dropdown component', () => {
         InfiniteScrollModule,
         ReactiveFormsModule,
         NgbModule,
-        TranslateModule.forRoot(),
         DsDynamicScrollableDropdownComponent,
         TestComponent,
       ],
@@ -114,8 +112,8 @@ describe('Dynamic Dynamic Scrollable Dropdown component', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         NgbModal,
         provideMockStore(),
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

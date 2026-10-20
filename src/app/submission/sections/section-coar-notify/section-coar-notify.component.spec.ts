@@ -15,7 +15,7 @@ import { JsonPatchOperationsBuilder } from '@dspace/core/json-patch/builder/json
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SectionsService } from '../sections.service';
@@ -66,7 +66,7 @@ describe('SubmissionSectionCoarNotifyComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), SubmissionSectionCoarNotifyComponent],
+      imports: [SubmissionSectionCoarNotifyComponent],
       providers: [
         { provide: LdnServicesService, useValue: ldnServicesService },
         { provide: CoarNotifyConfigDataService, useValue: coarNotifyConfigDataService },
@@ -77,6 +77,7 @@ describe('SubmissionSectionCoarNotifyComponent', () => {
         { provide: 'sectionDataProvider', useValue: { id: 'sectionId', data: {} } },
         { provide: 'submissionIdProvider', useValue: 'submissionId' },
         NgbDropdown,
+        provideTranslateService(),
       ],
     }).compileComponents();
 

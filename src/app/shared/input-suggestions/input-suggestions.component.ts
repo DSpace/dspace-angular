@@ -22,7 +22,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { ClickOutsideDirective } from '../utils/click-outside.directive';
@@ -37,7 +37,7 @@ import { DebounceDirective } from '../utils/debounce.directive';
     DebounceDirective,
     FormsModule,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

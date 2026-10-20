@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -7,7 +6,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { RequestEntryState } from '@dspace/core/data/request-entry-state.model';
@@ -20,7 +19,7 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { supervisionOrderEntryMock } from '@dspace/core/testing/supervision-order.mock';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ConfirmationModalComponent } from '../../../../../shared/confirmation-modal/confirmation-modal.component';
@@ -56,16 +55,15 @@ describe('WorkspaceItemAdminWorkflowActionsComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbModalModule,
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         WorkspaceItemAdminWorkflowActionsComponent,
       ],
       providers: [
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: NotificationsService, useValue: notificationService },
         { provide: SupervisionOrderDataService, useValue: supervisionOrderDataService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

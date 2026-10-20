@@ -28,7 +28,7 @@ import {
   getFirstCompletedRemoteData,
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -67,7 +67,7 @@ import { ItemOperation } from '../item-operation/itemOperation.model';
     ItemOperationComponent,
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -36,7 +36,7 @@ import {
   DynamicSelectModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -70,7 +70,7 @@ import {
     AsyncPipe,
     ComcolPageLogoComponent,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
     UploaderComponent,
     VarDirective,
   ],

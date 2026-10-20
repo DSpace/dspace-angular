@@ -28,7 +28,7 @@ import {
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -57,7 +57,7 @@ import {
   templateUrl: '../dso-selector-modal-wrapper.component.html',
   imports: [
     DSOSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ExportBatchSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

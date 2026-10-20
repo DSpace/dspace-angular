@@ -30,7 +30,7 @@ import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -57,7 +57,7 @@ import { FileDownloadButtonComponent } from './attachment-render/types/file-down
     FileSizePipe,
     ThemedThumbnailComponent,
     TitleCasePipe,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

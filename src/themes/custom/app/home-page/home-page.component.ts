@@ -3,7 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
 
 import { HomeCoarComponent } from '../../../../app/home-page/home-coar/home-coar.component';
@@ -32,7 +32,7 @@ import { ThemedSearchFormComponent } from '../../../../app/shared/search-form/th
     ThemedHomeNewsComponent,
     ThemedSearchFormComponent,
     ThemedTopLevelCommunityListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HomePageComponent extends BaseComponent {

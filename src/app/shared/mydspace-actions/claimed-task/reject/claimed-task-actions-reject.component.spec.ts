@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Injector,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -26,15 +25,11 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { getMockRequestService } from '@dspace/core/testing/request.service.mock';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { getMockSearchService } from '@dspace/core/testing/search-service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   NgbModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SearchService } from '../../../search/search.service';
@@ -64,12 +59,6 @@ describe('ClaimedTaskActionsRejectComponent', () => {
       imports: [
         NgbModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ClaimedTaskActionsRejectComponent,
       ],
       providers: [
@@ -82,8 +71,8 @@ describe('ClaimedTaskActionsRejectComponent', () => {
         { provide: PoolTaskDataService, useValue: mockPoolTaskDataService },
         UntypedFormBuilder,
         NgbModal,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ClaimedTaskActionsRejectComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

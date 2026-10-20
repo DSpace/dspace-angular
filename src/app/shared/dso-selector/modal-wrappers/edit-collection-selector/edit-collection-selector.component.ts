@@ -14,7 +14,7 @@ import { ActionType } from '@dspace/core/resource-policy/models/action-type.mode
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../../environments/environment';
 import { getCollectionEditRoute } from '../../../../collection-page/collection-page-routing-paths';
@@ -34,7 +34,7 @@ import {
   templateUrl: './edit-collection-selector.component.html',
   imports: [
     AuthorizedCollectionSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EditCollectionSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

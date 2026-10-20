@@ -11,7 +11,7 @@ import { WorkspaceitemSectionDuplicatesObject } from '@dspace/core/submission/mo
 import { SectionsType } from '@dspace/core/submission/sections-type';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -39,7 +39,7 @@ import { renderSectionFor } from '../sections-decorator';
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

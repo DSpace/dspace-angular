@@ -26,7 +26,7 @@ import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   Observable,
@@ -71,7 +71,7 @@ export interface ExternalSourceData {
     FormsModule,
     InfiniteScrollModule,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionImportExternalSearchbarComponent implements OnInit, OnDestroy {

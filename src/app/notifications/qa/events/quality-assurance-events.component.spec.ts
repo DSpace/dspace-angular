@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -47,7 +44,7 @@ import {
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -121,7 +118,6 @@ describe('QualityAssuranceEventsComponent test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot(),
         QualityAssuranceEventsComponent,
         TestComponent,
       ],
@@ -135,8 +131,8 @@ describe('QualityAssuranceEventsComponent test suite', () => {
         { provide: ItemDataService, useValue: {} },
         { provide: AuthorizationDataService, useValue: {} },
         QualityAssuranceEventsComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
     scheduler = getTestScheduler();
   }));

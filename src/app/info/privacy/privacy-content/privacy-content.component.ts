@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-privacy-content',
@@ -8,7 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./privacy-content.component.scss'],
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

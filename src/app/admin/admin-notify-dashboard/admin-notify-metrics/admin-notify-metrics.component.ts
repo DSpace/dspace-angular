@@ -6,7 +6,7 @@ import {
 import { Router } from '@angular/router';
 import { AdminNotifyMetricsRow } from '@dspace/config/admin-notify-metrics.config';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { NotificationBoxComponent } from '../../../shared/notification-box/notification-box.component';
 
@@ -15,7 +15,7 @@ import { NotificationBoxComponent } from '../../../shared/notification-box/notif
   templateUrl: './admin-notify-metrics.component.html',
   imports: [
     NotificationBoxComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

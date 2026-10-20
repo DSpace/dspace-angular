@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -29,7 +26,6 @@ describe('MetadataRepresentationListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     return TestBed.configureTestingModule({
       imports: [MetadataRepresentationListElementComponent],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MetadataRepresentationListElementComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

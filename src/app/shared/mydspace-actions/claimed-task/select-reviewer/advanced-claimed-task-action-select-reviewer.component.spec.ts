@@ -1,5 +1,4 @@
 import { Location } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,7 +18,7 @@ import { ClaimedTaskDataServiceStub } from '@dspace/core/testing/claimed-task-da
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AdvancedWorkflowActionType } from '../../../../workflowitems-edit-page/advanced-workflow-action/advanced-workflow-action-type';
@@ -55,7 +54,6 @@ describe('AdvancedClaimedTaskActionSelectReviewerComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         AdvancedClaimedTaskActionSelectReviewerComponent,
       ],
       providers: [
@@ -66,8 +64,8 @@ describe('AdvancedClaimedTaskActionSelectReviewerComponent', () => {
         { provide: Router, useValue: router },
         { provide: SearchService, useValue: searchService },
         Location,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 

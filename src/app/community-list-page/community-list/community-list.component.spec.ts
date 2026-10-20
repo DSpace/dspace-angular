@@ -1,8 +1,5 @@
 import { CdkTreeModule } from '@angular/cdk/tree';
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  DebugElement,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -12,22 +9,20 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterLinkWithHref } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  RouterLinkWithHref,
+  RouterModule,
+} from '@angular/router';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Collection } from '@dspace/core/shared/collection.model';
 import { Community } from '@dspace/core/shared/community.model';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import {
   isEmpty,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -211,20 +206,15 @@ describe('CommunityListComponent', () => {
     };
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         CdkTreeModule,
-        RouterTestingModule,
+        RouterModule.forRoot([]),
         RouterLinkWithHref,
         CommunityListComponent,
       ],
       providers: [CommunityListComponent,
-        { provide: CommunityListService, useValue: communityListServiceStub }],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+        { provide: CommunityListService, useValue: communityListServiceStub },
+        provideTranslateService(),
+      ],
     })
       .overrideComponent(CommunityListComponent, {
         remove: {

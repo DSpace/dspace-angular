@@ -31,7 +31,7 @@ import {
   getRemoteDataPayload,
 } from '@dspace/core/shared/operators';
 import { ResourceType } from '@dspace/core/shared/resource-type';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
   BehaviorSubject,
@@ -58,7 +58,7 @@ import { GroupSearchBoxComponent } from './group-search-box/group-search-box.com
     EpersonSearchBoxComponent,
     GroupSearchBoxComponent,
     PaginationComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

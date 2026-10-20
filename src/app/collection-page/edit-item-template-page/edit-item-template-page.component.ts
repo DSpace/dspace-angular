@@ -13,7 +13,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { Collection } from '@dspace/core/shared/collection.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   first,
@@ -37,7 +37,7 @@ import { getCollectionEditRoute } from '../collection-page-routing-paths';
     RouterLink,
     ThemedDsoEditMetadataComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

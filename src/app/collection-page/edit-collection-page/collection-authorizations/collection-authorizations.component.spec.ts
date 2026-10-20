@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -53,7 +50,6 @@ describe('CollectionAuthorizationsComponent', () => {
         ChangeDetectorRef,
         CollectionAuthorizationsComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(CollectionAuthorizationsComponent, {
         remove: { imports: [ResourcePoliciesComponent] },

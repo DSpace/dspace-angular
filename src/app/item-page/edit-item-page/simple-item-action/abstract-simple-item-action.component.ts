@@ -15,7 +15,7 @@ import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstSucceededRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -38,7 +38,7 @@ import { ModifyItemOverviewComponent } from '../modify-item-overview/modify-item
   imports: [
     ModifyItemOverviewComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AbstractSimpleItemActionComponent implements OnInit {

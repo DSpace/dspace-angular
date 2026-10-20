@@ -1,18 +1,17 @@
-import {
-  Injector,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Injector } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MenuService } from '../../menu/menu.service';
@@ -65,7 +64,7 @@ describe('DsoEditMenuComponent', () => {
     spyOn(menuService, 'getMenuTopSections').and.returnValue(of([section]));
     spyOn(menuService, 'getSubSectionsByParentID').and.returnValue(of([subSection]));
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule, DsoEditMenuComponent],
+      imports: [RouterModule.forRoot([]), DsoEditMenuComponent],
       providers: [
         Injector,
         { provide: MenuService, useValue: menuService },
@@ -73,8 +72,8 @@ describe('DsoEditMenuComponent', () => {
         { provide: ActivatedRoute, useValue: routeStub },
         { provide: AuthorizationDataService, useValue: authorizationService },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

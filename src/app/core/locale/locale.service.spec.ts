@@ -5,8 +5,7 @@ import {
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { EPersonMock2 } from '@dspace/core/testing/eperson.mock';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -18,7 +17,6 @@ import { RouteService } from '../services/route.service';
 import { NativeWindowRef } from '../services/window.service';
 import { CookieServiceMock } from '../testing/cookie.service.mock';
 import { routeServiceStub } from '../testing/route-service.stub';
-import { TranslateLoaderMock } from '../testing/translate-loader.mock';
 import {
   LANG_COOKIE,
   LANG_ORIGIN,
@@ -88,14 +86,6 @@ describe('LocaleService', () => {
 
   beforeEach(waitForAsync(() => {
     return TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
-      ],
       providers: [
         { provide: CookieService, useValue: new CookieServiceMock() },
         { provide: AuthService, useValue: authService },
@@ -103,6 +93,7 @@ describe('LocaleService', () => {
         { provide: Document, useValue: document },
         { provide: APP_CONFIG, useValue: { languages, fallbackLanguage: 'en' } },
         LocaleService,
+        provideTranslateService(),
       ],
     });
   }));

@@ -40,7 +40,7 @@ import {
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -75,7 +75,7 @@ import { ComcolPageLogoComponent } from '../../comcol-page-logo/comcol-page-logo
     AsyncPipe,
     ComcolPageLogoComponent,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
     UploaderComponent,
     VarDirective,
   ],

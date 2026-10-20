@@ -7,7 +7,7 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { Context } from '@dspace/core/shared/context.model';
 import { CollectionSearchResult } from '@dspace/core/shared/object-collection/collection-search-result.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { getCollectionEditRoute } from '../../../../../collection-page/collection-page-routing-paths';
 import { listableObjectComponent } from '../../../../../shared/object-collection/shared/listable-object/listable-object.decorator';
@@ -22,7 +22,7 @@ import { SearchResultListElementComponent } from '../../../../../shared/object-l
   imports: [
     CollectionSearchResultListElementComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
 } from '@angular/core';
 import {
@@ -31,7 +30,7 @@ import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -150,7 +149,6 @@ describe('SubmissionFormCollectionComponent Component', () => {
         FormsModule,
         ReactiveFormsModule,
         NgbModule,
-        TranslateModule.forRoot(),
         SubmissionFormCollectionComponent,
         TestComponent,
         BtnDisabledDirective,
@@ -166,8 +164,8 @@ describe('SubmissionFormCollectionComponent Component', () => {
         { provide: SectionsService, useValue: sectionsService },
         ChangeDetectorRef,
         SubmissionFormCollectionComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     })
       .overrideComponent(SubmissionFormCollectionComponent, {
         remove: { imports: [ThemedCollectionDropdownComponent] },

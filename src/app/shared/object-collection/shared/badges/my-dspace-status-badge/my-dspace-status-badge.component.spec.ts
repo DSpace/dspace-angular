@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,12 +9,8 @@ import { Context } from '@dspace/core/shared/context.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
 import { PoolTask } from '@dspace/core/tasks/models/pool-task-object.model';
 import { EPersonMock } from '@dspace/core/testing/eperson.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MyDSpaceStatusBadgeComponent } from './my-dspace-status-badge.component';
@@ -36,15 +29,9 @@ describe('MyDSpaceItemStatusComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         MyDSpaceStatusBadgeComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     }).overrideComponent(MyDSpaceStatusBadgeComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

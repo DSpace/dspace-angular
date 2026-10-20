@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -25,7 +24,7 @@ import {
   StoreModule,
 } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { storeModuleConfig } from '../../../../app.reducer';
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';
@@ -66,7 +65,6 @@ describe('LogInPasswordComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         StoreModule.forRoot({ auth: authReducer }, storeModuleConfig),
-        TranslateModule.forRoot(),
         LogInPasswordComponent,
       ],
       providers: [
@@ -78,9 +76,7 @@ describe('LogInPasswordComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: ThemeService, useValue: themeService },
         provideMockStore({ initialState }),
-      ],
-      schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .compileComponents();

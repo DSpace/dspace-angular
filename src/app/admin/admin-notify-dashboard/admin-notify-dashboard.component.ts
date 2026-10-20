@@ -18,7 +18,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   forkJoin,
@@ -43,7 +43,7 @@ import { AdminNotifyMetricsComponent } from './admin-notify-metrics/admin-notify
     AdminNotifyMetricsComponent,
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

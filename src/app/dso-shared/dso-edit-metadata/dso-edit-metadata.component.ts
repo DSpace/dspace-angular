@@ -38,7 +38,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -84,7 +84,7 @@ import { MetadataFieldSelectorComponent } from './metadata-field-selector/metada
     DsoEditMetadataValueHeadersComponent,
     MetadataFieldSelectorComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

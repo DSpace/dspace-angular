@@ -11,7 +11,7 @@ import {
 import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-service.stub';
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ThemedAdminSidebarComponent } from '../admin/admin-sidebar/themed-admin-sidebar.component';
 import { ThemedBreadcrumbsComponent } from '../breadcrumbs/themed-breadcrumbs.component';
@@ -36,7 +36,6 @@ describe('RootComponent', () => {
       imports: [
         NoopAnimationsModule,
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
         RootComponent,
       ],
       providers: [
@@ -44,6 +43,7 @@ describe('RootComponent', () => {
         { provide: MenuService, useValue: new MenuServiceStub() },
         { provide: CSSVariableService, useClass: CSSVariableServiceStub },
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
+        provideTranslateService(),
       ],
     }).overrideComponent(RootComponent, {
       add: {

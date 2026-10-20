@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -6,7 +5,7 @@ import {
 } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { PrivacyContentComponent } from './privacy-content.component';
 
@@ -16,9 +15,8 @@ describe('PrivacyContentComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), PrivacyContentComponent],
-      providers: [{ provide: ActivatedRoute, useValue: new ActivatedRouteStub() }],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [PrivacyContentComponent],
+      providers: [{ provide: ActivatedRoute, useValue: new ActivatedRouteStub() }, provideTranslateService()],
     }).compileComponents();
   }));
 

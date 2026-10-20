@@ -36,7 +36,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
@@ -74,7 +74,7 @@ import { renderSectionFor } from '../sections-decorator';
     InfiniteScrollModule,
     NgbDropdownModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

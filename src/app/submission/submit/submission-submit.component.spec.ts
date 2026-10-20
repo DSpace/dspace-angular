@@ -1,7 +1,4 @@
-import {
-  NO_ERRORS_SCHEMA,
-  ViewContainerRef,
-} from '@angular/core';
+import { ViewContainerRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,8 +7,8 @@ import {
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
@@ -21,7 +18,7 @@ import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.s
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -46,8 +43,7 @@ describe('SubmissionSubmitComponent Component', () => {
     });
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([
+        RouterModule.forRoot([
           { path: '', component: SubmissionSubmitComponent, pathMatch: 'full' },
         ]),
         SubmissionSubmitComponent,
@@ -60,8 +56,8 @@ describe('SubmissionSubmitComponent Component', () => {
         { provide: Router, useValue: new RouterStub() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         ViewContainerRef,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

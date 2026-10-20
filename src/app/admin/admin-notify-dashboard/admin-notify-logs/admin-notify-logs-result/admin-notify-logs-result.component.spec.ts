@@ -9,7 +9,7 @@ import {
 import { MockActivatedRoute } from '@dspace/core/testing/active-router.mock';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../my-dspace-page/my-dspace-configuration.service';
 import { SearchLabelsComponent } from '../../../../shared/search/search-labels/search-labels.component';
@@ -26,10 +26,11 @@ describe('AdminNotifyLogsResultComponent', () => {
     searchConfigurationService = new SearchConfigurationServiceStub();
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AdminNotifyLogsResultComponent],
+      imports: [AdminNotifyLogsResultComponent],
       providers: [
         { provide: Router, useValue: new RouterStub() },
         { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
+        provideTranslateService(),
       ],
     }).overrideProvider(SEARCH_CONFIG_SERVICE, {
       useValue: searchConfigurationService,

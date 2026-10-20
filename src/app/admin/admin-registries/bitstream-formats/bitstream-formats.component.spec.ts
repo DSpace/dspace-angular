@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -21,7 +20,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { hot } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -109,7 +108,6 @@ describe('BitstreamFormatsComponent', () => {
         BitstreamFormatsComponent,
         EnumKeysPipe,
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
       ],
       providers: [
         provideMockStore(),
@@ -117,8 +115,8 @@ describe('BitstreamFormatsComponent', () => {
         { provide: BitstreamFormatService, useValue: bitstreamFormatService },
         { provide: NotificationsService, useValue: notificationsServiceStub },
         { provide: PaginationService, useValue: paginationService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideComponent(BitstreamFormatsComponent, {
       remove: {
         imports: [
@@ -251,7 +249,6 @@ describe('BitstreamFormatsComponent', () => {
           EnumKeysPipe,
           PaginationComponent,
           RouterModule.forRoot([]),
-          TranslateModule.forRoot(),
         ],
         providers: [
           provideMockStore(),
@@ -259,8 +256,8 @@ describe('BitstreamFormatsComponent', () => {
           { provide: BitstreamFormatService, useValue: bitstreamFormatService },
           { provide: NotificationsService, useValue: notificationsServiceStub },
           { provide: PaginationService, useValue: paginationService },
+          provideTranslateService(),
         ],
-        schemas: [CUSTOM_ELEMENTS_SCHEMA],
       })
         .overrideComponent(BitstreamFormatsComponent, {
           remove: { imports: [PaginationComponent] },
@@ -310,15 +307,14 @@ describe('BitstreamFormatsComponent', () => {
           BitstreamFormatsComponent,
           EnumKeysPipe,
           RouterModule.forRoot([]),
-          TranslateModule.forRoot(),
         ],
         providers: [
           { provide: BitstreamFormatDataService, useValue: bitstreamFormatDataService },
           { provide: BitstreamFormatService, useValue: bitstreamFormatService },
           { provide: NotificationsService, useValue: notificationsServiceStub },
           { provide: PaginationService, useValue: paginationService },
+          provideTranslateService(),
         ],
-        schemas: [CUSTOM_ELEMENTS_SCHEMA],
       })
         .overrideComponent(BitstreamFormatsComponent, {
           remove: { imports: [PaginationComponent] },

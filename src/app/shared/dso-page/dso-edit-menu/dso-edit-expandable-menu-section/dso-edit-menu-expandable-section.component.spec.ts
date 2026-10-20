@@ -8,7 +8,7 @@ import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MenuService } from '../../../menu/menu.service';
@@ -41,12 +41,13 @@ describe('DsoEditMenuExpandableSectionComponent', () => {
   describe('when there are subsections', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), DsoEditMenuExpandableSectionComponent, TestComponent],
+        imports: [DsoEditMenuExpandableSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: Router, useValue: new RouterStub() },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));
@@ -78,12 +79,13 @@ describe('DsoEditMenuExpandableSectionComponent', () => {
   describe('when there are no subsections', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), DsoEditMenuExpandableSectionComponent, TestComponent],
+        imports: [DsoEditMenuExpandableSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: Router, useValue: new RouterStub() },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));

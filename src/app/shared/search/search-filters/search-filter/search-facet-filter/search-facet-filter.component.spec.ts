@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -22,7 +19,7 @@ import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-conf
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   BehaviorSubject,
@@ -128,15 +125,15 @@ describe('SearchFacetFilterComponent', () => {
     searchConfigService = new SearchConfigurationServiceStub();
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NoopAnimationsModule, FormsModule, SearchFacetFilterComponent],
+      imports: [NoopAnimationsModule, FormsModule, SearchFacetFilterComponent],
       providers: [
         { provide: SearchService, useValue: searchService },
         { provide: SearchFilterService, useValue: filterService },
         { provide: Router, useValue: router },
         { provide: RemoteDataBuildService, useValue: { aggregate: () => of({}) } },
         { provide: SEARCH_CONFIG_SERVICE, useValue: searchConfigService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(SearchFacetFilterComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

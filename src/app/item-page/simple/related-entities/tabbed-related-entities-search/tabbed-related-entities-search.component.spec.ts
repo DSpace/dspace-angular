@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,7 +11,7 @@ import {
 import { Item } from '@dspace/core/shared/item.model';
 import { RouterMock } from '@dspace/core/testing/router.mock';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { VarDirective } from '../../../../shared/utils/var.directive';
@@ -38,7 +37,7 @@ describe('TabbedRelatedEntitiesSearchComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NoopAnimationsModule, NgbModule, TabbedRelatedEntitiesSearchComponent, VarDirective],
+      imports: [NoopAnimationsModule, NgbModule, TabbedRelatedEntitiesSearchComponent, VarDirective],
       providers: [
         {
           provide: ActivatedRoute,
@@ -53,8 +52,8 @@ describe('TabbedRelatedEntitiesSearchComponent', () => {
           },
         },
         { provide: Router, useValue: router },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(TabbedRelatedEntitiesSearchComponent, {
         remove: {

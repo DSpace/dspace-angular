@@ -14,7 +14,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import { DynamicNGBootstrapCheckboxComponent } from '@ng-dynamic-forms/ui-ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { DynamicCustomSwitchModel } from './custom-switch.model';
 
@@ -25,7 +25,7 @@ import { DynamicCustomSwitchModel } from './custom-switch.model';
   imports: [
     NgClass,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -24,7 +24,7 @@ import {
 import { VALUE_LIST_BROWSE_DEFINITION } from '@dspace/core/shared/value-list-browse-definition.resource-type';
 import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabulary.service';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   map,
@@ -52,7 +52,7 @@ import { ImageField } from '../../simple/field-components/specific-field/image-f
     NgTemplateOutlet,
     NormalizeLanguageCodePipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MetadataValuesComponent implements OnChanges {

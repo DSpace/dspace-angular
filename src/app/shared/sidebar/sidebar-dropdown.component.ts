@@ -4,14 +4,14 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-sidebar-dropdown',
   styleUrls: ['./sidebar-dropdown.component.scss'],
   templateUrl: './sidebar-dropdown.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

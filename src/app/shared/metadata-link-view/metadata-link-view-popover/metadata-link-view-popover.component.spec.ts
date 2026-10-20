@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -7,7 +6,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Bitstream } from 'src/app/core/shared/bitstream.model';
 import { Item } from 'src/app/core/shared/item.model';
 import { MetadataValueFilter } from 'src/app/core/shared/metadata.models';
@@ -73,10 +72,10 @@ describe('MetadataLinkViewPopoverComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), MetadataLinkViewPopoverComponent],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [MetadataLinkViewPopoverComponent],
       providers: [
         { provide: ActivatedRoute, useValue: { snapshot: { data: { dso: itemMock } } } },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(MetadataLinkViewPopoverComponent, { remove: { imports: [MetadataLinkViewOrcidComponent, MetadataLinkViewAvatarPopoverComponent] } }).compileComponents();

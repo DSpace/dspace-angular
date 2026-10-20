@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { StatusBadgeComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/status-badge/status-badge.component';
 
 @Component({
@@ -8,7 +8,7 @@ import { StatusBadgeComponent as BaseComponent } from 'src/app/shared/object-col
   // templateUrl: './status-badge.component.html',
   templateUrl: '../../../../../../../../app/shared/object-collection/shared/badges/status-badge/status-badge.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class StatusBadgeComponent extends BaseComponent {

@@ -25,7 +25,7 @@ import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -56,7 +56,7 @@ import { LookupRelationService } from '../lookup-relation.service';
     AsyncPipe,
     NgbDropdownModule,
     ThemedSearchComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

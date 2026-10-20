@@ -4,7 +4,7 @@ import {
 } from '@angular/core/testing';
 import { VocabularyOptions } from '@dspace/core/submission/vocabularies/models/vocabulary-options.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { VocabularyTreeviewComponent } from '../vocabulary-treeview/vocabulary-treeview.component';
 import { VocabularyTreeviewModalComponent } from './vocabulary-treeview-modal.component';
@@ -18,9 +18,10 @@ describe('VocabularyTreeviewModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), VocabularyTreeviewModalComponent],
+      imports: [VocabularyTreeviewModalComponent],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(VocabularyTreeviewModalComponent, {

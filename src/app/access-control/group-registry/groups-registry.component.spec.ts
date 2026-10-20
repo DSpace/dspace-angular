@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -62,7 +61,7 @@ import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -206,7 +205,6 @@ describe('GroupsRegistryComponent', () => {
     paginationService = new PaginationServiceStub();
     return TestBed.configureTestingModule({
       imports: [CommonModule, NgbModule, FormsModule, ReactiveFormsModule, BrowserModule,
-        TranslateModule.forRoot(),
         GroupsRegistryComponent,
         BtnDisabledDirective,
       ],
@@ -225,8 +223,8 @@ describe('GroupsRegistryComponent', () => {
         { provide: RequestService, useValue: jasmine.createSpyObj('requestService', ['removeByHrefSubstring']) },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore(),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(GroupsRegistryComponent, {
       remove: {
         imports: [

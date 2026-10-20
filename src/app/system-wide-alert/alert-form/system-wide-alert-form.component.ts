@@ -29,7 +29,7 @@ import {
   NgbTimepickerModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -63,7 +63,7 @@ import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
     NgbDatepickerModule,
     NgbTimepickerModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
   ],
 })

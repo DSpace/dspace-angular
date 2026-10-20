@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,7 +18,6 @@ describe('QualityAssuranceSourcePageComponent', () => {
       providers: [
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(QualityAssuranceSourcePageComponent, {
         remove: {

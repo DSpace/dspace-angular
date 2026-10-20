@@ -14,7 +14,7 @@ import {
   NgbDropdownModule,
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -44,7 +44,7 @@ import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
     BtnDisabledDirective,
     EntityDropdownComponent,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MyDSpaceNewSubmissionDropdownComponent implements OnInit, OnDestroy {

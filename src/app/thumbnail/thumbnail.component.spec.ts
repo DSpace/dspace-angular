@@ -19,7 +19,7 @@ import {
   createFailedRemoteDataObject,
   createSuccessfulRemoteDataObject,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getMockThemeService } from '../shared/theme-support/test/theme-service.mock';
@@ -65,7 +65,6 @@ describe('ThumbnailComponent', () => {
 
       TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot(),
           ThumbnailComponent,
           SafeUrlPipe,
           MockTranslatePipe,
@@ -77,6 +76,7 @@ describe('ThumbnailComponent', () => {
           { provide: FileService, useValue: fileService },
           { provide: ThemeService, useValue: getMockThemeService() },
           { provide: PLATFORM_ID, useValue: 'browser' },
+          provideTranslateService(),
         ],
       }).overrideComponent(ThumbnailComponent, {
         add: {
@@ -384,7 +384,6 @@ describe('ThumbnailComponent', () => {
 
       TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot(),
           ThumbnailComponent,
           SafeUrlPipe,
           MockTranslatePipe,
@@ -396,6 +395,7 @@ describe('ThumbnailComponent', () => {
           { provide: FileService, useValue: fileService },
           { provide: ThemeService, useValue: getMockThemeService() },
           { provide: PLATFORM_ID, useValue: 'server' },
+          provideTranslateService(),
         ],
       }).overrideComponent(ThumbnailComponent, {
         add: {

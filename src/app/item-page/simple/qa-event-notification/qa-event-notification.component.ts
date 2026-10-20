@@ -15,7 +15,7 @@ import { QualityAssuranceSourceObject } from '@dspace/core/notifications/qa/mode
 import { QualityAssuranceSourceDataService } from '@dspace/core/notifications/qa/source/quality-assurance-source-data.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   catchError,
@@ -35,7 +35,7 @@ import { SplitPipe } from '../../../shared/utils/split.pipe';
     AsyncPipe,
     RouterLink,
     SplitPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

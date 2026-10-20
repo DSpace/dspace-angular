@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -7,8 +6,8 @@ import {
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
@@ -26,7 +25,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -119,7 +118,7 @@ describe('GrantRequestCopyComponent', () => {
     });
     notificationsService = jasmine.createSpyObj('notificationsService', ['success', 'error']);
     return TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), GrantRequestCopyComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), GrantRequestCopyComponent, VarDirective],
       providers: [
         { provide: Router, useValue: router },
         { provide: ActivatedRoute, useValue: route },
@@ -130,8 +129,8 @@ describe('GrantRequestCopyComponent', () => {
         { provide: NotificationsService, useValue: notificationsService },
         { provide: HardRedirectService, useValue: hardRedirectService },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

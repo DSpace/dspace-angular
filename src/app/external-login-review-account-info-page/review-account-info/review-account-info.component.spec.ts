@@ -21,12 +21,10 @@ import { EPersonMock } from '@dspace/core/testing/eperson.mock';
 import { NativeWindowMockFactory } from '@dspace/core/testing/mock-native-window-ref';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -109,18 +107,13 @@ describe('ReviewAccountInfoComponent', () => {
         { provide: AuthService, useValue: authService },
         { provide: ExternalLoginService, useValue: externalLoginServiceStub },
         { provide: HardRedirectService, useValue: hardRedirectService },
+        provideTranslateService(),
       ],
       imports: [
         CommonModule,
         BrowserAnimationsModule,
         ReviewAccountInfoComponent,
         CompareValuesPipe,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
     }).compileComponents();
   });

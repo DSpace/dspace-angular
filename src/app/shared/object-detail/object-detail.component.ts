@@ -17,7 +17,7 @@ import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-c
 import { Context } from '@dspace/core/shared/context.model';
 import { ListableObject } from '@dspace/core/shared/object-collection/listable-object.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { fadeIn } from '../animations/fade';
 import { ErrorComponent } from '../error/error.component';
@@ -41,7 +41,7 @@ import { PaginationComponent } from '../pagination/pagination.component';
     ListableObjectComponentLoaderComponent,
     PaginationComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ObjectDetailComponent {

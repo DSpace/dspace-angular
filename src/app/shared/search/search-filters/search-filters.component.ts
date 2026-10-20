@@ -17,7 +17,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { currentPath } from '@dspace/core/router/utils/route.utils';
 import { AppliedFilter } from '@dspace/core/shared/search/models/applied-filter.model';
 import { SearchFilterConfig } from '@dspace/core/shared/search/models/search-filter-config.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import {
   BehaviorSubject,
@@ -44,7 +44,7 @@ import { SearchFilterComponent } from './search-filter/search-filter.component';
     NgxSkeletonLoaderModule,
     RouterLink,
     SearchFilterComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

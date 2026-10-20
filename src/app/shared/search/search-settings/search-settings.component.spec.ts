@@ -1,12 +1,13 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import {
   SortDirection,
   SortOptions,
@@ -17,7 +18,7 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { SidebarServiceStub } from '@dspace/core/testing/sidebar-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../my-dspace-page/my-dspace-configuration.service';
@@ -62,7 +63,7 @@ describe('SearchSettingsComponent', () => {
     paginationService = new PaginationServiceStub(pagination, sort);
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), SearchSettingsComponent, EnumKeysPipe, VarDirective],
+      imports: [RouterModule.forRoot([]), SearchSettingsComponent, EnumKeysPipe, VarDirective],
       providers: [
         { provide: SearchService, useValue: new SearchServiceStub() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
@@ -85,8 +86,8 @@ describe('SearchSettingsComponent', () => {
             getCurrentScope: of('test-id'),
           },
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

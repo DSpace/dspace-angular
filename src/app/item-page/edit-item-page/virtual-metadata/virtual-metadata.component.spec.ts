@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,7 +7,7 @@ import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { ObjectUpdatesService } from '@dspace/core/data/object-updates/object-updates.service';
 import { Item } from '@dspace/core/shared/item.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
@@ -54,13 +51,12 @@ describe('VirtualMetadataComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), VirtualMetadataComponent, VarDirective],
+      imports: [VirtualMetadataComponent, VarDirective],
       providers: [
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
         { provide: APP_CONFIG, useValue: environment },
         { provide: ThemeService, useValue: getMockThemeService() },
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(VirtualMetadataComponent, {

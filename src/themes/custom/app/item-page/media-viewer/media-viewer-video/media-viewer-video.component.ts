@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MediaViewerVideoComponent as BaseComponent } from '../../../../../../app/item-page/media-viewer/media-viewer-video/media-viewer-video.component';
 import { BtnDisabledDirective } from '../../../../../../app/shared/btn-disabled.directive';
@@ -14,7 +14,7 @@ import { BtnDisabledDirective } from '../../../../../../app/shared/btn-disabled.
   imports: [
     BtnDisabledDirective,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MediaViewerVideoComponent extends BaseComponent {

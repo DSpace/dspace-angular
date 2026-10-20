@@ -19,7 +19,7 @@ import {
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { provideEnvironmentNgxMask } from 'ngx-mask';
@@ -54,7 +54,6 @@ describe('DsDynamicFormArrayComponent', () => {
       imports: [
         ReactiveFormsModule,
         DsDynamicFormArrayComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         provideEnvironmentNgxMask(),
@@ -69,6 +68,7 @@ describe('DsDynamicFormArrayComponent', () => {
         { provide: APP_CONFIG, useValue: environment },
         { provide: DYNAMIC_FORM_CONTROL_MAP_FN, useValue: dsDynamicFormControlMapFn },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
     }).overrideComponent(DsDynamicFormArrayComponent, {
       remove: {

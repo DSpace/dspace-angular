@@ -1,8 +1,5 @@
 import { Location } from '@angular/common';
-import {
-  EventEmitter,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { EventEmitter } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -25,7 +22,7 @@ import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -56,7 +53,6 @@ describe('WorkspaceitemsDeletePageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         NgbModalModule,
-        TranslateModule.forRoot(),
         WorkspaceItemsDeletePageComponent,
       ],
       providers: [
@@ -80,8 +76,8 @@ describe('WorkspaceitemsDeletePageComponent', () => {
         },
         { provide: TranslateService, useValue: translateServiceStub },
         { provide: RouteService, useValue: routeServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 

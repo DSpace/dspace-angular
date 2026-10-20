@@ -6,7 +6,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Context } from '@dspace/core/shared/context.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ItemPageLicenseFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/license/item-page-license-field.component';
 
 import { CollectionsComponent } from '../../../../../../../app/item-page/field-components/collections/collections.component';
@@ -58,7 +58,7 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
     ThemedMetadataRepresentationListComponent,
     ThemedResultsBackButtonComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PublicationComponent extends BaseComponent {

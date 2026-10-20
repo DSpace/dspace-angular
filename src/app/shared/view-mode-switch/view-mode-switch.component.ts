@@ -18,7 +18,7 @@ import {
   isEmpty,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
@@ -37,7 +37,7 @@ import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
     BrowserOnlyPipe,
     RouterLink,
     RouterLinkActive,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ViewModeSwitchComponent implements OnInit, OnDestroy {

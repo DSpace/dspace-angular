@@ -6,7 +6,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { ITEM } from '@dspace/core/shared/item.resource-type';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MenuService } from '../menu.service';
@@ -80,7 +80,6 @@ describe('ClaimMenuProvider', () => {
 
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
         ClaimMenuProvider,
         { provide: AuthorizationDataService, useValue: authorizationService },
@@ -88,6 +87,7 @@ describe('ClaimMenuProvider', () => {
         { provide: NotificationsService, useValue: notificationsService },
         { provide: ResearcherProfileDataService, useValue: researcherProfileService },
         { provide: NgbModal, useValue: modalService },
+        provideTranslateService(),
       ],
     });
     provider = TestBed.inject(ClaimMenuProvider);

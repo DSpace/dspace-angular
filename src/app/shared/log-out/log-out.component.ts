@@ -10,7 +10,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { AppState } from '../../app.reducer';
@@ -25,7 +25,7 @@ import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class LogOutComponent implements OnInit {

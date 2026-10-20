@@ -34,7 +34,7 @@ import {
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import findIndex from 'lodash/findIndex';
@@ -67,7 +67,7 @@ import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/
     KeyValuePipe,
     ReactiveFormsModule,
     ThemedTypeBadgeComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

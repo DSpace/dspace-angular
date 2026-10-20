@@ -15,7 +15,7 @@ import {
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -38,7 +38,7 @@ import { RegistryService } from '../../registry/registry.service';
   imports: [
     AsyncPipe,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

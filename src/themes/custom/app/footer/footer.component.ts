@@ -4,7 +4,7 @@ import {
 } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
 
 import { FooterComponent as BaseComponent } from '../../../../app/footer/footer.component';
@@ -20,7 +20,7 @@ import { FooterComponent as BaseComponent } from '../../../../app/footer/footer.
     DatePipe,
     MarkdownViewerComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FooterComponent extends BaseComponent {

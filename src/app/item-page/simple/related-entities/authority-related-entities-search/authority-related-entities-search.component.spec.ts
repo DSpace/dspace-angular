@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,7 +9,7 @@ import {
 } from '@angular/router';
 import { Item } from '@dspace/core/shared/item.model';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedConfigurationSearchPageComponent } from '../../../../search-page/themed-configuration-search-page.component';
@@ -29,7 +28,7 @@ describe('AuthorityRelatedEntitiesSearchComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AuthorityRelatedEntitiesSearchComponent],
+      imports: [AuthorityRelatedEntitiesSearchComponent],
       providers: [
         {
           provide: ActivatedRoute,
@@ -44,8 +43,8 @@ describe('AuthorityRelatedEntitiesSearchComponent', () => {
           },
         },
         { provide: Router, useValue: router },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuthorityRelatedEntitiesSearchComponent, {
         remove: {

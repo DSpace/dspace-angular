@@ -29,7 +29,7 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -54,7 +54,7 @@ import { ThemedAccessStatusBadgeComponent } from '../object-collection/shared/ba
     NgTemplateOutlet,
     RouterLink,
     ThemedAccessStatusBadgeComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

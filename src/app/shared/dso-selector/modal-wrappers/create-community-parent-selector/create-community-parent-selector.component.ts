@@ -19,7 +19,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environment';
@@ -47,7 +47,7 @@ import {
   imports: [
     AsyncPipe,
     AuthorizedCommunitySelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CreateCommunityParentSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

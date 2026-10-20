@@ -5,7 +5,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
@@ -18,7 +18,7 @@ import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
 import { AuthorizationDataServiceStub } from '@dspace/core/testing/authorization-service.stub';
 import { FileServiceStub } from '@dspace/core/testing/file-service.stub';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { getCollectionEditRoute } from '../../../../../collection-page/collection-page-routing-paths';
 import { CollectionElementLinkType } from '../../../../../shared/object-collection/collection-element-link.type';
@@ -49,8 +49,7 @@ describe('CollectionAdminSearchResultGridElementComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         CollectionAdminSearchResultGridElementComponent,
       ],
       providers: [
@@ -61,6 +60,7 @@ describe('CollectionAdminSearchResultGridElementComponent', () => {
         { provide: FileService, useClass: FileServiceStub },
         { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

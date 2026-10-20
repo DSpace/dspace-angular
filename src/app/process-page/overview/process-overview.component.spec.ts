@@ -1,17 +1,14 @@
-import {
-  NO_ERRORS_SCHEMA,
-  TemplateRef,
-} from '@angular/core';
+import { TemplateRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ProcessDataService } from '@dspace/core/data/processes/process-data.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
@@ -58,13 +55,13 @@ describe('ProcessOverviewComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), ProcessOverviewComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), ProcessOverviewComponent, VarDirective],
       providers: [
         { provide: ProcessOverviewService, useValue: processService },
         { provide: ProcessBulkDeleteService, useValue: processBulkDeleteService },
         { provide: NgbModal, useValue: modalService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ProcessOverviewComponent, {
         remove: { imports: [

@@ -43,7 +43,7 @@ import {
   DynamicFormGroupModel,
   DynamicSelectModel,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -98,7 +98,7 @@ export interface ResourcePolicyEvent {
     NgbNavItem,
     NgbNavLink,
     NgbNavOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

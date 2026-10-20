@@ -14,7 +14,7 @@ import { SuggestionTarget } from '@dspace/core/notifications/suggestions/models/
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-component-options.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -42,7 +42,7 @@ import { SuggestionTargetsStateService } from '../suggestion-targets.state.servi
     PaginationComponent,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PublicationClaimComponent implements AfterViewInit, OnDestroy, OnInit {

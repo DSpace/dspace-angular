@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,12 +14,8 @@ import { ProcessParameter } from '@dspace/core/processes/process-parameter.model
 import { Script } from '@dspace/core/shared/scripts/script.model';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HasValuePipe } from '../../shared/utils/has-value.pipe';
@@ -63,12 +58,6 @@ describe('NewProcessComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         NewProcessComponent, VarDirective
         ,
         HasValuePipe,
@@ -80,8 +69,8 @@ describe('NewProcessComponent', () => {
         { provide: ActivatedRoute, useValue: { snapshot: { queryParams: {} } } },
         { provide: LinkService, useValue: {} },
         { provide: ProcessDataService, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(NewProcessComponent, {
         remove: {

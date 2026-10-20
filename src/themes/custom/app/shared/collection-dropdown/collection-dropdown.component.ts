@@ -4,7 +4,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 import { CollectionDropdownComponent as BaseComponent } from '../../../../../app/shared/collection-dropdown/collection-dropdown.component';
@@ -22,7 +22,7 @@ import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed
     InfiniteScrollModule,
     ReactiveFormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CollectionDropdownComponent extends BaseComponent {

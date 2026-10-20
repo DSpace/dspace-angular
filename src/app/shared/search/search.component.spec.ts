@@ -1,6 +1,5 @@
 import {
   ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
   PLATFORM_ID,
 } from '@angular/core';
 import {
@@ -12,8 +11,10 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { SearchManager } from '@dspace/core/browse/search-manager';
 import {
@@ -50,7 +51,7 @@ import {
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   BehaviorSubject,
@@ -218,7 +219,7 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
   searchConfigurationServiceStub.paginatedSearchOptions = new BehaviorSubject(new PaginatedSearchOptions({ pagination: { id: 'default' } as any }));
 
   TestBed.configureTestingModule({
-    imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), NoopAnimationsModule, NgbCollapseModule, compType, ...additionalDeclarations],
+    imports: [RouterModule.forRoot([]), NoopAnimationsModule, NgbCollapseModule, compType, ...additionalDeclarations],
     providers: [
       { provide: SearchService, useValue: searchServiceStub },
       { provide: SearchManager, useValue: searchManagerStub },
@@ -255,8 +256,8 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
       { provide: APP_CONFIG, useValue: environment },
       { provide: PLATFORM_ID, useValue: 'browser' },
       { provide: PaginationService, useClass: PaginationServiceStub },
+      provideTranslateService(),
     ],
-    schemas: [NO_ERRORS_SCHEMA],
   }).overrideComponent(compType, {
     add: {
       changeDetection: ChangeDetectionStrategy.Default,

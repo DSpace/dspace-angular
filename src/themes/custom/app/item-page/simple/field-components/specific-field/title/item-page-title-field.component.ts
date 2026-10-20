@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ItemPageTitleFieldComponent as BaseComponent } from '../../../../../../../../app/item-page/simple/field-components/specific-field/title/item-page-title-field.component';
 import { MetadataDirective } from '../../../../../../../../app/shared/metadata.directive';
@@ -10,7 +10,7 @@ import { MetadataDirective } from '../../../../../../../../app/shared/metadata.d
   templateUrl: '../../../../../../../../app/item-page/simple/field-components/specific-field/title/item-page-title-field.component.html',
   imports: [
     MetadataDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemPageTitleFieldComponent extends BaseComponent {

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { Site } from '@dspace/core/shared/site.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { switchMap } from 'rxjs/operators';
 
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
@@ -21,7 +21,7 @@ import { StatisticsTableComponent } from '../statistics-table/statistics-table.c
     CommonModule,
     StatisticsTableComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

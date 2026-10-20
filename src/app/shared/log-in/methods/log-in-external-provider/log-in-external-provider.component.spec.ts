@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -20,7 +19,7 @@ import { NativeWindowMockFactory } from '@dspace/core/testing/mock-native-window
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { StoreModule } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { storeModuleConfig } from '../../../../app.reducer';
 import { LogInExternalProviderComponent } from './log-in-external-provider.component';
@@ -63,7 +62,6 @@ describe('LogInExternalProviderComponent', () => {
     void TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ auth: authReducer }, storeModuleConfig),
-        TranslateModule.forRoot(),
         LogInExternalProviderComponent,
       ],
       providers: [
@@ -75,9 +73,7 @@ describe('LogInExternalProviderComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: HardRedirectService, useValue: hardRedirectService },
         provideMockStore({ initialState }),
-      ],
-      schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .compileComponents();

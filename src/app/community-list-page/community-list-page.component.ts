@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedCommunityListComponent } from './community-list/themed-community-list.component';
 
@@ -12,7 +12,7 @@ import { ThemedCommunityListComponent } from './community-list/themed-community-
   templateUrl: './community-list-page.component.html',
   imports: [
     ThemedCommunityListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CommunityListPageComponent {

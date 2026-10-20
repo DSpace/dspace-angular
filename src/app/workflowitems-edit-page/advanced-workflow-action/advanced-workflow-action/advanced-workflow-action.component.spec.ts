@@ -4,8 +4,10 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { RequestService } from '@dspace/core/data/request.service';
 import { WorkflowActionDataService } from '@dspace/core/data/workflow-action-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
@@ -19,7 +21,7 @@ import { RequestServiceStub } from '@dspace/core/testing/request-service.stub';
 import { routeServiceStub } from '@dspace/core/testing/route-service.stub';
 import { WorkflowActionDataServiceStub } from '@dspace/core/testing/workflow-action-data-service.stub';
 import { WorkflowItemDataServiceStub } from '@dspace/core/testing/workflow-item-data-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 import { of } from 'rxjs';
 
@@ -48,8 +50,7 @@ describe('AdvancedWorkflowActionComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule,
+        RouterModule.forRoot([]),
         TestComponent,
         WorkflowItemActionPageDirective,
         MockComponent(DSOSelectorComponent),
@@ -75,6 +76,7 @@ describe('AdvancedWorkflowActionComponent', () => {
         { provide: WorkflowActionDataService, useValue: workflowActionDataService },
         { provide: WorkflowItemDataService, useValue: workflowItemDataService },
         { provide: RequestService, useClass: RequestServiceStub },
+        provideTranslateService(),
       ],
     })
       .compileComponents();
@@ -122,9 +124,7 @@ describe('AdvancedWorkflowActionComponent', () => {
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
   template: '',
-  imports: [
-    RouterTestingModule,
-  ],
+  imports: [],
 })
 class TestComponent extends AdvancedWorkflowActionComponent {
 

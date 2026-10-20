@@ -14,13 +14,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {
   NavigationExtras,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchService } from '../shared/search/search.service';
 import { SearchNavbarComponent } from './search-navbar.component';
@@ -43,17 +39,12 @@ describe('SearchNavbarComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         BrowserAnimationsModule,
-        RouterTestingModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
+        RouterModule.forRoot([]),
         SearchNavbarComponent,
       ],
       providers: [
         { provide: SearchService, useValue: mockSearchService },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

@@ -1,5 +1,4 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -29,7 +28,7 @@ import {
 } from '@dspace/core/utilities/remote-data.utils';
 import { StoreModule } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -117,7 +116,6 @@ describe('ProfilePageComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ auth: authReducer }, storeModuleConfig),
-        TranslateModule.forRoot(),
         RouterModule.forRoot([]),
         ProfilePageComponent,
         VarDirective,
@@ -130,8 +128,8 @@ describe('ProfilePageComponent', () => {
         { provide: ConfigurationDataService, useValue: configurationService },
         { provide: AuthorizationDataService, useValue: authorizationService },
         provideMockStore({ initialState }),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ProfilePageComponent, {
         remove: {

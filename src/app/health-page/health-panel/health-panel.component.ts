@@ -7,7 +7,7 @@ import {
 import { HealthResponse } from '@dspace/core/shared/health-component.model';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -28,7 +28,7 @@ import { HealthStatusComponent } from './health-status/health-status.component';
     NgbAccordionModule,
     ObjNgFor,
     TitleCasePipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HealthPanelComponent implements OnInit {

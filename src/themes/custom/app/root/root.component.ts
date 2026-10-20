@@ -7,7 +7,7 @@ import {
   RouterLink,
   RouterOutlet,
 } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedAdminSidebarComponent } from '../../../../app/admin/admin-sidebar/themed-admin-sidebar.component';
 import { ThemedBreadcrumbsComponent } from '../../../../app/breadcrumbs/themed-breadcrumbs.component';
@@ -40,7 +40,7 @@ import { SystemWideAlertBannerComponent } from '../../../../app/system-wide-aler
     ThemedFooterComponent,
     ThemedHeaderNavbarWrapperComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RootComponent extends BaseComponent {

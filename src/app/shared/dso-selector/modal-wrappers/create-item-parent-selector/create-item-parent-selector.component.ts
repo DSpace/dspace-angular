@@ -17,7 +17,7 @@ import { ActionType } from '@dspace/core/resource-policy/models/action-type.mode
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../../environments/environment';
 import { AuthorizedCollectionSelectorComponent } from '../../dso-selector/authorized-collection-selector/authorized-collection-selector.component';
@@ -38,7 +38,7 @@ import {
   templateUrl: './create-item-parent-selector.component.html',
   imports: [
     AuthorizedCollectionSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CreateItemParentSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

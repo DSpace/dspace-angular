@@ -8,7 +8,7 @@ import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment.test';
 import { SearchService } from '../search.service';
@@ -34,7 +34,6 @@ describe('AdvancedSearchComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         AdvancedSearchComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: Router, useValue: router },
@@ -42,6 +41,7 @@ describe('AdvancedSearchComponent', () => {
         { provide: SearchConfigurationService, useValue: searchConfigurationService },
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: APP_CONFIG, useValue: environment },
+        provideTranslateService(),
       ],
     }).compileComponents();
 

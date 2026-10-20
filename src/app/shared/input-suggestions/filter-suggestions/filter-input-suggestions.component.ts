@@ -12,7 +12,7 @@ import {
   FormsModule,
   NG_VALUE_ACCESSOR,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ClickOutsideDirective } from '../../utils/click-outside.directive';
 import { DebounceDirective } from '../../utils/debounce.directive';
@@ -38,7 +38,7 @@ import { InputSuggestion } from '../input-suggestions.model';
     FormsModule,
     NgClass,
     NgTemplateOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

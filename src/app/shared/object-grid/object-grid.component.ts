@@ -23,7 +23,7 @@ import {
   hasNoValue,
   hasValue,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -58,7 +58,7 @@ import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
     ListableObjectComponentLoaderComponent,
     PaginationComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

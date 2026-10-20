@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MediaViewerComponent as BaseComponent } from '../../../../../app/item-page/media-viewer/media-viewer.component';
 import { ThemedMediaViewerImageComponent } from '../../../../../app/item-page/media-viewer/media-viewer-image/themed-media-viewer-image.component';
@@ -21,7 +21,7 @@ import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-th
     ThemedMediaViewerImageComponent,
     ThemedMediaViewerVideoComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

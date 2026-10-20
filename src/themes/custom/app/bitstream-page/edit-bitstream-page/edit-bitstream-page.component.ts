@@ -4,7 +4,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { EditBitstreamPageComponent as BaseComponent } from '../../../../../app/bitstream-page/edit-bitstream-page/edit-bitstream-page.component';
 import { EditBitstreamPageAlertsComponent } from '../../../../../app/bitstream-page/edit-bitstream-page-alerts/edit-bitstream-page-alerts.component';
@@ -31,7 +31,7 @@ import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-th
     RouterLink,
     ThemedLoadingComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

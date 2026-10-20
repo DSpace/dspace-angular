@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -53,9 +52,6 @@ describe('EditRelationshipListWrapperComponent', () => {
       ],
       providers: [
         { provide: EditItemRelationshipsService, useValue: editItemRelationshipsService },
-      ],
-      schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
       ],
     }).overrideComponent(EditRelationshipListWrapperComponent, {
       remove: {

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,8 +11,8 @@ import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
 import { FieldUpdate } from '@dspace/core/data/object-updates/field-update.model';
 import { ObjectUpdatesService } from '@dspace/core/data/object-updates/object-updates.service';
@@ -39,7 +38,7 @@ import {
   DynamicFormControlModel,
   DynamicFormService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { FormComponent } from '../../../shared/form/form.component';
@@ -145,7 +144,7 @@ describe('CollectionSourceComponent', () => {
     requestService = jasmine.createSpyObj('requestService', ['removeByHrefSubstring', 'setStaleByHrefSubstring']);
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule, CollectionSourceComponent],
+      imports: [RouterModule.forRoot([]), CollectionSourceComponent],
       providers: [
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
         { provide: NotificationsService, useValue: notificationsService },
@@ -155,8 +154,8 @@ describe('CollectionSourceComponent', () => {
         { provide: Router, useValue: router },
         { provide: CollectionDataService, useValue: collectionService },
         { provide: RequestService, useValue: requestService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(CollectionSourceComponent, {
         remove: { imports: [

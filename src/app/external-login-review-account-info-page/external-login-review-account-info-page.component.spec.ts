@@ -4,7 +4,7 @@ import {
 } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { mockRegistrationDataModel } from '../external-log-in/models/registration-data.mock.model';
@@ -30,11 +30,11 @@ describe('ExternalLoginReviewAccountInfoPageComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
+        provideTranslateService(),
       ],
       imports: [
         ExternalLoginReviewAccountInfoPageComponent,
         BrowserAnimationsModule,
-        TranslateModule.forRoot({}),
       ],
     })
       .overrideComponent(ExternalLoginReviewAccountInfoPageComponent, {

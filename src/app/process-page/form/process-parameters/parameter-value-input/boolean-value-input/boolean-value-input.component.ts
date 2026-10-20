@@ -7,7 +7,7 @@ import {
   ControlContainer,
   NgForm,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { controlContainerFactory } from '../../../process-form-factory';
 import { ValueInputComponent } from '../value-input.component';
@@ -20,7 +20,7 @@ import { ValueInputComponent } from '../value-input.component';
   templateUrl: './boolean-value-input.component.html',
   styleUrls: ['./boolean-value-input.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
   viewProviders: [
     {

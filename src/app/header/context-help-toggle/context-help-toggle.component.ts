@@ -4,7 +4,7 @@ import {
   ElementRef,
   OnInit,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -23,7 +23,7 @@ import { ContextHelpService } from '../../shared/context-help.service';
   styleUrls: ['./context-help-toggle.component.scss'],
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ContextHelpToggleComponent implements OnInit {

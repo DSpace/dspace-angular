@@ -35,7 +35,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   Observable,
@@ -72,7 +72,7 @@ import { renderAuthMethodFor } from '../log-in.methods-decorator';
     NgClass,
     ReactiveFormsModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderAuthMethodFor(AuthMethodType.Password)

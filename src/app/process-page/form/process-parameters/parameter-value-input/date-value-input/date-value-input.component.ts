@@ -10,7 +10,7 @@ import {
   FormsModule,
   NgForm,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { controlContainerFactory } from '../../../process-form-factory';
 import { ValueInputComponent } from '../value-input.component';
@@ -27,7 +27,7 @@ import { ValueInputComponent } from '../value-input.component';
     deps: [[new Optional(), NgForm]] }],
   imports: [
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DateValueInputComponent extends ValueInputComponent<string> implements OnInit {

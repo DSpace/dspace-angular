@@ -5,7 +5,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -26,7 +26,7 @@ import { SubmissionService } from '../../submission.service';
     BtnDisabledDirective,
     CommonModule,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionFormSectionAddComponent implements OnInit {

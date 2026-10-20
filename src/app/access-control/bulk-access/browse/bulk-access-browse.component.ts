@@ -23,7 +23,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxPaginationModule } from 'ngx-pagination';
 import {
   BehaviorSubject,
@@ -68,7 +68,7 @@ import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
     PaginationComponent,
     SelectableListItemControlComponent,
     ThemedSearchComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class BulkAccessBrowseComponent implements OnInit, OnDestroy {

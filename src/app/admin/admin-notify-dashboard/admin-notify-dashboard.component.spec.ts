@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -17,7 +16,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../environments/environment.test';
 import { SearchService } from '../../shared/search/search.service';
@@ -131,8 +130,7 @@ describe('AdminNotifyDashboardComponent', () => {
     results = buildPaginatedList(undefined, [searchResult1, searchResult2, searchResult3]);
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(),
-        NgbNav,
+      imports: [NgbNav,
         NgbNavContent,
         NgbNavItem,
         NgbNavLink,
@@ -142,8 +140,8 @@ describe('AdminNotifyDashboardComponent', () => {
         { provide: APP_CONFIG, useValue: environment },
         { provide: SearchService, useValue: { search: () => createSuccessfulRemoteDataObject$(results) } },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(AdminNotifyDashboardComponent, {
       remove: {
         imports: [AdminNotifyMetricsComponent],

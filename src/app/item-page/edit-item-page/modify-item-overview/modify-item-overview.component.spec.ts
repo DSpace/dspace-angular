@@ -5,7 +5,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Item } from '@dspace/core/shared/item.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ModifyItemOverviewComponent } from './modify-item-overview.component';
 
@@ -29,7 +29,8 @@ const mockItem = Object.assign(new Item(), {
 describe('ModifyItemOverviewComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ModifyItemOverviewComponent],
+      imports: [ModifyItemOverviewComponent],
+      providers: [provideTranslateService()],
     }).compileComponents();
   }));
 

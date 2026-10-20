@@ -6,7 +6,7 @@ import {
 import { AuditDataService } from '@dspace/core/data/audit-data.service';
 import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-component-options.model';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   forkJoin,
   Observable,
@@ -35,7 +35,7 @@ import { AuditTableComponent } from '../audit-table/audit-table.component';
   imports: [
     AsyncPipe,
     AuditTableComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AuditOverviewComponent implements OnInit {

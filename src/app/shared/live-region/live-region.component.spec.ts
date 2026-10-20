@@ -4,7 +4,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { LiveRegionComponent } from './live-region.component';
@@ -23,11 +23,11 @@ describe('liveRegionComponent', () => {
 
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         LiveRegionComponent,
       ],
       providers: [
         { provide: LiveRegionService, useValue: liveRegionService },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

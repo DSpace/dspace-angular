@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -22,7 +21,7 @@ import {
   createTestComponent,
 } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MyDSpaceNewExternalDropdownComponent } from './my-dspace-new-external-dropdown.component';
@@ -92,7 +91,6 @@ describe('MyDSpaceNewExternalDropdownComponent test', () => {
       TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           MyDSpaceNewExternalDropdownComponent,
           TestComponent,
         ],
@@ -100,8 +98,8 @@ describe('MyDSpaceNewExternalDropdownComponent test', () => {
           { provide: EntityTypeDataService, useValue: getMockEmptyEntityTypeService() },
           { provide: Router, useValue: new RouterStub() },
           MyDSpaceNewExternalDropdownComponent,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
 
       const html = `<ds-my-dspace-new-submission (uploadEnd)="reload($event)"></ds-my-dspace-new-submission>`;
@@ -141,7 +139,6 @@ describe('MyDSpaceNewExternalDropdownComponent test', () => {
       TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           MyDSpaceNewExternalDropdownComponent,
           TestComponent,
         ],
@@ -149,8 +146,8 @@ describe('MyDSpaceNewExternalDropdownComponent test', () => {
           { provide: EntityTypeDataService, useValue: getMockEntityTypeService() },
           { provide: Router, useValue: new RouterStub() },
           MyDSpaceNewExternalDropdownComponent,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
 
       const html = `<ds-my-dspace-new-submission (uploadEnd)="reload($event)"></ds-my-dspace-new-submission>`;

@@ -16,7 +16,7 @@ import { getDSORoute } from '@dspace/core/router/utils/dso-route.utils';
 import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -45,7 +45,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
     PaginationComponent,
     RouterLink,
     StringReplacePipe,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

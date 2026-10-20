@@ -8,7 +8,7 @@ import { By } from '@angular/platform-browser';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { StatisticsTableComponent } from './statistics-table.component';
 
@@ -21,12 +21,12 @@ describe('StatisticsTableComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         StatisticsTableComponent,
       ],
       providers: [
         { provide: DSpaceObjectDataService, useValue: {} },
         { provide: DSONameService, useValue: {} },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

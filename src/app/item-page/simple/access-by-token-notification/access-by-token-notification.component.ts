@@ -13,7 +13,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -25,7 +25,7 @@ import { VarDirective } from '../../../shared/utils/var.directive';
   styleUrls: ['./access-by-token-notification.component.scss'],
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

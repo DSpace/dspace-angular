@@ -20,7 +20,7 @@ import {
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { UiSwitchModule } from 'ngx-ui-switch';
@@ -45,7 +45,7 @@ import { ProfileClaimItemModalComponent } from '../profile-claim-item-modal/prof
   imports: [
     AsyncPipe,
     BtnDisabledDirective,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
     VarDirective,
   ],

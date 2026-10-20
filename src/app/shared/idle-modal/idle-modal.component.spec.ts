@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -14,7 +11,7 @@ import { LogOutAction } from '@dspace/core/auth/auth.actions';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { IdleModalComponent } from './idle-modal.component';
 
@@ -32,13 +29,13 @@ describe('IdleModalComponent', () => {
     authServiceStub = jasmine.createSpyObj('authService', ['setIdle']);
     storeStub = jasmine.createSpyObj('store', ['dispatch']);
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), IdleModalComponent],
+      imports: [IdleModalComponent],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
         { provide: AuthService, useValue: authServiceStub },
         { provide: Store, useValue: storeStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

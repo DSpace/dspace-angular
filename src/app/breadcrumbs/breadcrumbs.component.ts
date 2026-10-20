@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '@dspace/core/breadcrumbs/models/breadcrumb.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { VarDirective } from '../shared/utils/var.directive';
@@ -24,7 +24,7 @@ import { BreadcrumbsService } from './breadcrumbs.service';
     NgbTooltip,
     NgTemplateOutlet,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

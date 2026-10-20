@@ -26,14 +26,10 @@ import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { routeServiceStub } from '@dspace/core/testing/route-service.stub';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HostWindowService } from '../host-window.service';
@@ -84,12 +80,6 @@ describe('BrowseByComponent', () => {
       imports: [
         CommonModule,
         NgbModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         RouterModule.forRoot([]),
         NoopAnimationsModule,
         BrowseByComponent,
@@ -104,6 +94,7 @@ describe('BrowseByComponent', () => {
         { provide: RouteService, useValue: routeServiceStub },
         { provide: SelectableListService, useValue: {} },
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
+        provideTranslateService(),
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(BrowseByComponent);

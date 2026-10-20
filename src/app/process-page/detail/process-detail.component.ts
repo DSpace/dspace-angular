@@ -42,7 +42,7 @@ import {
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -82,7 +82,7 @@ import { ProcessDetailFieldComponent } from './process-detail-field/process-deta
     RouterLink,
     ThemedFileDownloadLinkComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

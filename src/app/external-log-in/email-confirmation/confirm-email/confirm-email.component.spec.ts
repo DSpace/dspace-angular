@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  EventEmitter,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { EventEmitter } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -24,11 +21,9 @@ import {
   MockWindow,
   NativeWindowMockFactory,
 } from '@dspace/core/testing/mock-native-window-ref';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -77,19 +72,13 @@ describe('ConfirmEmailComponent', () => {
         { provide: AuthService, useValue: authServiceSpy },
         { provide: TranslateService, useValue: translateServiceStub },
         { provide: HardRedirectService, useValue: hardRedirectService },
+        provideTranslateService(),
       ],
       imports: [
         CommonModule,
         ConfirmEmailComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ReactiveFormsModule,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 

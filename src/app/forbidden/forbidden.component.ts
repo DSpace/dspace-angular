@@ -5,7 +5,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { ServerResponseService } from '@dspace/core/services/server-response.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component representing the `Forbidden` DSpace page.
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./forbidden.component.scss'],
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ForbiddenComponent implements OnInit {

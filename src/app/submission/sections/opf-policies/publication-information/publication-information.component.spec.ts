@@ -5,11 +5,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OpfDataResponse } from '@dspace/core/testing/section-opf-policies.service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { PublicationInformationComponent } from './publication-information.component';
 
@@ -22,13 +18,10 @@ describe('PublicationInformationComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         PublicationInformationComponent,
+      ],
+      providers: [
+        provideTranslateService(),
       ],
     })
       .compileComponents();

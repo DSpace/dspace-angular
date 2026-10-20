@@ -1,7 +1,4 @@
-import {
-  Injector,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Injector } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,8 +6,10 @@ import {
 } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { authReducer } from '@dspace/core/auth/auth.reducer';
 import { AuthTokenInfo } from '@dspace/core/auth/models/auth-token-info.model';
 import { BrowseService } from '@dspace/core/browse/browse.service';
@@ -32,7 +31,7 @@ import {
   StoreModule,
 } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import {
@@ -129,11 +128,10 @@ describe('NavbarComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         StoreModule.forRoot({ auth: authReducer }, storeModuleConfig),
         NoopAnimationsModule,
         ReactiveFormsModule,
-        RouterTestingModule,
+        RouterModule.forRoot([]),
         NavbarComponent,
       ],
       providers: [
@@ -145,8 +143,8 @@ describe('NavbarComponent', () => {
         { provide: BrowseService, useValue: { getBrowseDefinitions: createSuccessfulRemoteDataObject$(buildPaginatedList(undefined, browseDefinitions)) } },
         { provide: AuthorizationDataService, useValue: authorizationService },
         provideMockStore({ initialState }),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();  // compile template and css
   }));

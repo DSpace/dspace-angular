@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -29,7 +28,7 @@ import {
   supervisionOrderPaginatedListRD$,
 } from '@dspace/core/testing/supervision-order.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environment';
 import { CollectionElementLinkType } from '../../../../../shared/object-collection/collection-element-link.type';
@@ -68,8 +67,7 @@ describe('WorkspaceItemSearchResultAdminWorkflowListElementComponent', () => {
       {
         imports: [
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
-          RouterTestingModule.withRoutes([]),
+          RouterModule.forRoot([]),
           WorkspaceItemSearchResultAdminWorkflowListElementComponent,
         ],
         providers: [
@@ -82,8 +80,8 @@ describe('WorkspaceItemSearchResultAdminWorkflowListElementComponent', () => {
           { provide: AuthorizationDataService, useValue: {} },
           { provide: SupervisionOrderDataService, useValue: supervisionOrderDataService },
           { provide: APP_CONFIG, useValue: environment },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       })
       .compileComponents();
   }));

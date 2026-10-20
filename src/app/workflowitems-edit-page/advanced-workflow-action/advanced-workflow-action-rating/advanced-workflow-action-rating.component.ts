@@ -15,7 +15,7 @@ import {
 import { RatingAdvancedWorkflowInfo } from '@dspace/core/tasks/models/rating-advanced-workflow-info.model';
 import { WorkflowAction } from '@dspace/core/tasks/models/workflow-action-object.model';
 import { NgbRatingModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ModifyItemOverviewComponent } from '../../../item-page/edit-item-page/modify-item-overview/modify-item-overview.component';
 import { ClaimedTaskType } from '../../../shared/mydspace-actions/claimed-task/claimed-task-type';
@@ -38,7 +38,7 @@ import { AdvancedWorkflowActionType } from '../advanced-workflow-action-type';
     NgbRatingModule,
     NgClass,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

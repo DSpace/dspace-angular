@@ -5,7 +5,7 @@ import {
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { EmailRequestCopyComponent as BaseComponent } from 'src/app/request-copy/email-request-copy/email-request-copy.component';
 
 import { BtnDisabledDirective } from '../../../../../app/shared/btn-disabled.directive';
@@ -22,7 +22,7 @@ import { BtnDisabledDirective } from '../../../../../app/shared/btn-disabled.dir
     FormsModule,
     NgbDropdownModule,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EmailRequestCopyComponent extends BaseComponent {

@@ -19,7 +19,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StoreModule } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -89,7 +89,6 @@ describe('ExternalLogInComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ExternalLogInComponent,
         StoreModule.forRoot(authReducer, storeModuleConfig),
       ],
@@ -99,6 +98,7 @@ describe('ExternalLogInComponent', () => {
         { provide: NgbModal, useValue: modalService },
         provideMockStore({ initialState }),
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
     }).overrideComponent(ExternalLogInComponent, {
       add: {

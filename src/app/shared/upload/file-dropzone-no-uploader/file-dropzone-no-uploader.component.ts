@@ -8,7 +8,7 @@ import {
   Output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
   FileUploader,
@@ -36,7 +36,7 @@ import { UploaderOptions } from '../uploader/uploader-options.model';
     CommonModule,
     FileUploadModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FileDropzoneNoUploaderComponent implements OnInit {

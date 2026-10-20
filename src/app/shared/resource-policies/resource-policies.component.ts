@@ -25,7 +25,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -58,7 +58,7 @@ import {
     AsyncPipe,
     BtnDisabledDirective,
     ResourcePolicyEntryComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

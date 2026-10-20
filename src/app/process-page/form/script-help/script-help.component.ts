@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { Script } from '@dspace/core/shared/scripts/script.model';
 import { ScriptParameterType } from '@dspace/core/shared/scripts/script-parameter-type.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Components that represents a help section for the script use and parameters
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./script-help.component.scss'],
   imports: [
     NgTemplateOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ScriptHelpComponent {

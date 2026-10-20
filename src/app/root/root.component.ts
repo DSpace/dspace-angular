@@ -20,7 +20,7 @@ import {
   NativeWindowRef,
   NativeWindowService,
 } from '@dspace/core/services/window.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest as combineLatestObservable,
@@ -67,7 +67,7 @@ import { SystemWideAlertBannerComponent } from '../system-wide-alert/alert-banne
     ThemedFooterComponent,
     ThemedHeaderNavbarWrapperComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RootComponent implements OnInit {

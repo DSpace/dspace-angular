@@ -27,7 +27,7 @@ import {
   getFirstSucceededRemoteDataPayload,
 } from '@dspace/core/shared/operators';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -60,7 +60,7 @@ import { OrcidSyncSettingsComponent } from './orcid-sync-settings/orcid-sync-set
     OrcidSyncSettingsComponent,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class OrcidPageComponent implements OnInit {

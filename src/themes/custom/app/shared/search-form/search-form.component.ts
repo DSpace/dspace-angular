@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SearchFormComponent as BaseComponent } from '../../../../../app/shared/search-form/search-form.component';
 import { BrowserOnlyPipe } from '../../../../../app/shared/utils/browser-only.pipe';
@@ -18,7 +18,7 @@ import { BrowserOnlyPipe } from '../../../../../app/shared/utils/browser-only.pi
     BrowserOnlyPipe,
     FormsModule,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SearchFormComponent extends BaseComponent {

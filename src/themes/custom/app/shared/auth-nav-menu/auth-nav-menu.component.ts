@@ -8,7 +8,7 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemedUserMenuComponent } from 'src/app/shared/auth-nav-menu/user-menu/themed-user-menu.component';
 import { ThemedLogInComponent } from 'src/app/shared/log-in/themed-log-in.component';
 
@@ -35,7 +35,7 @@ import { BrowserOnlyPipe } from '../../../../../app/shared/utils/browser-only.pi
     RouterLinkActive,
     ThemedLogInComponent,
     ThemedUserMenuComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AuthNavMenuComponent extends BaseComponent {

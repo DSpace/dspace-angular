@@ -6,7 +6,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Item } from '@dspace/core/shared/item.model';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import {
   ITEM_EDIT_DELETE_PATH,
@@ -25,7 +25,7 @@ import { getItemEditRoute } from '../../../item-page/item-page-routing-paths';
   imports: [
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -4,7 +4,7 @@ import {
   Input,
 } from '@angular/core';
 import { Metadata } from '@dspace/core/submission/models/opf-policies-details.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component represents a section that contains the metadata information.
@@ -15,7 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./metadata-information.component.scss'],
   imports: [
     DatePipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MetadataInformationComponent {

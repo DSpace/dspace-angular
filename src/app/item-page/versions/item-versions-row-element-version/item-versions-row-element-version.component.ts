@@ -32,7 +32,7 @@ import { WorkflowItemDataService } from '@dspace/core/submission/workflowitem-da
 import { WorkspaceitemDataService } from '@dspace/core/submission/workspaceitem-data.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -65,7 +65,7 @@ import { ItemVersionsSummaryModalComponent } from '../item-versions-summary-moda
     BtnDisabledDirective,
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
   templateUrl: './item-versions-row-element-version.component.html',
   styleUrl: './item-versions-row-element-version.component.scss',

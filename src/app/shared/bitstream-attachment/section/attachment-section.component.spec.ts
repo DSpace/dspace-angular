@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,15 +14,11 @@ import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -80,12 +75,7 @@ describe('AttachmentSectionComponent', () => {
   beforeEach(waitForAsync(() => {
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      }), BrowserAnimationsModule, AttachmentSectionComponent, VarDirective, FileSizePipe],
+      imports: [BrowserAnimationsModule, AttachmentSectionComponent, VarDirective, FileSizePipe],
       providers: [
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: XSRFService, useValue: {} },
@@ -96,8 +86,8 @@ describe('AttachmentSectionComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: LocaleService, useValue: mockLocaleService },
         provideMockStore(),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AttachmentSectionComponent, {
         remove: {

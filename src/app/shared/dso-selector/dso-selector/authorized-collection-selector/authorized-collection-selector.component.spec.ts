@@ -1,10 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ActionType } from '@dspace/core/resource-policy/models/action-type.model';
@@ -12,7 +11,7 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../object-collection/shared/listable-object/listable-object-component-loader.component';
@@ -41,13 +40,13 @@ describe('AuthorizedCollectionSelectorComponent', () => {
     });
     notificationsService = jasmine.createSpyObj('notificationsService', ['error']);
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), AuthorizedCollectionSelectorComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), AuthorizedCollectionSelectorComponent, VarDirective],
       providers: [
         { provide: SearchService, useValue: {} },
         { provide: CollectionDataService, useValue: collectionService },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuthorizedCollectionSelectorComponent, {
         remove: { imports: [ListableObjectComponentLoaderComponent, ThemedLoadingComponent] },

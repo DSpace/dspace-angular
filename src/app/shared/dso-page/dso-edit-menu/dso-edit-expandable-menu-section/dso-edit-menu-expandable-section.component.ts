@@ -16,7 +16,7 @@ import {
   NgbDropdownModule,
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { MenuID } from 'src/app/shared/menu/menu-id.model';
@@ -41,7 +41,7 @@ import { ThemeService } from '../../../theme-support/theme.service';
     NgbDropdownModule,
     NgbTooltip,
     NgComponentOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersSectionForMenu(MenuID.DSO_EDIT, true)

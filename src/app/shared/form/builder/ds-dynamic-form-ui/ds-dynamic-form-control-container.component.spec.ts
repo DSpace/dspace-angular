@@ -1,5 +1,4 @@
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
   NgZone,
   SimpleChange,
@@ -61,7 +60,7 @@ import {
 } from '@ng-dynamic-forms/ui-ng-bootstrap';
 import { Actions } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideEnvironmentNgxMask } from 'ngx-mask';
 import {
   of,
@@ -251,7 +250,6 @@ describe('DsDynamicFormControlContainerComponent test suite', () => {
         ReactiveFormsModule,
         NgbModule,
         DynamicFormsCoreModule,
-        TranslateModule.forRoot(),
       ],
       providers: [
         provideEnvironmentNgxMask(),
@@ -276,8 +274,8 @@ describe('DsDynamicFormControlContainerComponent test suite', () => {
         { provide: DYNAMIC_FORM_CONTROL_MAP_FN, useValue: dsDynamicFormControlMapFn },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
         { provide: Actions, useValue: actions$ },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents().then(() => {
 
       fixture = TestBed.createComponent(DsDynamicFormControlContainerComponent);

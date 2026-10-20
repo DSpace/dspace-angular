@@ -10,7 +10,7 @@ import {
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { GenericConstructor } from '@dspace/core/shared/generic-constructor';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
@@ -51,11 +51,12 @@ describe('MenuSectionComponent', () => {
       active: false,
     } as any;
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NoopAnimationsModule, SomeMenuSectionComponent, AbstractMenuSectionComponent],
+      imports: [NoopAnimationsModule, SomeMenuSectionComponent, AbstractMenuSectionComponent],
       providers: [
         { provide: Injector, useValue: {} },
         { provide: MenuService, useClass: MenuServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
     }).overrideComponent(SomeMenuSectionComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },

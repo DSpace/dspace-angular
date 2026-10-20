@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -17,12 +16,8 @@ import { ScriptDataService } from '@dspace/core/data/processes/script-data.servi
 import { Script } from '@dspace/core/shared/scripts/script.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ScriptsSelectComponent } from './scripts-select.component';
 
@@ -48,20 +43,14 @@ describe('ScriptsSelectComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ScriptsSelectComponent,
       ],
       providers: [
         { provide: ScriptDataService, useValue: scriptService },
         { provide: Router, useClass: RouterStub },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

@@ -1,7 +1,4 @@
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -23,7 +20,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -92,7 +89,6 @@ describe('ItemAuthorizationsComponent test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
         ItemAuthorizationsComponent,
         TestComponent,
       ],
@@ -100,9 +96,7 @@ describe('ItemAuthorizationsComponent test suite', () => {
         { provide: LinkService, useValue: linkService },
         { provide: ActivatedRoute, useValue: routeStub },
         ItemAuthorizationsComponent,
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(ItemAuthorizationsComponent, {

@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -41,7 +38,7 @@ import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   BehaviorSubject,
@@ -256,7 +253,6 @@ describe('EditRelationshipListComponent', () => {
       imports: [
         EditRelationshipListComponent,
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
       ],
       providers: [
         provideMockStore({ initialState }),
@@ -280,8 +276,7 @@ describe('EditRelationshipListComponent', () => {
         { provide: APP_CONFIG, useValue: environment },
         { provide: REQUEST, useValue: {} },
         CookieService,
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents();
 

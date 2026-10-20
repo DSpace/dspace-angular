@@ -10,7 +10,7 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -23,7 +23,7 @@ import { AbstractSimpleItemActionComponent } from '../simple-item-action/abstrac
   imports: [
     ModifyItemOverviewComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

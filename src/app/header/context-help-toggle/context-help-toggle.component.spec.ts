@@ -5,7 +5,7 @@ import {
   tick,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ContextHelpService } from '../../shared/context-help.service';
@@ -24,8 +24,9 @@ describe('ContextHelpToggleComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         { provide: ContextHelpService, useValue: contextHelpService },
+        provideTranslateService(),
       ],
-      imports: [TranslateModule.forRoot(), ContextHelpToggleComponent],
+      imports: [ContextHelpToggleComponent],
     })
       .compileComponents();
   });

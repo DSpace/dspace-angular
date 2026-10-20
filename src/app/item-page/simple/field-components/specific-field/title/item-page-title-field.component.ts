@@ -6,7 +6,7 @@ import {
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataDirective } from '../../../../../shared/metadata.directive';
 
@@ -15,7 +15,7 @@ import { MetadataDirective } from '../../../../../shared/metadata.directive';
   templateUrl: './item-page-title-field.component.html',
   imports: [
     MetadataDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

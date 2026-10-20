@@ -34,7 +34,7 @@ import {
   DynamicTemplateDirective,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -54,7 +54,7 @@ import { DynamicRowArrayModel } from '../ds-dynamic-row-array-model';
     NgClass,
     NgTemplateOutlet,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsDynamicFormArrayComponent extends DynamicFormArrayComponent {

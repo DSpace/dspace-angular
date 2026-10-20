@@ -8,7 +8,7 @@ import {
   FormsModule,
   NgForm,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FileValueAccessorDirective } from '../../../../../shared/utils/file-value-accessor.directive';
 import { FileValidator } from '../../../../../shared/utils/require-file.validator';
@@ -29,7 +29,7 @@ import { ValueInputComponent } from '../value-input.component';
     FileValidator,
     FileValueAccessorDirective,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FileValueInputComponent extends ValueInputComponent<File> {

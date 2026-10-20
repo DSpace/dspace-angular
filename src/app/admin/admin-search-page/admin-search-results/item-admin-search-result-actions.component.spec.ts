@@ -1,14 +1,13 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { Item } from '@dspace/core/shared/item.model';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import {
   ITEM_EDIT_DELETE_PATH,
@@ -37,11 +36,10 @@ describe('ItemAdminSearchResultActionsComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         ItemAdminSearchResultActionsComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

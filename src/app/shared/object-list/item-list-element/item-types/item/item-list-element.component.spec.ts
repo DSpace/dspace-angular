@@ -19,7 +19,7 @@ import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { TruncatableServiceStub } from '@dspace/core/testing/truncatable-service.stub';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../../../environments/environment.test';
@@ -84,7 +84,6 @@ describe('ItemListElementComponent', () => {
 
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         TruncatePipe,
       ],
       providers: [
@@ -98,6 +97,7 @@ describe('ItemListElementComponent', () => {
         { provide: XSRFService, useValue: {} },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore(),
+        provideTranslateService(),
       ],
     }).overrideComponent(ItemListElementComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },

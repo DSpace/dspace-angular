@@ -20,7 +20,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -157,7 +157,7 @@ describe('RegistryService', () => {
   beforeEach(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [CommonModule, StoreModule.forRoot({}, storeModuleConfig), TranslateModule.forRoot(), DummyComponent,
+      imports: [CommonModule, StoreModule.forRoot({}, storeModuleConfig), DummyComponent,
       ],
       providers: [
         { provide: Store, useClass: StoreMock },
@@ -165,6 +165,7 @@ describe('RegistryService', () => {
         { provide: MetadataSchemaDataService, useValue: metadataSchemaService },
         { provide: MetadataFieldDataService, useValue: metadataFieldService },
         RegistryService,
+        provideTranslateService(),
       ],
     });
     registryService = TestBed.inject(RegistryService);

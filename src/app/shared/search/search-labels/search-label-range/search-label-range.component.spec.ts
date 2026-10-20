@@ -16,7 +16,7 @@ import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.s
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchService } from '../../search.service';
 import { addOperatorToFilterValue } from '../../search.utils';
@@ -68,7 +68,6 @@ describe('SearchLabelRangeComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: PaginationService, useValue: paginationService },
@@ -76,6 +75,7 @@ describe('SearchLabelRangeComponent', () => {
         { provide: SearchService, useValue: new SearchServiceStub(searchLink) },
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: ActivatedRoute, useValue: route },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

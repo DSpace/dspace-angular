@@ -29,7 +29,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -66,7 +66,7 @@ enum SubKey {
     PaginationComponent,
     ReactiveFormsModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

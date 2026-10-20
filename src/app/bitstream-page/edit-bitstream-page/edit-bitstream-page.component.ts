@@ -51,7 +51,7 @@ import {
   OR_OPERATOR,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import cloneDeep from 'lodash/cloneDeep';
@@ -156,7 +156,7 @@ export const IIIF_LABEL_METADATA = 'iiif.label';
     RouterLink,
     ThemedLoadingComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

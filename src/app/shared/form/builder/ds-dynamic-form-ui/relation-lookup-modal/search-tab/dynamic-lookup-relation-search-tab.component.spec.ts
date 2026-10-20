@@ -1,10 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { RelationshipDataService } from '@dspace/core/data/relationship-data.service';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
@@ -17,7 +16,7 @@ import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { relatedRelationships } from '@dspace/core/testing/related-relationships.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SelectableListService } from '../../../../../object-list/selectable-list/selectable-list.service';
@@ -98,7 +97,7 @@ describe('DsDynamicLookupRelationSearchTabComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), DsDynamicLookupRelationSearchTabComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), DsDynamicLookupRelationSearchTabComponent, VarDirective],
       providers: [
         { provide: SearchService, useValue: { search: () => createSuccessfulRemoteDataObject$(results) } },
         {
@@ -112,8 +111,8 @@ describe('DsDynamicLookupRelationSearchTabComponent', () => {
         { provide: LookupRelationService, useValue: lookupRelationService },
         { provide: PaginationService, useValue: new PaginationServiceStub() },
         { provide: RelationshipDataService, useValue: relationshipService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DsDynamicLookupRelationSearchTabComponent, {
         remove: {

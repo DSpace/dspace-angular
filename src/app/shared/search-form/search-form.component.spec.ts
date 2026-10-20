@@ -8,8 +8,10 @@ import {
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { Community } from '@dspace/core/shared/community.model';
@@ -19,7 +21,7 @@ import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchService } from '../search/search.service';
 import { SearchConfigurationService } from '../search/search-configuration.service';
@@ -45,7 +47,7 @@ describe('SearchFormComponent', () => {
     searchFilterService = new SearchFilterServiceStub();
 
     return TestBed.configureTestingModule({
-      imports: [FormsModule, RouterTestingModule, TranslateModule.forRoot(), SearchFormComponent],
+      imports: [FormsModule, RouterModule.forRoot([]), SearchFormComponent],
       providers: [
         { provide: Router, useValue: router },
         { provide: SearchService, useValue: searchService },
@@ -53,6 +55,7 @@ describe('SearchFormComponent', () => {
         { provide: PaginationService, useValue: paginationService },
         { provide: SearchConfigurationService, useValue: searchConfigService },
         { provide: DSpaceObjectDataService, useValue: dspaceObjectService },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

@@ -25,7 +25,7 @@ import {
   isEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -60,7 +60,7 @@ import { FileSectionComponent } from '../../../simple/field-components/file-sect
     PaginationComponent,
     ThemedFileDownloadLinkComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

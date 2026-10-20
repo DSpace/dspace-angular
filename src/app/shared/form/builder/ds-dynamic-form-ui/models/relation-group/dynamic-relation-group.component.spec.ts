@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
 } from '@angular/core';
 import {
@@ -42,7 +41,7 @@ import {
 } from '@ng-dynamic-forms/core';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 import {
   Observable,
@@ -228,7 +227,6 @@ describe('DsDynamicRelationGroupComponent test suite', () => {
         FormsModule,
         ReactiveFormsModule,
         NgbModule,
-        TranslateModule.forRoot(),
         FormComponent,
         DsDynamicRelationGroupComponent,
         TestComponent,
@@ -255,8 +253,8 @@ describe('DsDynamicRelationGroupComponent test suite', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: DYNAMIC_FORM_CONTROL_MAP_FN, useValue: dsDynamicFormControlMapFn },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     })
       .overrideComponent(DsDynamicRelationGroupComponent, {
         remove: {
@@ -403,8 +401,8 @@ describe('DsDynamicRelationGroupComponent test suite', () => {
   template: ``,
   imports: [
     NgbTooltip,
-    TranslateModule,
   ],
+  providers: [provideTranslateService()],
 })
 class TestComponent {
 

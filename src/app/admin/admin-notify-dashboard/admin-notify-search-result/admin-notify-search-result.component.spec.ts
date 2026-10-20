@@ -1,5 +1,4 @@
 import { DatePipe } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -8,7 +7,7 @@ import { RouterModule } from '@angular/router';
 import { AdminNotifyMessagesDataService } from '@dspace/core/coar-notify/notify-info/admin-notify-messages-data.service';
 import { mockAdminNotifyMessages } from '@dspace/core/testing/admin-notify-messages.mock';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../my-dspace-page/my-dspace-configuration.service';
@@ -40,13 +39,12 @@ describe('AdminNotifySearchResultComponent', () => {
         AdminNotifyDetailModalComponent,
         AdminNotifySearchResultComponent,
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: AdminNotifyMessagesDataService, useValue: adminNotifyMessageService },
         DatePipe,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideProvider(SEARCH_CONFIG_SERVICE, {
       useValue: searchConfigService,
     }).overrideComponent(AdminNotifySearchResultComponent, {

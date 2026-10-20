@@ -20,7 +20,7 @@ import { FeatureID } from '@dspace/core/data/feature-authorization/feature-id';
 import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   map,
@@ -40,7 +40,7 @@ import { MarkdownViewerComponent } from '../shared/markdown-viewer/markdown-view
     DatePipe,
     MarkdownViewerComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FooterComponent implements OnInit {

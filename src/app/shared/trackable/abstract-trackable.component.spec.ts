@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -13,7 +12,7 @@ import {
 import { NotificationType } from '@dspace/core/notification-system/models/notification-type';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -59,13 +58,12 @@ describe('AbstractTrackableComponent', () => {
     scheduler = getTestScheduler();
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AbstractTrackableComponent],
+      imports: [AbstractTrackableComponent],
       providers: [
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: Router, useValue: router },
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

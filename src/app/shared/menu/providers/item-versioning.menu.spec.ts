@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { ITEM } from '@dspace/core/shared/item.resource-type';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { DsoVersioningModalService } from '../../dso-page/dso-versioning-modal-service/dso-versioning-modal.service';
@@ -64,11 +64,11 @@ describe('VersioningMenuProvider', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
         VersioningMenuProvider,
         { provide: AuthorizationDataService, useValue: authorizationService },
         { provide: DsoVersioningModalService, useValue: dsoVersioningModalService },
+        provideTranslateService(),
       ],
     });
     provider = TestBed.inject(VersioningMenuProvider);

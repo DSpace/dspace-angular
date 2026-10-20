@@ -33,7 +33,7 @@ import { Registration } from '@dspace/core/shared/registration.model';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -55,7 +55,7 @@ import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
     BtnDisabledDirective,
     ProfilePageSecurityFormComponent,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CreateProfileComponent implements OnInit {

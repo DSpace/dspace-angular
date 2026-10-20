@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,7 +12,7 @@ import {
   NgbActiveModal,
   NgbPaginationModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { EpersonGroupListComponent } from '../../../../../../shared/eperson-group-list/eperson-group-list.component';
@@ -45,15 +42,14 @@ describe('SupervisionOrderGroupSelectorComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbPaginationModule,
-        TranslateModule.forRoot(),
         SupervisionOrderGroupSelectorComponent,
       ],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
         { provide: SupervisionOrderDataService, useValue: supervisionOrderDataService },
         { provide: NotificationsService, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SupervisionOrderGroupSelectorComponent, {
         remove: { imports: [EpersonGroupListComponent] },

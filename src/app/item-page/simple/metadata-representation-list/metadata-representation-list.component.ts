@@ -12,7 +12,7 @@ import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { MetadataRepresentation } from '@dspace/core/shared/metadata-representation/metadata-representation.model';
 import { MetadatumRepresentation } from '@dspace/core/shared/metadata-representation/metadatum/metadatum-representation.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   zip as observableZip,
@@ -33,7 +33,7 @@ import { AbstractIncrementalListComponent } from '../abstract-incremental-list/a
     MetadataFieldWrapperComponent,
     MetadataRepresentationLoaderComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

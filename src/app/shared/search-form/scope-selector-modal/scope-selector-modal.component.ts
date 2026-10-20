@@ -12,7 +12,7 @@ import { Context } from '@dspace/core/shared/context.model';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 import { DSOSelectorComponent } from '../../dso-selector/dso-selector/dso-selector.component';
@@ -33,7 +33,7 @@ import {
   templateUrl: './scope-selector-modal.component.html',
   imports: [
     DSOSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ScopeSelectorModalComponent extends DSOSelectorModalWrapperComponent implements OnInit {

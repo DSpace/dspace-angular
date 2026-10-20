@@ -1,10 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { DSOBreadcrumbsService } from '@dspace/core/breadcrumbs/dso-breadcrumbs.service';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -20,7 +19,7 @@ import {
   createNoContentRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { TruncatableService } from '../../truncatable/truncatable.service';
@@ -74,7 +73,7 @@ export function createSidebarSearchListElementTests(
         getBreadcrumbs: of(breadcrumbs),
       });
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), VarDirective],
+        imports: [RouterModule.forRoot([]), VarDirective],
         providers: [
           { provide: TruncatableService, useValue: mockTruncatableService },
           { provide: LinkService, useValue: linkService },
@@ -82,8 +81,8 @@ export function createSidebarSearchListElementTests(
           { provide: DSOBreadcrumbsService, useValue: dsoBreadcrumbsService },
           DSONameService,
           ...extraProviders,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).overrideComponent(componentClass, { remove: { imports: [TruncatablePartComponent] } }).compileComponents();
     }));
 
@@ -174,15 +173,15 @@ export function createHierarchicalParentTitleTests(
       });
 
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), VarDirective],
+        imports: [RouterModule.forRoot([]), VarDirective],
         providers: [
           { provide: TruncatableService, useValue: {} },
           { provide: LinkService, useValue: linkService },
           { provide: DSOBreadcrumbsService, useValue: dsoBreadcrumbsService },
           DSONameService,
           ...extraProviders,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).overrideComponent(componentClass, { remove: { imports: [TruncatablePartComponent] } }).compileComponents();
     }));
 

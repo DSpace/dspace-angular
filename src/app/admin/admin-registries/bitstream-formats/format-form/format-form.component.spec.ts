@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,8 +8,10 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { BitstreamFormatSupportLevel } from '@dspace/core/shared/bitstream-format-support-level';
 import { RouterStub } from '@dspace/core/testing/router.stub';
@@ -21,7 +22,7 @@ import {
   DynamicFormArrayModel,
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { FormComponent } from '../../../../shared/form/form.component';
 import { FormatFormComponent } from './format-form.component';
@@ -55,15 +56,13 @@ describe('FormatFormComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         ReactiveFormsModule,
         FormsModule,
-        TranslateModule.forRoot(),
         NgbModule,
         FormatFormComponent,
       ],
-      providers: [{ provide: Router, useValue: router }],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      providers: [{ provide: Router, useValue: router }, provideTranslateService()],
     })
       .overrideComponent(FormatFormComponent, {
         remove: {

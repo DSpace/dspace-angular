@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -6,7 +5,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { HierarchicalBrowseDefinition } from '@dspace/core/shared/hierarchical-browse-definition.model';
 import { VocabularyEntryDetail } from '@dspace/core/submission/vocabularies/models/vocabulary-entry-detail.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { VocabularyTreeviewComponent } from '../../shared/form/vocabulary-treeview/vocabulary-treeview.component';
@@ -32,12 +31,12 @@ describe('BrowseByTaxonomyComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), BrowseByTaxonomyComponent],
+      imports: [BrowseByTaxonomyComponent],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: ThemeService, useValue: themeService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(BrowseByTaxonomyComponent, {
         remove: { imports: [VocabularyTreeviewComponent] },

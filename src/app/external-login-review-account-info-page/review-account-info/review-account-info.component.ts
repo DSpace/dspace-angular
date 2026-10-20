@@ -23,7 +23,7 @@ import { Registration } from '@dspace/core/shared/registration.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { UiSwitchModule } from 'ngx-ui-switch';
@@ -61,7 +61,7 @@ export interface ReviewAccountInfoData {
     AlertComponent,
     CompareValuesPipe,
     TitleCasePipe,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

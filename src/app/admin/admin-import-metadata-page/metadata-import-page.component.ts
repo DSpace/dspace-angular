@@ -13,7 +13,7 @@ import { ProcessParameter } from '@dspace/core/processes/process-parameter.model
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -26,7 +26,7 @@ import { FileDropzoneNoUploaderComponent } from '../../shared/upload/file-dropzo
   imports: [
     FileDropzoneNoUploaderComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -13,7 +10,7 @@ import { RelationshipDataService } from '@dspace/core/data/relationship-data.ser
 import { Item } from '@dspace/core/shared/item.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
@@ -68,13 +65,13 @@ describe('RelatedItemsComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RelatedItemsComponent, VarDirective],
+      imports: [RelatedItemsComponent, VarDirective],
       providers: [
         { provide: RelationshipDataService, useValue: relationshipService },
         { provide: APP_CONFIG, useValue: environmentUseThumbs },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(RelatedItemsComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {
@@ -148,13 +145,13 @@ describe('RelatedItemsComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RelatedItemsComponent, VarDirective],
+      imports: [RelatedItemsComponent, VarDirective],
       providers: [
         { provide: RelationshipDataService, useValue: relationshipService },
         { provide: APP_CONFIG, useValue: enviromentNoThumbs },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(RelatedItemsComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

@@ -23,7 +23,7 @@ import {
 import { createFailedRemoteDataObjectFromError$ } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -50,7 +50,7 @@ import { AlertType } from '../../../shared/alert/alert-type';
   imports: [
     AlertComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class OrcidSyncSettingsComponent implements OnInit, OnDestroy {

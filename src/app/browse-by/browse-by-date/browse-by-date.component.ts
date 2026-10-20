@@ -33,7 +33,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   Observable,
@@ -62,7 +62,7 @@ import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
     AsyncPipe,
     ThemedBrowseByComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -38,7 +37,7 @@ import {
   DynamicSelectModel,
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideEnvironmentNgxMask } from 'ngx-mask';
 import { of } from 'rxjs';
 
@@ -132,7 +131,6 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         FormComponent,
         SubmissionSectionUploadFileEditComponent,
         TestComponent,
@@ -154,8 +152,8 @@ describe('SubmissionSectionUploadFileEditComponent test suite', () => {
         { provide: APP_CONFIG, useValue: environment },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: XSRFService, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

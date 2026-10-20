@@ -25,7 +25,7 @@ import { WorkspaceItem } from '@dspace/core/submission/models/workspaceitem.mode
 import { WorkspaceitemDataService } from '@dspace/core/submission/workspaceitem-data.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -44,7 +44,7 @@ import { ModifyItemOverviewComponent } from '../../item-page/edit-item-page/modi
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class WorkspaceItemsDeletePageComponent implements OnInit {

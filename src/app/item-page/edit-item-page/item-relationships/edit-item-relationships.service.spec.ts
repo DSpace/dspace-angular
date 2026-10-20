@@ -25,7 +25,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -61,15 +61,13 @@ describe('EditItemRelationshipsService', () => {
     entityTypeDataService = new EntityTypeDataServiceStub();
 
     TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot(),
-      ],
       providers: [
         { provide: ItemDataService, useValue: itemService },
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: RelationshipDataService, useValue: relationshipService },
         { provide: EntityTypeDataService, useValue: entityTypeDataService },
+        provideTranslateService(),
       ],
     });
     service = TestBed.inject(EditItemRelationshipsService);

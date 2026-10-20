@@ -15,7 +15,7 @@ import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/pagina
 import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.model';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -50,7 +50,7 @@ import { getItemEditRoute } from '../../item-page-routing-paths';
     AsyncPipe,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CustomUrlConflictErrorComponent implements OnInit {

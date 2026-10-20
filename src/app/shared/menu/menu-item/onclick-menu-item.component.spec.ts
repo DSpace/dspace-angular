@@ -1,14 +1,11 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { OnClickMenuItemModel } from './models/onclick.model';
 import { OnClickMenuItemComponent } from './onclick-menu-item.component';
@@ -25,11 +22,11 @@ describe('OnClickMenuItemComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), OnClickMenuItemComponent],
+      imports: [OnClickMenuItemComponent],
       providers: [
         { provide: 'itemModelProvider', useValue: item },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

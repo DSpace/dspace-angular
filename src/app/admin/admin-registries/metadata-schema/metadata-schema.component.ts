@@ -25,7 +25,7 @@ import {
   getFirstSucceededRemoteDataPayload,
 } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -57,7 +57,7 @@ import { MetadataFieldFormComponent } from './metadata-field-form/metadata-field
     NgClass,
     PaginationComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

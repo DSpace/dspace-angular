@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -16,7 +13,7 @@ import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { DSOSelectorComponent } from '../../dso-selector/dso-selector/dso-selector.component';
 import { ScopeSelectorModalComponent } from './scope-selector-modal.component';
@@ -40,7 +37,7 @@ describe('ScopeSelectorModalComponent', () => {
 
   beforeEach(waitForAsync(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ScopeSelectorModalComponent],
+      imports: [ScopeSelectorModalComponent],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
         {
@@ -59,8 +56,8 @@ describe('ScopeSelectorModalComponent', () => {
           provide: Router,
           useValue: router,
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ScopeSelectorModalComponent, {
         remove: {

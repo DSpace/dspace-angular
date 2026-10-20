@@ -3,7 +3,7 @@ import {
   Component,
   Input,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component builds a URL from the value of "handle"
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./comcol-page-handle.component.scss'],
   templateUrl: './comcol-page-handle.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ComcolPageHandleComponent {

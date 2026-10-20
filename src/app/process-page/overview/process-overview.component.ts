@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 import { ProcessStatus } from '@dspace/core/processes/process-status.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -35,7 +35,7 @@ import { ProcessOverviewTableComponent } from './table/process-overview-table.co
     NgTemplateOutlet,
     ProcessOverviewTableComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

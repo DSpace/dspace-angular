@@ -7,7 +7,7 @@ import {
   Output,
   ViewEncapsulation,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import {
   fadeOutLeave,
@@ -29,7 +29,7 @@ import { AlertType } from './alert-type';
   templateUrl: './alert.component.html',
   styleUrls: ['./alert.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AlertComponent {

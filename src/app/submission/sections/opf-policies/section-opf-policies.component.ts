@@ -12,7 +12,7 @@ import {
   isEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -46,7 +46,7 @@ import { PublisherPolicyComponent } from './publisher-policy/publisher-policy.co
     NgbCollapseModule,
     PublicationInformationComponent,
     PublisherPolicyComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

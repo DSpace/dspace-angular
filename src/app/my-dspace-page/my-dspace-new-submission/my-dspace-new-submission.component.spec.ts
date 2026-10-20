@@ -2,7 +2,6 @@ import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -10,7 +9,7 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { CookieService } from '@dspace/core/cookies/cookie.service';
 import { EntityTypeDataService } from '@dspace/core/data/entity-type-data.service';
@@ -24,16 +23,12 @@ import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.
 import { HttpXsrfTokenExtractorMock } from '@dspace/core/testing/http-xsrf-token-extractor.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { getMockScrollToService } from '@dspace/core/testing/scroll-to-service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import {
   NgbModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ScrollToService } from '@nicky-lenaers/ngx-scroll-to';
 
 import { HostWindowService } from '../../shared/host-window.service';
@@ -54,14 +49,8 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         NgbModule,
-        RouterTestingModule,
+        RouterModule.forRoot([]),
         MyDSpaceNewSubmissionComponent,
         TestComponent,
       ],
@@ -79,8 +68,8 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
         { provide: EntityTypeDataService, useValue: getMockEntityTypeService() },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 
@@ -134,8 +123,9 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
-  imports: [NgbModule,
-    RouterTestingModule],
+  imports: [
+    NgbModule,
+  ],
 })
 class TestComponent {
 

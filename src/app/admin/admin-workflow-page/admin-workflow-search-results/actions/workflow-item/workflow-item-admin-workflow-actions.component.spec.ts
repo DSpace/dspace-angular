@@ -1,17 +1,16 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { RequestEntryState } from '@dspace/core/data/request-entry-state.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import {
@@ -40,11 +39,10 @@ describe('WorkflowItemAdminWorkflowActionsComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         WorkflowItemAdminWorkflowActionsComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

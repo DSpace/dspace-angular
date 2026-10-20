@@ -32,7 +32,7 @@ import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -73,7 +73,7 @@ enum SubKey {
     PaginationComponent,
     ReactiveFormsModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ReviewersListComponent extends MembersListComponent implements OnInit, OnChanges, OnDestroy {

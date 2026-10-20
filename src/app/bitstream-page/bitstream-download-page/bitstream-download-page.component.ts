@@ -34,7 +34,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   Observable,
@@ -54,7 +54,7 @@ import { MatomoService } from '../../statistics/matomo.service';
   templateUrl: './bitstream-download-page.component.html',
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

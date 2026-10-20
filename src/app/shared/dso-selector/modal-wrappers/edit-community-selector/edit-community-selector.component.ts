@@ -14,7 +14,7 @@ import { ActionType } from '@dspace/core/resource-policy/models/action-type.mode
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../../environments/environment';
 import { getCommunityEditRoute } from '../../../../community-page/community-page-routing-paths';
@@ -34,7 +34,7 @@ import {
   templateUrl: './edit-community-selector.component.html',
   imports: [
     AuthorizedCommunitySelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

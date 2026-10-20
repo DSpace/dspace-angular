@@ -44,7 +44,7 @@ import {
   NgbDropdownModule,
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -86,7 +86,7 @@ import {
     NgbTooltip,
     PaginationComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

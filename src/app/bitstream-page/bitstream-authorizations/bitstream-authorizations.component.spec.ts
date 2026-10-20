@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -11,12 +8,8 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -54,20 +47,14 @@ describe('BitstreamAuthorizationsComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         BitstreamAuthorizationsComponent,
       ],
       providers: [
         { provide: ActivatedRoute, useValue: routeStub },
         ChangeDetectorRef,
         BitstreamAuthorizationsComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(BitstreamAuthorizationsComponent, {
         remove: { imports: [ResourcePoliciesComponent] },

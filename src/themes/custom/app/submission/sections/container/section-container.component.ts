@@ -5,7 +5,7 @@ import {
 } from '@angular/common';
 import { Component } from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AlertComponent } from '../../../../../../app/shared/alert/alert.component';
 import { SubmissionSectionContainerComponent as BaseComponent } from '../../../../../../app/submission/sections/container/section-container.component';
@@ -24,7 +24,7 @@ import { SectionsDirective } from '../../../../../../app/submission/sections/sec
     NgClass,
     NgComponentOutlet,
     SectionsDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionSectionContainerComponent extends BaseComponent {

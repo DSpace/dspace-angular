@@ -16,7 +16,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { take } from 'rxjs/operators';
 
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
@@ -33,7 +33,7 @@ import { SubscriptionModalComponent } from '../subscription-modal/subscription-m
     BtnDisabledDirective,
     RouterLink,
     ThemedTypeBadgeComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

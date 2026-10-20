@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -17,13 +14,9 @@ import {
   MetadataValue,
 } from '@dspace/core/shared/metadata.models';
 import { ConfigurationDataServiceStub } from '@dspace/core/testing/configuration-data.service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environment';
 import { ItemPageLicenseFieldComponent } from './item-page-license-field.component';
@@ -234,19 +227,13 @@ describe('ItemPageLicenseFieldComponent', () => {
       ));
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ItemPageLicenseFieldComponent,
       ],
       providers: [
         { provide: APP_CONFIG, useValue: environment },
         { provide: ConfigurationDataService, useValue: configurationDataService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ItemPageLicenseFieldComponent, {
         set: { changeDetection: ChangeDetectionStrategy.Default },

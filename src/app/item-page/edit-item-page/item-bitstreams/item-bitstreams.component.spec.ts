@@ -1,7 +1,4 @@
-import {
-  ChangeDetectorRef,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -36,7 +33,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
@@ -177,7 +174,6 @@ describe('ItemBitstreamsComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ItemBitstreamsComponent,
         ObjectValuesPipe,
         VarDirective,
@@ -196,8 +192,7 @@ describe('ItemBitstreamsComponent', () => {
         { provide: BundleDataService, useValue: bundleService },
         { provide: ItemBitstreamsService, useValue: itemBitstreamsService },
         ChangeDetectorRef,
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(ItemBitstreamsComponent, {

@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { isCcLicense } from '@dspace/shared/utils/license.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   map,
   Observable,
@@ -30,7 +30,7 @@ import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wra
     AsyncPipe,
     ItemPageCcLicenseFieldComponent,
     MetadataFieldWrapperComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

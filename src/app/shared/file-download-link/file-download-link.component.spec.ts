@@ -24,7 +24,7 @@ import { RouterLinkDirectiveStub } from '@dspace/core/testing/router-link-direct
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -82,7 +82,6 @@ describe('FileDownloadLinkComponent', () => {
     const activatedRoute = new ActivatedRouteStub({}, { itemRequest: itemRequest });
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         FileDownloadLinkComponent,
       ],
       providers: [
@@ -93,6 +92,7 @@ describe('FileDownloadLinkComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: APP_CONFIG, useValue: { cache: { msToLive: { default: 15 * 60 * 1000 } } } },
         { provide: NgbModal, useValue: modalService },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(FileDownloadLinkComponent, {

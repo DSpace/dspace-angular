@@ -1,14 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { OrgUnitInputSuggestionsComponent } from './org-unit-input-suggestions.component';
 
@@ -30,10 +27,8 @@ describe('OrgUnitInputSuggestionsComponent', () => {
       imports: [
         FormsModule,
         OrgUnitInputSuggestionsComponent,
-        TranslateModule.forRoot(),
       ],
-      providers: [],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     }).overrideComponent(OrgUnitInputSuggestionsComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

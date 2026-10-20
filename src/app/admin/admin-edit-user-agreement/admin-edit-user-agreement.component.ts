@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -31,7 +31,7 @@ import { AlertComponent } from '../../shared/alert/alert.component';
     AlertComponent,
     FormsModule,
     KeyValuePipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdminEditUserAgreementComponent implements OnInit, OnDestroy {

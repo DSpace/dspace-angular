@@ -6,7 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../btn-disabled.directive';
 
@@ -20,7 +20,7 @@ import { BtnDisabledDirective } from '../btn-disabled.directive';
   imports: [
     BtnDisabledDirective,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsSelectComponent {

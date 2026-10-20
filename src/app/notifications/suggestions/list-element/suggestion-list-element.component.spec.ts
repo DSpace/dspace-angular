@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -7,7 +6,7 @@ import {
 import { Item } from '@dspace/core/shared/item.model';
 import { mockSuggestionPublicationOne } from '@dspace/core/testing/publication-claim.mock';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { TestScheduler } from 'rxjs/testing';
 
@@ -25,13 +24,12 @@ describe('SuggestionListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SuggestionListElementComponent,
       ],
       providers: [
         NgbModal,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SuggestionListElementComponent, {
         remove: {

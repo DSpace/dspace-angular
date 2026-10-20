@@ -28,7 +28,7 @@ import { WorkspaceItem } from '@dspace/core/submission/models/workspaceitem.mode
 import { SupervisionOrder } from '@dspace/core/supervision-order/models/supervision-order.model';
 import { SupervisionOrderDataService } from '@dspace/core/supervision-order/supervision-order-data.service';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   from,
@@ -60,7 +60,7 @@ import { WorkspaceItemAdminWorkflowActionsComponent } from '../../actions/worksp
   imports: [
     AsyncPipe,
     DynamicComponentLoaderDirective,
-    TranslateModule,
+    TranslatePipe,
     WorkspaceItemAdminWorkflowActionsComponent,
   ],
 })

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   fakeAsync,
   TestBed,
@@ -55,7 +54,6 @@ describe('ExternalLoginService', () => {
         { provide: TranslateService, useValue: translate },
         provideMockStore(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     });
     service = TestBed.inject(ExternalLoginService);
     scheduler = getTestScheduler();

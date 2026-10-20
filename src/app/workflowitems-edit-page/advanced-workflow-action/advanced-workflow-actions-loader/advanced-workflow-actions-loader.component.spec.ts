@@ -13,7 +13,7 @@ import {
 } from '@angular/router';
 import { PAGE_NOT_FOUND_PATH } from '@dspace/core/router/core-routing-paths';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
 import { DynamicComponentLoaderDirective } from '../../../shared/abstract-component-loader/dynamic-component-loader.directive';
@@ -36,7 +36,6 @@ describe('AdvancedWorkflowActionsLoaderComponent', () => {
 
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         RouterModule.forRoot([]),
         DynamicComponentLoaderDirective,
         AdvancedWorkflowActionsLoaderComponent,
@@ -45,6 +44,7 @@ describe('AdvancedWorkflowActionsLoaderComponent', () => {
       providers: [
         { provide: Router, useValue: router },
         { provide: ThemeService, useValue: themeService },
+        provideTranslateService(),
       ],
     }).overrideComponent(AdvancedWorkflowActionsLoaderComponent, {
       set: {

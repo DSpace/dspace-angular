@@ -42,7 +42,7 @@ import {
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -74,7 +74,7 @@ import { notifyPatterns } from '../ldn-services-patterns/ldn-service-coar-patter
     AsyncPipe,
     NgbDropdownModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
   ],
 })

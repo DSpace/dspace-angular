@@ -12,7 +12,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { ItemType } from '@dspace/core/shared/item-relationships/item-type.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -42,7 +42,7 @@ import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
     BtnDisabledDirective,
     EntityDropdownComponent,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MyDSpaceNewExternalDropdownComponent implements OnInit, OnDestroy {

@@ -38,7 +38,7 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -88,7 +88,7 @@ export interface ProcessOverviewTableEntry {
     PaginationComponent,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

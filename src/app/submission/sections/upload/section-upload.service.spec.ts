@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
@@ -32,7 +31,6 @@ describe('SectionUploadService test suite', () => {
         SectionUploadService,
         { provide: JsonPatchOperationsBuilder, useValue: jsonPatchOpBuilder },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     });
   }));
 

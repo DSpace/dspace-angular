@@ -7,7 +7,7 @@ import {
   Input,
   OnInit,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ThumbnailComponent } from 'src/app/thumbnail/thumbnail.component';
 
@@ -33,7 +33,7 @@ import { SafeUrlPipe } from '../../utils/safe-url-pipe';
     NgClass,
     SafeUrlPipe,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MetadataLinkViewAvatarPopoverComponent extends ThumbnailComponent implements OnInit {

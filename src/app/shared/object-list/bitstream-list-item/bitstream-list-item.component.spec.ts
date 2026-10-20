@@ -3,10 +3,10 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { BitstreamListItemComponent } from './bitstream-list-item.component';
 
@@ -16,8 +16,8 @@ describe('BitstreamListItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CommonModule, TranslateModule, RouterTestingModule, BitstreamListItemComponent],
-      providers: [{ provide: DSONameService, useValue: new DSONameServiceMock() }],
+      imports: [CommonModule, RouterModule.forRoot([]), BitstreamListItemComponent],
+      providers: [{ provide: DSONameService, useValue: new DSONameServiceMock() }, provideTranslateService()],
     })
       .compileComponents();
   });

@@ -3,7 +3,7 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { AdminNotifyMetricsBox } from '@dspace/config/admin-notify-metrics.config';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { NotificationBoxComponent } from './notification-box.component';
 
@@ -22,7 +22,8 @@ describe('NotificationBoxComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NotificationBoxComponent],
+      imports: [NotificationBoxComponent],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
 

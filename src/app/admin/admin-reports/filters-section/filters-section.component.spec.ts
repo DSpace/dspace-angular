@@ -1,15 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { FormBuilder } from '@angular/forms';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { FiltersComponent } from './filters-section.component';
 
@@ -21,18 +16,12 @@ describe('FiltersComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         FiltersComponent,
       ],
       providers: [
         FormBuilder,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     });
   }));
 

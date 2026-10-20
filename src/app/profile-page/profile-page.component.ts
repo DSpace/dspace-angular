@@ -34,7 +34,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -74,7 +74,7 @@ import { ProfilePageSecurityFormComponent } from './profile-page-security-form/p
     SuggestionsNotificationComponent,
     ThemedLoadingComponent,
     ThemedProfilePageMetadataFormComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

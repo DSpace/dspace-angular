@@ -27,7 +27,7 @@ import {
   isUndefined,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -52,7 +52,7 @@ import { SearchConfigurationService } from '../search/search-configuration.servi
   encapsulation: ViewEncapsulation.Emulated,
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class RSSComponent implements OnInit, OnDestroy, OnChanges {

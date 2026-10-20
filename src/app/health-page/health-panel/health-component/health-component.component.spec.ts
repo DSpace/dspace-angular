@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,12 +9,8 @@ import {
   HealthComponentOne,
   HealthComponentTwo,
 } from '@dspace/core/testing/health-endpoint.mocks';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ObjNgFor } from '../../../shared/utils/object-ngfor.pipe';
 import { HealthComponentComponent } from './health-component.component';
@@ -30,16 +25,12 @@ describe('HealthComponentComponent', () => {
         CommonModule,
         NgbCollapseModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         HealthComponentComponent,
         ObjNgFor,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        provideTranslateService(),
+      ],
     })
       .compileComponents();
   });

@@ -1,16 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { HealthInfoResponseObj } from '@dspace/core/testing/health-endpoint.mocks';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ObjNgFor } from '../../shared/utils/object-ngfor.pipe';
 import { HealthInfoComponent } from './health-info.component';
@@ -23,16 +18,12 @@ describe('HealthInfoComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         NgbAccordionModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         HealthInfoComponent,
         ObjNgFor,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        provideTranslateService(),
+      ],
     })
       .compileComponents();
   });

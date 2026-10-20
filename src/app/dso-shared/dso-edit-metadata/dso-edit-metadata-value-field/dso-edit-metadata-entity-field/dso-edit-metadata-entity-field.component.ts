@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { EntityTypeDataService } from '@dspace/core/data/entity-type-data.service';
 import { ItemType } from '@dspace/core/shared/item-relationships/item-type.model';
 import { getFirstSucceededRemoteListPayload } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { AbstractDsoEditMetadataValueFieldComponent } from '../abstract-dso-edit-metadata-value-field.component';
@@ -24,7 +24,7 @@ import { editMetadataValueFieldComponent } from '../dso-edit-metadata-value-fiel
   imports: [
     AsyncPipe,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @editMetadataValueFieldComponent(EditMetadataValueFieldType.ENTITY_TYPE)

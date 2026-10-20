@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -18,7 +17,7 @@ import { ConfidenceType } from '@dspace/core/shared/confidence-type';
 import { FormFieldMetadataValueObject } from '@dspace/core/shared/form/models/form-field-metadata-value.model';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 import { AuthorityConfidenceStateDirective } from '../directives/authority-confidence-state.directive';
@@ -41,7 +40,6 @@ describe('ChipsComponent test suite', () => {
       imports: [
         NgbModule,
         CommonModule,
-        TranslateModule.forRoot(),
         ChipsComponent,
         TestComponent,
         AuthorityConfidenceStateDirective,
@@ -49,8 +47,8 @@ describe('ChipsComponent test suite', () => {
       providers: [
         ChangeDetectorRef,
         ChipsComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

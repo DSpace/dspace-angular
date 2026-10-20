@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -13,7 +12,7 @@ import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { getMockLinkService } from '@dspace/core/testing/link-service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { environment } from 'src/environments/environment';
 
 import { TruncatePipe } from '../../../../utils/truncate.pipe';
@@ -71,11 +70,11 @@ describe('AccessStatusBadgeComponent', () => {
 
   function initTestBed() {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AccessStatusBadgeComponent, TruncatePipe],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [AccessStatusBadgeComponent, TruncatePipe],
       providers: [
         { provide: LinkService, useValue: linkService },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }

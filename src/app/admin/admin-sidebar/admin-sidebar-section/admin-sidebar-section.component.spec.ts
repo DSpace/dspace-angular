@@ -8,7 +8,7 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { MenuService } from '../../../shared/menu/menu.service';
 import { MenuSection } from '../../../shared/menu/menu-section.model';
@@ -28,11 +28,12 @@ describe('AdminSidebarSectionComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [NoopAnimationsModule, RouterModule.forRoot([]), TranslateModule.forRoot(), AdminSidebarSectionComponent, TestComponent],
+        imports: [NoopAnimationsModule, RouterModule.forRoot([]), AdminSidebarSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));
@@ -69,11 +70,12 @@ describe('AdminSidebarSectionComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [NoopAnimationsModule, RouterModule.forRoot([]), TranslateModule.forRoot(), AdminSidebarSectionComponent, TestComponent],
+        imports: [NoopAnimationsModule, RouterModule.forRoot([]), AdminSidebarSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthorizedCommunitySelectorComponent } from '../../../../../../../app/shared/dso-selector/dso-selector/authorized-community-selector/authorized-community-selector.component';
 import { EditCommunitySelectorComponent as BaseComponent } from '../../../../../../../app/shared/dso-selector/modal-wrappers/edit-community-selector/edit-community-selector.component';
@@ -11,7 +11,7 @@ import { EditCommunitySelectorComponent as BaseComponent } from '../../../../../
   templateUrl: '../../../../../../../app/shared/dso-selector/modal-wrappers/edit-community-selector/edit-community-selector.component.html',
   imports: [
     AuthorizedCommunitySelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EditCommunitySelectorComponent extends BaseComponent {

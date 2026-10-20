@@ -28,7 +28,7 @@ import {
   MockStore,
   provideMockStore,
 } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -155,7 +155,6 @@ describe('MenuComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         NoopAnimationsModule,
         RouterModule.forRoot([]),
         MenuComponent,
@@ -170,6 +169,7 @@ describe('MenuComponent', () => {
         provideMockStore({ initialState }),
         { provide: AuthorizationDataService, useValue: authorizationService },
         { provide: ActivatedRoute, useValue: routeStub },
+        provideTranslateService(),
       ],
     }).overrideComponent(MenuComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },

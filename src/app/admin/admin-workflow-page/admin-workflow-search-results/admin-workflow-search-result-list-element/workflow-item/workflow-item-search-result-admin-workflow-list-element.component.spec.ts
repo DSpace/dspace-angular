@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -22,7 +21,7 @@ import { getMockLinkService } from '@dspace/core/testing/link-service.mock';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environment';
 import { CollectionElementLinkType } from '../../../../../shared/object-collection/collection-element-link.type';
@@ -56,8 +55,7 @@ describe('WorkflowItemSearchResultAdminWorkflowListElementComponent', () => {
       {
         imports: [
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
-          RouterTestingModule.withRoutes([]),
+          RouterModule.forRoot([]),
           WorkflowItemSearchResultAdminWorkflowListElementComponent,
         ],
         providers: [
@@ -69,8 +67,8 @@ describe('WorkflowItemSearchResultAdminWorkflowListElementComponent', () => {
           { provide: AuthService, useValue: new AuthServiceMock() },
           { provide: AuthorizationDataService, useValue: {} },
           { provide: XSRFService, useValue: {} },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       })
       .compileComponents();
   }));

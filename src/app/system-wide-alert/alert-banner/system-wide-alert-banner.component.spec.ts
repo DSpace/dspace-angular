@@ -13,7 +13,7 @@ import { SystemWideAlert } from '@dspace/core/shared/system-wide-alert.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { utcToZonedTime } from 'date-fns-tz';
 import { getTestScheduler } from 'jasmine-marbles';
 import { TestScheduler } from 'rxjs/testing';
@@ -49,10 +49,11 @@ describe('SystemWideAlertBannerComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), SystemWideAlertBannerComponent],
+      imports: [SystemWideAlertBannerComponent],
       providers: [
         { provide: SystemWideAlertDataService, useValue: systemWideAlertDataService },
         { provide: NotificationsService, useValue: new NotificationsServiceStub() },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

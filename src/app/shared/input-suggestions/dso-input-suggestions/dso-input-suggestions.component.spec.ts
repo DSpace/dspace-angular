@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -11,9 +10,9 @@ import {
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ListableObjectComponentLoaderComponent } from '../../object-collection/shared/listable-object/listable-object-component-loader.component';
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
@@ -49,14 +48,12 @@ describe('DsoInputSuggestionsComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         NoopAnimationsModule,
         FormsModule,
         DsoInputSuggestionsComponent,
       ],
-      providers: [{ provide: ThemeService, useValue: getMockThemeService() }],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [{ provide: ThemeService, useValue: getMockThemeService() }, provideTranslateService()],
     })
       .overrideComponent(DsoInputSuggestionsComponent, {
         remove: {

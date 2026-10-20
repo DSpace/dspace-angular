@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,11 +8,7 @@ import { By } from '@angular/platform-browser';
 import { ProcessParameter } from '@dspace/core/processes/process-parameter.model';
 import { Script } from '@dspace/core/shared/scripts/script.model';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ParameterSelectComponent } from './parameter-select/parameter-select.component';
 import { ProcessParametersComponent } from './process-parameters.component';
@@ -39,15 +34,9 @@ describe('ProcessParametersComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ProcessParametersComponent, ParameterSelectComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

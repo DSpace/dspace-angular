@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { Audit } from '@dspace/core/audit/model/audit.model';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
@@ -14,7 +13,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { AuditMock } from '@dspace/core/testing/audit.mock';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { PaginationComponent } from 'src/app/shared/pagination/pagination.component';
 
 import { AuditTableComponent } from './audit-table.component';
@@ -31,16 +30,15 @@ describe('AuditTableComponent', () => {
     audits.page = [ AuditMock ];
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         AuditTableComponent,
         PaginationComponent,
       ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: DSpaceObjectDataService, useValue: dSpaceObjectDataService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuditTableComponent, {
         remove: { imports: [PaginationComponent] },

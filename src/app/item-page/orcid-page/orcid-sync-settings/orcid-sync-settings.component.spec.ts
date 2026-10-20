@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,23 +12,19 @@ import {
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ResearcherProfile } from '@dspace/core/profile/model/researcher-profile.model';
 import { ResearcherProfileDataService } from '@dspace/core/profile/researcher-profile-data.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
 import { getTestScheduler } from 'jasmine-marbles';
 import { TestScheduler } from 'rxjs/testing';
@@ -157,20 +150,14 @@ describe('OrcidSyncSettingsComponent test suite', () => {
         NgbAccordionModule,
         ReactiveFormsModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         OrcidSyncSettingsComponent,
       ],
       providers: [
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: ResearcherProfileDataService, useValue: researcherProfileService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(OrcidSyncSettingsComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

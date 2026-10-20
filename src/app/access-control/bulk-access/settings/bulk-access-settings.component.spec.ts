@@ -1,10 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AccessControlFormContainerComponent } from '../../../shared/access-control-form-container/access-control-form-container.component';
 import { BulkAccessSettingsComponent } from './bulk-access-settings.component';
@@ -46,8 +45,8 @@ describe('BulkAccessSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NgbAccordionModule, TranslateModule.forRoot(), BulkAccessSettingsComponent],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [NgbAccordionModule, BulkAccessSettingsComponent],
+      providers: [provideTranslateService()],
     })
       .overrideComponent(BulkAccessSettingsComponent, {
         remove: { imports: [AccessControlFormContainerComponent] },

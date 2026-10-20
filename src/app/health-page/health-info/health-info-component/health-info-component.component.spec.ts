@@ -9,12 +9,8 @@ import {
   HealthInfoComponentOne,
   HealthInfoComponentTwo,
 } from '@dspace/core/testing/health-endpoint.mocks';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ObjNgFor } from '../../../shared/utils/object-ngfor.pipe';
 import { HealthInfoComponentComponent } from './health-info-component.component';
@@ -29,14 +25,11 @@ describe('HealthInfoComponentComponent', () => {
         CommonModule,
         NgbCollapseModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         HealthInfoComponentComponent,
         ObjNgFor,
+      ],
+      providers: [
+        provideTranslateService(),
       ],
     })
       .compileComponents();

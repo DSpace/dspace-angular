@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { ThemedLangSwitchComponent } from 'src/app/shared/lang-switch/themed-lang-switch.component';
 
@@ -33,7 +33,7 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
     ThemedLangSwitchComponent,
     ThemedNavbarComponent,
     ThemedSearchNavbarComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HeaderComponent extends BaseComponent implements OnInit {

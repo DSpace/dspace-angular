@@ -16,7 +16,7 @@ import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -38,7 +38,7 @@ import { EndUserAgreementContentComponent } from './end-user-agreement-content/e
     BtnDisabledDirective,
     EndUserAgreementContentComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

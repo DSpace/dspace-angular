@@ -23,7 +23,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -50,7 +50,7 @@ import { SearchFilterService } from '../search-filters/search-filter.service';
     BtnDisabledDirective,
     FilterInputSuggestionsComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdvancedSearchComponent implements OnInit, OnDestroy {

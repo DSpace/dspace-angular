@@ -4,7 +4,7 @@ import {
 } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SuggestionsNotificationComponent } from '../../../../app/notifications/suggestions/notification/suggestions-notification.component';
 import { ProfilePageComponent as BaseComponent } from '../../../../app/profile-page/profile-page.component';
@@ -35,7 +35,7 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
     SuggestionsNotificationComponent,
     ThemedLoadingComponent,
     ThemedProfilePageMetadataFormComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

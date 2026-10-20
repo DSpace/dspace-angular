@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FileSectionComponent } from '../../../item-page/simple/field-components/file-section/file-section.component';
 import { ThemedLoadingComponent } from '../../loading/themed-loading.component';
@@ -18,7 +18,7 @@ import { BitstreamAttachmentComponent } from '../bitstream-attachment.component'
     BitstreamAttachmentComponent,
     MetadataFieldWrapperComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AttachmentSectionComponent extends FileSectionComponent {

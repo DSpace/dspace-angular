@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,7 +14,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ListableObjectComponentLoaderComponent } from '../../../shared/object-collection/shared/listable-object/listable-object-component-loader.component';
@@ -51,15 +50,12 @@ describe('BulkAccessBrowseComponent', () => {
         NgbNavItem,
         NgbNavLink,
         NgbNavOutlet,
-        TranslateModule.forRoot(),
         BulkAccessBrowseComponent,
       ],
       providers: [
         { provide: SelectableListService, useValue: selectableListService },
         { provide: ThemeService, useValue: getMockThemeService() },
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(BulkAccessBrowseComponent, {

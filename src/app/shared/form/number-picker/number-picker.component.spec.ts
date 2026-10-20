@@ -15,7 +15,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { NumberPickerComponent } from './number-picker.component';
 
@@ -35,13 +35,13 @@ describe('NumberPickerComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         NgbModule,
-        TranslateModule.forRoot(),
         NumberPickerComponent,
         TestComponent,
       ],
       providers: [
         ChangeDetectorRef,
         NumberPickerComponent,
+        provideTranslateService(),
       ],
     });
 

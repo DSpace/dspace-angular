@@ -5,7 +5,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { NotificationType } from '@dspace/core/notification-system/models/notification-type';
 import { ListableNotificationObject } from '@dspace/core/shared/listable-notification-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ListableNotificationObjectComponent } from './listable-notification-object.component';
 
@@ -16,9 +16,9 @@ describe('ListableNotificationObjectComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ListableNotificationObjectComponent,
       ],
+      providers: [provideTranslateService()],
     }).compileComponents();
   });
 

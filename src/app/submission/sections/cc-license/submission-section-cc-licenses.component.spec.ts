@@ -15,7 +15,7 @@ import { SubmissionCcLicenseDataService } from '@dspace/core/submission/submissi
 import { SubmissionCcLicenseUrlDataService } from '@dspace/core/submission/submission-cc-license-url-data.service';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { Subject } from 'rxjs';
 import { FormBuilderService } from 'src/app/shared/form/builder/form-builder.service';
@@ -177,7 +177,6 @@ describe('SubmissionSectionCcLicensesComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionSectionCcLicensesComponent,
       ],
       providers: [
@@ -190,6 +189,7 @@ describe('SubmissionSectionCcLicensesComponent', () => {
         { provide: 'sectionDataProvider', useValue: Object.assign({}, sectionObject) },
         { provide: 'submissionIdProvider', useValue: 'test submission id' },
         { provide: FormBuilderService, useValue: {} },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(SubmissionSectionCcLicensesComponent, {

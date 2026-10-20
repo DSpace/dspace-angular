@@ -1,19 +1,12 @@
-import {
-  NO_ERRORS_SCHEMA,
-  SimpleChange,
-} from '@angular/core';
+import { SimpleChange } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { supervisionOrderListMock } from '@dspace/core/testing/supervision-order.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { VarDirective } from '../../../../../../shared/utils/var.directive';
 import { SupervisionOrderStatusComponent } from './supervision-order-status.component';
@@ -26,16 +19,10 @@ describe('SupervisionOrderStatusComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         NgbTooltip,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         SupervisionOrderStatusComponent, VarDirective,
       ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+      providers: [
+        provideTranslateService(),
       ],
     })
       .compileComponents();

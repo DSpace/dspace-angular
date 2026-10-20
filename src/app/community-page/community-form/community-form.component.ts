@@ -20,7 +20,7 @@ import {
   DynamicTextAreaModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -42,7 +42,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
     AsyncPipe,
     ComcolPageLogoComponent,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
     UploaderComponent,
     VarDirective,
   ],

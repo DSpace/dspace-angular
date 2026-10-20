@@ -3,7 +3,7 @@ import {
   Component,
 } from '@angular/core';
 import { ServerResponseService } from '@dspace/core/services/server-response.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component representing the `PageInternalServer` DSpace page.
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './page-internal-server-error.component.html',
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PageInternalServerErrorComponent {

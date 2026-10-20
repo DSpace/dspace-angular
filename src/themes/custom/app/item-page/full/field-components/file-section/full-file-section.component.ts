@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FullFileSectionComponent as BaseComponent } from '../../../../../../../app/item-page/full/field-components/file-section/full-file-section.component';
 import { ThemedFileDownloadLinkComponent } from '../../../../../../../app/shared/file-download-link/themed-file-download-link.component';
@@ -26,7 +26,7 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
     PaginationComponent,
     ThemedFileDownloadLinkComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

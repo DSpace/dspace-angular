@@ -13,7 +13,7 @@ import {
   hasNoValue,
   hasValue,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedThumbnailComponent } from '../../../thumbnail/themed-thumbnail.component';
 import { listableObjectComponent } from '../../object-collection/shared/listable-object/listable-object.decorator';
@@ -30,7 +30,7 @@ import { AbstractListableElementComponent } from '../../object-collection/shared
     AsyncPipe,
     RouterLink,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

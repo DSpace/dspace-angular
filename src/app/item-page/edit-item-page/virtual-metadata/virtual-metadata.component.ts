@@ -20,7 +20,7 @@ import { ObjectUpdatesService } from '@dspace/core/data/object-updates/object-up
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -45,7 +45,7 @@ interface ItemDTO {
     AsyncPipe,
     ListableObjectComponentLoaderComponent,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

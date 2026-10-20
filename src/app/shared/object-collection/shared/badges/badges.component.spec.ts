@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -16,7 +15,6 @@ describe('BadgesComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BadgesComponent],
       providers: [{ provide: ThemeService, useValue: getMockThemeService() }],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   });

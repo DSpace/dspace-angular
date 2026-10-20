@@ -23,7 +23,7 @@ import {
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   from,
   Observable,
@@ -51,7 +51,7 @@ import { WorkflowItemAdminWorkflowActionsComponent } from '../../actions/workflo
   templateUrl: './workflow-item-search-result-admin-workflow-grid-element.component.html',
   imports: [
     DynamicComponentLoaderDirective,
-    TranslateModule,
+    TranslatePipe,
     WorkflowItemAdminWorkflowActionsComponent,
   ],
 })

@@ -39,7 +39,7 @@ import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -73,7 +73,7 @@ import { EpeopleRegistryService } from './epeople-registry.service';
     ReactiveFormsModule,
     RouterModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

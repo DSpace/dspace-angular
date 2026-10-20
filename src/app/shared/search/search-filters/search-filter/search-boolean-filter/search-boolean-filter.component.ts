@@ -4,7 +4,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { FilterType } from '@dspace/core/shared/search/models/filter-type.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import {
   facetLoad,
@@ -23,7 +23,7 @@ import { renderFacetFor } from '../search-filter-type-decorator';
     AsyncPipe,
     SearchFacetOptionComponent,
     SearchFacetSelectedOptionComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -9,7 +9,7 @@ import { CommunityDataService } from '@dspace/core/data/community-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { Community } from '@dspace/core/shared/community.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -28,7 +28,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
   imports: [
     AsyncPipe,
     BtnDisabledDirective,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

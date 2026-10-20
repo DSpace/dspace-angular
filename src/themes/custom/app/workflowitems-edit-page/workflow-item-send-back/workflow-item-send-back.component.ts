@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ModifyItemOverviewComponent } from '../../../../../app/item-page/edit-item-page/modify-item-overview/modify-item-overview.component';
 import { VarDirective } from '../../../../../app/shared/utils/var.directive';
@@ -14,7 +14,7 @@ import { WorkflowItemSendBackComponent as BaseComponent } from '../../../../../a
   imports: [
     CommonModule,
     ModifyItemOverviewComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

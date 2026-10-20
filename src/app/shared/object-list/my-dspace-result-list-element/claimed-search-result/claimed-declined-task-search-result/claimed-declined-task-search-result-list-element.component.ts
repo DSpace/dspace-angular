@@ -18,7 +18,7 @@ import { ClaimedTaskSearchResult } from '@dspace/core/shared/object-collection/c
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
 import { ClaimedTask } from '@dspace/core/tasks/models/claimed-task-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { listableObjectComponent } from '../../../../object-collection/shared/listable-object/listable-object.decorator';
@@ -37,7 +37,7 @@ import { ThemedItemListPreviewComponent } from '../../item-list-preview/themed-i
   imports: [
     AsyncPipe,
     ThemedItemListPreviewComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

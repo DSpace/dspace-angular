@@ -12,7 +12,7 @@ import {
   getPaginatedListPayload,
   getRemoteDataPayload,
 } from '@dspace/core/shared/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -29,7 +29,7 @@ import { getNotificatioQualityAssuranceRoute } from '../../admin/admin-routing-p
   imports: [
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MyDspaceQaEventsNotificationsComponent  implements OnInit {

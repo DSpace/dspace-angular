@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ListableObject } from '@dspace/core/shared/object-collection/listable-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   map,
@@ -26,7 +26,7 @@ import { VarDirective } from '../../../utils/var.directive';
   imports: [
     AsyncPipe,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

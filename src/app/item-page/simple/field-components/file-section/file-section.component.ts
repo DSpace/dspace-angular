@@ -24,7 +24,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
@@ -48,7 +48,7 @@ import { VarDirective } from '../../../../shared/utils/var.directive';
     MetadataFieldWrapperComponent,
     ThemedFileDownloadLinkComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

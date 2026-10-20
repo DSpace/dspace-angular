@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   Injector,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -26,7 +25,7 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { getMockRequestService } from '@dspace/core/testing/request.service.mock';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { getMockSearchService } from '@dspace/core/testing/search-service.mock';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
 import { DynamicComponentLoaderDirective } from '../../../abstract-component-loader/dynamic-component-loader.directive';
@@ -83,12 +82,10 @@ describe('ClaimedTaskActionsLoaderComponent', () => {
     themeService = getMockThemeService('dspace');
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(),
-        ClaimedTaskActionsLoaderComponent,
+      imports: [ClaimedTaskActionsLoaderComponent,
         ClaimedTaskActionsEditMetadataComponent,
         DynamicComponentLoaderDirective,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: ClaimedTaskDataService, useValue: {} },
         { provide: Injector, useValue: {} },
@@ -99,6 +96,7 @@ describe('ClaimedTaskActionsLoaderComponent', () => {
         { provide: PoolTaskDataService, useValue: {} },
         { provide: ThemeService, useValue: themeService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
     }).overrideComponent(ClaimedTaskActionsLoaderComponent, {
       set: {

@@ -4,8 +4,10 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { VersionDataService } from '@dspace/core/data/version-data.service';
 import { Item } from '@dspace/core/shared/item.model';
@@ -54,7 +56,7 @@ describe('VersionPageComponent', () => {
       setRedirectUrl: {},
     });
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule.withRoutes([{ path: 'items/item-uuid', component: DummyComponent, pathMatch: 'full' }]), VersionPageComponent, DummyComponent],
+      imports: [RouterModule.forRoot([{ path: 'items/item-uuid', component: DummyComponent, pathMatch: 'full' }]), VersionPageComponent, DummyComponent],
       providers: [
         { provide: ActivatedRoute, useValue: mockRoute },
         { provide: VersionDataService, useValue: {} },

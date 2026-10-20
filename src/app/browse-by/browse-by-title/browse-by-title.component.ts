@@ -11,7 +11,7 @@ import {
   SortDirection,
   SortOptions,
 } from '@dspace/core/cache/models/sort-options.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   of,
@@ -38,7 +38,7 @@ import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
     AsyncPipe,
     ThemedBrowseByComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

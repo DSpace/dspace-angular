@@ -1,12 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -27,12 +26,11 @@ describe('ResultsBackButtonComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [TranslateModule.forRoot(),
-          RouterTestingModule.withRoutes([]), ResultsBackButtonComponent],
+        imports: [RouterModule.forRoot([]), ResultsBackButtonComponent],
         providers: [
           { provide: TranslateService, useValue: translate },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
     }));
 

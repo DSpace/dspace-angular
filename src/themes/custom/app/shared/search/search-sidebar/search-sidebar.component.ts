@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../../../app/my-dspace-page/my-dspace-configuration.service';
 import { AdvancedSearchComponent } from '../../../../../../app/shared/search/advanced-search/advanced-search.component';
@@ -29,7 +29,7 @@ import { ViewModeSwitchComponent } from '../../../../../../app/shared/view-mode-
     SearchSwitchConfigurationComponent,
     ThemedSearchFiltersComponent,
     ThemedSearchSettingsComponent,
-    TranslateModule,
+    TranslatePipe,
     ViewModeSwitchComponent,
   ],
 })

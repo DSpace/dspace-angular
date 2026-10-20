@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -161,7 +160,6 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
         { provide: REQUEST, useValue: {} },
         { provide: ThemeService, useValue: getMockThemeService() },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(PersonSearchResultListSubmissionElementComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
@@ -258,7 +256,6 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
         { provide: DefaultChangeAnalyzer, useValue: {} },
         { provide: APP_CONFIG, useValue: enviromentNoThumbs },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(PersonSearchResultListSubmissionElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

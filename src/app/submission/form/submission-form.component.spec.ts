@@ -20,7 +20,7 @@ import { HALEndpointServiceStub } from '@dspace/core/testing/hal-endpoint-servic
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -78,7 +78,6 @@ describe('SubmissionFormComponent', () => {
       imports: [
         SubmissionFormComponent,
         TestComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: AuthService, useClass: AuthServiceStub },
@@ -94,6 +93,7 @@ describe('SubmissionFormComponent', () => {
         },
         ChangeDetectorRef,
         SubmissionFormComponent,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(SubmissionFormComponent, {

@@ -1,7 +1,4 @@
-import {
-  Component,
-  CUSTOM_ELEMENTS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -13,8 +10,10 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { authReducer } from '@dspace/core/auth/auth.reducer';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
@@ -29,7 +28,7 @@ import { NativeWindowMockFactory } from '@dspace/core/testing/mock-native-window
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { StoreModule } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getMockThemeService } from '../theme-support/test/theme-service.mock';
@@ -74,8 +73,7 @@ describe('LogInComponent', () => {
             strictActionImmutability: false,
           },
         }),
-        RouterTestingModule,
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         TestComponent,
       ],
       providers: [
@@ -88,9 +86,7 @@ describe('LogInComponent', () => {
         provideMockStore({ initialState }),
         { provide: ThemeService, useValue: getMockThemeService() },
         LogInComponent,
-      ],
-      schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .compileComponents();
@@ -146,9 +142,10 @@ describe('LogInComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
-  imports: [FormsModule,
+  imports: [
+    FormsModule,
     ReactiveFormsModule,
-    RouterTestingModule],
+  ],
 })
 class TestComponent {
 

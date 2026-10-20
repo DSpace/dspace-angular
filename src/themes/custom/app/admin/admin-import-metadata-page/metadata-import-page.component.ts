@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataImportPageComponent as BaseComponent } from '../../../../../app/admin/admin-import-metadata-page/metadata-import-page.component';
 import { FileDropzoneNoUploaderComponent } from '../../../../../app/shared/upload/file-dropzone-no-uploader/file-dropzone-no-uploader.component';
@@ -12,7 +12,7 @@ import { FileDropzoneNoUploaderComponent } from '../../../../../app/shared/uploa
   imports: [
     FileDropzoneNoUploaderComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MetadataImportPageComponent extends BaseComponent {

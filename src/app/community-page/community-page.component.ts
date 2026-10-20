@@ -21,7 +21,7 @@ import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { Community } from '@dspace/core/shared/community.model';
 import { getAllSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   filter,
@@ -58,7 +58,7 @@ import { VarDirective } from '../shared/utils/var.directive';
     ThemedComcolPageContentComponent,
     ThemedComcolPageHandleComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

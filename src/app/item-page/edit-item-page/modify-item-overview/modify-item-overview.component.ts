@@ -6,14 +6,14 @@ import {
 } from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataMap } from '@dspace/core/shared/metadata.models';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-modify-item-overview',
   templateUrl: './modify-item-overview.component.html',
   imports: [
     KeyValuePipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

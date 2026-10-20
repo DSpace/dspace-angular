@@ -9,7 +9,7 @@ import {
   UntypedFormBuilder,
 } from '@angular/forms';
 import { isNotNull } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 
 import { SearchEvent } from '../eperson-group-list-event-type';
@@ -23,7 +23,7 @@ import { SearchEvent } from '../eperson-group-list-event-type';
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class GroupSearchBoxComponent {

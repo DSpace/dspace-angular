@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { AuthRegistrationType } from '@dspace/core/auth/models/auth.registration-type';
 import { Registration } from '@dspace/core/shared/registration.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
 import { renderExternalLoginConfirmationFor } from '../../decorators/external-log-in.methods-decorator';
@@ -28,7 +28,7 @@ import { ExternalLoginMethodEntryComponent } from '../../decorators/external-log
   imports: [
     BrowserOnlyPipe,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderExternalLoginConfirmationFor(AuthRegistrationType.Orcid)

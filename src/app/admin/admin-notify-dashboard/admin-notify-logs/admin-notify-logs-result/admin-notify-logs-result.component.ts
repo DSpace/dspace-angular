@@ -12,7 +12,7 @@ import {
 } from '@angular/router';
 import { Context } from '@dspace/core/shared/context.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -34,7 +34,7 @@ import { ThemedSearchComponent } from '../../../../shared/search/themed-search.c
     AsyncPipe,
     SearchLabelsComponent,
     ThemedSearchComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

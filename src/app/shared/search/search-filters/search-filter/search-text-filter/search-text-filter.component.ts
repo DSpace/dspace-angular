@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterType } from '@dspace/core/shared/search/models/filter-type.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FilterInputSuggestionsComponent } from '../../../../input-suggestions/filter-suggestions/filter-input-suggestions.component';
 import { addOperatorToFilterValue } from '../../../search.utils';
@@ -34,7 +34,7 @@ import { renderFacetFor } from '../search-filter-type-decorator';
     FormsModule,
     SearchFacetOptionComponent,
     SearchFacetSelectedOptionComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

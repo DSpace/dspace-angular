@@ -46,7 +46,7 @@ import {
   DynamicSelectModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import cloneDeep from 'lodash/cloneDeep';
@@ -80,7 +80,7 @@ import { CollectionSourceControlsComponent } from './collection-source-controls/
     CollectionSourceControlsComponent,
     FormComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CollectionSourceComponent extends AbstractTrackableComponent implements OnInit, OnDestroy {

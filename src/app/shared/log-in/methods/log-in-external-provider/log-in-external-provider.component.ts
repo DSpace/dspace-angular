@@ -21,7 +21,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
 
@@ -32,7 +32,7 @@ import { renderAuthMethodFor } from '../log-in.methods-decorator';
   templateUrl: './log-in-external-provider.component.html',
   styleUrls: ['./log-in-external-provider.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderAuthMethodFor(AuthMethodType.Shibboleth)

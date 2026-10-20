@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -42,7 +41,7 @@ import {
   DynamicFormControlEventType,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
@@ -188,7 +187,6 @@ describe('SubmissionSectionFormComponent test suite', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         FormComponent,
         SubmissionSectionFormComponent,
         TestComponent,
@@ -212,8 +210,8 @@ describe('SubmissionSectionFormComponent test suite', () => {
         { provide: SubmissionObjectService, useValue: { getHrefByID: () => of('testUrl'), findById: () => createSuccessfulRemoteDataObject$(new WorkspaceItem()) } },
         ChangeDetectorRef,
         SubmissionSectionFormComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(SubmissionSectionFormComponent, { remove: { imports: [FormComponent] } }).compileComponents().then();
   }));
 

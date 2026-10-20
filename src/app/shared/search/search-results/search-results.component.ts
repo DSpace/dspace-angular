@@ -21,7 +21,7 @@ import {
   hasNoValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import {
   BehaviorSubject,
@@ -61,7 +61,7 @@ export interface SelectionConfig {
     RouterLink,
     SearchExportCsvComponent,
     SearchResultsSkeletonComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

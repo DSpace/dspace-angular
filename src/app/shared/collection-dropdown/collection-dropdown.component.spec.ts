@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   ElementRef,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -15,12 +14,8 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { Community } from '@dspace/core/shared/community.model';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { MockElementRef } from '@dspace/core/testing/element-ref.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { TestScheduler } from 'rxjs/testing';
 
@@ -128,12 +123,6 @@ describe('CollectionDropdownComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         CollectionDropdownComponent,
       ],
       providers: [
@@ -141,8 +130,8 @@ describe('CollectionDropdownComponent', () => {
         { provide: ElementRef, useClass: MockElementRef },
         ChangeDetectorRef,
         { provide: ThemeService, useValue: themeService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

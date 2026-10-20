@@ -20,7 +20,7 @@ import {
 import { Registration } from '@dspace/core/shared/registration.model';
 import { Store } from '@ngrx/store';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -39,7 +39,7 @@ import { BrowserOnlyPipe } from '../../shared/utils/browser-only.pipe';
     BrowserOnlyPipe,
     BtnDisabledDirective,
     ProfilePageSecurityFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

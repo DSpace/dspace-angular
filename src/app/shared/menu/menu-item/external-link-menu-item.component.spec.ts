@@ -1,14 +1,11 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ExternalLinkMenuItemComponent } from './external-link-menu-item.component';
 
@@ -27,11 +24,11 @@ describe('ExternalLinkMenuItemComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ExternalLinkMenuItemComponent],
+      imports: [ExternalLinkMenuItemComponent],
       providers: [
         { provide: 'itemModelProvider', useValue: { text: text, href: link } },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));

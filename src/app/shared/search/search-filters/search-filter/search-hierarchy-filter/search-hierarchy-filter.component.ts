@@ -28,7 +28,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   from,
   Observable,
@@ -67,7 +67,7 @@ import { renderFacetFor } from '../search-filter-type-decorator';
     LowerCasePipe,
     SearchFacetOptionComponent,
     SearchFacetSelectedOptionComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

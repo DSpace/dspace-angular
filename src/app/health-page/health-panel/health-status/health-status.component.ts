@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { HealthStatus } from '@dspace/core/shared/health-component.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Show a health status object
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./health-status.component.scss'],
   imports: [
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HealthStatusComponent {

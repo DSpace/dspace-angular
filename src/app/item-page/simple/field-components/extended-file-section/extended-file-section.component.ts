@@ -19,7 +19,7 @@ import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-c
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { Item } from '@dspace/core/shared/item.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   from,
   Observable,
@@ -38,7 +38,7 @@ import { VarDirective } from '../../../../shared/utils/var.directive';
     FileSizePipe,
     PaginationComponent,
     ThemedFileDownloadLinkComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
   templateUrl: './extended-file-section.component.html',

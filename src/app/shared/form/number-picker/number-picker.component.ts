@@ -17,7 +17,7 @@ import {
 } from '@angular/forms';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -34,7 +34,7 @@ import { BtnDisabledDirective } from '../../btn-disabled.directive';
     BtnDisabledDirective,
     FormsModule,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -53,7 +50,7 @@ import {
 import { DYNAMIC_FORM_CONTROL_MAP_FN } from '@ng-dynamic-forms/core';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { provideEnvironmentNgxMask } from 'ngx-mask';
 import {
@@ -222,7 +219,6 @@ describe('ResourcePolicyFormComponent test suite', () => {
         FormsModule,
         NoopAnimationsModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         FormComponent,
         ResourcePolicyFormComponent,
         TestComponent,
@@ -255,9 +251,7 @@ describe('ResourcePolicyFormComponent test suite', () => {
         provideMockActions(() => new Observable<any>()),
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
         NgbModal,
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(ResourcePolicyFormComponent, {

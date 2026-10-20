@@ -1,14 +1,13 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   of,
@@ -63,9 +62,8 @@ describe('DsoEditMetadataFieldValuesComponent', () => {
     draggingMdField$ = new BehaviorSubject<string>(null);
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), DsoEditMetadataFieldValuesComponent, VarDirective],
-      providers: [],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [RouterModule.forRoot([]), DsoEditMetadataFieldValuesComponent, VarDirective],
+      providers: [provideTranslateService()],
     })
       .overrideComponent(DsoEditMetadataFieldValuesComponent, {
         remove: { imports: [DsoEditMetadataValueHeadersComponent, DsoEditMetadataValueComponent] },

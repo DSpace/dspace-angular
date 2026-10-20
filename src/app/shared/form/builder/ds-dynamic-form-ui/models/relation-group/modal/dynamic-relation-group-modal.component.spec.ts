@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -39,7 +38,7 @@ import {
 } from '@ng-dynamic-forms/core';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../../../../environments/environment.test';
@@ -180,7 +179,6 @@ describe('DsDynamicRelationGroupModalComponent test suite', () => {
         FormsModule,
         ReactiveFormsModule,
         NgbModule,
-        TranslateModule.forRoot(),
         FormComponent,
         DsDynamicRelationGroupModalComponent,
         TestComponent,
@@ -205,8 +203,8 @@ describe('DsDynamicRelationGroupModalComponent test suite', () => {
         { provide: DYNAMIC_FORM_CONTROL_MAP_FN, useValue: dsDynamicFormControlMapFn },
         { provide: HttpClient, useValue: {} },
         { provide: SubmissionObjectService, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

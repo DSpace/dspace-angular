@@ -30,7 +30,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { storeModuleConfig } from '../../app.reducer';
@@ -153,7 +153,6 @@ describe('FormComponent', () => {
         ReactiveFormsModule,
         NgbModule,
         StoreModule.forRoot({}, storeModuleConfig),
-        TranslateModule.forRoot(),
         FormComponent,
         TestComponent,
       ],
@@ -162,6 +161,7 @@ describe('FormComponent', () => {
         FormBuilderService,
         FormComponent,
         FormService,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(FormComponent, {

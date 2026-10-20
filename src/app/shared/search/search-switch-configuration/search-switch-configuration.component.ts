@@ -15,7 +15,7 @@ import {
 } from '@angular/router';
 import { currentPath } from '@dspace/core/router/utils/route.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import findIndex from 'lodash/findIndex';
 import { Subscription } from 'rxjs';
 
@@ -31,7 +31,7 @@ import { SearchConfigurationOption } from './search-configuration-option.model';
   templateUrl: './search-switch-configuration.component.html',
   imports: [
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

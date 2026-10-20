@@ -22,7 +22,7 @@ import {
   NgbModal,
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { take } from 'rxjs/operators';
 
@@ -41,7 +41,7 @@ import { ScopeSelectorModalComponent } from './scope-selector-modal/scope-select
     BrowserOnlyPipe,
     FormsModule,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

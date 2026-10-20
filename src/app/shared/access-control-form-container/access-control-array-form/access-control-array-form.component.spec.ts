@@ -7,7 +7,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AccessControlArrayFormComponent } from './access-control-array-form.component';
 import { ToDatePipe } from './to-date.pipe';
@@ -18,7 +18,8 @@ describe('AccessControlArrayFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, TranslateModule.forRoot(), NgbDatepickerModule, AccessControlArrayFormComponent, ToDatePipe],
+      imports: [CommonModule, FormsModule, NgbDatepickerModule, AccessControlArrayFormComponent, ToDatePipe],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   });

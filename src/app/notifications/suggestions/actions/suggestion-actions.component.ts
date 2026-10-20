@@ -12,7 +12,7 @@ import {
   NgbDropdownModule,
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { take } from 'rxjs/operators';
 
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
@@ -31,7 +31,7 @@ import { SuggestionApproveAndImport } from '../list-element/suggestion-approve-a
     BtnDisabledDirective,
     EntityDropdownComponent,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SuggestionActionsComponent {

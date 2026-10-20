@@ -47,7 +47,7 @@ import {
   DynamicFormLayoutService,
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -91,7 +91,7 @@ import { DynamicOneboxModel } from './dynamic-onebox.model';
     NgbTypeaheadModule,
     NgTemplateOutlet,
     ObjNgFor,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsDynamicOneboxComponent extends DsDynamicVocabularyComponent implements OnDestroy, OnInit {

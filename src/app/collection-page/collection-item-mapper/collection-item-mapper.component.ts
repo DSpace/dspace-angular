@@ -42,7 +42,7 @@ import {
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -93,7 +93,7 @@ import { BrowserOnlyPipe } from '../../shared/utils/browser-only.pipe';
     NgbNavLink,
     NgbNavOutlet,
     ThemedSearchFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

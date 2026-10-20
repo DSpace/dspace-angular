@@ -1,10 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { Audit } from '@dspace/core/audit/model/audit.model';
 import { AuditDataService } from '@dspace/core/data/audit-data.service';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
@@ -13,7 +12,7 @@ import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.s
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AuditTableComponent } from '../audit-table/audit-table.component';
@@ -39,13 +38,13 @@ describe('AuditOverviewComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), AuditTableComponent, AuditOverviewComponent],
+      imports: [RouterModule.forRoot([]), AuditTableComponent, AuditOverviewComponent],
       providers: [
         { provide: AuditDataService, useValue: auditService },
         { provide: PaginationService, useValue: paginationService },
         provideMockStore({}),
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuditOverviewComponent, {
         remove: {

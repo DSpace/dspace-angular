@@ -130,7 +130,7 @@ export class LocaleService implements OnDestroy {
             if (isNotEmpty(epersonLang)) {
               languages.push(...epersonLang);
             }
-            if (this.translate.currentLang) {
+            if (this.translate.getCurrentLang()) {
               languages.push(...this.setQuality(
                 [this.translate.getCurrentLang()],
                 LANG_ORIGIN.UI,

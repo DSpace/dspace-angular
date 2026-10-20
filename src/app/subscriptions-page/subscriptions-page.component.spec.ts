@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -13,8 +10,10 @@ import {
   By,
 } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { SubscriptionsDataService } from '@dspace/core/data/subscriptions-data.service';
@@ -27,12 +26,8 @@ import {
   subscriptionMock,
   subscriptionMock2,
 } from '@dspace/core/testing/subscriptions-data.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AlertComponent } from '../shared/alert/alert.component';
@@ -72,13 +67,7 @@ describe('SubscriptionsPageComponent', () => {
       imports: [
         CommonModule,
         BrowserModule,
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
+        RouterModule.forRoot([]),
         NoopAnimationsModule,
         SubscriptionsPageComponent, SubscriptionViewComponent, VarDirective,
       ],
@@ -87,8 +76,8 @@ describe('SubscriptionsPageComponent', () => {
         { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
         { provide: AuthService, useValue: authServiceStub },
         { provide: PaginationService, useValue: paginationService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SubscriptionsPageComponent, {
         remove: {

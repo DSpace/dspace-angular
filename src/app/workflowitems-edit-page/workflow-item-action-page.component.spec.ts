@@ -2,10 +2,7 @@ import {
   CommonModule,
   Location,
 } from '@angular/common';
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -26,14 +23,12 @@ import { LocationStub } from '@dspace/core/testing/location.stub';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RequestServiceStub } from '@dspace/core/testing/request-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -67,12 +62,7 @@ describe('WorkflowItemActionPageComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      }), TestComponent, VarDirective],
+      imports: [TestComponent, VarDirective],
       providers: [
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub({}, { wfi: createSuccessfulRemoteDataObject(wfi) }) },
         { provide: Router, useClass: RouterStub },
@@ -81,8 +71,8 @@ describe('WorkflowItemActionPageComponent', () => {
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: WorkflowItemDataService, useValue: wfiService },
         { provide: RequestService, useClass: RequestServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   }));
@@ -134,9 +124,9 @@ describe('WorkflowItemActionPageComponent', () => {
   imports: [
     CommonModule,
     ModifyItemOverviewComponent,
-    TranslateModule,
     VarDirective,
   ],
+  providers: [provideTranslateService()],
 })
 class TestComponent extends WorkflowItemActionPageDirective {
   constructor(protected route: ActivatedRoute,

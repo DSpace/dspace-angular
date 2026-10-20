@@ -3,7 +3,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SearchNavbarComponent as BaseComponent } from '../../../../app/search-navbar/search-navbar.component';
 import { BrowserOnlyPipe } from '../../../../app/shared/utils/browser-only.pipe';
@@ -20,7 +20,7 @@ import { ClickOutsideDirective } from '../../../../app/shared/utils/click-outsid
     ClickOutsideDirective,
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SearchNavbarComponent extends BaseComponent {

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as combineLatestObservable,
   Observable,
@@ -41,7 +41,7 @@ import { AdminSidebarSectionComponent } from '../admin-sidebar-section/admin-sid
     BrowserOnlyPipe,
     NgClass,
     NgComponentOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersSectionForMenu(MenuID.ADMIN, true)

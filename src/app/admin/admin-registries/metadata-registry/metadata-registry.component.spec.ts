@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -10,8 +7,10 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  RouterLink,
+  RouterModule,
+} from '@angular/router';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
 import { GroupDataService } from '@dspace/core/eperson/group-data.service';
 import { MetadataSchema } from '@dspace/core/metadata/metadata-schema.model';
@@ -26,7 +25,7 @@ import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-conf
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { FormBuilderService } from 'src/app/shared/form/builder/form-builder.service';
 
@@ -100,8 +99,7 @@ describe('MetadataRegistryComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         NgbModule,
         MetadataRegistryComponent,
         PaginationComponent,
@@ -126,8 +124,8 @@ describe('MetadataRegistryComponent', () => {
           useValue: new SearchConfigurationServiceStub(),
         },
         { provide: FormBuilderService, useValue: getMockFormBuilderService() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(MetadataRegistryComponent, {
         remove: {

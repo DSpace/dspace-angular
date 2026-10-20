@@ -15,7 +15,7 @@ import {
 import { AuditDataService } from '@dspace/core/data/audit-data.service';
 import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-component-options.model';
 import { getDSORoute } from '@dspace/core/router/utils/dso-route.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   forkJoin,
   Observable,
@@ -53,7 +53,7 @@ import { AuditTableComponent } from '../audit-table/audit-table.component';
     AsyncPipe,
     AuditTableComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ObjectAuditLogsComponent implements OnInit {

@@ -1,15 +1,14 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ActionType } from '@dspace/core/resource-policy/models/action-type.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { CommunityDataService } from '../../../../core/data/community-data.service';
 import { Community } from '../../../../core/shared/community.model';
@@ -40,13 +39,13 @@ describe('AuthorizedCommunitySelectorComponent', () => {
     });
     notificationsService = jasmine.createSpyObj('notificationsService', ['error']);
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), AuthorizedCommunitySelectorComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), AuthorizedCommunitySelectorComponent, VarDirective],
       providers: [
         { provide: SearchService, useValue: {} },
         { provide: CommunityDataService, useValue: communityService },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuthorizedCommunitySelectorComponent, {
         remove: { imports: [ListableObjectComponentLoaderComponent, ThemedLoadingComponent] },

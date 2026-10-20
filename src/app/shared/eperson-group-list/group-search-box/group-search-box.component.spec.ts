@@ -1,7 +1,4 @@
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -14,7 +11,7 @@ import {
   UntypedFormBuilder,
 } from '@angular/forms';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchEvent } from '../eperson-group-list-event-type';
 import { GroupSearchBoxComponent } from './group-search-box.component';
@@ -31,16 +28,13 @@ describe('GroupSearchBoxComponent test suite', () => {
       imports: [
         FormsModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         GroupSearchBoxComponent,
         TestComponent,
       ],
       providers: [
         UntypedFormBuilder,
         GroupSearchBoxComponent,
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

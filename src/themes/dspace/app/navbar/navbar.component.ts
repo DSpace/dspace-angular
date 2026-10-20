@@ -4,7 +4,6 @@ import {
 } from '@angular/common';
 import { Component } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
 
 import { NavbarComponent as BaseComponent } from '../../../../app/navbar/navbar.component';
 import { slideMobileNav } from '../../../../app/shared/animations/slide';
@@ -25,7 +24,6 @@ import { MenuComponentLoaderComponent } from '../../../../app/shared/menu/menu-c
     NgbDropdownModule,
     NgClass,
     ThemedUserMenuComponent,
-    TranslateModule,
   ],
 })
 export class NavbarComponent extends BaseComponent {

@@ -20,7 +20,7 @@ import {
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -36,7 +36,7 @@ import { FormComponent } from '../../shared/form/form.component';
   imports: [
     AlertComponent,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

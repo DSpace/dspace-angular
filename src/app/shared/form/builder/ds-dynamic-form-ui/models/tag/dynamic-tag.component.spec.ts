@@ -2,7 +2,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -40,7 +39,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { SubmissionService } from 'src/app/submission/submission.service';
 
@@ -101,7 +100,6 @@ describe('DsDynamicTagComponent test suite', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         DynamicFormsCoreModule,
         FormsModule,
         NgbModule,
@@ -119,8 +117,8 @@ describe('DsDynamicTagComponent test suite', () => {
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         provideMockStore(),
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

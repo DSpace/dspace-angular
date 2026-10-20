@@ -9,7 +9,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MenuService } from '../../../shared/menu/menu.service';
@@ -33,12 +33,13 @@ describe('ExpandableAdminSidebarSectionComponent', () => {
   describe('when there are subsections', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [NoopAnimationsModule, TranslateModule.forRoot(), ExpandableAdminSidebarSectionComponent, TestComponent],
+        imports: [NoopAnimationsModule, ExpandableAdminSidebarSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: Router, useValue: new RouterStub() },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));
@@ -85,12 +86,13 @@ describe('ExpandableAdminSidebarSectionComponent', () => {
   describe('when there are no subsections', () => {
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [NoopAnimationsModule, TranslateModule.forRoot(), ExpandableAdminSidebarSectionComponent, TestComponent],
+        imports: [NoopAnimationsModule, ExpandableAdminSidebarSectionComponent, TestComponent],
         providers: [
           { provide: MenuService, useValue: menuService },
           { provide: CSSVariableService, useClass: CSSVariableServiceStub },
           { provide: Router, useValue: new RouterStub() },
           { provide: ThemeService, useValue: getMockThemeService() },
+          provideTranslateService(),
         ],
       }).compileComponents();
     }));

@@ -27,7 +27,7 @@ import { ServerResponseService } from '@dspace/core/services/server-response.ser
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataMap } from '@dspace/core/shared/metadata.models';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -74,7 +74,7 @@ import { ThemedFullFileSectionComponent } from './field-components/file-section/
     ThemedItemAlertsComponent,
     ThemedItemPageTitleFieldComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { CollectionListEntry } from '../../shared/collection-dropdown/collection-dropdown.component';
 import { ThemedCollectionDropdownComponent } from '../../shared/collection-dropdown/themed-collection-dropdown.component';
@@ -15,7 +15,7 @@ import { ThemedCollectionDropdownComponent } from '../../shared/collection-dropd
   styleUrls: ['./collection-selector.component.scss'],
   imports: [
     ThemedCollectionDropdownComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CollectionSelectorComponent {

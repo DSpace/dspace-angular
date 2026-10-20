@@ -7,7 +7,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedItemAlertsComponent } from '../../../../../app/item-page/alerts/themed-item-alerts.component';
 import { CollectionsComponent } from '../../../../../app/item-page/field-components/collections/collections.component';
@@ -43,7 +43,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     ThemedItemAlertsComponent,
     ThemedItemPageTitleFieldComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

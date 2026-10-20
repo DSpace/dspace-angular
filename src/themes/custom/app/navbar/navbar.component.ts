@@ -4,7 +4,7 @@ import {
 } from '@angular/common';
 import { Component } from '@angular/core';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemedUserMenuComponent } from 'src/app/shared/auth-nav-menu/user-menu/themed-user-menu.component';
 
 import { NavbarComponent as BaseComponent } from '../../../../app/navbar/navbar.component';
@@ -24,7 +24,7 @@ import { MenuComponentLoaderComponent } from '../../../../app/shared/menu/menu-c
     NgbDropdownModule,
     NgClass,
     ThemedUserMenuComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class NavbarComponent extends BaseComponent {

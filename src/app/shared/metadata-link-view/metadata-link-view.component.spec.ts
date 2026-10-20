@@ -4,7 +4,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { of } from 'rxjs';
 import { v4 as uuidv4 } from 'uuid';
@@ -20,7 +20,7 @@ import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { MetadataLinkViewPopoverComponent } from './metadata-link-view-popover/metadata-link-view-popover.component';
 
@@ -105,13 +105,13 @@ describe('MetadataLinkViewComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({}),
         NgbTooltipModule,
-        RouterTestingModule,
+        RouterModule.forRoot([]),
         MetadataLinkViewComponent, EntityIconDirective, VarDirective,
       ],
       providers: [
         { provide: ItemDataService, useValue: itemService },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(MetadataLinkViewComponent, { remove: { imports: [MetadataLinkViewPopoverComponent] } }).compileComponents();

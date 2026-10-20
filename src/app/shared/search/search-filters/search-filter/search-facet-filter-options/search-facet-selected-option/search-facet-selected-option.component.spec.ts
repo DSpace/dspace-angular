@@ -20,7 +20,7 @@ import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchService } from '../../../../search.service';
 import { SearchConfigurationService } from '../../../../search-configuration.service';
@@ -67,7 +67,7 @@ describe('SearchFacetSelectedOptionComponent', () => {
     router = new RouterStub();
 
     void TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NoopAnimationsModule, FormsModule, SearchFacetSelectedOptionComponent],
+      imports: [NoopAnimationsModule, FormsModule, SearchFacetSelectedOptionComponent],
       providers: [
         { provide: SearchService, useValue:searchService },
         { provide: Router, useValue: router },
@@ -75,6 +75,7 @@ describe('SearchFacetSelectedOptionComponent', () => {
         { provide: SearchConfigurationService, useValue: searchConfigurationService },
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

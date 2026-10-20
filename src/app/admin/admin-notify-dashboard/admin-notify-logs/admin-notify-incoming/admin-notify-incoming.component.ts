@@ -3,7 +3,7 @@ import {
   Inject,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../my-dspace-page/my-dspace-configuration.service';
 import { SearchConfigurationService } from '../../../../shared/search/search-configuration.service';
@@ -21,7 +21,7 @@ import { AdminNotifyLogsResultComponent } from '../admin-notify-logs-result/admi
   imports: [
     AdminNotifyLogsResultComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdminNotifyIncomingComponent {

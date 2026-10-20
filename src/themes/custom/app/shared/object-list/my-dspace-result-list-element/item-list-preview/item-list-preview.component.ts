@@ -3,7 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { fadeInOut } from '../../../../../../../app/shared/animations/fade';
 import { MetadataDirective } from '../../../../../../../app/shared/metadata.directive';
@@ -32,7 +32,7 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
     NgClass,
     ThemedBadgesComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

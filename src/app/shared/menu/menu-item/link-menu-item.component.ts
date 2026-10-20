@@ -9,7 +9,7 @@ import {
   RouterLink,
 } from '@angular/router';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { rendersMenuItemForType } from '../menu-item.decorator';
 import { MenuItemType } from '../menu-item-type.model';
@@ -25,7 +25,7 @@ import { LinkMenuItemModel } from './models/link.model';
   imports: [
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersMenuItemForType(MenuItemType.LINK)

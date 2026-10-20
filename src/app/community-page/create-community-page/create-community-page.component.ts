@@ -8,7 +8,7 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { RouteService } from '@dspace/core/services/route.service';
 import { Community } from '@dspace/core/shared/community.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -28,7 +28,7 @@ import { CommunityFormComponent } from '../community-form/community-form.compone
     AsyncPipe,
     CommunityFormComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

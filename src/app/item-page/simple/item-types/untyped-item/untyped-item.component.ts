@@ -6,7 +6,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AttachmentSectionComponent } from '../../../../shared/bitstream-attachment/section/attachment-section.component';
 import { DsoEditMenuComponent } from '../../../../shared/dso-page/dso-edit-menu/dso-edit-menu.component';
@@ -58,7 +58,7 @@ import { ItemComponent } from '../shared/item.component';
     ThemedMetadataRepresentationListComponent,
     ThemedResultsBackButtonComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class UntypedItemComponent extends ItemComponent {}

@@ -1,12 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { RouterModule } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { VarDirective } from '../../../shared/utils/var.directive';
 import { DsoEditMetadataHeadersComponent } from './dso-edit-metadata-headers.component';
@@ -17,9 +16,8 @@ describe('DsoEditMetadataHeadersComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), DsoEditMetadataHeadersComponent, VarDirective],
-      providers: [],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [RouterModule.forRoot([]), DsoEditMetadataHeadersComponent, VarDirective],
+      providers: [provideTranslateService()],
     }).compileComponents();
   }));
 

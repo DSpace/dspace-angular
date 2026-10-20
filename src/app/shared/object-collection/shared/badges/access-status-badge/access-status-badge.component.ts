@@ -12,7 +12,7 @@ import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -30,7 +30,7 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./access-status-badge.component.scss'],
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

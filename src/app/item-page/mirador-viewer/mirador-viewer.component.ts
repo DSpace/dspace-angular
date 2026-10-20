@@ -19,7 +19,7 @@ import { BundleDataService } from '@dspace/core/data/bundle-data.service';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
 import { WidthCategory } from '@dspace/core/shared/host-window-type';
 import { Item } from '@dspace/core/shared/item.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -40,7 +40,7 @@ import { MiradorViewerService } from './mirador-viewer.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MiradorViewerComponent implements OnInit {

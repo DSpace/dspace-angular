@@ -28,7 +28,7 @@ import { VocabularyOptions } from '@dspace/core/submission/vocabularies/models/v
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -77,7 +77,7 @@ import { editMetadataValueFieldComponent } from '../dso-edit-metadata-value-fiel
     FormsModule,
     NgbTooltip,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @editMetadataValueFieldComponent(EditMetadataValueFieldType.AUTHORITY)

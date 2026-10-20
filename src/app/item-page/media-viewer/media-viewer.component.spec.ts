@@ -1,7 +1,4 @@
-import {
-  NO_ERRORS_SCHEMA,
-  PLATFORM_ID,
-} from '@angular/core';
+import { PLATFORM_ID } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,13 +16,9 @@ import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { AuthServiceMock } from '@dspace/core/testing/auth.service.mock';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MetadataFieldWrapperComponent } from '../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
@@ -94,12 +87,6 @@ describe('MediaViewerComponent', () => {
     });
     return TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         BrowserAnimationsModule,
         MediaViewerComponent,
         VarDirective,
@@ -115,8 +102,8 @@ describe('MediaViewerComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: AuthService, useValue: new AuthServiceMock() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

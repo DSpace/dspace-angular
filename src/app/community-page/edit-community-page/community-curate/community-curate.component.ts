@@ -8,7 +8,7 @@ import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { Community } from '@dspace/core/shared/community.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   filter,
@@ -27,7 +27,7 @@ import { CurationFormComponent } from '../../../curation-form/curation-form.comp
   imports: [
     AsyncPipe,
     CurationFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CommunityCurateComponent implements OnInit {

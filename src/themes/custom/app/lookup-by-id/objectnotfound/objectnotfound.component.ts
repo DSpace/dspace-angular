@@ -3,7 +3,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ObjectNotFoundComponent as BaseComponent } from '../../../../../app/lookup-by-id/objectnotfound/objectnotfound.component';
 
@@ -16,7 +16,7 @@ import { ObjectNotFoundComponent as BaseComponent } from '../../../../../app/loo
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ObjectNotFoundComponent extends BaseComponent {

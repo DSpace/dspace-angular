@@ -8,7 +8,7 @@ import {
 import { AdminNotifyMetricsBox } from '@dspace/config/admin-notify-metrics.config';
 import { AdminNotifySearchResult } from '@dspace/core/coar-notify/notify-info/models/admin-notify-message-search-result.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { HoverClassDirective } from '../hover-class.directive';
 import { listableObjectComponent } from '../object-collection/shared/listable-object/listable-object.decorator';
@@ -21,7 +21,7 @@ import { listableObjectComponent } from '../object-collection/shared/listable-ob
   imports: [
     HoverClassDirective,
     NgStyle,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

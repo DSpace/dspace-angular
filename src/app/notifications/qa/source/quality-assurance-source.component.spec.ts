@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -18,7 +15,7 @@ import {
 } from '@dspace/core/testing/notifications.mock';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -47,7 +44,6 @@ describe('QualityAssuranceSourceComponent test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot(),
         QualityAssuranceSourceComponent,
         TestComponent,
       ],
@@ -56,8 +52,8 @@ describe('QualityAssuranceSourceComponent test suite', () => {
         { provide: ActivatedRoute, useValue: { data: of(activatedRouteParams), params: of({}) } },
         { provide: PaginationService, useValue: paginationService },
         QualityAssuranceSourceComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(QualityAssuranceSourceComponent, {
         remove: {

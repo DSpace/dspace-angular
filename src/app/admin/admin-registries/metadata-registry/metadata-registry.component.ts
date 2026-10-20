@@ -18,7 +18,7 @@ import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-c
 import { NoContent } from '@dspace/core/shared/NoContent.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -48,7 +48,7 @@ import { MetadataSchemaFormComponent } from './metadata-schema-form/metadata-sch
     NgClass,
     PaginationComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

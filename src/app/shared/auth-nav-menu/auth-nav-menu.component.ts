@@ -27,7 +27,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -65,7 +65,7 @@ import { ThemedUserMenuComponent } from './user-menu/themed-user-menu.component'
     RouterLinkActive,
     ThemedLogInComponent,
     ThemedUserMenuComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AuthNavMenuComponent implements OnInit {

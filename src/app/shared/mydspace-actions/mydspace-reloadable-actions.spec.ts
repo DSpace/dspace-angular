@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Injector,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -29,7 +28,7 @@ import {
   createFailedRemoteDataObject,
   createSuccessfulRemoteDataObject,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SearchService } from '../search/search.service';
@@ -88,7 +87,6 @@ describe('MyDSpaceReloadableActionsComponent', () => {
     mockClaimedTaskDataService = new ClaimedTaskDataService(null, null, null, null);
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         PoolTaskActionsComponent,
       ],
       providers: [
@@ -100,8 +98,8 @@ describe('MyDSpaceReloadableActionsComponent', () => {
         { provide: SearchService, useValue: searchService },
         { provide: RequestService, useValue: requestService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(PoolTaskActionsComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

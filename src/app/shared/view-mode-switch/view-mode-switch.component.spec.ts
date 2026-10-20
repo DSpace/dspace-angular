@@ -10,14 +10,10 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SearchService } from '../search/search.service';
 import { ViewModeSwitchComponent } from './view-mode-switch.component';
@@ -38,13 +34,7 @@ describe('ViewModeSwitchComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
-        RouterTestingModule.withRoutes([
+        RouterModule.forRoot([
           { path: 'search', component: DummyComponent, pathMatch: 'full' },
         ]),
         ViewModeSwitchComponent,
@@ -52,6 +42,7 @@ describe('ViewModeSwitchComponent', () => {
       ],
       providers: [
         { provide: SearchService, useValue: searchService },
+        provideTranslateService(),
       ],
     }).overrideComponent(ViewModeSwitchComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },

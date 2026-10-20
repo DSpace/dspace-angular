@@ -1,7 +1,4 @@
-import {
-  EventEmitter,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { EventEmitter } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,7 +6,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ExternalSourceDataService } from '@dspace/core/data/external-source-data.service';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { Collection } from '@dspace/core/shared/collection.model';
@@ -27,7 +24,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   EMPTY,
   of,
@@ -115,7 +112,7 @@ describe('DsDynamicLookupRelationExternalSourceTabComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), NgbModule,
+      imports: [RouterModule.forRoot([]), NgbModule,
         BrowserAnimationsModule, DsDynamicLookupRelationExternalSourceTabComponent, VarDirective],
       providers: [
         {
@@ -126,8 +123,8 @@ describe('DsDynamicLookupRelationExternalSourceTabComponent', () => {
         { provide: ExternalSourceDataService, useValue: externalSourceService },
         { provide: SelectableListService, useValue: selectableListService },
         { provide: PaginationService, useValue: new PaginationServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DsDynamicLookupRelationExternalSourceTabComponent, {
         remove: {

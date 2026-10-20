@@ -5,7 +5,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { CommunityDataService } from '@dspace/core/data/community-data.service';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
@@ -23,7 +23,7 @@ import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-conf
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../environments/environment.test';
 import { HostWindowService } from '../../shared/host-window.service';
@@ -143,8 +143,7 @@ describe('TopLevelCommunityListComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         NgbModule,
         NoopAnimationsModule,
         TopLevelCommunityListComponent,
@@ -160,6 +159,7 @@ describe('TopLevelCommunityListComponent', () => {
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SearchConfigurationService, useValue: new SearchConfigurationServiceStub() },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

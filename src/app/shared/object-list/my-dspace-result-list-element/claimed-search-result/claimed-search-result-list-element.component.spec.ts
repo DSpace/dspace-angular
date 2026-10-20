@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -35,7 +32,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../../environments/environment';
@@ -111,7 +108,6 @@ describe('ClaimedSearchResultListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         NoopAnimationsModule,
         VarDirective,
         ClaimedSearchResultListElementComponent,
@@ -127,8 +123,8 @@ describe('ClaimedSearchResultListElementComponent', () => {
         { provide: ObjectCacheService, useValue: objectCacheServiceMock },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SubmissionDuplicateDataService, useValue: duplicateDataServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ClaimedSearchResultListElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

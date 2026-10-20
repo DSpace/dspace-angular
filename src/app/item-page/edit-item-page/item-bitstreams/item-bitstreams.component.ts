@@ -36,7 +36,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -76,7 +76,7 @@ import { ItemEditBitstreamBundleComponent } from './item-edit-bitstream-bundle/i
     NgClass,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
   providers: [ObjectValuesPipe],

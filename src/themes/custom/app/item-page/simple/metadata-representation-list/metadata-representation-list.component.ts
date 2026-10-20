@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataRepresentationListComponent as BaseComponent } from '../../../../../../app/item-page/simple/metadata-representation-list/metadata-representation-list.component';
 import { ThemedLoadingComponent } from '../../../../../../app/shared/loading/themed-loading.component';
@@ -17,7 +17,7 @@ import { VarDirective } from '../../../../../../app/shared/utils/var.directive';
     MetadataFieldWrapperComponent,
     MetadataRepresentationLoaderComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

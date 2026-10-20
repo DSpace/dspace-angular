@@ -18,7 +18,7 @@ import { HALEndpointServiceStub } from '@dspace/core/testing/hal-endpoint-servic
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { SplitPipe } from 'src/app/shared/utils/split.pipe';
 
@@ -44,7 +44,7 @@ describe('QaEventNotificationComponent', () => {
       getSourcesByTarget: () => objPL,
     };
     await TestBed.configureTestingModule({
-      imports: [CommonModule, TranslateModule.forRoot(), QaEventNotificationComponent, SplitPipe],
+      imports: [CommonModule, QaEventNotificationComponent, SplitPipe],
       providers: [
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
@@ -55,6 +55,7 @@ describe('QaEventNotificationComponent', () => {
         ObjectCacheService,
         RemoteDataBuildService,
         provideMockStore({}),
+        provideTranslateService(),
       ],
     })
       .compileComponents();

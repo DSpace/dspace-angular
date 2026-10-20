@@ -9,7 +9,7 @@ import {
 } from '@angular/router';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   first,
@@ -25,7 +25,7 @@ import { ResourcePoliciesComponent } from '../../shared/resource-policies/resour
     AsyncPipe,
     ResourcePoliciesComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

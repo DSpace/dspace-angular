@@ -25,7 +25,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -50,7 +50,7 @@ import { VirtualMetadataComponent } from '../../virtual-metadata/virtual-metadat
     AsyncPipe,
     BtnDisabledDirective,
     ListableObjectComponentLoaderComponent,
-    TranslateModule,
+    TranslatePipe,
     VirtualMetadataComponent,
   ],
 })

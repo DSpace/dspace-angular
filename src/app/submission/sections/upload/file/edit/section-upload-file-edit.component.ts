@@ -37,7 +37,7 @@ import {
   OR_OPERATOR,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -83,7 +83,7 @@ import {
   imports: [
     BtnDisabledDirective,
     FormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionSectionUploadFileEditComponent

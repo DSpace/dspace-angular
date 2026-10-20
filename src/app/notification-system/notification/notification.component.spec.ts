@@ -19,14 +19,12 @@ import { NotificationOptions } from '@dspace/core/notification-system/models/not
 import { NotificationType } from '@dspace/core/notification-system/models/notification-type';
 import { notificationsReducer } from '@dspace/core/notification-system/notifications.reducers';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
@@ -54,12 +52,6 @@ describe('NotificationComponent', () => {
         BrowserModule,
         BrowserAnimationsModule,
         StoreModule.forRoot({ notificationsReducer }, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         NotificationComponent,
       ],
       providers: [
@@ -67,6 +59,7 @@ describe('NotificationComponent', () => {
         ChangeDetectorRef,
         NotificationsService,
         TranslateService,
+        provideTranslateService(),
       ],
     }).compileComponents();  // compile template and css
 

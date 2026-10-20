@@ -18,7 +18,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedThumbnailComponent } from '../../../../thumbnail/themed-thumbnail.component';
 import { fadeInOut } from '../../../animations/fade';
@@ -47,7 +47,7 @@ import { TruncatablePartComponent } from '../../../truncatable/truncatable-part/
     NgClass,
     ThemedBadgesComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

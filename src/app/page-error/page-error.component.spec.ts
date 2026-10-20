@@ -6,11 +6,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { PageErrorComponent } from './page-error.component';
@@ -27,16 +23,11 @@ describe('PageErrorComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         PageErrorComponent,
       ],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRouteStub },
+        provideTranslateService(),
       ],
     }).compileComponents();
 

@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,15 +7,9 @@ import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { StoreModule } from '@ngrx/store';
-import {
-  TranslateLoader,
-  TranslateModule,
-  TranslateService,
-  TranslateStore,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { GeospatialMapDetail } from '../geospatial-map/models/geospatial-map-detail.model';
 import { PaginationComponent } from '../pagination/pagination.component';
@@ -64,14 +55,8 @@ describe('ObjectGeospatialMapComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ObjectGeospatialMapComponent, StoreModule.forRoot(), TranslateModule.forRoot({
-        loader: {
-          useClass: TranslateLoaderMock,
-          provide: TranslateLoader,
-        },
-      })],
-      providers: [TranslateService, TranslateStore, TranslateLoader, TranslateLoaderMock],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [ObjectGeospatialMapComponent, StoreModule.forRoot()],
+      providers: [provideTranslateService()],
     }).overrideComponent(ObjectGeospatialMapComponent, {
       remove: {
         imports: [PaginationComponent],

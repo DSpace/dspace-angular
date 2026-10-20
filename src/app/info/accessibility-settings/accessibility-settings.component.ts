@@ -10,7 +10,7 @@ import { OrejimeService } from '@dspace/core/cookies/orejime.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { UiSwitchModule } from 'ngx-ui-switch';
@@ -44,7 +44,7 @@ import { ContextHelpDirective } from '../../shared/context-help.directive';
     CommonModule,
     ContextHelpDirective,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
   ],
 })

@@ -13,7 +13,7 @@ import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model'
 import { WorkflowItemDataService } from '@dspace/core/submission/workflowitem-data.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -31,7 +31,7 @@ import { MyDSpaceActionsComponent } from '../mydspace-actions';
   imports: [
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class WorkflowitemActionsComponent extends MyDSpaceActionsComponent<WorkflowItem, WorkflowItemDataService> {

@@ -3,7 +3,7 @@ import {
   Component,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { PageNotFoundComponent as BaseComponent } from '../../../../app/pagenotfound/pagenotfound.component';
 
@@ -16,7 +16,7 @@ import { PageNotFoundComponent as BaseComponent } from '../../../../app/pagenotf
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PageNotFoundComponent extends BaseComponent {

@@ -8,7 +8,7 @@ import {
 import { WorkspaceitemSectionIdentifiersObject } from '@dspace/core/submission/models/workspaceitem-section-identifiers.model';
 import { SectionsType } from '@dspace/core/submission/sections-type';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -35,7 +35,7 @@ import { renderSectionFor } from '../sections-decorator';
   changeDetection: ChangeDetectionStrategy.Default,
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderSectionFor(SectionsType.Identifiers)

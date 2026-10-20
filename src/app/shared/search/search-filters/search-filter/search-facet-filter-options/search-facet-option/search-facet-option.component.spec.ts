@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -25,7 +22,7 @@ import { RouterStub } from '@dspace/core/testing/router.stub';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { LiveRegionService } from '../../../../../live-region/live-region.service';
@@ -78,7 +75,7 @@ describe('SearchFacetOptionComponent', () => {
     router = new RouterStub();
 
     void TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NoopAnimationsModule, FormsModule, SearchFacetOptionComponent, ShortNumberPipe],
+      imports: [NoopAnimationsModule, FormsModule, SearchFacetOptionComponent, ShortNumberPipe],
       providers: [
         { provide: SearchService, useValue: searchService },
         { provide: Router, useValue: router },
@@ -87,8 +84,8 @@ describe('SearchFacetOptionComponent', () => {
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(SearchFacetOptionComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

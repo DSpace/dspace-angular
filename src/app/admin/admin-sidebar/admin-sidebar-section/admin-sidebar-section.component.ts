@@ -10,7 +10,7 @@ import {
   RouterLink,
 } from '@angular/router';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MenuService } from '../../../shared/menu/menu.service';
 import { MenuID } from '../../../shared/menu/menu-id.model';
@@ -31,7 +31,7 @@ import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
     BrowserOnlyPipe,
     NgClass,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 
 })

@@ -21,7 +21,7 @@ import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { VocabularyServiceStub } from '@dspace/core/testing/vocabulary-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { RegistryService } from '../../../../admin/admin-registries/registry/registry.service';
 import { DynamicOneboxModel } from '../../../../shared/form/builder/ds-dynamic-form-ui/models/onebox/dynamic-onebox.model';
@@ -157,7 +157,6 @@ describe('DsoEditMetadataAuthorityFieldComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         DsoEditMetadataAuthorityFieldComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: VocabularyService, useValue: vocabularyService },
@@ -168,6 +167,7 @@ describe('DsoEditMetadataAuthorityFieldComponent', () => {
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore({ initialState: { core: { index: { } } } }),
+        provideTranslateService(),
       ],
     }).overrideComponent(DsoEditMetadataAuthorityFieldComponent, {
       remove: {

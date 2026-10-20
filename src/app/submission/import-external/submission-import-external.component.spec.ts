@@ -1,7 +1,4 @@
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -34,7 +31,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -72,7 +69,6 @@ describe('SubmissionImportExternalComponent test suite', () => {
   beforeEach(waitForAsync (() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         BrowserAnimationsModule,
         SubmissionImportExternalComponent,
         TestComponent,
@@ -88,8 +84,8 @@ describe('SubmissionImportExternalComponent test suite', () => {
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
         { provide: ThemeService, useValue: getMockThemeService() },
         SubmissionImportExternalComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SubmissionImportExternalComponent, {
         remove: {

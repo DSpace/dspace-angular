@@ -11,7 +11,7 @@ import {
 import { Metadata } from '@dspace/core/shared/metadata.utils';
 import { WorkspaceitemSectionUploadFileObject } from '@dspace/core/submission/models/workspaceitem-section-upload-file.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FileSizePipe } from '../../../../../shared/utils/file-size-pipe';
 import { TruncatePipe } from '../../../../../shared/utils/truncate.pipe';
@@ -26,7 +26,7 @@ import { SubmissionSectionUploadAccessConditionsComponent } from '../../accessCo
   imports: [
     FileSizePipe,
     SubmissionSectionUploadAccessConditionsComponent,
-    TranslateModule,
+    TranslatePipe,
     TruncatePipe,
   ],
 })

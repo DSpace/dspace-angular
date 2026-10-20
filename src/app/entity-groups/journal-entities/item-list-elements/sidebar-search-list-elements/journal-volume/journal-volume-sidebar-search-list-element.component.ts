@@ -8,7 +8,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataDirective } from '../../../../../shared/metadata.directive';
 import { listableObjectComponent } from '../../../../../shared/object-collection/shared/listable-object/listable-object.decorator';
@@ -26,7 +26,7 @@ import { TruncatablePartComponent } from '../../../../../shared/truncatable/trun
     AsyncPipe,
     MetadataDirective,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
     TruncatablePartComponent,
   ],
 })

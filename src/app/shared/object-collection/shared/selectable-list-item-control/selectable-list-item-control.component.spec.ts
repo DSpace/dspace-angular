@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,7 +7,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Item } from '@dspace/core/shared/item.model';
 import { ListableObject } from '@dspace/core/shared/object-collection/listable-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SelectableListService } from '../../../object-list/selectable-list/selectable-list.service';
@@ -53,14 +50,14 @@ describe('SelectableListItemControlComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [FormsModule, SelectableListItemControlComponent, VarDirective, TranslateModule.forRoot()],
+      imports: [FormsModule, SelectableListItemControlComponent, VarDirective],
       providers: [
         {
           provide: SelectableListService,
           useValue: selectionService,
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

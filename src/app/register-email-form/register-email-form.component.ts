@@ -35,7 +35,7 @@ import {
 import { Registration } from '@dspace/core/shared/registration.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -70,7 +70,7 @@ export const TYPE_REQUEST_REGISTER = 'register';
     FormsModule,
     GoogleRecaptchaComponent,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

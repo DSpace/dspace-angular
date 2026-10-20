@@ -4,7 +4,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AccessControlFormContainerComponent } from '../../../shared/access-control-form-container/access-control-form-container.component';
 
@@ -16,7 +16,7 @@ import { AccessControlFormContainerComponent } from '../../../shared/access-cont
   imports: [
     AccessControlFormContainerComponent,
     NgbAccordionModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class BulkAccessSettingsComponent {

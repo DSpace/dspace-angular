@@ -4,7 +4,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ComcolPageHandleComponent } from './comcol-page-handle.component';
 
@@ -16,7 +16,8 @@ describe('ComcolPageHandleComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ComcolPageHandleComponent],
+      imports: [ComcolPageHandleComponent],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

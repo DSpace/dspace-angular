@@ -18,7 +18,7 @@ import { Process } from '@dspace/core/processes/process.model';
 import { ProcessParameter } from '@dspace/core/processes/process-parameter.model';
 import { getCollectionPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -57,7 +57,7 @@ interface BulkImportFormValues {
     BtnDisabledDirective,
     FileValidator,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class BulkImportPageComponent implements OnInit, OnDestroy {

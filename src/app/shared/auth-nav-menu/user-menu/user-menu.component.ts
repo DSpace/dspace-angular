@@ -21,7 +21,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { AppState } from '../../../app.reducer';
@@ -47,7 +47,7 @@ import { LogOutComponent } from '../../log-out/log-out.component';
     RouterLink,
     RouterLinkActive,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class UserMenuComponent implements OnInit {

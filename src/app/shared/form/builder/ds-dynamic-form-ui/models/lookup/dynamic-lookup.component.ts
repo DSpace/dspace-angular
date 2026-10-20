@@ -41,7 +41,7 @@ import {
   DynamicFormLayoutService,
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   of,
@@ -77,7 +77,7 @@ import { DynamicLookupNameModel } from './dynamic-lookup-name.model';
     NgClass,
     NgTemplateOutlet,
     ObjNgFor,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsDynamicLookupComponent extends DsDynamicVocabularyComponent implements OnDestroy, OnInit {

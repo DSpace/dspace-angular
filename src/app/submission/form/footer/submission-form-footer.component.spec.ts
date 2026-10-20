@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   SimpleChange,
 } from '@angular/core';
 import {
@@ -19,7 +18,7 @@ import {
   NgbModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -49,7 +48,6 @@ describe('SubmissionFormFooterComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbModule,
-        TranslateModule.forRoot(),
         SubmissionFormFooterComponent,
         TestComponent,
         BtnDisabledDirective,
@@ -60,8 +58,8 @@ describe('SubmissionFormFooterComponent', () => {
         ChangeDetectorRef,
         NgbModal,
         SubmissionFormFooterComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   }));
 

@@ -8,7 +8,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { StartsWithAbstractComponent } from '../starts-with-abstract.component';
 import { renderStartsWithFor } from '../starts-with-decorator';
@@ -25,7 +25,7 @@ import { StartsWithType } from '../starts-with-type';
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderStartsWithFor(StartsWithType.date)

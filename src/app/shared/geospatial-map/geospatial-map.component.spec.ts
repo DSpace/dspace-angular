@@ -1,7 +1,4 @@
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  ElementRef,
-} from '@angular/core';
+import { ElementRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,7 +6,7 @@ import {
 } from '@angular/core/testing';
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -24,9 +21,8 @@ describe('GeospatialMapComponent', () => {
 
   beforeEach( waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [GeospatialMapComponent, TranslateModule.forRoot()],
-      providers: [{ provide: TranslateService, useValue: getMockTranslateService() }],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      imports: [GeospatialMapComponent],
+      providers: [{ provide: TranslateService, useValue: getMockTranslateService() }, provideTranslateService()],
     })
       .compileComponents();
   }));

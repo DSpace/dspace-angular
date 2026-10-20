@@ -15,7 +15,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { mergeMap } from 'rxjs/operators';
 
 import { CollectionListEntry } from '../../../shared/collection-dropdown/collection-dropdown.component';
@@ -30,7 +30,7 @@ import { SubmissionImportExternalCollectionComponent } from '../import-external-
   styleUrls: ['./submission-import-external-preview.component.scss'],
   templateUrl: './submission-import-external-preview.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionImportExternalPreviewComponent implements OnInit {

@@ -4,7 +4,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { Context } from '@dspace/core/shared/context.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component represents a badge with mydspace item status
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./my-dspace-status-badge.component.scss'],
   templateUrl: './my-dspace-status-badge.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MyDSpaceStatusBadgeComponent implements OnInit {

@@ -14,7 +14,7 @@ import { QualityAssuranceSourceObject } from '@dspace/core/notifications/qa/mode
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-component-options.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -44,7 +44,7 @@ import {
     AlertComponent,
     AsyncPipe,
     SourceListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class QualityAssuranceSourceComponent implements OnDestroy, OnInit, AfterViewInit {

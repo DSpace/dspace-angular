@@ -47,7 +47,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -85,7 +85,7 @@ import { SearchService } from '../../search/search.service';
     NgClass,
     ReactiveFormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

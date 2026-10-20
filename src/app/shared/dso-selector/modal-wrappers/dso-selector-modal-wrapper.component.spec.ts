@@ -1,7 +1,6 @@
 import {
   Component,
   DebugElement,
-  NO_ERRORS_SCHEMA,
   OnInit,
 } from '@angular/core';
 import {
@@ -21,7 +20,7 @@ import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 
 import { DSOSelectorComponent } from '../dso-selector/dso-selector.component';
@@ -49,7 +48,7 @@ describe('DSOSelectorModalWrapperComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), TestComponent, MockComponent(DSOSelectorComponent)],
+      imports: [TestComponent, MockComponent(DSOSelectorComponent)],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
         {
@@ -64,8 +63,8 @@ describe('DSOSelectorModalWrapperComponent', () => {
             },
           },
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
   }));
@@ -163,8 +162,8 @@ describe('DSOSelectorModalWrapperComponent', () => {
   templateUrl: './dso-selector-modal-wrapper.component.html',
   imports: [
     DSOSelectorComponent,
-    TranslateModule,
   ],
+  providers: [provideTranslateService()],
 })
 class TestComponent extends DSOSelectorModalWrapperComponent implements OnInit {
   objectType = DSpaceObjectType.ITEM;

@@ -1,8 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
@@ -28,7 +25,7 @@ import { UUIDService } from '@dspace/core/shared/uuid.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -234,7 +231,6 @@ export function getEntityGridElementTestComponent(component, searchResultWithMet
       TestBed.configureTestingModule({
         imports: [
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
           TruncatePipe,
           component,
         ],
@@ -252,8 +248,8 @@ export function getEntityGridElementTestComponent(component, searchResultWithMet
           { provide: DefaultChangeAnalyzer, useValue: {} },
           { provide: BitstreamDataService, useValue: mockBitstreamDataService },
           { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).overrideComponent(component, {
         add: { changeDetection: ChangeDetectionStrategy.Default },
         remove: {

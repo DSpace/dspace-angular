@@ -5,12 +5,8 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OpfDataResponse } from '@dspace/core/testing/section-opf-policies.service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ContentAccordionComponent } from './content-accordion.component';
 
@@ -22,15 +18,10 @@ describe('ContentAccordionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         NgbCollapseModule,
         ContentAccordionComponent,
       ],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   });

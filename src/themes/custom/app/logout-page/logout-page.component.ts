@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { LogoutPageComponent as BaseComponent } from '../../../../app/logout-page/logout-page.component';
 import { LogOutComponent } from '../../../../app/shared/log-out/log-out.component';
@@ -12,7 +12,7 @@ import { LogOutComponent } from '../../../../app/shared/log-out/log-out.componen
   templateUrl: '../../../../app/logout-page/logout-page.component.html',
   imports: [
     LogOutComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class LogoutPageComponent extends BaseComponent {

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemedLogInComponent } from 'src/app/shared/log-in/themed-log-in.component';
 
 import { LoginPageComponent as BaseComponent } from '../../../../app/login-page/login-page.component';
@@ -12,7 +12,7 @@ import { LoginPageComponent as BaseComponent } from '../../../../app/login-page/
   templateUrl: '../../../../app/login-page/login-page.component.html',
   imports: [
     ThemedLogInComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class LoginPageComponent extends BaseComponent {

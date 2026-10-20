@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { rendersMenuItemForType } from '../menu-item.decorator';
 import { MenuItemType } from '../menu-item-type.model';
@@ -22,7 +22,7 @@ import { ExternalLinkMenuItemModel } from './models/external-link.model';
   imports: [
     NgClass,
     RouterLinkActive,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersMenuItemForType(MenuItemType.EXTERNAL)

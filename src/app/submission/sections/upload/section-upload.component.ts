@@ -25,7 +25,7 @@ import {
   isNotUndefined,
   isUndefined,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -74,7 +74,7 @@ export interface AccessConditionGroupsMapEntry {
     AsyncPipe,
     SubmissionSectionUploadAccessConditionsComponent,
     ThemedSubmissionSectionUploadFileComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderSectionFor(SectionsType.Upload)

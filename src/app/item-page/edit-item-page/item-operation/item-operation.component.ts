@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { ItemOperation } from './itemOperation.model';
@@ -17,7 +17,7 @@ import { ItemOperation } from './itemOperation.model';
     BtnDisabledDirective,
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

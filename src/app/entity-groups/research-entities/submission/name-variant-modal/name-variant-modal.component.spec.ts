@@ -8,7 +8,7 @@ import {
   NgbActiveModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { NameVariantModalComponent } from './name-variant-modal.component';
 
@@ -24,8 +24,8 @@ describe('NameVariantModalComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [NgbModule, TranslateModule.forRoot(), NameVariantModalComponent],
-      providers: [{ provide: NgbActiveModal, useValue: modal }],
+      imports: [NgbModule, NameVariantModalComponent],
+      providers: [{ provide: NgbActiveModal, useValue: modal }, provideTranslateService()],
     })
       .compileComponents();
   }));

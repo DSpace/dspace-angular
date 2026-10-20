@@ -18,7 +18,7 @@ import {
   hasValue,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { zonedTimeToUtc } from 'date-fns-tz';
 import {
   BehaviorSubject,
@@ -41,7 +41,7 @@ import {
   templateUrl: './system-wide-alert-banner.component.html',
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SystemWideAlertBannerComponent implements OnInit, OnDestroy {

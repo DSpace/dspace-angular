@@ -1,10 +1,9 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { CurationFormComponent } from '../../curation-form/curation-form.component';
 import { AdminCurationTasksComponent } from './admin-curation-tasks.component';
@@ -15,8 +14,8 @@ describe('AdminCurationTasksComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AdminCurationTasksComponent],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      imports: [AdminCurationTasksComponent],
+      providers: [provideTranslateService()],
     })
       .overrideComponent(AdminCurationTasksComponent, {
         remove: {

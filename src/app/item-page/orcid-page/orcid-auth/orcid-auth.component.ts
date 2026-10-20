@@ -21,7 +21,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { createFailedRemoteDataObjectFromError$ } from '@dspace/core/utilities/remote-data.utils';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -43,7 +43,7 @@ import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
     AlertComponent,
     AsyncPipe,
     BtnDisabledDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class OrcidAuthComponent implements OnInit, OnChanges {

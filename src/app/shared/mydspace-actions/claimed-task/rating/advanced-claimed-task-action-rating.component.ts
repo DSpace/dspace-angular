@@ -10,7 +10,7 @@ import { RequestService } from '@dspace/core/data/request.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -29,7 +29,7 @@ import { rendersWorkflowTaskOption } from '../switcher/claimed-task-actions-deco
   styleUrls: ['./advanced-claimed-task-action-rating.component.scss'],
   imports: [
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersWorkflowTaskOption(ClaimedTaskType.ADVANCED_WORKFLOW_TASK_OPTION_RATING)

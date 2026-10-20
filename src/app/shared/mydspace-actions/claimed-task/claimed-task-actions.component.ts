@@ -20,7 +20,7 @@ import { ClaimedTask } from '@dspace/core/tasks/models/claimed-task-object.model
 import { WorkflowAction } from '@dspace/core/tasks/models/workflow-action-object.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -43,7 +43,7 @@ import { ClaimedTaskActionsLoaderComponent } from './switcher/claimed-task-actio
     ClaimedTaskActionsLoaderComponent,
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

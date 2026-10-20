@@ -5,11 +5,7 @@ import {
 } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Registration } from '@dspace/core/shared/registration.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ExternalLogInComponent } from '../external-log-in/external-log-in/external-log-in.component';
@@ -45,16 +41,11 @@ describe('ExternalLoginPageComponent', () => {
             data: of(registrationDataMock),
           },
         },
+        provideTranslateService(),
       ],
       imports: [
         CommonModule,
         ExternalLoginPageComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
     })
       .overrideComponent(ExternalLoginPageComponent, {

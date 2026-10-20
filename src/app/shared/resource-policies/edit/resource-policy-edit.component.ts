@@ -13,7 +13,7 @@ import { RESOURCE_POLICY } from '@dspace/core/resource-policy/models/resource-po
 import { ResourcePolicyDataService } from '@dspace/core/resource-policy/resource-policy-data.service';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -38,7 +38,7 @@ import {
   templateUrl: './resource-policy-edit.component.html',
   imports: [
     ResourcePolicyFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ResourcePolicyEditComponent implements OnInit {

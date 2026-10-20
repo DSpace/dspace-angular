@@ -11,7 +11,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -26,7 +26,7 @@ import { AppState } from '../../app.reducer';
   imports: [
     AsyncPipe,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

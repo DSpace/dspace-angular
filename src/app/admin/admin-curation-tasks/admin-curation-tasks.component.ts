@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { CurationFormComponent } from '../../curation-form/curation-form.component';
 
@@ -11,7 +11,7 @@ import { CurationFormComponent } from '../../curation-form/curation-form.compone
   templateUrl: './admin-curation-tasks.component.html',
   imports: [
     CurationFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdminCurationTasksComponent {

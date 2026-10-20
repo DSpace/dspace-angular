@@ -38,15 +38,13 @@ import { RouterMock } from '@dspace/core/testing/router.mock';
 import { getMockSearchService } from '@dspace/core/testing/search-service.mock';
 import { SubmissionJsonPatchOperationsServiceStub } from '@dspace/core/testing/submission-json-patch-operations-service.stub';
 import { SubmissionRestServiceStub } from '@dspace/core/testing/submission-rest-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   createFailedRemoteDataObject,
   createSuccessfulRemoteDataObject,
 } from '@dspace/core/utilities/remote-data.utils';
 import { StoreModule } from '@ngrx/store';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -420,12 +418,6 @@ describe('SubmissionService', () => {
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ submissionReducers } as any, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         { provide: Router, useValue: router },
@@ -439,6 +431,7 @@ describe('SubmissionService', () => {
         RouteService,
         SubmissionService,
         TranslateService,
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

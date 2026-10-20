@@ -20,7 +20,7 @@ import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
@@ -39,7 +39,7 @@ import { ProfileClaimService } from '../profile-claim/profile-claim.service';
     AsyncPipe,
     BtnDisabledDirective,
     ListableObjectComponentLoaderComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ProfileClaimItemModalComponent extends DSOSelectorModalWrapperComponent implements OnInit {

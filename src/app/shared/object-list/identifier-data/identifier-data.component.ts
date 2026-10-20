@@ -8,7 +8,7 @@ import { IdentifierDataService } from '@dspace/core/data/identifier-data.service
 import { IdentifierData } from '@dspace/core/shared/identifiers-data/identifier-data.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -17,7 +17,7 @@ import { map } from 'rxjs/operators';
   templateUrl: './identifier-data.component.html',
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

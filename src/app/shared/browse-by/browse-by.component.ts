@@ -22,7 +22,7 @@ import { ListableObject } from '@dspace/core/shared/object-collection/listable-o
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -60,7 +60,7 @@ import { VarDirective } from '../utils/var.directive';
     StartsWithLoaderComponent,
     ThemedLoadingComponent,
     ThemedResultsBackButtonComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

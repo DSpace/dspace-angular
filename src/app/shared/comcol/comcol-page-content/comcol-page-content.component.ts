@@ -3,7 +3,7 @@ import {
   Component,
   Input,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component renders any content inside of this component.
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./comcol-page-content.component.scss'],
   templateUrl: './comcol-page-content.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ComcolPageContentComponent {

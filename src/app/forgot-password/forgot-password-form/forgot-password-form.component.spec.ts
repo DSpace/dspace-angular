@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -14,8 +13,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { AuthenticateAction } from '@dspace/core/auth/auth.actions';
 import { CoreState } from '@dspace/core/core-state.model';
 import { EPersonDataService } from '@dspace/core/eperson/eperson-data.service';
@@ -29,7 +28,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ProfilePageSecurityFormComponent } from '../../profile-page/profile-page-security-form/profile-page-security-form.component';
@@ -69,8 +68,7 @@ describe('ForgotPasswordFormComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         ReactiveFormsModule,
         BrowserOnlyPipe,
         ForgotPasswordFormComponent,
@@ -83,8 +81,8 @@ describe('ForgotPasswordFormComponent', () => {
         { provide: EPersonDataService, useValue: ePersonDataService },
         { provide: UntypedFormBuilder, useValue: new UntypedFormBuilder() },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideComponent(ForgotPasswordFormComponent, {
       remove: { imports: [ ProfilePageSecurityFormComponent ] },
     }).compileComponents();

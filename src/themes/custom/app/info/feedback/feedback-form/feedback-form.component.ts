@@ -3,7 +3,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { FeedbackFormComponent as BaseComponent } from '../../../../../../app/info/feedback/feedback-form/feedback-form.component';
 import { BtnDisabledDirective } from '../../../../../../app/shared/btn-disabled.directive';
@@ -20,7 +20,7 @@ import { ErrorComponent } from '../../../../../../app/shared/error/error.compone
     ErrorComponent,
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FeedbackFormComponent extends BaseComponent {

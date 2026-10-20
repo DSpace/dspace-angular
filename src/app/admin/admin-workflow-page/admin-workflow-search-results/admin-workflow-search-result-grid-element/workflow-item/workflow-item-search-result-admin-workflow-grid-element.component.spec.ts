@@ -4,7 +4,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
@@ -18,7 +18,7 @@ import { AuthServiceMock } from '@dspace/core/testing/auth.service.mock';
 import { AuthorizationDataServiceStub } from '@dspace/core/testing/authorization-service.stub';
 import { getMockLinkService } from '@dspace/core/testing/link-service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { DynamicComponentLoaderDirective } from '../../../../../shared/abstract-component-loader/dynamic-component-loader.directive';
@@ -57,8 +57,7 @@ describe('WorkflowItemSearchResultAdminWorkflowGridElementComponent', () => {
           ItemGridElementComponent,
           DynamicComponentLoaderDirective,
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
-          RouterTestingModule.withRoutes([]),
+          RouterModule.forRoot([]),
           WorkflowItemSearchResultAdminWorkflowGridElementComponent,
         ],
         providers: [
@@ -74,6 +73,7 @@ describe('WorkflowItemSearchResultAdminWorkflowGridElementComponent', () => {
           { provide: BitstreamDataService, useValue: {} },
           { provide: AuthService, useValue: new AuthServiceMock() },
           { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
+          provideTranslateService(),
         ],
       })
       .compileComponents();

@@ -24,7 +24,7 @@ import { SelectReviewerAdvancedWorkflowInfo } from '@dspace/core/tasks/models/se
 import { WorkflowAction } from '@dspace/core/tasks/models/workflow-action-object.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -49,7 +49,7 @@ import { ReviewersListComponent } from './reviewers-list/reviewers-list.componen
     ModifyItemOverviewComponent,
     NgClass,
     ReviewersListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersAdvancedWorkflowTaskOption(AdvancedWorkflowActionType.ADVANCED_WORKFLOW_ACTION_SELECT_REVIEWER)

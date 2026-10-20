@@ -2,7 +2,6 @@ import {
   ChangeDetectorRef,
   Component,
   Injector,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -35,7 +34,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -111,7 +110,6 @@ describe('ResourcePolicyCreateComponent test suite', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ResourcePolicyCreateComponent,
         TestComponent,
       ],
@@ -124,9 +122,7 @@ describe('ResourcePolicyCreateComponent test suite', () => {
         ResourcePolicyCreateComponent,
         ChangeDetectorRef,
         Injector,
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(ResourcePolicyCreateComponent, {

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -25,7 +24,6 @@ describe('ImportExternalPageComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: SearchConfigurationService, useValue: {} },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ImportExternalPageComponent, {
         remove: {

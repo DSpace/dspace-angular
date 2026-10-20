@@ -7,11 +7,7 @@ import {
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { IntegerValueInputComponent } from './integer-value-input.component';
 
@@ -23,15 +19,9 @@ describe('IntegerValueInputComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         IntegerValueInputComponent,
       ],
-      providers: [],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

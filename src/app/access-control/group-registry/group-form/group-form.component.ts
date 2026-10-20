@@ -50,7 +50,7 @@ import {
   DynamicTextAreaModel,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -94,7 +94,7 @@ import { ValidateGroupExists } from './validators/group-exists.validator';
     FormComponent,
     MembersListComponent,
     SubgroupsListComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

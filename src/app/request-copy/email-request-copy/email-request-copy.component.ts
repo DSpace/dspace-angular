@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { RequestCopyEmail } from '@dspace/core/shared/request-copy-email.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subject,
@@ -34,7 +34,7 @@ import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
     FormsModule,
     NgbDropdownModule,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

@@ -4,7 +4,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BtnDisabledDirective } from 'src/app/shared/btn-disabled.directive';
 
 import { FileDownloadLinkComponent } from '../../../../file-download-link/file-download-link.component';
@@ -18,7 +18,7 @@ import { FileDownloadLinkComponent } from '../../../../file-download-link/file-d
     AsyncPipe,
     BtnDisabledDirective,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

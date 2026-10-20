@@ -28,7 +28,7 @@ import {
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -52,7 +52,7 @@ import { MyDSpaceActionsComponent } from '../mydspace-actions';
     AsyncPipe,
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class WorkspaceitemActionsComponent extends MyDSpaceActionsComponent<WorkspaceItem, WorkspaceitemDataService> implements OnInit {

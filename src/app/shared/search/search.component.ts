@@ -54,7 +54,7 @@ import {
   isEmpty,
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
   BehaviorSubject,
@@ -101,7 +101,7 @@ import { SearchConfigurationOption } from './search-switch-configuration/search-
     ThemedSearchFormComponent,
     ThemedSearchResultsComponent,
     ThemedSearchSidebarComponent,
-    TranslateModule,
+    TranslatePipe,
     ViewModeSwitchComponent,
   ],
 })

@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedHeaderComponent } from '../../../../app/header/themed-header.component';
 import { HeaderNavbarWrapperComponent as BaseComponent } from '../../../../app/header-nav-wrapper/header-navbar-wrapper.component';
@@ -18,7 +18,7 @@ import { slideMobileNav } from '../../../../app/shared/animations/slide';
     AsyncPipe,
     ThemedHeaderComponent,
     ThemedNavbarComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
   animations: [slideMobileNav],
 })

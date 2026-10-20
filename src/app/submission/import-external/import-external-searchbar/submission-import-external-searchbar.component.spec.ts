@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -27,7 +26,7 @@ import {
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -54,7 +53,6 @@ describe('SubmissionImportExternalSearchbarComponent test suite', () => {
     scheduler = getTestScheduler();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionImportExternalSearchbarComponent,
         TestComponent,
       ],
@@ -63,8 +61,8 @@ describe('SubmissionImportExternalSearchbarComponent test suite', () => {
         ChangeDetectorRef,
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
         SubmissionImportExternalSearchbarComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

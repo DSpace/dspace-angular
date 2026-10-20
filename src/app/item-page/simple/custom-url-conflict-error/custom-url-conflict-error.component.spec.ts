@@ -13,13 +13,9 @@ import { Item } from '@dspace/core/shared/item.model';
 import { SearchObjects } from '@dspace/core/shared/search/models/search-objects.model';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   of,
   throwError,
@@ -85,9 +81,6 @@ describe('CustomUrlConflictErrorComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CustomUrlConflictErrorComponent,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useClass: TranslateLoaderMock },
-        }),
       ],
       providers: [
         provideNoopAnimations(),
@@ -95,6 +88,7 @@ describe('CustomUrlConflictErrorComponent', () => {
         { provide: SearchService, useValue: searchServiceSpy },
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: AuthService, useValue: authServiceSpy },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(CustomUrlConflictErrorComponent, {

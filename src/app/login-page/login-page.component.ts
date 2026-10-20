@@ -17,7 +17,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   Subscription,
@@ -39,7 +39,7 @@ import { ThemedLogInComponent } from '../shared/log-in/themed-log-in.component';
   templateUrl: './login-page.component.html',
   imports: [
     ThemedLogInComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class LoginPageComponent implements OnDestroy, OnInit {

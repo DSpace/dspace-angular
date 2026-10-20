@@ -1,8 +1,4 @@
-import {
-  DebugElement,
-  NgModule,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -11,8 +7,8 @@ import {
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import {
   BATCH_EXPORT_SCRIPT_NAME,
@@ -24,7 +20,6 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject,
@@ -33,32 +28,13 @@ import {
 import {
   NgbActiveModal,
   NgbModal,
-  NgbModalModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ConfirmationModalComponent } from '../../../confirmation-modal/confirmation-modal.component';
 import { SearchService } from '../../../search/search.service';
 import { ExportBatchSelectorComponent } from './export-batch-selector.component';
-
-// No way to add entryComponents yet to testbed; alternative implemented; source: https://stackoverflow.com/questions/41689468/how-to-shallow-test-a-component-with-an-entrycomponents
-@NgModule({
-  imports: [NgbModalModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useClass: TranslateLoaderMock,
-      },
-    }), ConfirmationModalComponent],
-  exports: [],
-  providers: [],
-})
-class ModelTestModule {
-}
 
 describe('ExportBatchSelectorComponent', () => {
   let component: ExportBatchSelectorComponent;
@@ -108,7 +84,7 @@ describe('ExportBatchSelectorComponent', () => {
       isAuthorized: of(true),
     });
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), ModelTestModule, ExportBatchSelectorComponent],
+      imports: [RouterModule.forRoot([]), ConfirmationModalComponent, ExportBatchSelectorComponent],
       providers: [
         { provide: NgbActiveModal, useValue: modalStub },
         { provide: NotificationsService, useValue: notificationService },
@@ -130,8 +106,8 @@ describe('ExportBatchSelectorComponent', () => {
         {
           provide: Router, useValue: router,
         },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
   }));

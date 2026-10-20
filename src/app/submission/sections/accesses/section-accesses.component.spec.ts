@@ -25,7 +25,7 @@ import {
 } from '@ng-dynamic-forms/core';
 import { Store } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../../environments/environment.test';
@@ -103,7 +103,6 @@ describe('SubmissionSectionAccessesComponent', () => {
       await TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           SubmissionSectionAccessesComponent,
           FormComponent,
         ],
@@ -128,6 +127,7 @@ describe('SubmissionSectionAccessesComponent', () => {
           { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
           FormBuilderService,
           provideMockStore({}),
+          provideTranslateService(),
         ],
       })
         .overrideComponent(SubmissionSectionAccessesComponent, {
@@ -206,7 +206,6 @@ describe('SubmissionSectionAccessesComponent', () => {
       await TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           SubmissionSectionAccessesComponent,
           FormComponent,
         ],
@@ -231,7 +230,7 @@ describe('SubmissionSectionAccessesComponent', () => {
           { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
           FormBuilderService,
           provideMockStore({}),
-
+          provideTranslateService(),
         ],
       })
         .overrideComponent(SubmissionSectionAccessesComponent, {

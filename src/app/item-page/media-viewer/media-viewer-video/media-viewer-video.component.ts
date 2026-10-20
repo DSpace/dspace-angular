@@ -8,7 +8,7 @@ import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { CaptionInfo } from './caption-info';
@@ -24,7 +24,7 @@ import { languageHelper } from './language-helper';
   imports: [
     BtnDisabledDirective,
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MediaViewerVideoComponent {

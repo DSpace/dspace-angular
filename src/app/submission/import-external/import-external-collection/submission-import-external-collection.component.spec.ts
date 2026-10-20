@@ -1,7 +1,4 @@
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -11,7 +8,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { CollectionListEntry } from '../../../shared/collection-dropdown/collection-dropdown.component';
 import { ThemedCollectionDropdownComponent } from '../../../shared/collection-dropdown/themed-collection-dropdown.component';
@@ -29,7 +26,6 @@ describe('SubmissionImportExternalCollectionComponent test suite', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionImportExternalCollectionComponent,
         TestComponent,
       ],
@@ -37,8 +33,8 @@ describe('SubmissionImportExternalCollectionComponent test suite', () => {
         NgbActiveModal,
         SubmissionImportExternalCollectionComponent,
         { provide: ThemeService, useValue: themeService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SubmissionImportExternalCollectionComponent, {
         remove: {

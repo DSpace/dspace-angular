@@ -20,7 +20,7 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { SectionsServiceStub } from '@dspace/core/testing/sections-service.stub';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { BtnDisabledDirective } from '../../../../../../shared/btn-disabled.directive';
@@ -63,7 +63,6 @@ describe('SubmissionSectionUploadFileReplaceComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         SubmissionSectionUploadFileReplaceComponent,
-        TranslateModule.forRoot(),
         VarDirective,
         FileSizePipe,
         BtnDisabledDirective,
@@ -77,6 +76,7 @@ describe('SubmissionSectionUploadFileReplaceComponent', () => {
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         { provide: NgbActiveModal },
         { provide: LocaleService, useValue: mockLocaleService },
+        provideTranslateService(),
       ],
     }).overrideComponent(SubmissionSectionUploadFileReplaceComponent, {
       remove: { imports: [UploaderComponent] },

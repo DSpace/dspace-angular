@@ -10,7 +10,7 @@ import { Community } from '@dspace/core/shared/community.model';
 import { Context } from '@dspace/core/shared/context.model';
 import { CommunitySearchResult } from '@dspace/core/shared/object-collection/community-search-result.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { listableObjectComponent } from 'src/app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { TruncatableService } from 'src/app/shared/truncatable/truncatable.service';
 import { TruncatablePartComponent } from 'src/app/shared/truncatable/truncatable-part/truncatable-part.component';
@@ -30,7 +30,7 @@ import { SidebarSearchListElementComponent } from '../sidebar-search-list-elemen
     AsyncPipe,
     MetadataDirective,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
     TruncatablePartComponent,
   ],
 })

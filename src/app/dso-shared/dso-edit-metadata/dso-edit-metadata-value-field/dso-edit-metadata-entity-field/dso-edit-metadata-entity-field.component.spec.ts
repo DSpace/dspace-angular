@@ -4,7 +4,7 @@ import {
 } from '@angular/core/testing';
 import { EntityTypeDataService } from '@dspace/core/data/entity-type-data.service';
 import { EntityTypeDataServiceStub } from '@dspace/core/testing/entity-type-data.service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { DsoEditMetadataEntityFieldComponent } from './dso-edit-metadata-entity-field.component';
 
@@ -20,10 +20,10 @@ describe('DsoEditMetadataEntityFieldComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         DsoEditMetadataEntityFieldComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: EntityTypeDataService, useValue: entityTypeService },
+        provideTranslateService(),
       ],
     }).compileComponents();
 

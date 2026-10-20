@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
@@ -90,7 +89,6 @@ describe('EPersonDataService', () => {
         { provide: DSOChangeAnalyzer, useClass: DummyChangeAnalyzer },
         { provide: NotificationsService, useClass: NotificationsServiceStub },
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
     service = TestBed.inject(EPersonDataService);

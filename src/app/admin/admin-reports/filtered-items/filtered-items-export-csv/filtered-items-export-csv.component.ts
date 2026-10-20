@@ -16,7 +16,7 @@ import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -37,7 +37,7 @@ import { QueryPredicate } from '../query-predicate.model';
   imports: [
     AsyncPipe,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

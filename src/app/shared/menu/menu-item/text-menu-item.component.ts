@@ -2,7 +2,7 @@ import {
   Component,
   Inject,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { rendersMenuItemForType } from '../menu-item.decorator';
 import { MenuItemType } from '../menu-item-type.model';
@@ -16,7 +16,7 @@ import { TextMenuItemModel } from './models/text.model';
   styleUrls: ['./menu-item.component.scss'],
   templateUrl: './text-menu-item.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @rendersMenuItemForType(MenuItemType.TEXT)

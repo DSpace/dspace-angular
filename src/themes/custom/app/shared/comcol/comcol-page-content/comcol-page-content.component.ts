@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ComcolPageContentComponent as BaseComponent } from '../../../../../../app/shared/comcol/comcol-page-content/comcol-page-content.component';
 
@@ -10,7 +10,7 @@ import { ComcolPageContentComponent as BaseComponent } from '../../../../../../a
   // templateUrl: './comcol-page-content.component.html',
   templateUrl: '../../../../../../app/shared/comcol/comcol-page-content/comcol-page-content.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ComcolPageContentComponent extends BaseComponent {

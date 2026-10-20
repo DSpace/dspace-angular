@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -13,7 +12,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AlertComponent } from './alert.component';
 import { AlertType } from './alert-type';
@@ -29,15 +28,14 @@ describe('AlertComponent test suite', () => {
       imports: [
         CommonModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
         AlertComponent,
         TestComponent,
       ],
       providers: [
         ChangeDetectorRef,
         AlertComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

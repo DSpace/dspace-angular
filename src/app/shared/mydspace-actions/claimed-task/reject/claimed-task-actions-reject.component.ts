@@ -23,7 +23,7 @@ import {
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -47,7 +47,7 @@ import { rendersWorkflowTaskOption } from '../switcher/claimed-task-actions-deco
     FormsModule,
     NgbTooltip,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

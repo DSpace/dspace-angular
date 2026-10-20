@@ -24,7 +24,7 @@ import {
 import { RequestCopyEmail } from '@dspace/core/shared/request-copy-email.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -48,7 +48,7 @@ import { ThemedEmailRequestCopyComponent } from '../email-request-copy/themed-em
     AsyncPipe,
     ThemedEmailRequestCopyComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

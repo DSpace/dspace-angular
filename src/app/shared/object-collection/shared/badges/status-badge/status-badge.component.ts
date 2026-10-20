@@ -6,13 +6,13 @@ import {
 } from '@angular/core';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-base-status-badge',
   templateUrl: './status-badge.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

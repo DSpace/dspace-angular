@@ -7,7 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { Registration } from '@dspace/core/shared/registration.model';
 import { hasNoValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   first,
   map,
@@ -27,7 +27,7 @@ import { AlertType } from '../shared/alert/alert-type';
     AlertComponent,
     AsyncPipe,
     ExternalLogInComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

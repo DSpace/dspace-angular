@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemedLangSwitchComponent } from 'src/app/shared/lang-switch/themed-lang-switch.component';
 
 import { ContextHelpToggleComponent } from '../../../../app/header/context-help-toggle/context-help-toggle.component';
@@ -26,7 +26,7 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
     ThemedAuthNavMenuComponent,
     ThemedLangSwitchComponent,
     ThemedSearchNavbarComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HeaderComponent extends BaseComponent {

@@ -9,7 +9,6 @@ import {
   HealthInfoResponseObj,
   HealthResponseObj,
 } from '@dspace/core/testing/health-endpoint.mocks';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   NgbNav,
   NgbNavContent,
@@ -17,10 +16,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HealthService } from './health.service';
@@ -56,16 +52,11 @@ describe('HealthPageComponent', () => {
         NgbNavItem,
         NgbNavLink,
         NgbNavOutlet,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         HealthPageComponent,
       ],
       providers: [
         { provide: HealthService, useValue: healthService },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

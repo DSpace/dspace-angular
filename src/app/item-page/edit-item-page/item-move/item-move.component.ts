@@ -27,7 +27,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -51,7 +51,7 @@ import { getItemEditRoute } from '../../item-page-routing-paths';
     FormsModule,
     NgbModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

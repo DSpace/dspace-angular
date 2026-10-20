@@ -19,7 +19,7 @@ import {
   hasValue,
   hasValueOperator,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   EMPTY,
   Observable,
@@ -40,7 +40,7 @@ import { AlertType } from '../../../shared/alert/alert-type';
   imports: [
     AlertComponent,
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

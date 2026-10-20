@@ -43,7 +43,7 @@ import {
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -89,7 +89,7 @@ import { EPersonDataComponent } from './ePerson-data/ePerson-data.component';
     PaginationComponent,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class QualityAssuranceEventsComponent implements OnInit, OnDestroy {

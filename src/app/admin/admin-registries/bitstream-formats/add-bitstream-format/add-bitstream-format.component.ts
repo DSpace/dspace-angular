@@ -6,7 +6,7 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -21,7 +21,7 @@ import { FormatFormComponent } from '../format-form/format-form.component';
   templateUrl: './add-bitstream-format.component.html',
   imports: [
     FormatFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AddBitstreamFormatComponent {

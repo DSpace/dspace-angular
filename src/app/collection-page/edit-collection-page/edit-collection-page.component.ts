@@ -11,7 +11,7 @@ import {
 } from '@angular/router';
 import { getCollectionPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Collection } from '@dspace/core/shared/collection.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { EditComColPageComponent } from '../../shared/comcol/comcol-forms/edit-comcol-page/edit-comcol-page.component';
 
@@ -27,7 +27,7 @@ import { EditComColPageComponent } from '../../shared/comcol/comcol-forms/edit-c
     NgClass,
     RouterLink,
     RouterOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EditCollectionPageComponent extends EditComColPageComponent<Collection> {

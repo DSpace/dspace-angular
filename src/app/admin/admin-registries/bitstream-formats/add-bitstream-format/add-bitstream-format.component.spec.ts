@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { BitstreamFormatDataService } from '@dspace/core/data/bitstream-format-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
@@ -18,7 +19,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { FormBuilderService } from '../../../../shared/form/builder/form-builder.service';
@@ -55,15 +56,15 @@ describe('AddBitstreamFormatComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [CommonModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), NgbModule, AddBitstreamFormatComponent],
+      imports: [CommonModule, RouterModule.forRoot([]), NgbModule, AddBitstreamFormatComponent],
       providers: [
         { provide: Router, useValue: router },
         { provide: NotificationsService, useValue: notificationService },
         { provide: BitstreamFormatDataService, useValue: bitstreamFormatDataService },
         { provide: FormService, useValue: getMockFormService() },
         { provide: FormBuilderService, useValue: getMockFormBuilderService() },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     })
       .overrideComponent(AddBitstreamFormatComponent, {
         remove: {
@@ -102,15 +103,15 @@ describe('AddBitstreamFormatComponent', () => {
       });
 
       TestBed.configureTestingModule({
-        imports: [CommonModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), NgbModule, AddBitstreamFormatComponent],
+        imports: [CommonModule, RouterModule.forRoot([]), NgbModule, AddBitstreamFormatComponent],
         providers: [
           { provide: Router, useValue: router },
           { provide: NotificationsService, useValue: notificationService },
           { provide: BitstreamFormatDataService, useValue: bitstreamFormatDataService },
           { provide: FormService, useValue: getMockFormService() },
           { provide: FormBuilderService, useValue: getMockFormBuilderService() },
+          provideTranslateService(),
         ],
-        schemas: [CUSTOM_ELEMENTS_SCHEMA],
       })
         .overrideComponent(AddBitstreamFormatComponent, {
           remove: {

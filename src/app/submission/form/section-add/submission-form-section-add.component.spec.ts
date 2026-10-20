@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
 } from '@angular/core';
 import {
@@ -19,7 +18,7 @@ import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.s
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HostWindowService } from '../../../shared/host-window.service';
@@ -73,7 +72,6 @@ describe('SubmissionFormSectionAddComponent Component', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbModule,
-        TranslateModule.forRoot(),
         SubmissionFormSectionAddComponent,
         TestComponent,
       ],
@@ -84,8 +82,8 @@ describe('SubmissionFormSectionAddComponent Component', () => {
         { provide: Store, useValue: store },
         ChangeDetectorRef,
         SubmissionFormSectionAddComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   }));
 

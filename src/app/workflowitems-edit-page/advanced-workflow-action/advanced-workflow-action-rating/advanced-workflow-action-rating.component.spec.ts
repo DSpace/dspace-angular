@@ -1,5 +1,4 @@
 import { Location } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -35,7 +34,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ClaimedTaskType } from '../../../shared/mydspace-actions/claimed-task/claimed-task-type';
@@ -67,7 +66,6 @@ describe('AdvancedWorkflowActionRatingComponent', () => {
         FormsModule,
         NgbModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         AdvancedWorkflowActionRatingComponent,
         VarDirective,
       ],
@@ -95,8 +93,8 @@ describe('AdvancedWorkflowActionRatingComponent', () => {
         { provide: WorkflowActionDataService, useValue: workflowActionDataService },
         { provide: WorkflowItemDataService, useValue: workflowItemDataService },
         { provide: RequestService, useClass: RequestServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 

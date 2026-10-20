@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -8,11 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
 import { ScriptParameterType } from '@dspace/core/shared/scripts/script-parameter-type.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { FileValueAccessorDirective } from '../../../../shared/utils/file-value-accessor.directive';
 import { FileValidator } from '../../../../shared/utils/require-file.validator';
@@ -44,12 +39,6 @@ describe('ParameterValueInputComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ParameterValueInputComponent,
         BooleanValueInputComponent,
         StringValueInputComponent,
@@ -58,7 +47,7 @@ describe('ParameterValueInputComponent', () => {
         FileValueAccessorDirective,
         FileValidator,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

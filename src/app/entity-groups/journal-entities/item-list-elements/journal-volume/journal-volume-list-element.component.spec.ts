@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
@@ -56,7 +53,6 @@ describe('JournalVolumeListElementComponent', () => {
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(JournalVolumeListElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: { imports: [JournalVolumeSearchResultListElementComponent] },

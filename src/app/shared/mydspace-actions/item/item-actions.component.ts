@@ -15,7 +15,7 @@ import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Item } from '@dspace/core/shared/item.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -32,7 +32,7 @@ import { MyDSpaceActionsComponent } from '../mydspace-actions';
   imports: [
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -19,7 +18,7 @@ import { getMockTranslateService } from '@dspace/core/testing/translate.service.
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { Store } from '@ngrx/store';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -64,7 +63,6 @@ describe('SubmissionUploadFilesComponent Component', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionUploadFilesComponent,
         TestComponent,
       ],
@@ -77,8 +75,8 @@ describe('SubmissionUploadFilesComponent Component', () => {
         { provide: Store, useValue: store },
         ChangeDetectorRef,
         SubmissionUploadFilesComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   }));
 

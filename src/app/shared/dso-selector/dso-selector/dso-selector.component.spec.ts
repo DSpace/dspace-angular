@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -22,7 +19,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ListableObjectComponentLoaderComponent } from '../../object-collection/shared/listable-object/listable-object-component-loader.component';
 import { SearchService } from '../../search/search.service';
@@ -82,12 +79,12 @@ describe('DSOSelectorComponent', () => {
     notificationsService = jasmine.createSpyObj('notificationsService', ['error']);
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), DSOSelectorComponent],
+      imports: [DSOSelectorComponent],
       providers: [
         { provide: SearchService, useValue: searchService },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DSOSelectorComponent, {
         remove: { imports: [ListableObjectComponentLoaderComponent] },

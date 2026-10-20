@@ -2,7 +2,6 @@ import {
   ChangeDetectorRef,
   Component,
   Injector,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -33,7 +32,7 @@ import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.s
 import { getMockRequestService } from '@dspace/core/testing/request.service.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { hot } from 'jasmine-marbles';
 import uniqueId from 'lodash/uniqueId';
 import { of } from 'rxjs';
@@ -95,7 +94,6 @@ describe('EpersonGroupListComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
         EpersonGroupListComponent,
         TestComponent,
         EpersonSearchBoxComponent,
@@ -112,8 +110,8 @@ describe('EpersonGroupListComponent', () => {
         EpersonGroupListComponent,
         ChangeDetectorRef,
         Injector,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(EpersonGroupListComponent, {
         remove: {

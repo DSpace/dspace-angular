@@ -17,7 +17,7 @@ import {
   hasValue,
 } from '@dspace/shared/utils/empty.util';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthorithyIcon } from 'src/config/submission-config.interface';
 import { environment } from 'src/environments/environment';
 
@@ -37,7 +37,7 @@ import { MetadataLinkViewOrcidComponent } from '../metadata-link-view-orcid/meta
     NgbTooltipModule,
     NgOptimizedImage,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

@@ -10,7 +10,7 @@ import {
   UntypedFormBuilder,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { expandSearchInput } from '../shared/animations/slide';
 import { SearchService } from '../shared/search/search.service';
@@ -36,7 +36,7 @@ import { ClickOutsideDirective } from '../shared/utils/click-outside.directive';
     ClickOutsideDirective,
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SearchNavbarComponent {

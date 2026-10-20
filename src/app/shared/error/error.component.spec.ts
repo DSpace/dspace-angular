@@ -7,12 +7,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-  TranslateService,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ErrorComponent } from './error.component';
 
@@ -28,15 +23,11 @@ describe('ErrorComponent (inline template)', () => {
       imports: [
         CommonModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ErrorComponent,
       ],
-      providers: [TranslateService],
+      providers: [
+        provideTranslateService(),
+      ],
     }).compileComponents();  // compile template and css
   }));
 

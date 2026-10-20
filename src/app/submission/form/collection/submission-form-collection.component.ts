@@ -26,7 +26,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -57,7 +57,7 @@ import { SubmissionService } from '../../submission.service';
     CommonModule,
     NgbDropdownModule,
     ThemedCollectionDropdownComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SubmissionFormCollectionComponent implements OnDestroy, OnChanges, OnInit {

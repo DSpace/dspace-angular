@@ -9,7 +9,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { DragClickDirective } from '../../utils/drag-click.directive';
 import { TruncatableService } from '../truncatable.service';
@@ -20,7 +20,7 @@ import { TruncatableService } from '../truncatable.service';
   styleUrls: ['./truncatable-part.component.scss'],
   imports: [
     DragClickDirective,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

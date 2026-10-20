@@ -4,12 +4,8 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { HealthStatus } from '@dspace/core/shared/health-component.model';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { HealthStatusComponent } from './health-status.component';
 
@@ -21,14 +17,9 @@ describe('HealthStatusComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         NgbTooltip,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         HealthStatusComponent,
       ],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   });

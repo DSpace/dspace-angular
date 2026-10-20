@@ -17,7 +17,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { ItemType } from '@dspace/core/shared/item-relationships/item-type.model';
 import { getFirstSucceededRemoteWithNotEmptyData } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
@@ -40,7 +40,7 @@ import { ThemedLoadingComponent } from '../loading/themed-loading.component';
     AsyncPipe,
     InfiniteScrollModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class EntityDropdownComponent implements OnInit, OnDestroy {

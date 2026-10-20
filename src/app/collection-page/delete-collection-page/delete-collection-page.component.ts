@@ -9,7 +9,7 @@ import { CollectionDataService } from '@dspace/core/data/collection-data.service
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { Collection } from '@dspace/core/shared/collection.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -28,7 +28,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
   imports: [
     AsyncPipe,
     BtnDisabledDirective,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

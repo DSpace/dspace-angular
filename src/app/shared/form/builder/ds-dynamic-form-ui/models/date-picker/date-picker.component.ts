@@ -21,7 +21,7 @@ import {
   DynamicFormLayoutService,
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import isEqual from 'lodash/isEqual';
 
 import { NumberPickerComponent } from '../../../../number-picker/number-picker.component';
@@ -39,7 +39,7 @@ export const DS_DATE_PICKER_SEPARATOR = '-';
     FormsModule,
     NgClass,
     NumberPickerComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

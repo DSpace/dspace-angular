@@ -5,7 +5,7 @@ import {
 import { Item } from '@dspace/core/shared/item.model';
 import { Metadata } from '@dspace/core/shared/metadata.utils';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataValue } from '../../../../../core/shared/metadata.models';
 import { MetadataDirective } from '../../../../metadata.directive';
@@ -21,7 +21,7 @@ import { allMetadataWithHitHighlights } from '../../../../utils/highlighted-meta
   imports: [
     MetadataDirective,
     MetadataFieldWrapperComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemDetailPreviewFieldComponent {

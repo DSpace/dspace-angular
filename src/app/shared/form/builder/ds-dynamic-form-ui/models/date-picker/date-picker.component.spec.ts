@@ -2,7 +2,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   EventEmitter,
   Renderer2,
 } from '@angular/core';
@@ -30,7 +29,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -83,7 +82,6 @@ describe('DsDatePickerComponent test suite', () => {
         NgbModule,
         DsDatePickerComponent,
         TestComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         ChangeDetectorRef,
@@ -92,8 +90,8 @@ describe('DsDatePickerComponent test suite', () => {
         { provide: DynamicFormLayoutService, useValue: mockDynamicFormLayoutService },
         { provide: DynamicFormValidationService, useValue: mockDynamicFormValidationService },
         { provide: Renderer2, useValue: renderer2 },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

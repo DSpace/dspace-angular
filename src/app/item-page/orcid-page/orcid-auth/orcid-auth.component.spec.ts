@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -10,7 +7,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { OrcidAuthService } from '@dspace/core/orcid/orcid-auth.service';
 import { ResearcherProfile } from '@dspace/core/profile/model/researcher-profile.model';
@@ -18,17 +15,13 @@ import { NativeWindowService } from '@dspace/core/services/window.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { NativeWindowMockFactory } from '@dspace/core/testing/mock-native-window-ref';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -139,13 +132,7 @@ describe('OrcidAuthComponent test suite', () => {
     void TestBed.configureTestingModule({
       imports: [
         NgbAccordionModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         OrcidAuthComponent,
         NoopAnimationsModule,
       ],
@@ -153,8 +140,8 @@ describe('OrcidAuthComponent test suite', () => {
         { provide: NativeWindowService, useFactory: NativeWindowMockFactory },
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: OrcidAuthService, useValue: orcidAuthService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(OrcidAuthComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

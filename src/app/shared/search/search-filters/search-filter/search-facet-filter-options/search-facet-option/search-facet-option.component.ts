@@ -14,7 +14,7 @@ import { currentPath } from '@dspace/core/router/utils/route.utils';
 import { FacetValue } from '@dspace/core/shared/search/models/facet-value.model';
 import { SearchFilterConfig } from '@dspace/core/shared/search/models/search-filter-config.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -35,7 +35,7 @@ import { SearchFilterService } from '../../../search-filter.service';
     AsyncPipe,
     RouterLink,
     ShortNumberPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

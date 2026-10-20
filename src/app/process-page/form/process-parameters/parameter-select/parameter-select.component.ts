@@ -13,7 +13,7 @@ import {
 } from '@angular/forms';
 import { ProcessParameter } from '@dspace/core/processes/process-parameter.model';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { controlContainerFactory } from '../../process-form-factory';
 import { ParameterValueInputComponent } from '../parameter-value-input/parameter-value-input.component';
@@ -33,7 +33,7 @@ import { ParameterValueInputComponent } from '../parameter-value-input/parameter
   imports: [
     FormsModule,
     ParameterValueInputComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ParameterSelectComponent {

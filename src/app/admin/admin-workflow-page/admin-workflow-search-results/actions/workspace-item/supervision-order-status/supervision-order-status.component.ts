@@ -14,7 +14,7 @@ import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { SupervisionOrder } from '@dspace/core/supervision-order/models/supervision-order.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   from,
@@ -40,7 +40,7 @@ export interface SupervisionOrderListEntry {
   imports: [
     AsyncPipe,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

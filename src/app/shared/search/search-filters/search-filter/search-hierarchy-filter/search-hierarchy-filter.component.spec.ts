@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import {
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
   EventEmitter,
 } from '@angular/core';
@@ -28,7 +27,7 @@ import {
   NgbModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   of,
@@ -77,7 +76,6 @@ describe('SearchHierarchyFilterComponent', () => {
       imports: [
         CommonModule,
         NgbModule,
-        TranslateModule.forRoot(),
         SearchHierarchyFilterComponent,
       ],
       providers: [
@@ -89,8 +87,8 @@ describe('SearchHierarchyFilterComponent', () => {
         { provide: VocabularyService, useValue: vocabularyService },
         { provide: APP_CONFIG, useValue: environment },
         { provide: SEARCH_CONFIG_SERVICE, useValue: searchConfigService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });
 

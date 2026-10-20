@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MyDSpaceStatusBadgeComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/my-dspace-status-badge/my-dspace-status-badge.component';
 
 @Component({
@@ -9,7 +9,7 @@ import { MyDSpaceStatusBadgeComponent as BaseComponent } from 'src/app/shared/ob
   // templateUrl: './my-dspace-status-badge.component.html',
   templateUrl: '../../../../../../../../app/shared/object-collection/shared/badges/my-dspace-status-badge/my-dspace-status-badge.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class MyDSpaceStatusBadgeComponent extends BaseComponent {

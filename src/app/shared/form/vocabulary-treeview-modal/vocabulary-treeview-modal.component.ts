@@ -9,7 +9,7 @@ import { VocabularyEntryDetail } from '@dspace/core/submission/vocabularies/mode
 import { VocabularyOptions } from '@dspace/core/submission/vocabularies/models/vocabulary-options.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -20,7 +20,7 @@ import { VocabularyTreeviewComponent } from '../vocabulary-treeview/vocabulary-t
   templateUrl: './vocabulary-treeview-modal.component.html',
   styleUrls: ['./vocabulary-treeview-modal.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
     VocabularyTreeviewComponent,
   ],
 })

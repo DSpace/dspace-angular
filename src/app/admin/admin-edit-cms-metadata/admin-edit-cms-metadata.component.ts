@@ -10,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Operation } from 'fast-json-patch';
@@ -37,7 +37,7 @@ import { AlertComponent } from '../../shared/alert/alert.component';
     FormsModule,
     KeyValuePipe,
     NgTemplateOutlet,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class AdminEditCmsMetadataComponent implements OnInit {

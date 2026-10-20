@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -8,11 +7,7 @@ import { AuthService } from '@dspace/core/auth/auth.service';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MediaViewerImageComponent } from './media-viewer-image.component';
@@ -65,16 +60,10 @@ describe('MediaViewerImageComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         MediaViewerImageComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
+        provideTranslateService(),
         { provide: AuthService, useValue: authService },
       ],
     }).compileComponents();

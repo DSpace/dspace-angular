@@ -26,7 +26,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -53,7 +53,7 @@ import { ThemedSearchResultsComponent } from '../../../shared/search/search-resu
     RouterLink,
     ThemedLoadingComponent,
     ThemedSearchResultsComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

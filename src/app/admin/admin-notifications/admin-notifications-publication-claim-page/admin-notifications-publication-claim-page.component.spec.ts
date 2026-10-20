@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 
 import { SuggestionSourcesComponent } from '../../../notifications/suggestions/sources/suggestion-sources.component';
@@ -19,11 +18,10 @@ describe('AdminNotificationsPublicationClaimPageComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        TranslateModule.forRoot(),
         AdminNotificationsPublicationClaimPageComponent,
         MockComponent(SuggestionSourcesComponent),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideTranslateService()],
     }).compileComponents();
   }));
 

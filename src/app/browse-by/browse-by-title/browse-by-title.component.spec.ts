@@ -2,7 +2,6 @@ import {
   AsyncPipe,
   CommonModule,
 } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -13,8 +12,8 @@ import {
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { BrowseService } from '@dspace/core/browse/browse.service';
 import { SortDirection } from '@dspace/core/cache/models/sort-options.model';
@@ -29,7 +28,7 @@ import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.s
 import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -94,7 +93,7 @@ describe('BrowseByTitleComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), NgbModule, BrowseByTitleComponent, EnumKeysPipe, VarDirective, AsyncPipe],
+      imports: [CommonModule, RouterModule.forRoot([]), NgbModule, BrowseByTitleComponent, EnumKeysPipe, VarDirective, AsyncPipe],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: BrowseService, useValue: mockBrowseService },
@@ -102,8 +101,8 @@ describe('BrowseByTitleComponent', () => {
         { provide: PaginationService, useValue: paginationService },
         { provide: Router, useValue: new RouterMock() },
         { provide: APP_CONFIG, useValue: environment },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(BrowseByTitleComponent, {
         remove: { imports: [

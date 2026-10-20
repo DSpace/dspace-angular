@@ -20,7 +20,7 @@ import {
 } from '@dspace/core/testing/subscriptions-data.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/type-badge/themed-type-badge.component';
@@ -62,13 +62,13 @@ describe('SubscriptionViewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
         SubscriptionViewComponent,
       ],
       providers: [
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: SubscriptionsDataService, useValue: subscriptionServiceStub },
         { provide: NgbModal, useValue: modalService },
+        provideTranslateService(),
       ],
     }).overrideComponent(SubscriptionViewComponent, {
       add: {

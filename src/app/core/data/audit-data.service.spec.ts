@@ -1,15 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { RequestParam } from '../cache/models/request-param.model';
 import { CoreState } from '../core-state.model';
@@ -17,7 +13,6 @@ import { followLink } from '../shared/follow-link-config.model';
 import { AuditMock } from '../testing/audit.mock';
 import { HALEndpointServiceStub } from '../testing/hal-endpoint-service.stub';
 import { getMockRequestService } from '../testing/request.service.mock';
-import { TranslateLoaderMock } from '../testing/translate-loader.mock';
 import {
   createPaginatedList,
   createRequestEntry$,
@@ -68,17 +63,11 @@ describe('AuditDataService', () => {
       imports: [
         CommonModule,
         StoreModule.forRoot({}),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         provideMockStore(),
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
   }
 

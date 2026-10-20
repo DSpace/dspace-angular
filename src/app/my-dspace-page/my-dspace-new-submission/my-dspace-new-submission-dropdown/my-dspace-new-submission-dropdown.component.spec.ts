@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -21,7 +20,7 @@ import {
 } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MyDSpaceNewSubmissionDropdownComponent } from './my-dspace-new-submission-dropdown.component';
@@ -96,7 +95,6 @@ describe('MyDSpaceNewSubmissionDropdownComponent test', () => {
       TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           MyDSpaceNewSubmissionDropdownComponent,
           TestComponent,
         ],
@@ -104,8 +102,8 @@ describe('MyDSpaceNewSubmissionDropdownComponent test', () => {
           { provide: EntityTypeDataService, useValue: getMockEmptyEntityTypeService() },
           { provide: NgbModal, useValue: modalStub },
           MyDSpaceNewSubmissionDropdownComponent,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
 
       const html = `<ds-my-dspace-new-submission (uploadEnd)="reload($event)"></ds-my-dspace-new-submission>`;
@@ -145,7 +143,6 @@ describe('MyDSpaceNewSubmissionDropdownComponent test', () => {
       TestBed.configureTestingModule({
         imports: [
           CommonModule,
-          TranslateModule.forRoot(),
           MyDSpaceNewSubmissionDropdownComponent,
           TestComponent,
         ],
@@ -153,8 +150,8 @@ describe('MyDSpaceNewSubmissionDropdownComponent test', () => {
           { provide: EntityTypeDataService, useValue: getMockEntityTypeService() },
           { provide: NgbModal, useValue: modalStub },
           MyDSpaceNewSubmissionDropdownComponent,
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       }).compileComponents();
 
       const html = `<ds-my-dspace-new-submission (uploadEnd)="reload($event)"></ds-my-dspace-new-submission>`;

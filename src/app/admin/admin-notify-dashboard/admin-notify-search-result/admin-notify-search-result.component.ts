@@ -16,7 +16,7 @@ import { PaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Context } from '@dspace/core/shared/context.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Subscription,
@@ -44,7 +44,7 @@ import { AdminNotifyDetailModalComponent } from '../admin-notify-detail-modal/ad
     AsyncPipe,
     DatePipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

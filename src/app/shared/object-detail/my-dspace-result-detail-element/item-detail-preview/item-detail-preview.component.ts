@@ -15,7 +15,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { getFirstSucceededRemoteListPayload } from '@dspace/core/shared/operators';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
 
@@ -45,7 +45,7 @@ import { ThemedItemDetailPreviewFieldComponent } from './item-detail-preview-fie
     ThemedItemDetailPreviewFieldComponent,
     ThemedItemPageTitleFieldComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemDetailPreviewComponent implements OnChanges {

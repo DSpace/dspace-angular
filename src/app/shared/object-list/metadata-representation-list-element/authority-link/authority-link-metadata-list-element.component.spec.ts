@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -35,7 +32,6 @@ describe('AuthorityLinkMetadataListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     void TestBed.configureTestingModule({
       imports: [AuthorityLinkMetadataListElementComponent, MetadataLinkViewComponent],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: ItemDataService, useValue: itemService },
       ],

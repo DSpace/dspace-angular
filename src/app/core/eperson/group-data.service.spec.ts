@@ -1,12 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { HttpHeaders } from '@angular/common/http';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   compare,
   Operation,
@@ -36,7 +32,6 @@ import { HALEndpointServiceStub } from '../testing/hal-endpoint-service.stub';
 import { getMockObjectCacheService } from '../testing/object-cache.service.mock';
 import { getMockRemoteDataBuildServiceHrefMap } from '../testing/remote-data-build.service.mock';
 import { getMockRequestService } from '../testing/request.service.mock';
-import { TranslateLoaderMock } from '../testing/translate-loader.mock';
 import {
   createPaginatedList,
   createRequestEntry$,
@@ -67,15 +62,8 @@ describe('GroupDataService', () => {
       imports: [
         CommonModule,
         StoreModule.forRoot({}),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
-      providers: [],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      providers: [provideTranslateService()],
     });
   }
 

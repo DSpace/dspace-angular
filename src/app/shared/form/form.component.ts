@@ -37,7 +37,7 @@ import {
   DynamicFormLayout,
   DynamicFormsCoreModule,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import cloneDeep from 'lodash/cloneDeep';
 import findIndex from 'lodash/findIndex';
 import isEqual from 'lodash/isEqual';
@@ -84,7 +84,7 @@ export interface MetadataFields {
     DynamicFormsCoreModule,
     NgClass,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FormComponent implements OnDestroy, OnInit {

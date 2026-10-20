@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -8,8 +7,8 @@ import {
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
@@ -28,7 +27,7 @@ import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.s
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getMockThemeService } from '../../shared/theme-support/test/theme-service.mock';
@@ -91,8 +90,7 @@ describe('SubmissionEditComponent Component', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([
+        RouterModule.forRoot([
           { path: ':id/edit', component: SubmissionEditComponent, pathMatch: 'full' },
         ]),
         SubmissionEditComponent,
@@ -114,8 +112,8 @@ describe('SubmissionEditComponent Component', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore(),
         { provide: SubmissionEditCanDeactivateService, useValue: canDeactivateServiceSpy },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(SubmissionEditComponent, {
       remove: {
         imports: [ SubmissionFormComponent ],

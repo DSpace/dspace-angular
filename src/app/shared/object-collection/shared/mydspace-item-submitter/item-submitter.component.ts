@@ -12,7 +12,7 @@ import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   EMPTY,
   Observable,
@@ -31,7 +31,7 @@ import {
   templateUrl: './item-submitter.component.html',
   imports: [
     AsyncPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemSubmitterComponent implements OnInit {

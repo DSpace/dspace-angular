@@ -24,7 +24,7 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -44,7 +44,7 @@ import { getProcessDetailRoute } from '../../../process-page/process-page-routin
   imports: [
     AsyncPipe,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

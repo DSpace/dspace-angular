@@ -12,7 +12,7 @@ import {
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { MenuItemType } from 'src/app/shared/menu/menu-item-type.model';
 
@@ -28,7 +28,6 @@ function initAsync(menuService: MenuServiceStub) {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         DsoEditMenuSectionComponent,
         TestComponent,
       ],
@@ -38,6 +37,7 @@ function initAsync(menuService: MenuServiceStub) {
         { provide: Router, useValue: new RouterStub() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

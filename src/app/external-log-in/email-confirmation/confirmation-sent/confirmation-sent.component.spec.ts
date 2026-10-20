@@ -1,16 +1,11 @@
 import { CommonModule } from '@angular/common';
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  EventEmitter,
-} from '@angular/core';
+import { EventEmitter } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -34,18 +29,12 @@ describe('ConfirmationSentComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         { provide: TranslateService, useValue: translateServiceStub },
+        provideTranslateService(),
       ],
       imports: [
         CommonModule,
         ConfirmationSentComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     })
       .compileComponents();
   });

@@ -4,7 +4,7 @@ import {
   Input,
 } from '@angular/core';
 import { SuggestionEvidences } from '@dspace/core/notifications/suggestions/models/suggestion.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { fadeIn } from '../../../../shared/animations/fade';
 import { ObjectKeysPipe } from '../../../../shared/utils/object-keys-pipe';
@@ -19,7 +19,7 @@ import { ObjectKeysPipe } from '../../../../shared/utils/object-keys-pipe';
   animations: [fadeIn],
   imports: [
     ObjectKeysPipe,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SuggestionEvidencesComponent {

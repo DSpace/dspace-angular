@@ -6,7 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { pushInOut } from '../../../../../app/shared/animations/push';
 import { SearchComponent as BaseComponent } from '../../../../../app/shared/search/search.component';
@@ -33,7 +33,7 @@ import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-swi
     ThemedSearchFormComponent,
     ThemedSearchResultsComponent,
     ThemedSearchSidebarComponent,
-    TranslateModule,
+    TranslatePipe,
     ViewModeSwitchComponent,
   ],
 })

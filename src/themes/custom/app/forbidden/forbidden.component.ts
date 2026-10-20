@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ForbiddenComponent as BaseComponent } from '../../../../app/forbidden/forbidden.component';
 
@@ -12,7 +12,7 @@ import { ForbiddenComponent as BaseComponent } from '../../../../app/forbidden/f
   styleUrls: ['../../../../app/forbidden/forbidden.component.scss'],
   imports: [
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ForbiddenComponent extends BaseComponent {

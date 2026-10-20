@@ -11,7 +11,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedConfigurationSearchPageComponent } from '../../../../search-page/themed-configuration-search-page.component';
 import { TabbedRelatedEntitiesSearchComponent } from '../tabbed-related-entities-search/tabbed-related-entities-search.component';
@@ -27,7 +27,7 @@ import { TabbedRelatedEntitiesSearchComponent } from '../tabbed-related-entities
     NgbNavLink,
     NgbNavOutlet,
     ThemedConfigurationSearchPageComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

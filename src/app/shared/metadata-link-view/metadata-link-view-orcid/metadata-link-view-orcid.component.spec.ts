@@ -4,12 +4,8 @@ import {
 } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Item } from 'src/app/core/shared/item.model';
 import { MetadataValue } from 'src/app/core/shared/metadata.models';
 
@@ -50,14 +46,10 @@ describe('MetadataLinkViewOrcidComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      }), BrowserAnimationsModule, MetadataLinkViewOrcidComponent],
+      imports: [BrowserAnimationsModule, MetadataLinkViewOrcidComponent],
       providers: [
         { provide: ConfigurationDataService, useValue: configurationDataService },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

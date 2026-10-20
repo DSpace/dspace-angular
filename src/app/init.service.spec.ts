@@ -19,16 +19,12 @@ import { MockActivatedRoute } from '@dspace/core/testing/active-router.mock';
 import { AngularticsProviderMock } from '@dspace/core/testing/angulartics-provider.service.mock';
 import { AuthServiceMock } from '@dspace/core/testing/auth.service.mock';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../environments/environment';
 import { AppComponent } from './app.component';
@@ -151,12 +147,6 @@ describe('InitService', () => {
         imports: [
           CommonModule,
           StoreModule.forRoot(authReducer, storeModuleConfig),
-          TranslateModule.forRoot({
-            loader: {
-              provide: TranslateLoader,
-              useClass: TranslateLoaderMock,
-            },
-          }),
         ],
         providers: [
           { provide: InitService, useClass: ConcreteInitServiceMock },
@@ -174,6 +164,7 @@ describe('InitService', () => {
           provideMockStore({ initialState }),
           AppComponent,
           RouteService,
+          provideTranslateService(),
         ],
       });
     }));

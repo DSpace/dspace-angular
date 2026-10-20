@@ -24,7 +24,7 @@ import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { FileServiceStub } from '@dspace/core/testing/file-service.stub';
 import { TruncatableServiceStub } from '@dspace/core/testing/truncatable-service.stub';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../environments/environment.test';
 import { DynamicComponentLoaderDirective } from '../../../abstract-component-loader/dynamic-component-loader.directive';
@@ -72,7 +72,6 @@ describe('ListableObjectComponentLoaderComponent', () => {
 
     void TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ListableObjectComponentLoaderComponent,
         ItemListElementComponent,
         DynamicComponentLoaderDirective,
@@ -87,6 +86,7 @@ describe('ListableObjectComponentLoaderComponent', () => {
         { provide: ThemeService, useValue: themeService },
         { provide: TruncatableService, useValue: truncatableService },
         { provide: XSRFService, useValue: {} },
+        provideTranslateService(),
       ],
     }).overrideComponent(ListableObjectComponentLoaderComponent, {
       set: {

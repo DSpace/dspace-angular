@@ -34,7 +34,7 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 import { provideMockStore } from '@ngrx/store/testing';
 import {
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { PaginationService } from 'ngx-pagination';
@@ -111,7 +111,7 @@ describe('LdnServiceFormEditComponent', () => {
     activatedRoute = new MockActivatedRoute(routeParams, routeUrlSegments);
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslateModule.forRoot(), NgbDropdownModule, LdnServiceFormComponent],
+      imports: [ReactiveFormsModule, NgbDropdownModule, LdnServiceFormComponent],
       providers: [
         { provide: LdnServicesService, useValue: ldnServicesService },
         { provide: LdnItemfiltersService, useValue: ldnItemfiltersService },
@@ -125,6 +125,7 @@ describe('LdnServiceFormEditComponent', () => {
         FormBuilder,
         RouteService,
         provideMockStore({}),
+        provideTranslateService(),
       ],
     })
       .compileComponents();

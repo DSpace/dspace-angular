@@ -35,7 +35,7 @@ import {
   NgbPaginationModule,
   NgbTooltip,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -77,7 +77,7 @@ interface PaginationDetails {
     NgbTooltip,
     NgClass,
     RSSComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PaginationComponent implements OnChanges, OnDestroy, OnInit {

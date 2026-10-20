@@ -12,7 +12,7 @@ import {
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { currentPath } from '@dspace/core/router/utils/route.utils';
 import { AppliedFilter } from '@dspace/core/shared/search/models/applied-filter.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { SearchService } from '../../search.service';
@@ -30,7 +30,7 @@ import { renderSearchLabelFor } from '../search-label-loader/search-label-loader
   imports: [
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 @renderSearchLabelFor('range')

@@ -11,14 +11,12 @@ import { NotificationsServiceStub } from '@dspace/core/testing/notifications-ser
 import { getMockScrollToService } from '@dspace/core/testing/scroll-to-service.mock';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { ScrollToService } from '@nicky-lenaers/ngx-scroll-to';
@@ -79,12 +77,6 @@ describe('SectionsService test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({ submissionReducers } as any, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         { provide: NotificationsService, useClass: NotificationsServiceStub },
@@ -94,6 +86,7 @@ describe('SectionsService test suite', () => {
         { provide: Store, useValue: store },
         { provide: FormService, useValue: formService },
         SectionsService,
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

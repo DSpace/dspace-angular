@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   DebugElement,
 } from '@angular/core';
 import {
@@ -18,8 +17,8 @@ import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import {
   SortDirection,
   SortOptions,
@@ -30,14 +29,10 @@ import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-c
 import { MockActivatedRoute } from '@dspace/core/testing/active-router.mock';
 import { HostWindowServiceMock } from '@dspace/core/testing/host-window-service.mock';
 import { RouterMock } from '@dspace/core/testing/router.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { StoreModule } from '@ngrx/store';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { BehaviorSubject } from 'rxjs';
 
@@ -170,15 +165,9 @@ describe('Pagination component', () => {
       imports: [
         CommonModule,
         StoreModule.forRoot({}, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         NgxPaginationModule,
         NgbModule,
-        RouterTestingModule.withRoutes([
+        RouterModule.forRoot([
           { path: 'home', component: TestComponent },
         ]),
         PaginationComponent,
@@ -192,8 +181,8 @@ describe('Pagination component', () => {
         { provide: PaginationService, useValue: paginationService },
         ChangeDetectorRef,
         PaginationComponent,
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideComponent(PaginationComponent, {
       remove: {
         imports: [RSSComponent],

@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -18,7 +17,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AppState } from '../../app.reducer';
 import { LogOutComponent } from './log-out.component';
@@ -53,14 +52,11 @@ describe('LogOutComponent', () => {
             strictActionImmutability: false,
           },
         }),
-        TranslateModule.forRoot(),
         LogOutComponent,
       ],
       providers: [
         { provide: Router, useValue: routerStub },
-      ],
-      schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .compileComponents();

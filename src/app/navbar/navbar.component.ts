@@ -17,7 +17,7 @@ import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { AppState } from '../app.reducer';
@@ -44,7 +44,7 @@ import { ThemeService } from '../shared/theme-support/theme.service';
     NgbDropdownModule,
     NgClass,
     ThemedUserMenuComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class NavbarComponent extends MenuComponent implements OnInit {

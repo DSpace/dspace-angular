@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -11,8 +10,8 @@ import {
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { RouterModule } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { InputSuggestionsComponent } from './input-suggestions.component';
 
@@ -31,9 +30,8 @@ describe('InputSuggestionsComponent', () => {
     }, { displayValue: 'suggestion tres', value: 'suggestion tres' }];
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), NoopAnimationsModule, FormsModule, InputSuggestionsComponent],
-      providers: [],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [RouterModule.forRoot([]), NoopAnimationsModule, FormsModule, InputSuggestionsComponent],
+      providers: [provideTranslateService()],
     }).overrideComponent(InputSuggestionsComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

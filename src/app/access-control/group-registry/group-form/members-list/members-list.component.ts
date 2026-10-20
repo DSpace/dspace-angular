@@ -36,7 +36,7 @@ import {
   getRemoteDataPayload,
 } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -111,7 +111,7 @@ export interface EPersonListActionConfig {
     PaginationComponent,
     ReactiveFormsModule,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

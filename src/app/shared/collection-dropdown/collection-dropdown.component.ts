@@ -28,7 +28,7 @@ import {
   getFirstSucceededRemoteDataPayload,
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
@@ -77,7 +77,7 @@ export interface CollectionListEntry {
     InfiniteScrollModule,
     ReactiveFormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CollectionDropdownComponent implements OnInit, OnDestroy {

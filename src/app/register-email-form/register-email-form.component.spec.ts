@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -13,8 +12,10 @@ import {
   UntypedFormBuilder,
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { RestResponse } from '@dspace/core/cache/response.models';
 import { CookieService } from '@dspace/core/cookies/cookie.service';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
@@ -26,7 +27,7 @@ import { CookieServiceMock } from '@dspace/core/testing/cookie.service.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AlertComponent } from '../shared/alert/alert.component';
@@ -74,7 +75,7 @@ describe('RegisterEmailFormComponent', () => {
     jasmine.getEnv().allowRespy(true);
 
     TestBed.configureTestingModule({
-      imports: [CommonModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), ReactiveFormsModule, RegisterEmailFormComponent, FormsModule],
+      imports: [CommonModule, RouterModule.forRoot([]), ReactiveFormsModule, RegisterEmailFormComponent, FormsModule],
       providers: [
         { provide: Router, useValue: router },
         { provide: EpersonRegistrationService, useValue: epersonRegistrationService },
@@ -83,8 +84,8 @@ describe('RegisterEmailFormComponent', () => {
         { provide: NotificationsService, useValue: notificationsService },
         { provide: CookieService, useValue: new CookieServiceMock() },
         { provide: GoogleRecaptchaService, useValue: googleRecaptchaService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(RegisterEmailFormComponent, {
       remove: { imports: [GoogleRecaptchaComponent, AlertComponent] },
     })

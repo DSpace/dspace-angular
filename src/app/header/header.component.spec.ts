@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -11,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ThemedSearchNavbarComponent } from '../search-navbar/themed-search-navbar.component';
@@ -41,7 +40,6 @@ describe('HeaderComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         NoopAnimationsModule,
         ReactiveFormsModule,
         HeaderComponent,
@@ -52,8 +50,8 @@ describe('HeaderComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: LocaleService, useValue: mockLocaleService },
         { provide: HostWindowService, useValue: new HostWindowServiceStub(0) },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(HeaderComponent, {
         remove: { imports: [ ThemedLangSwitchComponent, ThemedSearchNavbarComponent, ContextHelpToggleComponent, ThemedAuthNavMenuComponent, ImpersonateNavbarComponent] },

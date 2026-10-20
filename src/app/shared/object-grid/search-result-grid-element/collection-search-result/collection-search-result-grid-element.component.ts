@@ -15,7 +15,7 @@ import {
   hasNoValue,
   hasValue,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedThumbnailComponent } from '../../../../thumbnail/themed-thumbnail.component';
 import { ThemedBadgesComponent } from '../../../object-collection/shared/badges/themed-badges.component';
@@ -32,7 +32,7 @@ import { SearchResultGridElementComponent } from '../search-result-grid-element.
     RouterLink,
     ThemedBadgesComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

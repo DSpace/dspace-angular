@@ -4,7 +4,6 @@ import { CdkTreeModule } from '@angular/cdk/tree';
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -44,7 +43,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -162,7 +161,6 @@ describe('DsDynamicOneboxComponent test suite', () => {
         FormsModule,
         NgbModule,
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
         CdkTreeModule,
         DsDynamicOneboxComponent,
         TestComponent,
@@ -181,8 +179,8 @@ describe('DsDynamicOneboxComponent test suite', () => {
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore({ initialState: { core: { index: { } } } }),
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
 
   });

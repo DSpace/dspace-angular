@@ -30,7 +30,7 @@ import {
 import { WorkspaceItem } from '@dspace/core/submission/models/workspaceitem.model';
 import { WorkspaceitemDataService } from '@dspace/core/submission/workspaceitem-data.service';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -71,7 +71,7 @@ import { getWorkspaceItemEditRoute } from '../workflowitems-edit-page/workflowit
     SuggestionActionsComponent,
     SuggestionListElementComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

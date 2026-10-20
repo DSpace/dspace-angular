@@ -12,7 +12,7 @@ import { ClaimedApprovedTaskSearchResult } from '@dspace/core/shared/object-coll
 import { WorkflowItemDataService } from '@dspace/core/submission/workflowitem-data.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -34,7 +34,7 @@ import { rendersWorkflowTaskOption } from '../switcher/claimed-task-actions-deco
     AsyncPipe,
     BtnDisabledDirective,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

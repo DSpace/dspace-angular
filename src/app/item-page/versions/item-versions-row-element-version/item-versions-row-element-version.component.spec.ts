@@ -31,7 +31,7 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   EMPTY,
   of,
@@ -102,7 +102,7 @@ describe('ItemVersionsRowElementVersionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterModule.forRoot([
+      imports: [RouterModule.forRoot([
         { path: 'items/:id/edit/versionhistory', component: {} as any },
       ]), CommonModule, FormsModule, ReactiveFormsModule, BrowserModule, ItemVersionsComponent],
       providers: [
@@ -114,6 +114,7 @@ describe('ItemVersionsRowElementVersionComponent', () => {
         { provide: WorkspaceitemDataService, useValue: workspaceItemDataServiceSpy },
         { provide: WorkflowItemDataService, useValue: workflowItemDataServiceSpy },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
     }).overrideComponent(ItemVersionsRowElementVersionComponent, {
       add: {

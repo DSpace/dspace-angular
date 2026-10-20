@@ -14,7 +14,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { UiSwitchModule } from 'ngx-ui-switch';
 import {
   concatMap,
@@ -49,7 +49,7 @@ import {
     AsyncPipe,
     BtnDisabledDirective,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     UiSwitchModule,
   ],
 })

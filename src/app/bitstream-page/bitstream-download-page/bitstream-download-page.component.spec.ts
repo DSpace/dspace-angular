@@ -23,7 +23,7 @@ import { ServerResponseService } from '@dspace/core/services/server-response.ser
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { FileService } from '@dspace/core/shared/file.service';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MatomoService } from '../../statistics/matomo.service';
@@ -123,7 +123,7 @@ describe('BitstreamDownloadPageComponent', () => {
 
   function initTestbed() {
     TestBed.configureTestingModule({
-      imports: [CommonModule, TranslateModule.forRoot(), BitstreamDownloadPageComponent],
+      imports: [CommonModule, BitstreamDownloadPageComponent],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRoute },
         { provide: Router, useValue: router },
@@ -138,6 +138,7 @@ describe('BitstreamDownloadPageComponent', () => {
         { provide: Location, useValue: location },
         { provide: DSONameService, useValue: dsoNameService },
         { provide: ConfigurationDataService, useValue: {} },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

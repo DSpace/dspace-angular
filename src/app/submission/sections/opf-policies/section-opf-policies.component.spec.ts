@@ -11,7 +11,7 @@ import { JsonPatchOperationsBuilder } from '@dspace/core/json-patch/builder/json
 import { OpfDataResponse } from '@dspace/core/testing/section-opf-policies.service.mock';
 import { SectionsServiceStub } from '@dspace/core/testing/sections-service.stub';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AlertComponent } from '../../../shared/alert/alert.component';
@@ -54,7 +54,6 @@ describe('SubmissionSectionJiscOpfPoliciesComponent', () => {
     beforeEach(async () => {
       await TestBed.configureTestingModule({
         imports: [
-          TranslateModule.forRoot(),
           SubmissionSectionJiscOpfPoliciesComponent,
         ],
         providers: [
@@ -63,6 +62,7 @@ describe('SubmissionSectionJiscOpfPoliciesComponent', () => {
           { provide: SubmissionService, useClass: SubmissionServiceStub },
           { provide: 'sectionDataProvider', useValue: sectionData },
           { provide: 'submissionIdProvider', useValue: '1508' },
+          provideTranslateService(),
         ],
       }).overrideComponent(SubmissionSectionJiscOpfPoliciesComponent, {
         add: {

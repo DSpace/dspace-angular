@@ -5,7 +5,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { NotifyInfoService } from '@dspace/core/coar-notify/notify-info/notify-info.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { NotifyInfoComponent } from './notify-info.component';
@@ -21,10 +21,11 @@ describe('NotifyInfoComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NotifyInfoComponent],
+      imports: [NotifyInfoComponent],
       providers: [
         { provide: NotifyInfoService, useValue: notifyInfoServiceSpy },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

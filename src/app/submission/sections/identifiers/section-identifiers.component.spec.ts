@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -35,7 +34,7 @@ import { SectionsServiceStub } from '@dspace/core/testing/sections-service.stub'
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { of } from 'rxjs';
@@ -166,7 +165,6 @@ describe('SubmissionSectionIdentifiersComponent test suite', () => {
         ReactiveFormsModule,
         NgxPaginationModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
         SubmissionSectionIdentifiersComponent,
         TestComponent,
         ObjNgFor,
@@ -189,8 +187,8 @@ describe('SubmissionSectionIdentifiersComponent test suite', () => {
         ChangeDetectorRef,
         FormBuilderService,
         SubmissionSectionIdentifiersComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

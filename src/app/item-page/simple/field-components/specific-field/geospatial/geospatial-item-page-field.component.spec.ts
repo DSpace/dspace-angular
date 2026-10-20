@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,13 +9,9 @@ import { BrowseDefinitionDataService } from '@dspace/core/browse/browse-definiti
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { ITEM } from '@dspace/core/shared/item.resource-type';
 import { BrowseDefinitionDataServiceStub } from '@dspace/core/testing/browse-definition-data-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { Store } from '@ngrx/store';
 import { MockStore } from '@ngrx/store/testing';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environment';
 import { MetadataValuesComponent } from '../../../../field-components/metadata-values/metadata-values.component';
@@ -39,19 +32,14 @@ const mockDataServiceMap: any = new Map([
 describe('GeospatialItemPageFieldComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [GeospatialItemPageFieldComponent, MetadataValuesComponent, TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      })],
+      imports: [GeospatialItemPageFieldComponent, MetadataValuesComponent],
       providers: [
         { provide: APP_CONFIG, useValue: environment },
         { provide: BrowseDefinitionDataService, useValue: BrowseDefinitionDataServiceStub },
         { provide: Store, useValue: MockStore },
         { provide: APP_DATA_SERVICES_MAP, useValue: mockDataServiceMap },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(GeospatialItemPageFieldComponent, {
       set: { changeDetection: ChangeDetectionStrategy.OnPush },
     }).compileComponents();

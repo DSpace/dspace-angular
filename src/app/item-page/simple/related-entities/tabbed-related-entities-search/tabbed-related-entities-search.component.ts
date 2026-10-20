@@ -16,7 +16,7 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -34,7 +34,7 @@ import { RelatedEntitiesSearchComponent } from '../related-entities-search/relat
     NgbNavLink,
     NgbNavOutlet,
     RelatedEntitiesSearchComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

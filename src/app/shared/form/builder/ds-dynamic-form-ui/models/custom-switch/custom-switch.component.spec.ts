@@ -15,7 +15,7 @@ import {
   DynamicFormsCoreModule,
   DynamicFormService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { CustomSwitchComponent } from './custom-switch.component';
 import { DynamicCustomSwitchModel } from './custom-switch.model';
@@ -33,12 +33,12 @@ describe('CustomSwitchComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ReactiveFormsModule,
         NoopAnimationsModule,
         DynamicFormsCoreModule,
         CustomSwitchComponent,
       ],
+      providers: [provideTranslateService()],
     }).compileComponents().then(() => {
       fixture = TestBed.createComponent(CustomSwitchComponent);
 

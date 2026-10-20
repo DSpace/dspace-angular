@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  RouterModule,
+} from '@angular/router';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { IdentifierDataService } from '@dspace/core/data/identifier-data.service';
@@ -20,7 +21,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HostWindowService } from '../../../shared/host-window.service';
@@ -79,7 +80,7 @@ describe('ItemStatusComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [CommonModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), NgbModule, ItemStatusComponent],
+      imports: [CommonModule, RouterModule.forRoot([]), NgbModule, ItemStatusComponent],
       providers: [
         { provide: ActivatedRoute, useValue: routeStub },
         { provide: HostWindowService, useValue: new HostWindowServiceStub(0) },
@@ -87,7 +88,8 @@ describe('ItemStatusComponent', () => {
         { provide: IdentifierDataService, useValue: mockIdentifierDataService },
         { provide: ConfigurationDataService, useValue: mockConfigurationDataService },
         { provide: OrcidAuthService, useValue: orcidAuthService },
-      ], schemas: [CUSTOM_ELEMENTS_SCHEMA],
+        provideTranslateService(),
+      ],
     }).compileComponents();
   }));
 

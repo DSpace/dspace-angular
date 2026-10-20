@@ -14,7 +14,7 @@ import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { CorrectionTypeDataService } from '@dspace/core/submission/correctiontype-data.service';
 import { CorrectionType } from '@dspace/core/submission/models/correctiontype.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   map,
@@ -36,7 +36,7 @@ import {
     AlertComponent,
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

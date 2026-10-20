@@ -21,7 +21,7 @@ import { ProcessTaskResponse } from '@dspace/core/tasks/models/process-task-resp
 import { PoolTaskDataService } from '@dspace/core/tasks/pool-task-data.service';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -47,7 +47,7 @@ import { MyDSpaceReloadableActionsComponent } from '../mydspace-reloadable-actio
     BtnDisabledDirective,
     NgbTooltip,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class PoolTaskActionsComponent extends MyDSpaceReloadableActionsComponent<PoolTask, PoolTaskDataService> implements OnDestroy {

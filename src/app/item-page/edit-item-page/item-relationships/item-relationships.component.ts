@@ -29,7 +29,7 @@ import {
 import { compareArraysUsingIds } from '@dspace/core/utilities/item-relationships-utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -60,7 +60,7 @@ import { EditRelationshipListWrapperComponent } from './edit-relationship-list-w
     EditRelationshipListWrapperComponent,
     NgTemplateOutlet,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

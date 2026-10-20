@@ -1,12 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { RouterModule } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { VarDirective } from '../../../shared/utils/var.directive';
 import { ProcessDetailFieldComponent } from './process-detail-field.component';
@@ -21,9 +20,8 @@ describe('ProcessDetailFieldComponent', () => {
     title = 'fake.title.message';
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), ProcessDetailFieldComponent, VarDirective],
-      providers: [],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [RouterModule.forRoot([]), ProcessDetailFieldComponent, VarDirective],
+      providers: [provideTranslateService()],
     }).compileComponents();
   }));
 

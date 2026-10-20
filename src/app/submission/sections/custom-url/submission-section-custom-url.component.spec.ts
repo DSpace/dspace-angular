@@ -15,7 +15,7 @@ import {
   DynamicFormControlEvent,
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 import { of } from 'rxjs';
 
@@ -122,7 +122,6 @@ describe('SubmissionSectionCustomUrlComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionSectionCustomUrlComponent,
         MockComponent(FormComponent),
       ],
@@ -137,6 +136,7 @@ describe('SubmissionSectionCustomUrlComponent', () => {
         { provide: 'collectionIdProvider', useValue: 'test collection id' },
         { provide: 'sectionDataProvider', useValue: Object.assign({}, sectionObject) },
         { provide: 'submissionIdProvider', useValue: 'test submission id' },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

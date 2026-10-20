@@ -1,4 +1,3 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -24,7 +23,7 @@ import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getProcessDetailRoute } from '../process-page/process-page-routing.paths';
@@ -75,7 +74,7 @@ describe('CurationFormComponent', () => {
     router = new RouterStub();
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), FormsModule, ReactiveFormsModule, CurationFormComponent],
+      imports: [FormsModule, ReactiveFormsModule, CurationFormComponent],
       providers: [
         { provide: ScriptDataService, useValue: scriptDataService },
         { provide: ProcessDataService, useValue: processDataService },
@@ -83,8 +82,8 @@ describe('CurationFormComponent', () => {
         { provide: HandleService, useValue: handleService },
         { provide: Router, useValue: router },
         { provide: ConfigurationDataService, useValue: configurationDataService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   }));
 

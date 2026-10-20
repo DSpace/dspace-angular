@@ -24,7 +24,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import isEqual from 'lodash/isEqual';
 import {
   BehaviorSubject,
@@ -61,7 +61,7 @@ interface BundleBitstreamsMapEntry {
     AsyncPipe,
     NgbCollapseModule,
     ResourcePoliciesComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

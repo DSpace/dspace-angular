@@ -4,7 +4,7 @@ import {
 } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-configuration-service.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../my-dspace-page/my-dspace-configuration.service';
 import { AdminNotifyLogsResultComponent } from '../admin-notify-logs-result/admin-notify-logs-result.component';
@@ -23,8 +23,8 @@ describe('AdminNotifyIncomingComponent', () => {
       imports: [
         AdminNotifyIncomingComponent,
         RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
       ],
+      providers: [provideTranslateService()],
     }).overrideProvider(SEARCH_CONFIG_SERVICE, {
       useValue: searchConfigurationService,
     }).overrideComponent(AdminNotifyIncomingComponent, {

@@ -17,7 +17,7 @@ import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { Site } from '@dspace/core/shared/site.model';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
 import { UsageReportDataService } from '@dspace/core/statistics/usage-report-data.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { StatisticsTableComponent } from '../statistics-table/statistics-table.component';
@@ -70,7 +70,6 @@ describe('SiteStatisticsPageComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         CommonModule,
         SiteStatisticsPageComponent,
         StatisticsTableComponent,
@@ -83,6 +82,7 @@ describe('SiteStatisticsPageComponent', () => {
         { provide: DSONameService, useValue: nameService },
         { provide: SiteDataService, useValue: siteService },
         { provide: AuthService, useValue: authService },
+        provideTranslateService(),
       ],
     })
       .compileComponents();

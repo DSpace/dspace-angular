@@ -6,7 +6,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { WidthCategory } from '@dspace/core/shared/host-window-type';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { ThemedSearchNavbarComponent } from '../search-navbar/themed-search-navbar.component';
@@ -34,7 +34,7 @@ import { ContextHelpToggleComponent } from './context-help-toggle/context-help-t
     ThemedAuthNavMenuComponent,
     ThemedLangSwitchComponent,
     ThemedSearchNavbarComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class HeaderComponent implements OnInit {

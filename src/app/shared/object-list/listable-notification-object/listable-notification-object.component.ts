@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ListableNotificationObject } from '@dspace/core/shared/listable-notification-object.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { listableObjectComponent } from '../../object-collection/shared/listable-object/listable-object.decorator';
 import { AbstractListableElementComponent } from '../../object-collection/shared/object-collection-element/abstract-listable-element.component';
@@ -15,7 +15,7 @@ import { AbstractListableElementComponent } from '../../object-collection/shared
   templateUrl: './listable-notification-object.component.html',
   styleUrls: ['./listable-notification-object.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ListableNotificationObjectComponent extends AbstractListableElementComponent<ListableNotificationObject> {

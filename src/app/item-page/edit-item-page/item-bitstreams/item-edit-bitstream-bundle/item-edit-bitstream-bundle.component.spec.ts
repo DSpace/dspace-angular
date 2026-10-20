@@ -1,8 +1,5 @@
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
-import {
-  NO_ERRORS_SCHEMA,
-  ViewContainerRef,
-} from '@angular/core';
+import { ViewContainerRef } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -22,7 +19,7 @@ import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.s
 import { getMockRequestService } from '@dspace/core/testing/request.service.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   of,
   Subject,
@@ -83,7 +80,7 @@ describe('ItemEditBitstreamBundleComponent', () => {
     itemBitstreamsService = getItemBitstreamsServiceStub();
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ItemEditBitstreamBundleComponent],
+      imports: [ItemEditBitstreamBundleComponent],
       providers: [
         { provide: BundleDataService, useValue: bundleService },
         { provide: ObjectUpdatesService, useValue: objectUpdatesService },
@@ -91,9 +88,7 @@ describe('ItemEditBitstreamBundleComponent', () => {
         { provide: RequestService, useValue: getMockRequestService() },
         { provide: ItemBitstreamsService, useValue: itemBitstreamsService },
         { provide: AuthorizationDataService, useValue: new AuthorizationDataServiceStub() },
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

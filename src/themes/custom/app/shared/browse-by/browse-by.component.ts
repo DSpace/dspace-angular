@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ErrorComponent } from 'src/app/shared/error/error.component';
 import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
 import { ObjectCollectionComponent } from 'src/app/shared/object-collection/object-collection.component';
@@ -31,7 +31,7 @@ import { StartsWithLoaderComponent } from '../../../../../app/shared/starts-with
     StartsWithLoaderComponent,
     ThemedLoadingComponent,
     ThemedResultsBackButtonComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

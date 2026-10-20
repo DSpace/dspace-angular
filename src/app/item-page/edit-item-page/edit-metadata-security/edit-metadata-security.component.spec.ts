@@ -3,7 +3,7 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { EditMetadataSecurityComponent } from './edit-metadata-security.component';
 
@@ -13,7 +13,8 @@ describe('EditMetadataSecurityComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), EditMetadataSecurityComponent],
+      imports: [EditMetadataSecurityComponent],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   });

@@ -25,7 +25,7 @@ import {
   supervisionOrderPaginatedListRD$,
 } from '@dspace/core/testing/supervision-order.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { DynamicComponentLoaderDirective } from '../../../../../shared/abstract-component-loader/dynamic-component-loader.directive';
@@ -69,7 +69,6 @@ describe('WorkspaceItemSearchResultAdminWorkflowGridElementComponent', () => {
           ItemGridElementComponent,
           DynamicComponentLoaderDirective,
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
           RouterModule.forRoot([]),
           WorkspaceItemSearchResultAdminWorkflowGridElementComponent,
         ],
@@ -88,6 +87,7 @@ describe('WorkspaceItemSearchResultAdminWorkflowGridElementComponent', () => {
           { provide: NotificationsService, useValue: new NotificationsServiceStub() },
           { provide: AuthService, useValue: new AuthServiceMock() },
           { provide: AuthorizationDataService, useValue: {} },
+          provideTranslateService(),
         ],
       })
       .compileComponents();

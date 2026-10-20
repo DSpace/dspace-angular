@@ -36,7 +36,7 @@ import {
   DynamicFormValidationService,
   DynamicInputModel,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -68,7 +68,7 @@ import { DynamicRelationGroupModel } from '../dynamic-relation-group.model';
     BtnDisabledDirective,
     FormComponent,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsDynamicRelationGroupModalComponent extends DynamicFormControlComponent implements OnDestroy, OnInit {

@@ -32,7 +32,7 @@ import {
   NgbModal,
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   Subscription,
@@ -80,7 +80,7 @@ import { ThemedExternalSourceEntryImportModalComponent } from './external-source
     PageSizeSelectorComponent,
     ThemedLoadingComponent,
     ThemedSearchFormComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

@@ -105,7 +105,7 @@ import {
 } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -154,7 +154,7 @@ import { NameVariantService } from './relation-lookup-modal/name-variant.service
     NgClass,
     NgTemplateOutlet,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DsDynamicFormControlContainerComponent extends DynamicFormControlContainerComponent

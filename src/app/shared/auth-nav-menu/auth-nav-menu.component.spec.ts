@@ -1,7 +1,4 @@
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  DebugElement,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -29,7 +26,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { AppState } from '../../app.reducer';
@@ -94,7 +91,6 @@ describe('AuthNavMenuComponent', () => {
               strictActionImmutability: false,
             },
           }),
-          TranslateModule.forRoot(),
           AuthNavMenuComponent,
           NgbDropdownModule,
           BrowserOnlyMockPipe,
@@ -106,9 +102,7 @@ describe('AuthNavMenuComponent', () => {
           { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
           { provide: XSRFService, useValue: {} },
           { provide: APP_CONFIG, useValue: { cache: { msToLive: { default: 15 * 60 * 1000 } } } },
-        ],
-        schemas: [
-          CUSTOM_ELEMENTS_SCHEMA,
+          provideTranslateService(),
         ],
       })
         .compileComponents();
@@ -291,16 +285,13 @@ describe('AuthNavMenuComponent', () => {
               strictActionImmutability: false,
             },
           }),
-          TranslateModule.forRoot(),
           AuthNavMenuComponent,
         ],
         providers: [
           { provide: HostWindowService, useValue: window },
           { provide: AuthService, useValue: authService },
           { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
-        ],
-        schemas: [
-          CUSTOM_ELEMENTS_SCHEMA,
+          provideTranslateService(),
         ],
       })
         .compileComponents();

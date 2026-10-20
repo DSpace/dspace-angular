@@ -32,7 +32,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -68,7 +68,7 @@ import { ClickOutsideDirective } from '../../../shared/utils/click-outside.direc
     NgClass,
     ReactiveFormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

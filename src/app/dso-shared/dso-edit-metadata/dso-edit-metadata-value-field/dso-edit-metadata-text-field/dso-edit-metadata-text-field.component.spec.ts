@@ -2,7 +2,7 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { DsoEditMetadataTextFieldComponent } from './dso-edit-metadata-text-field.component';
 
@@ -14,8 +14,8 @@ describe('DsoEditMetadataTextFieldComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         DsoEditMetadataTextFieldComponent,
-        TranslateModule.forRoot(),
       ],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DsoEditMetadataTextFieldComponent);

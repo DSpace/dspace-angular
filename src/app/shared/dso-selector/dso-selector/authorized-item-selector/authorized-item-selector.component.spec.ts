@@ -1,14 +1,13 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ItemDataService } from 'src/app/core/data/item-data.service';
 import { Item } from 'src/app/core/shared/item.model';
 import { SearchService } from 'src/app/shared/search/search.service';
@@ -37,13 +36,13 @@ describe('AuthorizedItemSelectorComponent', () => {
     });
     notificationsService = jasmine.createSpyObj('notificationsService', ['error']);
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), AuthorizedItemSelectorComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), AuthorizedItemSelectorComponent, VarDirective],
       providers: [
         { provide: SearchService, useValue: {} },
         { provide: ItemDataService, useValue: itemService },
         { provide: NotificationsService, useValue: notificationsService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AuthorizedItemSelectorComponent, {
         remove: { imports: [ListableObjectComponentLoaderComponent, ThemedLoadingComponent] },

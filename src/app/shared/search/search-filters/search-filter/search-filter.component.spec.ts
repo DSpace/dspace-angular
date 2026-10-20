@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  CUSTOM_ELEMENTS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -18,7 +15,7 @@ import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-conf
 import { SearchFilterServiceStub } from '@dspace/core/testing/search-filter-service.stub';
 import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   Observable,
@@ -66,15 +63,14 @@ describe('SearchFilterComponent', () => {
         NoopAnimationsModule,
         RouterModule.forRoot([]),
         SearchFilterComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: SearchService, useValue: searchService },
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: SEARCH_CONFIG_SERVICE, useValue: searchConfigurationService },
         { provide: SequenceService, useValue: sequenceService },
+        provideTranslateService(),
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).overrideComponent(SearchFilterComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: { imports: [SearchFacetFilterWrapperComponent] },

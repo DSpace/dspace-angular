@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../../../../../../../../../../app/shared/btn-disabled.directive';
 import { ExternalSourceEntryImportModalComponent as BaseComponent } from '../../../../../../../../../../app/shared/form/builder/ds-dynamic-form-ui/relation-lookup-modal/external-source-tab/external-source-entry-import-modal/external-source-entry-import-modal.component';
@@ -15,7 +15,7 @@ import { ThemedSearchResultsComponent } from '../../../../../../../../../../app/
     AsyncPipe,
     BtnDisabledDirective,
     ThemedSearchResultsComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ExternalSourceEntryImportModalComponent extends BaseComponent {

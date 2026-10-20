@@ -16,7 +16,7 @@ import {
   NgbPopoverModule,
   NgbTooltipModule,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -71,7 +71,7 @@ import { StickyPopoverDirective } from './sticky-popover.directive';
     NgTemplateOutlet,
     RouterLink,
     StickyPopoverDirective,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

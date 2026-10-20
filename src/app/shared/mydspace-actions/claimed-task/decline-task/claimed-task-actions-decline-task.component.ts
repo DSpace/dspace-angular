@@ -11,7 +11,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { ClaimedDeclinedTaskTaskSearchResult } from '@dspace/core/shared/object-collection/claimed-declined-task-task-search-result.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -33,7 +33,7 @@ import { rendersWorkflowTaskOption } from '../switcher/claimed-task-actions-deco
     AsyncPipe,
     BtnDisabledDirective,
     NgbTooltip,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

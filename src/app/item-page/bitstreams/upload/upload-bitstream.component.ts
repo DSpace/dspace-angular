@@ -31,7 +31,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -59,7 +59,7 @@ import { getEntityEditRoute } from '../../item-page-routing-paths';
     AsyncPipe,
     DsoInputSuggestionsComponent,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     UploaderComponent,
     VarDirective,
   ],

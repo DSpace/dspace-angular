@@ -17,7 +17,7 @@ import { CommunitySearchResult } from '@dspace/core/shared/object-collection/com
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -54,7 +54,7 @@ import { DSOSelectorComponent } from '../dso-selector.component';
     NgClass,
     ReactiveFormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

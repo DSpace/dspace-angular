@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -64,7 +61,6 @@ describe('ItemSearchResultDetailElementComponent', () => {
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ItemSearchResultDetailElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

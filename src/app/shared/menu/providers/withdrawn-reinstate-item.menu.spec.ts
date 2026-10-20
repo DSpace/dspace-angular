@@ -5,7 +5,7 @@ import { CorrectionTypeDataService } from '@dspace/core/submission/correctiontyp
 import { CorrectionType } from '@dspace/core/submission/models/correctiontype.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import {
   DsoWithdrawnReinstateModalService,
@@ -71,11 +71,11 @@ describe('WithdrawnReinstateItemMenuProvider', () => {
 
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
         WithdrawnReinstateItemMenuProvider,
         { provide: CorrectionTypeDataService, useValue: correctionTypeDataService },
         { provide: DsoWithdrawnReinstateModalService, useValue: dsoWithdrawnReinstateModalService },
+        provideTranslateService(),
       ],
     });
     provider = TestBed.inject(WithdrawnReinstateItemMenuProvider);

@@ -9,7 +9,7 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { Filter } from './filter.model';
 import { FilterGroup } from './filter-group.model';
@@ -24,7 +24,7 @@ import { FilterGroup } from './filter-group.model';
   styleUrls: ['./filters-section.component.scss'],
   imports: [
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class FiltersComponent {

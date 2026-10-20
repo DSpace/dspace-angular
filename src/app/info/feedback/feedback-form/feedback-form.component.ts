@@ -26,7 +26,7 @@ import { NoContent } from '@dspace/core/shared/NoContent.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { URLCombiner } from '@dspace/core/url-combiner/url-combiner';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { take } from 'rxjs/operators';
@@ -43,7 +43,7 @@ import { ErrorComponent } from '../../../shared/error/error.component';
     ErrorComponent,
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

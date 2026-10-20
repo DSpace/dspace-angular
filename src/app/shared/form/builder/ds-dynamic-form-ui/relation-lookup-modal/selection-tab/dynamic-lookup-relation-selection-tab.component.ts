@@ -21,7 +21,7 @@ import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/paginated-search-options.model';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
   map,
@@ -48,7 +48,7 @@ import { SearchConfigurationService } from '../../../../../search/search-configu
     AsyncPipe,
     ObjectCollectionComponent,
     PageSizeSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

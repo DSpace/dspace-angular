@@ -1,11 +1,10 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
@@ -20,7 +19,7 @@ import { AuthorizationDataServiceStub } from '@dspace/core/testing/authorization
 import { FileServiceStub } from '@dspace/core/testing/file-service.stub';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { CollectionElementLinkType } from '../../../../../shared/object-collection/collection-element-link.type';
@@ -56,8 +55,7 @@ describe('ItemAdminSearchResultGridElementComponent', () => {
       {
         imports: [
           NoopAnimationsModule,
-          TranslateModule.forRoot(),
-          RouterTestingModule.withRoutes([]),
+          RouterModule.forRoot([]),
           ItemAdminSearchResultGridElementComponent,
         ],
         providers: [
@@ -67,8 +65,8 @@ describe('ItemAdminSearchResultGridElementComponent', () => {
           { provide: AuthService, useClass: AuthServiceStub },
           { provide: FileService, useClass: FileServiceStub },
           { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
+          provideTranslateService(),
         ],
-        schemas: [NO_ERRORS_SCHEMA],
       })
       .compileComponents();
   }));

@@ -9,7 +9,7 @@ import { Collection } from '@dspace/core/shared/collection.model';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Observable,
   of,
@@ -30,7 +30,7 @@ import {
   templateUrl: '../dso-selector-modal-wrapper.component.html',
   imports: [
     DSOSelectorComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ImportBatchSelectorComponent extends DSOSelectorModalWrapperComponent implements OnInit {

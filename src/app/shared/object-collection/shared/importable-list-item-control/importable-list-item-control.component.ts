@@ -5,13 +5,13 @@ import {
   Output,
 } from '@angular/core';
 import { ListableObject } from '@dspace/core/shared/object-collection/listable-object.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-importable-list-item-control',
   templateUrl: './importable-list-item-control.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

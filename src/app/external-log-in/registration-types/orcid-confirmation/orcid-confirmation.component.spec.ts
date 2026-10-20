@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,11 +9,7 @@ import {
 } from '@angular/forms';
 import { Registration } from '@dspace/core/shared/registration.model';
 import { BrowserOnlyMockPipe } from '@dspace/core/testing/browser-only-mock.pipe';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { mockRegistrationDataModel } from '../../models/registration-data.mock.model';
 import { OrcidConfirmationComponent } from './orcid-confirmation.component';
@@ -29,19 +24,13 @@ describe('OrcidConfirmationComponent', () => {
       providers: [
         FormBuilder,
         { provide: 'registrationDataProvider', useValue: mockRegistrationDataModel },
+        provideTranslateService(),
       ],
       imports: [
         OrcidConfirmationComponent,
         CommonModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         BrowserOnlyMockPipe,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
   });

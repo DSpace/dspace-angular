@@ -21,7 +21,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -41,7 +41,7 @@ import { WorkflowItemAdminWorkflowActionsComponent } from '../../actions/workflo
   imports: [
     AsyncPipe,
     ListableObjectComponentLoaderComponent,
-    TranslateModule,
+    TranslatePipe,
     WorkflowItemAdminWorkflowActionsComponent,
   ],
 })

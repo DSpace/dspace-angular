@@ -29,7 +29,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -52,7 +52,7 @@ export const CURATION_CFG = 'plugin.named.org.dspace.curate.CurationTask';
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CurationFormComponent implements OnDestroy, OnInit {

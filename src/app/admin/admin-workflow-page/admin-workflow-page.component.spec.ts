@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,7 +14,6 @@ describe('AdminSearchPageComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [AdminWorkflowPageComponent],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(AdminWorkflowPageComponent, {
         remove: {

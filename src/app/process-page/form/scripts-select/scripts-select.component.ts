@@ -27,7 +27,7 @@ import {
 import { Script } from '@dspace/core/shared/scripts/script.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
@@ -59,7 +59,7 @@ const SCRIPT_QUERY_PARAMETER = 'script';
     InfiniteScrollModule,
     NgbDropdownModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ScriptsSelectComponent implements OnInit, OnDestroy {

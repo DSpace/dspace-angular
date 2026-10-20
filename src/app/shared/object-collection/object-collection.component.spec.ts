@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -42,7 +41,6 @@ describe('ObjectCollectionComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         provideMockStore(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ObjectCollectionComponent, {
         remove: {

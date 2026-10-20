@@ -1,7 +1,6 @@
 import {
   ChangeDetectorRef,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -39,7 +38,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   combineLatest as observableCombineLatest,
   of,
@@ -225,7 +224,7 @@ describe('ItemRelationshipsComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), ItemRelationshipsComponent],
+      imports: [ItemRelationshipsComponent],
       providers: [
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: ItemDataService, useValue: itemService },
@@ -239,8 +238,7 @@ describe('ItemRelationshipsComponent', () => {
         { provide: RequestService, useValue: requestService },
         { provide: RelationshipTypeDataService, useValue: relationshipTypeService },
         ChangeDetectorRef,
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).overrideComponent(ItemRelationshipsComponent, {
       remove: {

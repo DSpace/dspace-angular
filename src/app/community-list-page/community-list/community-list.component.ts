@@ -16,7 +16,7 @@ import {
 } from '@dspace/core/cache/models/sort-options.model';
 import { FindListOptions } from '@dspace/core/data/find-list-options.model';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { take } from 'rxjs/operators';
 
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
@@ -42,7 +42,7 @@ import { FlatNode } from '../flat-node.model';
     CdkTreeModule,
     RouterLink,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

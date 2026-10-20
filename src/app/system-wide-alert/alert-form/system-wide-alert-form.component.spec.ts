@@ -16,7 +16,7 @@ import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   utcToZonedTime,
   zonedTimeToUtc,
@@ -62,12 +62,13 @@ describe('SystemWideAlertFormComponent', () => {
     router = new RouterStub();
 
     TestBed.configureTestingModule({
-      imports: [FormsModule, UiSwitchModule, TranslateModule.forRoot(), SystemWideAlertFormComponent],
+      imports: [FormsModule, UiSwitchModule, SystemWideAlertFormComponent],
       providers: [
         { provide: SystemWideAlertDataService, useValue: systemWideAlertDataService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: Router, useValue: router },
         { provide: RequestService, useValue: requestService },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

@@ -9,7 +9,7 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { RouteService } from '@dspace/core/services/route.service';
 import { Collection } from '@dspace/core/shared/collection.model';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -28,7 +28,7 @@ import { CollectionFormComponent } from '../collection-form/collection-form.comp
     AsyncPipe,
     CollectionFormComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CreateCollectionPageComponent extends CreateComColPageComponent<Collection> {

@@ -5,12 +5,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-  TranslateService,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { LoadingComponent } from './loading.component';
 
@@ -24,15 +19,11 @@ describe('LoadingComponent (inline template)', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         LoadingComponent,
       ],
-      providers: [TranslateService],
+      providers: [
+        provideTranslateService(),
+      ],
     }).compileComponents();  // compile template and css
   }));
 

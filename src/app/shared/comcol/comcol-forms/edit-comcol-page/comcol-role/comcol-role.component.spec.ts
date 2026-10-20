@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -9,7 +6,7 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RequestService } from '@dspace/core/data/request.service';
 import { GroupDataService } from '@dspace/core/eperson/group-data.service';
@@ -21,7 +18,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ComcolRoleComponent } from './comcol-role.component';
@@ -53,8 +50,7 @@ describe('ComcolRoleComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         NgbModule,
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         NoopAnimationsModule,
       ],
       providers: [
@@ -62,8 +58,7 @@ describe('ComcolRoleComponent', () => {
         { provide: GroupDataService, useValue: groupService },
         { provide: RequestService, useValue: requestService },
         { provide: NotificationsService, useClass: NotificationsServiceStub },
-      ], schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents().then(() => {
       groupService.findByHref.and.callFake((link) => {

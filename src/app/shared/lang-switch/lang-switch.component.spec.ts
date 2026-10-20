@@ -6,10 +6,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   DeferBlockState,
@@ -20,8 +17,8 @@ import { By } from '@angular/platform-browser';
 import { LangConfig } from '@dspace/config/lang-config.interface';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import {
+  provideTranslateService,
   TranslateLoader,
-  TranslateModule,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -81,15 +78,13 @@ describe('LangSwitchComponent', () => {
       };
 
       TestBed.configureTestingModule({
-        schemas: [NO_ERRORS_SCHEMA],
-        imports: [TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useClass: CustomLoader },
-        }), LangSwitchComponent],
+        imports: [LangSwitchComponent],
         providers: [
           TranslateService,
           { provide: LocaleService, useValue: getMockLocaleService() },
           provideHttpClient(withInterceptorsFromDi()),
           provideHttpClientTesting(),
+          provideTranslateService(),
         ],
       }).compileComponents()
         .then(async () => {
@@ -169,15 +164,13 @@ describe('LangSwitchComponent', () => {
       };
 
       TestBed.configureTestingModule({
-        schemas: [NO_ERRORS_SCHEMA],
-        imports: [TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useClass: CustomLoader },
-        }), LangSwitchComponent],
+        imports: [LangSwitchComponent],
         providers: [
           TranslateService,
           { provide: LocaleService, useValue: getMockLocaleService() },
           provideHttpClient(withInterceptorsFromDi()),
           provideHttpClientTesting(),
+          provideTranslateService(),
         ],
       }).compileComponents();
       translate = TestBed.inject(TranslateService);

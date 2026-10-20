@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -24,7 +21,6 @@ describe('ObjectListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ObjectListComponent],
       providers: [{ provide: SelectableListService, useValue: {} }],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ObjectListComponent, {
       remove: {
         imports: [PaginationComponent],

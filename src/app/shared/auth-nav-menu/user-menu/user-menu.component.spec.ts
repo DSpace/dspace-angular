@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -20,16 +17,12 @@ import { AuthTokenInfo } from '@dspace/core/auth/models/auth-token-info.model';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { EPersonMock } from '@dspace/core/testing/eperson.mock';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -82,12 +75,6 @@ describe('UserMenuComponent', () => {
             strictActionImmutability: false,
           },
         }),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         UserMenuComponent,
       ],
       providers: [
@@ -96,9 +83,7 @@ describe('UserMenuComponent', () => {
         { provide: XSRFService, useValue: {} },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         { provide: APP_CONFIG, useValue: { cache: { msToLive: { default: 15 * 60 * 1000 } } } },
-      ],
-      schemas: [
-        NO_ERRORS_SCHEMA,
+        provideTranslateService(),
       ],
     }).compileComponents();
 

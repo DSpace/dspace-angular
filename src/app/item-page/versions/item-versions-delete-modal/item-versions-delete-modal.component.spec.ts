@@ -2,9 +2,9 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ItemVersionsDeleteModalComponent } from './item-versions-delete-modal.component';
 
@@ -14,9 +14,10 @@ describe('ItemVersionsDeleteModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), ItemVersionsDeleteModalComponent],
+      imports: [RouterModule.forRoot([]), ItemVersionsDeleteModalComponent],
       providers: [
         { provide: NgbActiveModal },
+        provideTranslateService(),
       ],
     }).compileComponents();
   });

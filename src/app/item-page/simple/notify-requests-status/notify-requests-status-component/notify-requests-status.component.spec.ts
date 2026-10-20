@@ -9,7 +9,7 @@ import { NotifyRequestsStatus } from '@dspace/core/coar-notify/notify-info/model
 import { RequestStatusEnum } from '@dspace/core/coar-notify/notify-info/models/notify-status.enum';
 import { NotifyRequestsStatusDataService } from '@dspace/core/coar-notify/notify-info/notify-services-status-data.service';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { RequestStatusAlertBoxComponent } from '../request-status-alert-box/request-status-alert-box.component';
 import { NotifyRequestsStatusComponent } from './notify-requests-status.component';
@@ -29,9 +29,10 @@ describe('NotifyRequestsStatusComponent', () => {
       getNotifyRequestsStatus:() => createSuccessfulRemoteDataObject$(mock),
     };
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NotifyRequestsStatusComponent],
+      imports: [NotifyRequestsStatusComponent],
       providers: [
         { provide: NotifyRequestsStatusDataService, useValue: notifyInfoServiceSpy },
+        provideTranslateService(),
       ],
     }).overrideComponent(NotifyRequestsStatusComponent, {
       remove: {

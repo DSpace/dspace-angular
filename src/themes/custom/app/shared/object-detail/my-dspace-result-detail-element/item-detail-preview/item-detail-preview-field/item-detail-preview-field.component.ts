@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataDirective } from '../../../../../../../../app/shared/metadata.directive';
 import { MetadataFieldWrapperComponent } from '../../../../../../../../app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
@@ -12,7 +12,7 @@ import { ItemDetailPreviewFieldComponent as BaseComponent } from '../../../../..
   imports: [
     MetadataDirective,
     MetadataFieldWrapperComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemDetailPreviewFieldComponent extends BaseComponent {

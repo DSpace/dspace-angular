@@ -36,7 +36,7 @@ import {
   hasValueOperator,
 } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -79,7 +79,7 @@ interface VersionDTO {
     FormsModule,
     ItemVersionsRowElementVersionComponent,
     PaginationComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

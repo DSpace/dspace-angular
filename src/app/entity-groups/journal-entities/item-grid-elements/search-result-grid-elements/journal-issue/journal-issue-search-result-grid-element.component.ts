@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { focusShadow } from '../../../../../shared/animations/focus';
 import { MetadataDirective } from '../../../../../shared/metadata.directive';
@@ -25,7 +25,7 @@ import { ThemedThumbnailComponent } from '../../../../../thumbnail/themed-thumbn
     RouterLink,
     ThemedBadgesComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

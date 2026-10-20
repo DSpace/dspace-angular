@@ -30,7 +30,7 @@ import {
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -66,7 +66,7 @@ export enum ImportType {
     AsyncPipe,
     BtnDisabledDirective,
     ThemedSearchResultsComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

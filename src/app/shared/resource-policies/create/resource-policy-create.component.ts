@@ -14,7 +14,7 @@ import { ResourcePolicyDataService } from '@dspace/core/resource-policy/resource
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -37,7 +37,7 @@ import {
   templateUrl: './resource-policy-create.component.html',
   imports: [
     ResourcePolicyFormComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ResourcePolicyCreateComponent implements OnInit {

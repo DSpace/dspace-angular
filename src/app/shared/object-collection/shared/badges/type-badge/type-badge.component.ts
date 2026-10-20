@@ -9,13 +9,13 @@ import {
   hasValue,
   isEmpty,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-base-type-badge',
   templateUrl: './type-badge.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

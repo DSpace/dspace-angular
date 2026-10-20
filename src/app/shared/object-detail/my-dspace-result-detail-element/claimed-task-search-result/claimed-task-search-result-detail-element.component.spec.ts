@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -85,7 +82,6 @@ describe('ClaimedTaskSearchResultDetailElementComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: ObjectCacheService, useValue: objectCacheServiceMock },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(ClaimedTaskSearchResultDetailElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

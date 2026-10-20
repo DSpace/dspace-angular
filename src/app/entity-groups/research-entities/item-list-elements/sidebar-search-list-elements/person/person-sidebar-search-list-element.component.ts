@@ -12,7 +12,7 @@ import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-sea
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -33,7 +33,7 @@ import { TruncatablePartComponent } from '../../../../../shared/truncatable/trun
     AsyncPipe,
     MetadataDirective,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
     TruncatablePartComponent,
   ],
 })

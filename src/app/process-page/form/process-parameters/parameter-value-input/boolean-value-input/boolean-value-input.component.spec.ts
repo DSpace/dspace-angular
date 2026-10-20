@@ -3,7 +3,7 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { BooleanValueInputComponent } from './boolean-value-input.component';
 
@@ -13,7 +13,8 @@ describe('BooleanValueInputComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [BooleanValueInputComponent, TranslateModule.forRoot()],
+      imports: [BooleanValueInputComponent],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

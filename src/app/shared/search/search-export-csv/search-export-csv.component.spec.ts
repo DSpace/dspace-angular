@@ -18,7 +18,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getProcessDetailRoute } from '../../../process-page/process-page-routing.paths';
@@ -64,13 +64,14 @@ describe('SearchExportCsvComponent', () => {
 
     router = jasmine.createSpyObj('authorizationService', ['navigateByUrl']);
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), NgbModule, SearchExportCsvComponent],
+      imports: [NgbModule, SearchExportCsvComponent],
       providers: [
         { provide: ScriptDataService, useValue: scriptDataService },
         { provide: AuthorizationDataService, useValue: authorizationDataService },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: Router, useValue: router },
         { provide: ConfigurationDataService, useValue: configurationDataService },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }

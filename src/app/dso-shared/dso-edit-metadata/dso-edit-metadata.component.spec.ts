@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,7 +9,7 @@ import {
   BrowserModule,
   By,
 } from '@angular/platform-browser';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { ArrayMoveChangeAnalyzer } from '@dspace/core/data/array-move-change-analyzer.service';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
@@ -24,7 +21,7 @@ import { MetadataSecurityConfigurationService } from '@dspace/core/submission/me
 import { MetadataSecurityConfiguration } from '@dspace/core/submission/models/metadata-security-configuration';
 import { TestDataService } from '@dspace/core/testing/test-data-service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { mockSecurityConfig } from 'src/app/submission/utils/submission.mock';
 
 import { AlertComponent } from '../../shared/alert/alert.component';
@@ -99,8 +96,7 @@ describe('DsoEditMetadataComponent', () => {
       imports: [
         CommonModule,
         BrowserModule,
-        TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes([]),
+        RouterModule.forRoot([]),
         DsoEditMetadataComponent,
         VarDirective,
         BtnDisabledDirective,
@@ -111,8 +107,8 @@ describe('DsoEditMetadataComponent', () => {
         { provide: MetadataSecurityConfigurationService, useValue: metadataSecurityConfigDataServiceSpy },
         ArrayMoveChangeAnalyzer,
         TestDataService,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(DsoEditMetadataComponent, {
         remove: {

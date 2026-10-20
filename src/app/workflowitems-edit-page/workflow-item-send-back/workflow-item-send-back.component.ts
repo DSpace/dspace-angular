@@ -12,7 +12,7 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { RouteService } from '@dspace/core/services/route.service';
 import { WorkflowItemDataService } from '@dspace/core/submission/workflowitem-data.service';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -27,7 +27,7 @@ import { WorkflowItemActionPageDirective } from '../workflow-item-action-page.co
   imports: [
     CommonModule,
     ModifyItemOverviewComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

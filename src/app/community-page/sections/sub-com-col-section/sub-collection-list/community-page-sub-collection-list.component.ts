@@ -18,7 +18,7 @@ import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-c
 import { Collection } from '@dspace/core/shared/collection.model';
 import { Community } from '@dspace/core/shared/community.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -42,7 +42,7 @@ import { VarDirective } from '../../../../shared/utils/var.directive';
     ErrorComponent,
     ObjectCollectionComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

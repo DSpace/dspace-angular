@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,7 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { Community } from '@dspace/core/shared/community.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ThemedThumbnailComponent } from '../../../thumbnail/themed-thumbnail.component';
 import { CommunityGridElementComponent } from './community-grid-element.component';
@@ -50,15 +47,14 @@ describe('CommunityGridElementComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         CommunityGridElementComponent,
       ],
       providers: [
         { provide: 'objectElementProvider', useValue: (mockCommunityWithAbstract) },
         { provide: LinkService, useValue: linkService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(CommunityGridElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

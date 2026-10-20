@@ -15,7 +15,7 @@ import { Context } from '@dspace/core/shared/context.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -32,7 +32,7 @@ export const ITEM_ACCESS_CONTROL_SELECT_BITSTREAMS_LIST_ID = 'item-access-contro
   imports: [
     AsyncPipe,
     ObjectCollectionComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ItemAccessControlSelectBitstreamsModalComponent implements OnInit, OnDestroy {

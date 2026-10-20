@@ -85,7 +85,6 @@ export const commonAppConfig: ApplicationConfig = {
     importProvidersFrom(
       ScrollToModule.forRoot(),
       NgbModule,
-      // TranslateModule.forRoot(),
       EffectsModule.forRoot(appEffects),
       StoreModule.forRoot(appReducers, storeModuleConfig),
       StoreRouterConnectingModule.forRoot(),

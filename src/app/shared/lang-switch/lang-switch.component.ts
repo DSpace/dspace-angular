@@ -8,7 +8,7 @@ import { LangConfig } from '@dspace/config/lang-config.interface';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 
@@ -20,7 +20,7 @@ import { environment } from '../../../environments/environment';
   templateUrl: 'lang-switch.component.html',
   imports: [
     NgbDropdownModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

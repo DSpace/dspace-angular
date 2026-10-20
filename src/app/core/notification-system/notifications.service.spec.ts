@@ -7,14 +7,12 @@ import {
   StoreModule,
 } from '@ngrx/store';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { coreReducers } from '../core.reducers';
-import { TranslateLoaderMock } from '../testing/translate-loader.mock';
 import { Notification } from './models/notification.model';
 import { NotificationType } from './models/notification-type';
 import {
@@ -42,17 +40,12 @@ describe('NotificationsService test', () => {
       imports: [
         StoreModule.forRoot(),
         StoreModule.forFeature('core', coreReducers, mockStoreModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         { provide: Store, useValue: store },
         NotificationsService,
         TranslateService,
+        provideTranslateService(),
       ],
     });
 

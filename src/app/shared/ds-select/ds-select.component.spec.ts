@@ -3,7 +3,7 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { DsSelectComponent } from './ds-select.component';
 
@@ -14,9 +14,9 @@ describe('DsSelectComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         DsSelectComponent,
       ],
+      providers: [provideTranslateService()],
     })
       .compileComponents();
   }));

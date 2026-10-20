@@ -9,7 +9,7 @@ import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { MetadatumViewModel } from '@dspace/core/shared/metadata.models';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -25,7 +25,7 @@ import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown
     AsyncPipe,
     MarkdownViewerComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

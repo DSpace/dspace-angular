@@ -1,8 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  NO_ERRORS_SCHEMA,
-  PLATFORM_ID,
-} from '@angular/core';
+import { PLATFORM_ID } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -14,8 +11,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { BrowseService } from '@dspace/core/browse/browse.service';
 import { BrowseEntrySearchOptions } from '@dspace/core/browse/browse-entry-search-options.model';
@@ -39,7 +36,7 @@ import { routeServiceStub } from '@dspace/core/testing/route-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import {
   Observable,
@@ -134,8 +131,7 @@ describe('BrowseByMetadataComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        RouterTestingModule.withRoutes([]),
-        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
         NgbModule,
         BrowseByMetadataComponent,
         EnumKeysPipe,
@@ -154,8 +150,8 @@ describe('BrowseByMetadataComponent', () => {
         { provide: SelectableListService, useValue: {} },
         { provide: HostWindowService, useValue: {} },
         { provide: PLATFORM_ID, useValue: 'browser' },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(BrowseByMetadataComponent, {
         remove: {

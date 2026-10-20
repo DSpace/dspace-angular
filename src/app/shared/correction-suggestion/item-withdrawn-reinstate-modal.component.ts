@@ -7,7 +7,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { ModalBeforeDismiss } from '../interfaces/modal-before-dismiss.interface';
@@ -21,7 +21,7 @@ import { ThemedLoadingComponent } from '../loading/themed-loading.component';
     AsyncPipe,
     FormsModule,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

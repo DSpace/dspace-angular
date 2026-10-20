@@ -15,7 +15,7 @@ import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { CollectionElementLinkType } from '../../object-collection/collection-element-link.type';
 import { ListableObjectComponentLoaderComponent } from '../../object-collection/shared/listable-object/listable-object-component-loader.component';
@@ -42,7 +42,7 @@ import { InputSuggestionsComponent } from '../input-suggestions.component';
     FormsModule,
     ListableObjectComponentLoaderComponent,
     NgClass,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,13 +11,9 @@ import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-sea
 import { RelationshipOptions } from '@dspace/core/shared/relationship-options.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { Store } from '@ngrx/store';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SubmissionService } from '../../../../../submission/submission.service';
@@ -83,12 +78,6 @@ describe('ExistingMetadataListElementComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ExistingMetadataListElementComponent,
       ],
       providers: [
@@ -97,8 +86,8 @@ describe('ExistingMetadataListElementComponent', () => {
         { provide: SubmissionService, useValue: submissionServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ExistingMetadataListElementComponent, {
         remove: { imports: [ItemSearchResultListElementComponent] },

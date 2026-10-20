@@ -17,7 +17,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { parseCcCode } from '@dspace/shared/utils/license.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   map,
   Observable,
@@ -34,7 +34,7 @@ import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wra
     MetadataFieldWrapperComponent,
     NgClass,
     NgStyle,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

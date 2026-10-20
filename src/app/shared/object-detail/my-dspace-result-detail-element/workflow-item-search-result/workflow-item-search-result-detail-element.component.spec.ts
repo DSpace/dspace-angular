@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -74,7 +71,6 @@ describe('WorkflowItemSearchResultDetailElementComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: DSONameService, useClass: DSONameServiceMock },
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(WorkflowItemSearchResultDetailElementComponent, {
       add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {

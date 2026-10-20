@@ -1,9 +1,8 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { APP_CONFIG } from 'src/config/app-config.interface';
 
@@ -71,15 +70,14 @@ describe('ItemPageOrcidFieldComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         ItemPageOrcidFieldComponent,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: ConfigurationDataService, useValue: configurationService },
         { provide: BrowseDefinitionDataService, useValue: browseDefinitionDataServiceStub },
         { provide: BrowseService, useValue: browseServiceStub },
         { provide: APP_CONFIG, useValue: mockAppConfig },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .compileComponents();
 

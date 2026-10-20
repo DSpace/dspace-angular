@@ -18,12 +18,8 @@ import { SuggestionSourceDataService } from '@dspace/core/notifications/suggesti
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { AlertComponent } from '../../../shared/alert/alert.component';
@@ -57,18 +53,13 @@ describe('SuggestionSourcesComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         SuggestionSourcesComponent,
       ],
       providers: [
         provideRouter([]),
         { provide: SuggestionSourceDataService, useValue: mockSuggestionSourceDataService },
         { provide: PaginationService, useValue: mockPaginationService },
+        provideTranslateService(),
       ],
     }).overrideComponent(SuggestionSourcesComponent, {
       remove: {

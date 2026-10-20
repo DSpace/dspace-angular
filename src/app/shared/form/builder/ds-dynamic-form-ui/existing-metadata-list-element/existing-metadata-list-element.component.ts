@@ -24,7 +24,7 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Subscription,
@@ -53,7 +53,7 @@ import { RemoveRelationshipAction } from '../relation-lookup-modal/relationship.
     AsyncPipe,
     MetadataRepresentationLoaderComponent,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class ExistingMetadataListElementComponent implements OnInit, OnChanges, OnDestroy   {

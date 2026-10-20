@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -11,13 +10,9 @@ import { ConfigurationDataService } from '@dspace/core/data/configuration-data.s
 import { ConfigurationProperty } from '@dspace/core/shared/configuration-property.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataMap } from '@dspace/core/shared/metadata.models';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import {
   skip,
@@ -72,12 +67,6 @@ function setupTestBed(overrides?: {
 
   TestBed.configureTestingModule({
     imports: [
-      TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      }),
       MiradorViewerComponent,
     ],
     providers: [
@@ -86,8 +75,8 @@ function setupTestBed(overrides?: {
       { provide: ConfigurationDataService, useValue: configurationDataService },
       { provide: HostWindowService, useValue: mockHostWindowService },
       { provide: MiradorViewerService, useValue: viewerService },
+      provideTranslateService(),
     ],
-    schemas: [NO_ERRORS_SCHEMA],
   });
 }
 

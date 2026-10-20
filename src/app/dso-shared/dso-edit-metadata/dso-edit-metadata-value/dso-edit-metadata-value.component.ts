@@ -49,7 +49,7 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import {
-  TranslateModule,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -101,7 +101,7 @@ import { DsoEditMetadataValueFieldLoaderComponent } from '../dso-edit-metadata-v
     NgClass,
     RouterLink,
     ThemedTypeBadgeComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

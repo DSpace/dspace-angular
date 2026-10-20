@@ -19,7 +19,7 @@ import {
   getPaginatedListPayload,
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -48,7 +48,7 @@ import { MetadataFieldWrapperComponent } from '../../../shared/metadata-field-wr
     AsyncPipe,
     MetadataFieldWrapperComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class CollectionsComponent implements OnInit {

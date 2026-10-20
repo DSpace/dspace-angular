@@ -3,7 +3,7 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { AdminNotifyDetailModalComponent } from './admin-notify-detail-modal.component';
 
@@ -15,8 +15,8 @@ describe('AdminNotifyDetailModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), AdminNotifyDetailModalComponent],
-      providers: [{ provide: NgbActiveModal, useValue: modalStub }],
+      imports: [AdminNotifyDetailModalComponent],
+      providers: [{ provide: NgbActiveModal, useValue: modalStub }, provideTranslateService()],
     })
       .compileComponents();
 

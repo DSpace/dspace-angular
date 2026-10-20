@@ -36,7 +36,7 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { FormBuilderService } from '../../../../shared/form/builder/form-builder.service';
@@ -105,7 +105,6 @@ describe('SubmissionSectionUploadFileComponent', () => {
       imports: [
         CommonModule,
         NgbModule,
-        TranslateModule.forRoot(),
         FileSizePipe,
         SubmissionSectionUploadFileComponent,
         TestComponent,
@@ -129,6 +128,7 @@ describe('SubmissionSectionUploadFileComponent', () => {
         FormBuilderService,
         { provide: AuthorizationDataService, useValue: new AuthorizationDataServiceStub() },
         { provide: LinkService, useValue: getMockLinkService() },
+        provideTranslateService(),
       ],
     })
       .overrideComponent(SubmissionSectionUploadFileComponent, {

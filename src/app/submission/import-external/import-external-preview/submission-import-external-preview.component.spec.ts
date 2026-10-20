@@ -1,7 +1,4 @@
-import {
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -20,7 +17,7 @@ import {
   NgbActiveModal,
   NgbModal,
 } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
@@ -58,7 +55,6 @@ describe('SubmissionImportExternalPreviewComponent test suite', () => {
     scheduler = getTestScheduler();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         SubmissionImportExternalPreviewComponent,
         TestComponent,
       ],
@@ -69,8 +65,8 @@ describe('SubmissionImportExternalPreviewComponent test suite', () => {
         { provide: NgbModal, useValue: ngbModal },
         { provide: NgbActiveModal, useValue: ngbActiveModal },
         SubmissionImportExternalPreviewComponent,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents().then();
   }));
 

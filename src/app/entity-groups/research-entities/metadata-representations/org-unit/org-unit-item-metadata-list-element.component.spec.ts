@@ -1,6 +1,5 @@
 import {
   ChangeDetectionStrategy,
-  NO_ERRORS_SCHEMA,
   TemplateRef,
 } from '@angular/core';
 import {
@@ -34,7 +33,6 @@ describe('OrgUnitItemMetadataListElementComponent', () => {
         NgbTooltip,
         OrgUnitItemMetadataListElementComponent,
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(OrgUnitItemMetadataListElementComponent, {
       remove: {
         imports: [TruncatableComponent, RouterLink],

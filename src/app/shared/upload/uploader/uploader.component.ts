@@ -25,7 +25,7 @@ import {
   isNotEmpty,
   isUndefined,
 } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
   FileItem,
@@ -49,7 +49,7 @@ import { UploaderProperties } from './uploader-properties.model';
     BtnDisabledDirective,
     CommonModule,
     FileUploadModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class UploaderComponent implements OnInit, AfterViewInit {

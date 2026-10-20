@@ -22,7 +22,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { setPlaceHolderAttributes } from '@dspace/shared/utils/object-list-utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
@@ -41,7 +41,7 @@ import { AbstractIncrementalListComponent } from '../abstract-incremental-list/a
     MetadataFieldWrapperComponent,
     NgClass,
     ThemedLoadingComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

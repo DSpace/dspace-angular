@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   DebugElement,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -12,12 +11,8 @@ import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabulary.service';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 import { MetadataUriValuesComponent } from './metadata-uri-values.component';
@@ -47,17 +42,12 @@ const mockLinkText = 'fake link text';
 describe('MetadataUriValuesComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateLoaderMock,
-        },
-      }), MetadataUriValuesComponent],
+      imports: [MetadataUriValuesComponent],
       providers: [
         { provide: APP_CONFIG, useValue: environment },
         { provide: VocabularyService, useValue: vocabularyServiceMock },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MetadataUriValuesComponent, {
       set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();

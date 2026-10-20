@@ -15,7 +15,6 @@ import { StoreMock } from '@dspace/core/testing/store.mock';
 import { SubmissionJsonPatchOperationsServiceStub } from '@dspace/core/testing/submission-json-patch-operations-service.stub';
 import { mockSubmissionObjectDataService } from '@dspace/core/testing/submission-oject-data-service.mock';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
 import { createFailedRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { provideMockActions } from '@ngrx/effects/testing';
 import {
@@ -23,8 +22,7 @@ import {
   StoreModule,
 } from '@ngrx/store';
 import {
-  TranslateLoader,
-  TranslateModule,
+  provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -113,12 +111,6 @@ describe('SubmissionObjectEffects test suite', () => {
     TestBed.configureTestingModule({
       imports: [
         StoreModule.forRoot({}, storeModuleConfig),
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
       ],
       providers: [
         SubmissionObjectEffects,
@@ -135,6 +127,7 @@ describe('SubmissionObjectEffects test suite', () => {
         { provide: HALEndpointService, useValue: new HALEndpointServiceStub('test') },
         { provide: SubmissionObjectService, useValue: submissionObjectDataServiceStub },
         { provide: WorkspaceitemDataService, useValue: workspaceItemDataService },
+        provideTranslateService(),
       ],
     });
 

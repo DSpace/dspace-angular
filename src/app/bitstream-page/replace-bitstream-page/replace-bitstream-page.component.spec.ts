@@ -31,7 +31,7 @@ import {
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { FileItem } from 'ng2-file-upload';
 import { of } from 'rxjs';
 
@@ -98,7 +98,6 @@ describe('ReplaceBitstreamPageComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         ReplaceBitstreamPageComponent,
-        TranslateModule.forRoot(),
         FileSizePipe,
         BtnDisabledDirective,
       ],
@@ -111,6 +110,7 @@ describe('ReplaceBitstreamPageComponent', () => {
         { provide: RequestService, useValue: requestService },
         { provide: LocaleService, useValue: mockLocaleService },
         { provide: LinkService, useValue: getMockLinkService() },
+        provideTranslateService(),
       ],
     }).overrideComponent(ReplaceBitstreamPageComponent, {
       remove: { imports: [UploaderComponent] },

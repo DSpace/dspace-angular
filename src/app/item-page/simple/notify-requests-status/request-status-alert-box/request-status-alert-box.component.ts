@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { NotifyStatuses } from '@dspace/core/coar-notify/notify-info/models/notify-requests-status.model';
 import { RequestStatusEnum } from '@dspace/core/coar-notify/notify-info/models/notify-status.enum';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { TruncatableComponent } from '../../../../shared/truncatable/truncatable.component';
 import { TruncatablePartComponent } from '../../../../shared/truncatable/truncatable-part/truncatable-part.component';
@@ -19,7 +19,7 @@ import { TruncatablePartComponent } from '../../../../shared/truncatable/truncat
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NgClass,
-    TranslateModule,
+    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

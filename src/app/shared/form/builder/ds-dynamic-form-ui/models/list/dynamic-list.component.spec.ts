@@ -2,7 +2,6 @@
 import {
   ChangeDetectorRef,
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -119,7 +118,6 @@ describe('DsDynamicListComponent test suite', () => {
         { provide: DynamicFormValidationService, useValue: mockDynamicFormValidationService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
       ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     });
 
   }));

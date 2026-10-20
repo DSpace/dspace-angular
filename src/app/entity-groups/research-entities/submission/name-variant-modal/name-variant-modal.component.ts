@@ -3,7 +3,7 @@ import {
   Input,
 } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This component a pop up for when the user selects a custom name variant during submission for a relationship$
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './name-variant-modal.component.html',
   styleUrls: ['./name-variant-modal.component.scss'],
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

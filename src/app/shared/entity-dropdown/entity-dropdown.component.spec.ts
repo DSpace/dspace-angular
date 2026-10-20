@@ -1,7 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectorRef,
-  NO_ERRORS_SCHEMA,
   Pipe,
   PipeTransform,
 } from '@angular/core';
@@ -15,7 +14,7 @@ import { EntityTypeDataService } from '@dspace/core/data/entity-type-data.servic
 import { ItemType } from '@dspace/core/shared/item-relationships/item-type.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { TestScheduler } from 'rxjs/testing';
@@ -94,13 +93,12 @@ describe('EntityDropdownComponent', () => {
         InfiniteScrollModule,
         ThemedLoadingComponent,
         AsyncPipe,
-        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: EntityTypeDataService, useValue: entityTypeServiceMock },
         ChangeDetectorRef,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(EntityDropdownComponent, {
         add: {

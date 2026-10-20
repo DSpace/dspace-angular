@@ -6,10 +6,7 @@ import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { BrowseDefinitionDataService } from '@dspace/core/browse/browse-definition-data.service';
 import { HrefOnlyDataService } from '@dspace/core/data/href-only-data.service';
 import { HALEndpointService } from '@dspace/core/shared/hal-endpoint.service';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import {
   cold,
   getTestScheduler,
@@ -26,7 +23,6 @@ import { ValueListBrowseDefinition } from '../shared/value-list-browse-definitio
 import { HALEndpointServiceStub } from '../testing/hal-endpoint-service.stub';
 import { getMockHrefOnlyDataService } from '../testing/href-only-data.service.mock';
 import { getMockRequestService } from '../testing/request.service.mock';
-import { TranslateLoaderMock } from '../testing/translate-loader.mock';
 import {
   createPaginatedList,
   getFirstUsedArgumentOfSpyMethod,
@@ -136,14 +132,6 @@ describe('BrowseService', () => {
     hrefOnlyDataService = getMockHrefOnlyDataService();
 
     return TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
-      ],
       providers: [
         { provide: RequestService, useValue: requestService },
         { provide: HALEndpointService, useValue: halService },
@@ -151,6 +139,7 @@ describe('BrowseService', () => {
         { provide: HrefOnlyDataService, useValue: hrefOnlyDataService },
         { provide: APP_CONFIG, useValue: { item : { showAccessStatuses: false } } },
         BrowseService,
+        provideTranslateService(),
       ],
     });
   }));

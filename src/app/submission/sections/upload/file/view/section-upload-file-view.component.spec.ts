@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -12,7 +11,7 @@ import {
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { Metadata } from '@dspace/core/shared/metadata.utils';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { FormComponent } from '../../../../../shared/form/form.component';
@@ -38,7 +37,6 @@ describe('SubmissionSectionUploadFileViewComponent test suite', () => {
   beforeEach(waitForAsync(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         TruncatePipe,
         FormComponent,
         SubmissionSectionUploadFileViewComponent,
@@ -47,8 +45,8 @@ describe('SubmissionSectionUploadFileViewComponent test suite', () => {
       providers: [
         SubmissionSectionUploadFileViewComponent,
         { provide: LocaleService, useValue: mockLocaleService },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(SubmissionSectionUploadFileViewComponent, {
         remove: {

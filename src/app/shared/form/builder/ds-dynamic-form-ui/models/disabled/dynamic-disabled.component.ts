@@ -10,7 +10,7 @@ import {
   DynamicFormLayoutService,
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { DynamicDisabledModel } from './dynamic-disabled.model';
 
@@ -21,7 +21,7 @@ import { DynamicDisabledModel } from './dynamic-disabled.model';
   selector: 'ds-dynamic-disabled',
   templateUrl: './dynamic-disabled.component.html',
   imports: [
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 /**

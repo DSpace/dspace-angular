@@ -2,11 +2,7 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import {
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ConfirmationSentComponent } from '../external-log-in/email-confirmation/confirmation-sent/confirmation-sent.component';
 import { ExternalLoginEmailConfirmationPageComponent } from './external-login-email-confirmation-page.component';
@@ -18,14 +14,11 @@ describe('ExternalLoginEmailConfirmationPageComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateLoaderMock,
-          },
-        }),
         ExternalLoginEmailConfirmationPageComponent,
         ConfirmationSentComponent,
+      ],
+      providers: [
+        provideTranslateService(),
       ],
     })
       .compileComponents();

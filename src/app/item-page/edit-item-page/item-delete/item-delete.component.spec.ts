@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -10,8 +9,8 @@ import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   Router,
+  RouterModule,
 } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { EntityTypeDataService } from '@dspace/core/data/entity-type-data.service';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
@@ -32,7 +31,7 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import {
@@ -179,7 +178,7 @@ describe('ItemDeleteComponent', () => {
     };
 
     TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, RouterTestingModule.withRoutes([]), TranslateModule.forRoot(), NgbModule, ItemDeleteComponent, VarDirective],
+      imports: [CommonModule, FormsModule, RouterModule.forRoot([]), NgbModule, ItemDeleteComponent, VarDirective],
       providers: [
         { provide: ActivatedRoute, useValue: routeStub },
         { provide: Router, useValue: router },
@@ -192,8 +191,7 @@ describe('ItemDeleteComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: ScriptDataService, useValue: scriptDataService },
-      ], schemas: [
-        CUSTOM_ELEMENTS_SCHEMA,
+        provideTranslateService(),
       ],
     })
       .overrideComponent(ItemDeleteComponent, {

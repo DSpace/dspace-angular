@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -12,7 +11,7 @@ import { RelationshipOptions } from '@dspace/core/shared/relationship-options.mo
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { Store } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { SubmissionService } from '../../../../../submission/submission.service';
@@ -72,15 +71,14 @@ describe('ExistingRelationListElementComponent', () => {
     init();
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         ExistingRelationListElementComponent,
       ],
       providers: [
         { provide: SelectableListService, useValue: selectionService },
         { provide: Store, useValue: store },
         { provide: SubmissionService, useClass: SubmissionServiceStub },
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ExistingRelationListElementComponent, {
         remove: { imports: [ListableObjectComponentLoaderComponent] },

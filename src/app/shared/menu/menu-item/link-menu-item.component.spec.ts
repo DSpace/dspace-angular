@@ -1,7 +1,4 @@
-import {
-  DebugElement,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -17,7 +14,7 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { QueryParamsDirectiveStub } from '@dspace/core/testing/query-params-directive.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { RouterLinkDirectiveStub } from '@dspace/core/testing/router-link-directive.stub';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { LinkMenuItemComponent } from './link-menu-item.component';
 
@@ -38,7 +35,7 @@ describe('LinkMenuItemComponent', () => {
   beforeEach(waitForAsync(() => {
     init();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot(), LinkMenuItemComponent],
+      imports: [LinkMenuItemComponent],
       providers: [
         { provide: 'itemModelProvider', useValue: { text: text, link: link, queryParams: queryParams } },
         { provide: Router, useValue: new RouterStub() },
@@ -46,8 +43,8 @@ describe('LinkMenuItemComponent', () => {
         RouterLinkDirectiveStub,
         QueryParamsDirectiveStub,
         RouterLink,
+        provideTranslateService(),
       ],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(LinkMenuItemComponent, {
         remove: { imports: [] },

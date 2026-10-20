@@ -19,7 +19,7 @@ import { ItemRequest } from '@dspace/core/shared/item-request.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -50,7 +50,7 @@ import { ThemedMediaViewerVideoComponent } from './media-viewer-video/themed-med
     ThemedMediaViewerImageComponent,
     ThemedMediaViewerVideoComponent,
     ThemedThumbnailComponent,
-    TranslateModule,
+    TranslatePipe,
     VarDirective,
   ],
 })

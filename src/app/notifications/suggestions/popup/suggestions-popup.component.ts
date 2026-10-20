@@ -8,7 +8,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { SuggestionTarget } from '@dspace/core/notifications/suggestions/models/suggestion-target.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   combineLatest,
   Observable,
@@ -40,7 +40,7 @@ import { SuggestionTargetsStateService } from '../targets/suggestion-targets.sta
   imports: [
     AsyncPipe,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SuggestionsPopupComponent implements OnInit, OnDestroy {

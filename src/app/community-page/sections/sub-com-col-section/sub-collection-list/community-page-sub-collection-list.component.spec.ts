@@ -23,7 +23,7 @@ import { SearchConfigurationServiceStub } from '@dspace/core/testing/search-conf
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { HostWindowService } from '../../../../shared/host-window.service';
 import { SelectableListService } from '../../../../shared/object-list/selectable-list/selectable-list.service';
@@ -150,7 +150,6 @@ describe('CommunityPageSubCollectionListComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot(),
         RouterModule.forRoot([]),
         NgbModule,
         NoopAnimationsModule,
@@ -166,6 +165,7 @@ describe('CommunityPageSubCollectionListComponent', () => {
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SearchConfigurationService, useValue: new SearchConfigurationServiceStub() },
+        provideTranslateService(),
       ],
     }).compileComponents();
   }));

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -15,7 +14,6 @@ describe('QualityAssuranceEventsPageComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [QualityAssuranceEventsPageComponent],
-      schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(QualityAssuranceEventsPageComponent, {
         remove: {
