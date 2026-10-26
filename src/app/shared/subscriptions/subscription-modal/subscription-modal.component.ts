@@ -29,10 +29,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { Subscription } from '@dspace/core/shared/subscription.model';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
-import {
-  NgbActiveModal,
-  NgbModal,
-} from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
   TranslatePipe,
   TranslateService,
@@ -129,7 +126,6 @@ export class SubscriptionModalComponent implements OnInit {
 
   constructor(
     private formBuilder: UntypedFormBuilder,
-    private modalService: NgbModal,
     private notificationsService: NotificationsService,
     private subscriptionService: SubscriptionsDataService,
     public activeModal: NgbActiveModal,

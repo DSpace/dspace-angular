@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -21,7 +22,6 @@ import {
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { RegistryService } from '../../../admin/admin-registries/registry/registry.service';
-import { VarDirective } from '../../../shared/utils/var.directive';
 import { MetadataFieldSelectorComponent } from './metadata-field-selector.component';
 
 describe('MetadataFieldSelectorComponent', () => {
@@ -62,11 +62,12 @@ describe('MetadataFieldSelectorComponent', () => {
     notificationsService = jasmine.createSpyObj('notificationsService', ['error', 'success']);
 
     TestBed.configureTestingModule({
-      imports: [RouterModule.forRoot([]), MetadataFieldSelectorComponent, VarDirective],
+      imports: [RouterModule.forRoot([]), MetadataFieldSelectorComponent],
       providers: [
         { provide: RegistryService, useValue: registryService },
         { provide: NotificationsService, useValue: notificationsService },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).compileComponents();
   }));

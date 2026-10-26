@@ -10,6 +10,7 @@ import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   Router,
+  RouterLink,
   RouterModule,
 } from '@angular/router';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
@@ -24,10 +25,14 @@ import {
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { provideTranslateService } from '@ngx-translate/core';
+import {
+  provideTranslateService,
+  TranslatePipe,
+} from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { getItemEditRoute } from '../../item-page-routing-paths';
+import { ModifyItemOverviewComponent } from '../modify-item-overview/modify-item-overview.component';
 import { AbstractSimpleItemActionComponent } from './abstract-simple-item-action.component';
 
 /**
@@ -38,11 +43,10 @@ import { AbstractSimpleItemActionComponent } from './abstract-simple-item-action
   selector: 'ds-simple-action',
   templateUrl: './abstract-simple-item-action.component.html',
   imports: [
-    CommonModule,
-    FormsModule,
-    NgbModule,
+    ModifyItemOverviewComponent,
+    RouterLink,
+    TranslatePipe,
   ],
-  providers: [provideTranslateService()],
 })
 export class MySimpleItemActionComponent extends AbstractSimpleItemActionComponent {
 

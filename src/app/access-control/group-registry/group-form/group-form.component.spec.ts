@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -52,7 +52,6 @@ import {
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RouterMock } from '@dspace/core/testing/router.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -259,10 +258,8 @@ describe('GroupFormComponent', () => {
         { provide: NotificationsService, useValue: notificationService },
         { provide: FormBuilderService, useValue: builderService },
         { provide: DSOChangeAnalyzer, useValue: {} },
-        { provide: HttpClient, useValue: {} },
         { provide: ObjectCacheService, useValue: {} },
         { provide: UUIDService, useValue: {} },
-        { provide: XSRFService, useValue: {} },
         { provide: Store, useValue: {} },
         { provide: RemoteDataBuildService, useValue: {} },
         { provide: HALEndpointService, useValue: {} },
@@ -272,17 +269,20 @@ describe('GroupFormComponent', () => {
         { provide: APP_CONFIG, useValue: { cache : { msToLive: { default: 15 * 60 * 1000 } } } },
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(GroupFormComponent, {
-        remove: { imports: [
-          FormComponent,
+    }).overrideComponent(GroupFormComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
           AlertComponent,
           ContextHelpDirective,
+          FormComponent,
           MembersListComponent,
           SubgroupsListComponent,
-        ] },
-      })
-      .compileComponents();
+        ],
+      },
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -493,13 +493,20 @@ describe('GroupFormComponent', () => {
 
     beforeEach(async () => {
       spyOn(groupsDataServiceStub, 'delete').and.callThrough();
-      component.activeGroup$ = of({
+      const group = Object.assign(new Group(), {
         id: 'active-group',
         permanent: false,
+        object: createSuccessfulRemoteDataObject$(undefined),
+        _links: {
+          self: { href: 'group-selflink' },
+          object: { href: 'group-objectlink' },
+        },
       } as Group);
-      component.canEdit$ = of(true);
+      spyOn(groupsDataServiceStub, 'findById').and.returnValue(createSuccessfulRemoteDataObject$(group));
 
-      component.initialisePage();
+      fixture.destroy();
+      fixture = TestBed.createComponent(GroupFormComponent);
+      component = fixture.componentInstance;
 
       fixture.detectChanges();
       deleteButton = fixture.debugElement.query(By.css('.delete-button')).nativeElement;

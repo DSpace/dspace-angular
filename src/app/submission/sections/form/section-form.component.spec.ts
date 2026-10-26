@@ -2,12 +2,12 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
   inject,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   FormsModule,
@@ -18,7 +18,6 @@ import { FormRowModel } from '@dspace/core/config/models/config-submission-form.
 import { SubmissionFormsConfigDataService } from '@dspace/core/config/submission-forms-config-data.service';
 import { RequestService } from '@dspace/core/data/request.service';
 import { JsonPatchOperationPathCombiner } from '@dspace/core/json-patch/builder/json-patch-operation-path-combiner';
-import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { FormFieldModel } from '@dspace/core/shared/form/models/form-field.model';
 import { FormFieldMetadataValueObject } from '@dspace/core/shared/form/models/form-field-metadata-value.model';
 import {
@@ -30,7 +29,6 @@ import { WorkflowItem } from '@dspace/core/submission/models/workflowitem.model'
 import { WorkspaceItem } from '@dspace/core/submission/models/workspaceitem.model';
 import { SectionsType } from '@dspace/core/submission/sections-type';
 import { SubmissionScopeType } from '@dspace/core/submission/submission-scope-type';
-import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { SectionsServiceStub } from '@dspace/core/testing/sections-service.stub';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
@@ -40,10 +38,7 @@ import {
   DynamicFormControlEvent,
   DynamicFormControlEventType,
 } from '@ng-dynamic-forms/core';
-import {
-  provideTranslateService,
-  TranslateService,
-} from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 
@@ -55,8 +50,7 @@ import { FormService } from '../../../shared/form/form.service';
 import { getMockFormBuilderService } from '../../../shared/form/testing/form-builder-service.mock';
 import { getMockFormOperationsService } from '../../../shared/form/testing/form-operations-service.mock';
 import { getMockFormService } from '../../../shared/form/testing/form-service.mock';
-import { getMockThemeService } from '../../../shared/theme-support/test/theme-service.mock';
-import { ThemeService } from '../../../shared/theme-support/theme.service';
+import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { SubmissionService } from '../../submission.service';
 import { SubmissionObjectService } from '../../submission-object.service';
 import {
@@ -167,9 +161,7 @@ describe('SubmissionSectionFormComponent test suite', () => {
   let compAsAny: any;
   let fixture: ComponentFixture<SubmissionSectionFormComponent>;
   let submissionServiceStub: SubmissionServiceStub;
-  let notificationsServiceStub: NotificationsServiceStub;
   let formService: any = getMockFormService();
-  let themeService = getMockThemeService();
 
   let formOperationsService: any;
   let formBuilderService: any;
@@ -181,8 +173,8 @@ describe('SubmissionSectionFormComponent test suite', () => {
   const collectionId = mockSubmissionCollectionId;
   const parsedSectionErrors: any = mockUploadResponse1ParsedErrors.traditionalpageone;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         CommonModule,
         FormsModule,
@@ -196,9 +188,7 @@ describe('SubmissionSectionFormComponent test suite', () => {
         { provide: SectionFormOperationsService, useValue: getMockFormOperationsService() },
         { provide: FormService, useValue: formService },
         { provide: SubmissionFormsConfigDataService, useValue: formConfigService },
-        { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: SectionsService, useValue: sectionsServiceStub },
-        { provide: ThemeService, useValue: themeService },
         { provide: SubmissionService, useClass: SubmissionServiceStub },
         { provide: TranslateService, useValue: getMockTranslateService() },
         { provide: ObjectCacheService, useValue: { remove: () => { }, hasBySelfLinkObservable: () => of(false), hasByHref$: () => of(false) } },
@@ -210,13 +200,21 @@ describe('SubmissionSectionFormComponent test suite', () => {
         { provide: SubmissionObjectService, useValue: { getHrefByID: () => of('testUrl'), findById: () => createSuccessfulRemoteDataObject$(new WorkspaceItem()) } },
         ChangeDetectorRef,
         SubmissionSectionFormComponent,
-        provideTranslateService(),
       ],
-    }).overrideComponent(SubmissionSectionFormComponent, { remove: { imports: [FormComponent] } }).compileComponents().then();
-  }));
+    }).overrideComponent(SubmissionSectionFormComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          FormComponent,
+          ThemedLoadingComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   describe('', () => {
-    let testComp: TestComponent;
     let testFixture: ComponentFixture<TestComponent>;
 
     // synchronous beforeEach
@@ -231,7 +229,6 @@ describe('SubmissionSectionFormComponent test suite', () => {
         <ds-submission-section-form></ds-submission-section-form>`;
 
       testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-      testComp = testFixture.componentInstance;
     });
 
     afterEach(() => {
@@ -255,7 +252,6 @@ describe('SubmissionSectionFormComponent test suite', () => {
       formBuilderService = TestBed.inject(FormBuilderService);
       formOperationsService = TestBed.inject(SectionFormOperationsService);
       translateService = TestBed.inject(TranslateService);
-      notificationsServiceStub = TestBed.inject(NotificationsService as any);
 
       translateService.get.and.returnValue(of('test'));
       compAsAny.pathCombiner = new JsonPatchOperationPathCombiner('sections', sectionObject.id);

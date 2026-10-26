@@ -1,9 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -33,7 +31,6 @@ import { of } from 'rxjs';
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../theme-support/theme.service';
 import { TruncatableService } from '../../../truncatable/truncatable.service';
-import { TruncatePipe } from '../../../utils/truncate.pipe';
 import { CommunitySearchResultGridElementComponent } from './community-search-result-grid-element.component';
 
 let communitySearchResultGridElementComponent: CommunitySearchResultGridElementComponent;
@@ -73,10 +70,9 @@ const linkService = jasmine.createSpyObj('linkService', {
 });
 
 describe('CommunitySearchResultGridElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        TruncatePipe,
         CommunitySearchResultGridElementComponent,
       ],
       providers: [
@@ -102,15 +98,13 @@ describe('CommunitySearchResultGridElementComponent', () => {
         { provide: APP_CONFIG, useValue: { cache: { msToLive: 15 * 60 * 1000 } } },
         provideTranslateService(),
       ],
-    }).overrideComponent(CommunitySearchResultGridElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(CommunitySearchResultGridElementComponent);
     communitySearchResultGridElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('When the community has an abstract', () => {
     beforeEach(() => {

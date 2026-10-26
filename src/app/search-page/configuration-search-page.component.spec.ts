@@ -12,7 +12,6 @@ import { RouteService } from '@dspace/core/services/route.service';
 import { of } from 'rxjs';
 
 import { configureSearchComponentTestingModule } from '../shared/search/search.component.spec';
-import { SearchConfigurationService } from '../shared/search/search-configuration.service';
 import { ConfigurationSearchPageComponent } from './configuration-search-page.component';
 import createSpy = jasmine.createSpy;
 
@@ -37,7 +36,6 @@ class HostComponent {
 describe('ConfigurationSearchPageComponent', () => {
   let comp: ConfigurationSearchPageComponent;
   let fixture: ComponentFixture<HostComponent>;
-  let searchConfigService: SearchConfigurationService;
   let routeService: RouteService;
 
   beforeEach(waitForAsync(() => {
@@ -57,7 +55,6 @@ describe('ConfigurationSearchPageComponent', () => {
     fixture.detectChanges();
 
     comp = fixture.componentInstance.configurationSearchPage;
-    searchConfigService = (comp as any).searchConfigService;
   });
 
   it('should set route parameters on init', () => {

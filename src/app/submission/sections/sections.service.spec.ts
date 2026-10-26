@@ -49,8 +49,7 @@ import {
 } from '../utils/submission.mock';
 import { SectionsService } from './sections.service';
 
-describe('SectionsService test suite', () => {
-  let notificationsServiceStub: NotificationsServiceStub;
+describe('SectionsService', () => {
   let scrollToService: ScrollToService;
   let service: SectionsService;
   let submissionServiceStub: SubmissionServiceStub;
@@ -79,6 +78,7 @@ describe('SectionsService test suite', () => {
         StoreModule.forRoot({ submissionReducers } as any, storeModuleConfig),
       ],
       providers: [
+        provideTranslateService(),
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: ScrollToService, useValue: getMockScrollToService() },
         { provide: SubmissionService, useClass: SubmissionServiceStub },
@@ -86,7 +86,6 @@ describe('SectionsService test suite', () => {
         { provide: Store, useValue: store },
         { provide: FormService, useValue: formService },
         SectionsService,
-        provideTranslateService(),
       ],
     }).compileComponents();
   }));
@@ -94,7 +93,6 @@ describe('SectionsService test suite', () => {
   beforeEach(() => {
     service = TestBed.inject(SectionsService);
     submissionServiceStub = TestBed.inject(SubmissionService as any);
-    notificationsServiceStub = TestBed.inject(NotificationsService as any);
     scrollToService = TestBed.inject(ScrollToService);
     translateService = TestBed.inject(TranslateService);
   });

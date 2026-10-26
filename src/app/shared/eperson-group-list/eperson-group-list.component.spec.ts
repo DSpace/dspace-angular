@@ -1,7 +1,9 @@
 import {
   ChangeDetectorRef,
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
   Injector,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -10,7 +12,7 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { RequestService } from '@dspace/core/data/request.service';
@@ -90,15 +92,11 @@ describe('EpersonGroupListComponent', () => {
 
   paginationService = new PaginationServiceStub();
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         EpersonGroupListComponent,
         TestComponent,
-        EpersonSearchBoxComponent,
-        GroupSearchBoxComponent,
-        PaginationComponent,
       ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
@@ -110,20 +108,23 @@ describe('EpersonGroupListComponent', () => {
         EpersonGroupListComponent,
         ChangeDetectorRef,
         Injector,
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .overrideComponent(EpersonGroupListComponent, {
-        remove: {
-          imports: [
-            EpersonSearchBoxComponent,
-            GroupSearchBoxComponent,
-            PaginationComponent,
-          ],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(EpersonGroupListComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          EpersonSearchBoxComponent,
+          GroupSearchBoxComponent,
+          PaginationComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   describe('', () => {
     let testFixture: ComponentFixture<TestComponent>;
@@ -165,15 +166,14 @@ describe('EpersonGroupListComponent', () => {
       fixture.destroy();
     });
 
-    it('should inject EPersonDataService', fakeAsync(() => {
+    it('should inject EPersonDataService', async () => {
       spyOn(comp, 'updateList');
       fixture.detectChanges();
+      await fixture.whenStable();
 
-      fixture.whenStable().then(() => {
-        expect(compAsAny.dataService).toBeDefined();
-        expect(comp.updateList).toHaveBeenCalled();
-      });
-    }));
+      expect(compAsAny.dataService).toBeDefined();
+      expect(comp.updateList).toHaveBeenCalled();
+    });
 
     it('should init entrySelectedId', fakeAsync(async () => {
       spyOn(comp, 'updateList');
@@ -228,16 +228,14 @@ describe('EpersonGroupListComponent', () => {
       fixture.destroy();
     });
 
-    it('should inject GroupDataService', fakeAsync(() => {
+    it('should inject GroupDataService', async () => {
       spyOn(comp, 'updateList');
       fixture.detectChanges();
+      await fixture.whenStable();
 
-      fixture.whenStable().then(() => {
-        expect(compAsAny.dataService).toBeDefined();
-        expect(comp.updateList).toHaveBeenCalled();
-      });
-
-    }));
+      expect(compAsAny.dataService).toBeDefined();
+      expect(comp.updateList).toHaveBeenCalled();
+    });
 
     it('should init entrySelectedId', fakeAsync(async () => {
       spyOn(comp, 'updateList');

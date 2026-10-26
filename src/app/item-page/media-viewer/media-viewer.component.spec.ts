@@ -1,11 +1,13 @@
-import { PLATFORM_ID } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  PLATFORM_ID,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
@@ -21,11 +23,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
-import { MetadataFieldWrapperComponent } from '../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { getMockThemeService } from '../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../shared/theme-support/theme.service';
-import { FileSizePipe } from '../../shared/utils/file-size-pipe';
-import { VarDirective } from '../../shared/utils/var.directive';
 import { MediaViewerComponent } from './media-viewer.component';
 
 describe('MediaViewerComponent', () => {
@@ -87,11 +86,7 @@ describe('MediaViewerComponent', () => {
     });
     return TestBed.configureTestingModule({
       imports: [
-        BrowserAnimationsModule,
         MediaViewerComponent,
-        VarDirective,
-        FileSizePipe,
-        MetadataFieldWrapperComponent,
       ],
       providers: [
         { provide: AuthService, useValue: authService },
@@ -104,6 +99,10 @@ describe('MediaViewerComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         provideTranslateService(),
       ],
+    }).overrideComponent(MediaViewerComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
     }).compileComponents();
   }));
 

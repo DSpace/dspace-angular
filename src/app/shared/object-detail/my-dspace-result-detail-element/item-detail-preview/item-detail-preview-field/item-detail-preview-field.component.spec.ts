@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Item } from '@dspace/core/shared/item.model';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
-import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { ItemDetailPreviewFieldComponent } from './item-detail-preview-field.component';
 
 let component: ItemDetailPreviewFieldComponent;
@@ -47,20 +45,18 @@ const mockItemWithAuthorAndDate: Item = Object.assign(new Item(), {
 });
 
 describe('ItemDetailPreviewFieldComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
-        ItemDetailPreviewFieldComponent, TruncatePipe,
+        ItemDetailPreviewFieldComponent,
       ],
       providers: [
         { provide: 'objectElementProvider', useValue: { mockItemWithAuthorAndDate } },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    }).overrideComponent(ItemDetailPreviewFieldComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(ItemDetailPreviewFieldComponent);

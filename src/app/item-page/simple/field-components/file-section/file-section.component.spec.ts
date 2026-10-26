@@ -1,12 +1,13 @@
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
+import { coreReducers } from '@dspace/core/core.reducers';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
@@ -20,7 +21,6 @@ import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -29,8 +29,6 @@ import { environment } from 'src/environments/environment';
 import { MetadataFieldWrapperComponent } from '../../../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { getMockThemeService } from '../../../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../shared/theme-support/theme.service';
-import { FileSizePipe } from '../../../../shared/utils/file-size-pipe';
-import { VarDirective } from '../../../../shared/utils/var.directive';
 import { FileSectionComponent } from './file-section.component';
 
 describe('FileSectionComponent', () => {
@@ -75,13 +73,13 @@ describe('FileSectionComponent', () => {
       },
     });
 
-  beforeEach(waitForAsync(() => {
-
-    TestBed.configureTestingModule({
-      imports: [BrowserAnimationsModule, FileSectionComponent, VarDirective, FileSizePipe],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        FileSectionComponent,
+      ],
       providers: [
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
-        { provide: XSRFService, useValue: {} },
         { provide: BitstreamDataService, useValue: bitstreamDataService },
         { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
         { provide: NotificationsService, useValue: new NotificationsServiceStub() },
@@ -89,19 +87,24 @@ describe('FileSectionComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: LocaleService, useValue: mockLocaleService },
-        provideMockStore(),
+        provideMockStore({
+          initialState: {
+            core: coreReducers,
+          },
+        }),
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(FileSectionComponent, {
-        remove: {
-          imports: [
-            MetadataFieldWrapperComponent,
-          ],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(FileSectionComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          MetadataFieldWrapperComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   beforeEach(waitForAsync(() => {
     localeService = TestBed.inject(LocaleService);

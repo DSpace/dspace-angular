@@ -3,14 +3,12 @@ import {
   ComponentFixture,
   inject,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   ReactiveFormsModule,
   UntypedFormGroup,
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {
   DynamicFormsCoreModule,
   DynamicFormService,
@@ -30,22 +28,20 @@ describe('CustomSwitchComponent', () => {
   let debugElement: DebugElement;
   let testElement: DebugElement;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         ReactiveFormsModule,
-        NoopAnimationsModule,
         DynamicFormsCoreModule,
         CustomSwitchComponent,
       ],
       providers: [provideTranslateService()],
-    }).compileComponents().then(() => {
-      fixture = TestBed.createComponent(CustomSwitchComponent);
+    }).compileComponents();
+    fixture = TestBed.createComponent(CustomSwitchComponent);
 
-      component = fixture.componentInstance;
-      debugElement = fixture.debugElement;
-    });
-  }));
+    component = fixture.componentInstance;
+    debugElement = fixture.debugElement;
+  });
 
   beforeEach(inject([DynamicFormService], (service: DynamicFormService) => {
     formGroup = service.createFormGroup(formModel);

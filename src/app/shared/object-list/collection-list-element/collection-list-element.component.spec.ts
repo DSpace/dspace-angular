@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -62,23 +60,21 @@ const mockCollectionWithoutAbstract: Collection = Object.assign(new Collection()
 });
 
 describe('CollectionListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [CollectionListElementComponent],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: 'objectElementProvider', useValue: (mockCollectionWithAbstract) },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
       ],
-    }).overrideComponent(CollectionListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(CollectionListElementComponent);
     collectionListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('When the collection has an abstract', () => {
     beforeEach(() => {

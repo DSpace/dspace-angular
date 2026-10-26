@@ -1,23 +1,17 @@
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import {
-  ActivatedRoute,
-  Router,
-} from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { RouterStub } from '@dspace/core/testing/router.stub';
 import { provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 
 import { ObjectDetailComponent } from '../object-detail/object-detail.component';
 import { ObjectGridComponent } from '../object-grid/object-grid.component';
 import { ThemedObjectListComponent } from '../object-list/themed-object-list.component';
-import { getMockThemeService } from '../theme-support/test/theme-service.mock';
-import { ThemeService } from '../theme-support/theme.service';
 import { ObjectCollectionComponent } from './object-collection.component';
 
 describe('ObjectCollectionComponent', () => {
@@ -32,23 +26,22 @@ describe('ObjectCollectionComponent', () => {
       scope: scopeParam,
     }),
   };
-  beforeEach(waitForAsync(async () => {
+  beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ObjectCollectionComponent],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRouteStub },
-        { provide: Router, useClass: RouterStub },
-        { provide: ThemeService, useValue: getMockThemeService() },
         provideMockStore(),
       ],
-    })
-      .overrideComponent(ObjectCollectionComponent, {
-        remove: {
-          imports: [ ThemedObjectListComponent, ObjectGridComponent, ObjectDetailComponent],
-        },
-      })
-      .compileComponents();  // compile template and css
-  }));
+    }).overrideComponent(ObjectCollectionComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [ ThemedObjectListComponent, ObjectGridComponent, ObjectDetailComponent],
+      },
+    }).compileComponents();
+  });
 
 
   beforeEach(() => {
@@ -59,6 +52,7 @@ describe('ObjectCollectionComponent', () => {
 
   it('should only show the grid component when the viewmode is set to grid', () => {
     objectCollectionComponent.currentMode$ = of(ViewMode.GridElement);
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
 
     expect(fixture.debugElement.query(By.css('ds-object-grid'))).not.toBeNull();
@@ -67,6 +61,7 @@ describe('ObjectCollectionComponent', () => {
 
   it('should only show the list component when the viewmode is set to list', () => {
     objectCollectionComponent.currentMode$ = of(ViewMode.ListElement);
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
 
     expect(fixture.debugElement.query(By.css('ds-object-list'))).not.toBeNull();
@@ -75,6 +70,7 @@ describe('ObjectCollectionComponent', () => {
 
   it('should set fallback placeholder font size during test', async () => {
     objectCollectionComponent.currentMode$ = of(ViewMode.ListElement);
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
 
     const comp = fixture.debugElement.query(By.css('ds-object-list'));

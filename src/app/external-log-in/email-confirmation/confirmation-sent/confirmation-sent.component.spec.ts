@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { EventEmitter } from '@angular/core';
+import {
+  EventEmitter,
+  signal,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -8,7 +11,6 @@ import {
   provideTranslateService,
   TranslateService,
 } from '@ngx-translate/core';
-import { of } from 'rxjs';
 
 import { ConfirmationSentComponent } from './confirmation-sent.component';
 
@@ -18,8 +20,7 @@ describe('ConfirmationSentComponent', () => {
   let compiledTemplate: HTMLElement;
 
   const translateServiceStub = {
-    get: () => of('Mocked Translation Text'),
-    instant: (key: any) => 'Mocked Translation Text',
+    translate: () => signal('Mocked Translation Text'),
     onLangChange: new EventEmitter(),
     onTranslationChange: new EventEmitter(),
     onFallbackLangChange: new EventEmitter(),
@@ -28,8 +29,8 @@ describe('ConfirmationSentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [
-        { provide: TranslateService, useValue: translateServiceStub },
         provideTranslateService(),
+        { provide: TranslateService, useValue: translateServiceStub },
       ],
       imports: [
         CommonModule,

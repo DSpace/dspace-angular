@@ -1,14 +1,12 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
   flush,
   TestBed,
   tick,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { ObjectCacheService } from '@dspace/core/cache/object-cache.service';
@@ -23,14 +21,11 @@ import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-
 import { of } from 'rxjs';
 
 import { ClaimedTaskActionsComponent } from '../../../mydspace-actions/claimed-task/claimed-task-actions.component';
-import { VarDirective } from '../../../utils/var.directive';
 import { ItemDetailPreviewComponent } from '../item-detail-preview/item-detail-preview.component';
 import { ClaimedTaskSearchResultDetailElementComponent } from './claimed-task-search-result-detail-element.component';
 
 let component: ClaimedTaskSearchResultDetailElementComponent;
 let fixture: ComponentFixture<ClaimedTaskSearchResultDetailElementComponent>;
-
-const compIndex = 1;
 
 const mockResultObject: ClaimedTaskSearchResult = new ClaimedTaskSearchResult();
 mockResultObject.hitHighlights = {};
@@ -74,28 +69,29 @@ const objectCacheServiceMock = jasmine.createSpyObj('ObjectCacheService', {
 });
 
 describe('ClaimedTaskSearchResultDetailElementComponent', () => {
-  beforeEach(waitForAsync(async () => {
+  beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, VarDirective, ClaimedTaskSearchResultDetailElementComponent],
+      imports: [
+        ClaimedTaskSearchResultDetailElementComponent,
+      ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: LinkService, useValue: linkService },
         { provide: ObjectCacheService, useValue: objectCacheServiceMock },
       ],
     }).overrideComponent(ClaimedTaskSearchResultDetailElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ItemDetailPreviewComponent, ClaimedTaskActionsComponent],
       },
     }).compileComponents();
-  }));
-
-  beforeEach(waitForAsync(() => {
-    fixture = TestBed.createComponent(ClaimedTaskSearchResultDetailElementComponent);
-    component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
+    fixture = TestBed.createComponent(ClaimedTaskSearchResultDetailElementComponent);
+    component = fixture.componentInstance;
     component.dso = mockResultObject.indexableObject;
     fixture.detectChanges();
   });

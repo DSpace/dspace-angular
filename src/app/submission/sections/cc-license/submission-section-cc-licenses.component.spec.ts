@@ -2,7 +2,6 @@ import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
@@ -174,8 +173,8 @@ describe('SubmissionSectionCcLicensesComponent', () => {
     }),
   });
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         SubmissionSectionCcLicensesComponent,
       ],
@@ -191,22 +190,21 @@ describe('SubmissionSectionCcLicensesComponent', () => {
         { provide: FormBuilderService, useValue: {} },
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(SubmissionSectionCcLicensesComponent, {
-        remove: {
-          imports:[
-            ThemedLoadingComponent,
-          ],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(SubmissionSectionCcLicensesComponent, {
+      remove: {
+        imports:[
+          ThemedLoadingComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     sectionState$ = new Subject<any>();
     fixture = TestBed.createComponent(SubmissionSectionCcLicensesComponent);
     component = fixture.componentInstance;
     de = fixture.debugElement;
+    fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
   });
 
@@ -225,6 +223,7 @@ describe('SubmissionSectionCcLicensesComponent', () => {
 
     beforeEach(() => {
       component.selectCcLicense(ccLicence);
+      fixture.changeDetectorRef.markForCheck();
       fixture.detectChanges();
     });
 
@@ -253,6 +252,7 @@ describe('SubmissionSectionCcLicensesComponent', () => {
       beforeEach(() => {
         component.selectOption(ccLicence, ccLicence.fields[0], ccLicence.fields[0].enums[1]);
         component.selectOption(ccLicence, ccLicence.fields[1], ccLicence.fields[1].enums[0]);
+        fixture.changeDetectorRef.markForCheck();
         fixture.detectChanges();
       });
 
@@ -288,6 +288,7 @@ describe('SubmissionSectionCcLicensesComponent', () => {
 
         beforeEach(() => {
           component.setAccepted(true);
+          fixture.changeDetectorRef.markForCheck();
           fixture.detectChanges();
         });
 

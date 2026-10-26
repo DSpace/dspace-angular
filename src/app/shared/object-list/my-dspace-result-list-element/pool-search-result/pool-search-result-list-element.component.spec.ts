@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -8,7 +11,6 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
@@ -34,7 +36,6 @@ import { PoolTaskActionsComponent } from '../../../mydspace-actions/pool-task/po
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../theme-support/theme.service';
 import { TruncatableService } from '../../../truncatable/truncatable.service';
-import { VarDirective } from '../../../utils/var.directive';
 import { ThemedItemListPreviewComponent } from '../item-list-preview/themed-item-list-preview.component';
 import { PoolSearchResultListElementComponent } from './pool-search-result-list-element.component';
 
@@ -106,9 +107,11 @@ const objectCacheServiceMock = jasmine.createSpyObj('ObjectCacheService', {
 });
 
 describe('PoolSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, VarDirective, PoolSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        PoolSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: {} },
         { provide: LinkService, useValue: linkService },
@@ -118,14 +121,17 @@ describe('PoolSearchResultListElementComponent', () => {
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SubmissionDuplicateDataService, useValue: duplicateDataServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(PoolSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ThemedItemListPreviewComponent, PoolTaskActionsComponent],
       },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(PoolSearchResultListElementComponent);

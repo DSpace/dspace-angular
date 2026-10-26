@@ -1,46 +1,43 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
   inject,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { AlertComponent } from './alert.component';
 import { AlertType } from './alert-type';
 
-describe('AlertComponent test suite', () => {
+describe('AlertComponent', () => {
 
   let comp: AlertComponent;
-  let compAsAny: any;
   let fixture: ComponentFixture<AlertComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        CommonModule,
-        NoopAnimationsModule,
         AlertComponent,
         TestComponent,
       ],
       providers: [
         ChangeDetectorRef,
         AlertComponent,
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    }).compileComponents().then();
-  }));
+    }).compileComponents();
+  });
 
   describe('', () => {
-    let testComp: TestComponent;
     let testFixture: ComponentFixture<TestComponent>;
 
     // synchronous beforeEach
@@ -49,7 +46,6 @@ describe('AlertComponent test suite', () => {
         <ds-alert [content]="content" [dismissible]="dismissible" [type]="type"></ds-alert>`;
 
       testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-      testComp = testFixture.componentInstance;
     });
 
     afterEach(() => {
@@ -66,7 +62,6 @@ describe('AlertComponent test suite', () => {
     beforeEach(() => {
       fixture = TestBed.createComponent(AlertComponent);
       comp = fixture.componentInstance;
-      compAsAny = comp;
       comp.content = 'test alert';
       comp.dismissible = true;
       comp.type = AlertType.Info;
@@ -99,7 +94,6 @@ describe('AlertComponent test suite', () => {
     afterEach(() => {
       fixture.destroy();
       comp = null;
-      compAsAny = null;
     });
   });
 });

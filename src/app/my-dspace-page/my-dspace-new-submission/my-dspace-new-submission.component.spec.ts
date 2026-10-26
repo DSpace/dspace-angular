@@ -1,13 +1,12 @@
-import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import {
   ComponentFixture,
   inject,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
@@ -20,34 +19,26 @@ import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
 import { CookieServiceMock } from '@dspace/core/testing/cookie.service.mock';
 import { HALEndpointServiceStub } from '@dspace/core/testing/hal-endpoint-service.stub';
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
-import { HttpXsrfTokenExtractorMock } from '@dspace/core/testing/http-xsrf-token-extractor.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
-import { getMockScrollToService } from '@dspace/core/testing/scroll-to-service.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import {
   NgbModal,
   NgbModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ScrollToService } from '@nicky-lenaers/ngx-scroll-to';
 
 import { HostWindowService } from '../../shared/host-window.service';
 import { LiveRegionService } from '../../shared/live-region/live-region.service';
 import { getLiveRegionServiceStub } from '../../shared/live-region/live-region.service.stub';
-import { UploaderComponent } from '../../shared/upload/uploader/uploader.component';
+import { MyDSpaceNewExternalDropdownComponent } from './my-dspace-new-external-dropdown/my-dspace-new-external-dropdown.component';
 import { MyDSpaceNewSubmissionComponent } from './my-dspace-new-submission.component';
+import { MyDSpaceNewSubmissionDropdownComponent } from './my-dspace-new-submission-dropdown/my-dspace-new-submission-dropdown.component';
 import { getMockEntityTypeService } from './my-dspace-new-submission-dropdown/my-dspace-new-submission-dropdown.component.spec';
 
-describe('MyDSpaceNewSubmissionComponent test', () => {
+describe('MyDSpaceNewSubmissionComponent', () => {
 
-  const uploader: any = jasmine.createSpyObj('uploader', {
-    clearQueue: jasmine.createSpy('clearQueue').and.stub(),
-    onBuildItemForm: jasmine.createSpy('onBuildItemForm').and.stub(),
-    uploadAll: jasmine.createSpy('uploadAll').and.stub(),
-  });
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         NgbModule,
         RouterModule.forRoot([]),
@@ -58,23 +49,30 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
         { provide: AuthService, useClass: AuthServiceStub },
         { provide: HALEndpointService, useValue: new HALEndpointServiceStub('workspaceitems') },
         { provide: NotificationsService, useValue: new NotificationsServiceStub() },
-        { provide: ScrollToService, useValue: getMockScrollToService() },
         NgbModal,
         ChangeDetectorRef,
         MyDSpaceNewSubmissionComponent,
         DragService,
-        { provide: HttpXsrfTokenExtractor, useValue: new HttpXsrfTokenExtractorMock('mock-token') },
         { provide: CookieService, useValue: new CookieServiceMock() },
         { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
         { provide: EntityTypeDataService, useValue: getMockEntityTypeService() },
         { provide: LiveRegionService, useValue: getLiveRegionServiceStub() },
         provideTranslateService(),
       ],
+    }).overrideComponent(MyDSpaceNewSubmissionComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          MyDSpaceNewExternalDropdownComponent,
+          MyDSpaceNewSubmissionDropdownComponent,
+        ],
+      },
     }).compileComponents();
-  }));
+  });
 
   describe('', () => {
-    let testComp: TestComponent;
     let testFixture: ComponentFixture<TestComponent>;
 
     // synchronous beforeEach
@@ -83,7 +81,6 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
         <ds-my-dspace-new-submission (uploadEnd)="reload($event)"></ds-my-dspace-new-submission>`;
 
       testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-      testComp = testFixture.componentInstance;
     });
 
     afterEach(() => {
@@ -91,9 +88,7 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
     });
 
     it('should create MyDSpaceNewSubmissionComponent', inject([MyDSpaceNewSubmissionComponent], (app: MyDSpaceNewSubmissionComponent) => {
-
       expect(app).toBeDefined();
-
     }));
   });
 
@@ -106,12 +101,14 @@ describe('MyDSpaceNewSubmissionComponent test', () => {
       comp = fixture.componentInstance;
       comp.uploadFilesOptions.authToken = 'user-auth-token';
       comp.uploadFilesOptions.url = 'https://fake.upload-api.url';
-      comp.uploaderComponent = TestBed.createComponent(UploaderComponent).componentInstance;
-      comp.uploaderComponent.uploader = uploader;
+      fixture.detectChanges();
     });
 
     it('should show a collection selector if only one file are uploaded', (done) => {
-      spyOn((comp as any).modalService, 'open').and.returnValue({ result: new Promise((res, rej) => {/****/}) });
+      spyOn((comp as any).modalService, 'open').and.returnValue({
+        result: new Promise((res, rej) => {/****/
+        }),
+      });
       comp.afterFileLoaded(['']);
       expect((comp as any).modalService.open).toHaveBeenCalled();
       done();

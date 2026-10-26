@@ -1,16 +1,14 @@
-import { CommonModule } from '@angular/common';
-import { DebugElement } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  DebugElement,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
-import {
-  BrowserModule,
-  By,
-} from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
-import { ArrayMoveChangeAnalyzer } from '@dspace/core/data/array-move-change-analyzer.service';
+import { By } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
@@ -19,15 +17,19 @@ import { ITEM } from '@dspace/core/shared/item.resource-type';
 import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { MetadataSecurityConfigurationService } from '@dspace/core/submission/metadatasecurityconfig-data.service';
 import { MetadataSecurityConfiguration } from '@dspace/core/submission/models/metadata-security-configuration';
+import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { TestDataService } from '@dspace/core/testing/test-data-service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
+import {
+  filter,
+  firstValueFrom,
+} from 'rxjs';
+import { take } from 'rxjs/operators';
 import { mockSecurityConfig } from 'src/app/submission/utils/submission.mock';
 
 import { AlertComponent } from '../../shared/alert/alert.component';
-import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
-import { VarDirective } from '../../shared/utils/var.directive';
 import { DsoEditMetadataComponent } from './dso-edit-metadata.component';
 import { DsoEditMetadataFieldValuesComponent } from './dso-edit-metadata-field-values/dso-edit-metadata-field-values.component';
 import { DsoEditMetadataHeadersComponent } from './dso-edit-metadata-headers/dso-edit-metadata-headers.component';
@@ -56,7 +58,7 @@ describe('DsoEditMetadataComponent', () => {
 
   let dso: DSpaceObject;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     dso = Object.assign(new Item(), {
       type: ITEM,
       metadata: {
@@ -92,46 +94,45 @@ describe('DsoEditMetadataComponent', () => {
       'success',
     ]);
 
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
-        CommonModule,
-        BrowserModule,
-        RouterModule.forRoot([]),
         DsoEditMetadataComponent,
-        VarDirective,
-        BtnDisabledDirective,
       ],
       providers: [
+        { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: APP_DATA_SERVICES_MAP, useValue: mockDataServiceMap },
         { provide: NotificationsService, useValue: notificationsService },
         { provide: MetadataSecurityConfigurationService, useValue: metadataSecurityConfigDataServiceSpy },
-        ArrayMoveChangeAnalyzer,
         TestDataService,
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .overrideComponent(DsoEditMetadataComponent, {
-        remove: {
-          imports: [
-            DsoEditMetadataValueComponent,
-            DsoEditMetadataHeadersComponent,
-            MetadataFieldSelectorComponent,
-            DsoEditMetadataValueHeadersComponent,
-            DsoEditMetadataFieldValuesComponent,
-            AlertComponent,
-            ThemedLoadingComponent,
-          ],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(DsoEditMetadataComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          DsoEditMetadataValueComponent,
+          DsoEditMetadataHeadersComponent,
+          MetadataFieldSelectorComponent,
+          DsoEditMetadataValueHeadersComponent,
+          DsoEditMetadataFieldValuesComponent,
+          AlertComponent,
+          ThemedLoadingComponent,
+        ],
+      },
+    }).compileComponents();
 
-  beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(DsoEditMetadataComponent);
     component = fixture.componentInstance;
     component.dso = dso;
     fixture.detectChanges();
-  }));
+    await firstValueFrom(component.isFormInitialized$.pipe(
+      filter(Boolean),
+      take(1),
+    ));
+  });
 
   it('should set security configuration object', () => {
     expect(component.securitySettings$.value).toEqual(mockSecurityConfig);
@@ -227,19 +228,19 @@ describe('DsoEditMetadataComponent', () => {
     describe(`${name} button`, () => {
       let btn: DebugElement;
 
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         fixture.detectChanges();
         btn = fixture.debugElement.query(By.css(`#dso-${name}-btn`));
-      }));
+      });
 
       if (exists) {
-        it('form should be initialized', waitForAsync(() => {
+        it('form should be initialized', () => {
           expect(component.isFormInitialized$.value).toBeTrue();
-        }));
+        });
 
-        it('should exist', waitForAsync(() => {
+        it('should exist', () => {
           expect(btn).toBeTruthy();
-        }));
+        });
 
         it(`should${disabled ? ' ' : ' not '}be disabled`, () => {
           if (disabled) {
@@ -251,9 +252,9 @@ describe('DsoEditMetadataComponent', () => {
           }
         });
       } else {
-        it('should not exist', waitForAsync(() => {
+        it('should not exist', () => {
           expect(btn).toBeNull();
-        }));
+        });
       }
     });
   }

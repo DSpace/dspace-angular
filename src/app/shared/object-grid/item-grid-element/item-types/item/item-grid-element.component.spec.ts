@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
+  ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Item } from '@dspace/core/shared/item.model';
@@ -14,11 +13,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { of } from 'rxjs';
 
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { ItemSearchResultGridElementComponent } from '../../../search-result-grid-element/item-search-result/item/item-search-result-grid-element.component';
 import { ItemGridElementComponent } from './item-grid-element.component';
-
-
 
 const mockItem = Object.assign(new Item(), {
   bundles: createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), [])),
@@ -51,36 +47,38 @@ const mockItem = Object.assign(new Item(), {
 });
 
 describe('ItemGridElementComponent', () => {
-  let comp;
-  let fixture;
+  let fixture: ComponentFixture<ItemGridElementComponent>;
 
   const truncatableServiceStub: any = {
     isCollapsed: (id: number) => of(true),
   };
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TruncatePipe, ItemGridElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        ItemGridElementComponent,
+      ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
       ],
     }).overrideComponent(ItemGridElementComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ItemSearchResultGridElementComponent],
       },
-      add: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemGridElementComponent);
-    comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the publication is rendered`, () => {
     beforeEach(() => {
-      comp.object = mockItem;
+      fixture.componentRef.setInput('object', mockItem);
       fixture.detectChanges();
     });
 

@@ -1,8 +1,4 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import {
-  TestBed,
-  waitForAsync,
-} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
@@ -20,7 +16,6 @@ import { environment } from '../../../../../environments/environment.test';
 import { getMockThemeService } from '../../../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../shared/theme-support/theme.service';
 import { TruncatableService } from '../../../../shared/truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../shared/utils/truncate.pipe';
 import { JournalListElementComponent } from './journal-list-element.component';
 
 const mockItem: Item = Object.assign(new Item(), {
@@ -51,9 +46,9 @@ describe('JournalListElementComponent', () => {
     expand: (id: number) => null,
   };
 
-  beforeEach(waitForAsync(() => {
-    return TestBed.configureTestingModule({
-      imports: [TruncatePipe, JournalListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [JournalListElementComponent],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
@@ -64,15 +59,13 @@ describe('JournalListElementComponent', () => {
         { provide: AuthorizationDataService, useValue: {} },
         provideTranslateService(),
       ],
-    }).overrideComponent(JournalListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalListElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the journal is rendered`, () => {
     beforeEach(() => {

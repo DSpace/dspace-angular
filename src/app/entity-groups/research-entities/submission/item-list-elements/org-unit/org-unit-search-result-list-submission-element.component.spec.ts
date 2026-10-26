@@ -1,9 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
@@ -101,14 +99,14 @@ function init() {
 }
 
 describe('OrgUnitSearchResultListSubmissionElementComponent', () => {
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
     const mockBitstreamDataService = {
       getThumbnailFor(item: Item): Observable<RemoteData<Bitstream>> {
         return createSuccessfulRemoteDataObject$(new Bitstream());
       },
     };
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, OrgUnitSearchResultListSubmissionElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -131,16 +129,13 @@ describe('OrgUnitSearchResultListSubmissionElementComponent', () => {
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environment },
       ],
-    }).overrideComponent(OrgUnitSearchResultListSubmissionElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(OrgUnitSearchResultListSubmissionElementComponent);
     personListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('When the item has a address locality span', () => {
     beforeEach(() => {

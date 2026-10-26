@@ -1,4 +1,3 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -30,7 +29,6 @@ import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.com
 import { getMockThemeService } from '../../../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../../theme-support/theme.service';
 import { TruncatableService } from '../../../../../truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../../utils/truncate.pipe';
 import { ItemSearchResultListElementComponent } from './item-search-result-list-element.component';
 
 let publicationListElementComponent: ItemSearchResultListElementComponent;
@@ -210,7 +208,6 @@ describe('ItemSearchResultListElementComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        TruncatePipe,
         ItemSearchResultListElementComponent,
       ],
       providers: [
@@ -230,8 +227,6 @@ describe('ItemSearchResultListElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(ItemSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
-    }).overrideComponent(ItemSearchResultListElementComponent, {
       remove: { imports: [
         ThemedThumbnailComponent,
         TruncatableComponent,
@@ -241,11 +236,10 @@ describe('ItemSearchResultListElementComponent', () => {
     }).compileComponents();
   }));
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemSearchResultListElementComponent);
     publicationListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to true', () => {
     beforeEach(() => {
@@ -434,10 +428,11 @@ describe('ItemSearchResultListElementComponent', () => {
 });
 
 describe('ItemSearchResultListElementComponent', () => {
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, ItemSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        ItemSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
@@ -447,25 +442,24 @@ describe('ItemSearchResultListElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(ItemSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
-    }).overrideComponent(ItemSearchResultListElementComponent, {
-      remove: { imports: [
-        ThemedThumbnailComponent,
-        TruncatableComponent,
-        TruncatablePartComponent,
-        MetadataLinkViewComponent,
-      ] },
+      remove: {
+        imports: [
+          ThemedThumbnailComponent,
+          TruncatableComponent,
+          TruncatablePartComponent,
+          MetadataLinkViewComponent,
+        ],
+      },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemSearchResultListElementComponent);
     publicationListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to false', () => {
     beforeEach(() => {
-
       publicationListElementComponent.object = mockItemWithMetadata;
       fixture.detectChanges();
     });

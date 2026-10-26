@@ -1,7 +1,7 @@
-// Load the implementations that should be tested
 import {
   ChangeDetectorRef,
   Component,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -9,7 +9,6 @@ import {
   inject,
   TestBed,
   tick,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   FormsModule,
@@ -40,12 +39,10 @@ import {
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { of } from 'rxjs';
 import { SubmissionService } from 'src/app/submission/submission.service';
 import { v4 as uuidv4 } from 'uuid';
 
-import { BtnDisabledDirective } from '../../../../../btn-disabled.directive';
 import { ObjNgFor } from '../../../../../utils/object-ngfor.pipe';
 import { AuthorityConfidenceStateDirective } from '../../../../directives/authority-confidence-state.directive';
 import { FormBuilderService } from '../../../form-builder.service';
@@ -122,7 +119,7 @@ const vocabulary = Object.assign(new Vocabulary(), {
 });
 const validAuthority = uuidv4();
 
-describe('Dynamic Lookup component', () => {
+describe('DsDynamicLookupComponent', () => {
   function init() {
     LOOKUP_TEST_MODEL_CONFIG = {
       vocabularyOptions: {
@@ -175,7 +172,6 @@ describe('Dynamic Lookup component', () => {
 
   }
 
-  let testComp: TestComponent;
   let lookupComp: DsDynamicLookupComponent;
   let testFixture: ComponentFixture<TestComponent>;
   let lookupFixture: ComponentFixture<DsDynamicLookupComponent>;
@@ -183,20 +179,18 @@ describe('Dynamic Lookup component', () => {
   let vocabularyServiceStub: VocabularyServiceStub;
 
   // waitForAsync beforeEach
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     vocabularyServiceStub = new VocabularyServiceStub();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         DynamicFormsCoreModule,
         FormsModule,
-        InfiniteScrollModule,
         ReactiveFormsModule,
         NgbModule,
         DsDynamicLookupComponent,
         TestComponent,
         AuthorityConfidenceStateDirective,
         ObjNgFor,
-        BtnDisabledDirective,
       ],
       providers: [
         ChangeDetectorRef,
@@ -209,9 +203,10 @@ describe('Dynamic Lookup component', () => {
         provideMockStore(),
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    });
-  }));
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     init();
@@ -231,11 +226,9 @@ describe('Dynamic Lookup component', () => {
         (focus)="onFocus($event)"></ds-dynamic-lookup>`;
 
       testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-      testComp = testFixture.componentInstance;
     });
     afterEach(() => {
       testFixture.destroy();
-      testComp = null;
     });
     it('should create DsDynamicLookupComponent', inject([DsDynamicLookupComponent], (app: DsDynamicLookupComponent) => {
       expect(app).toBeDefined();
@@ -624,7 +617,6 @@ describe('Dynamic Lookup component', () => {
   imports: [
     DynamicFormsCoreModule,
     FormsModule,
-    InfiniteScrollModule,
     NgbModule,
     ReactiveFormsModule,
   ],

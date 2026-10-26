@@ -7,14 +7,12 @@ import {
   Output,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'ds-altcha-captcha',
   templateUrl: './altcha-captcha.component.html',
   imports: [
     ReactiveFormsModule,
-    TranslatePipe,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

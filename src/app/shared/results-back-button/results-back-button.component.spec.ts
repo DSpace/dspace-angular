@@ -1,13 +1,10 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import {
-  provideTranslateService,
-  TranslateService,
-} from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { ResultsBackButtonComponent } from './results-back-button.component';
@@ -22,28 +19,25 @@ describe('ResultsBackButtonComponent', () => {
   };
 
   describe('back to results', () => {
-
-
-    beforeEach(waitForAsync(() => {
-      TestBed.configureTestingModule({
+    beforeEach(async () => {
+      await TestBed.configureTestingModule({
         imports: [RouterModule.forRoot([]), ResultsBackButtonComponent],
         providers: [
           { provide: TranslateService, useValue: translate },
-          provideTranslateService(),
+          provideZoneChangeDetection(),
         ],
       }).compileComponents();
-    }));
+    });
 
     describe('from a metadata browse list', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         translate.get.calls.reset();
         fixture = TestBed.createComponent(ResultsBackButtonComponent);
         component = fixture.componentInstance;
         component.buttonLabel = of('browse button');
         component.ngOnInit();
         fixture.detectChanges();
-      }));
+      });
 
       it('should have back from browse label', () => {
         expect(translate.get).not.toHaveBeenCalled();
@@ -54,14 +48,13 @@ describe('ResultsBackButtonComponent', () => {
     });
 
     describe('from an item', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         translate.get.calls.reset();
         fixture = TestBed.createComponent(ResultsBackButtonComponent);
         component = fixture.componentInstance;
         component.ngOnInit();
         fixture.detectChanges();
-      }));
+      });
 
       it('should set item label by default', () => {
         expect(translate.get).toHaveBeenCalledWith('search.browse.item-back');

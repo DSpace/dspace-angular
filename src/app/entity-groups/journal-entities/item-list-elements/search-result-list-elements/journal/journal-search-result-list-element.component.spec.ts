@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -81,9 +79,11 @@ const enviromentNoThumbs = {
 };
 
 describe('JournalSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, JournalSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        JournalSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
@@ -93,7 +93,6 @@ describe('JournalSearchResultListElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(JournalSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
       remove: {
         imports: [
           ThemedThumbnailComponent,
@@ -103,17 +102,16 @@ describe('JournalSearchResultListElementComponent', () => {
         ],
       },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalSearchResultListElementComponent);
     journalListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to true', () => {
     beforeEach(() => {
-      journalListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
     it('should set showThumbnails to true', () => {
@@ -128,7 +126,7 @@ describe('JournalSearchResultListElementComponent', () => {
 
   describe('When the item has an issn', () => {
     beforeEach(() => {
-      journalListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
 
@@ -140,7 +138,7 @@ describe('JournalSearchResultListElementComponent', () => {
 
   describe('When the item has no issn', () => {
     beforeEach(() => {
-      journalListElementComponent.object = mockItemWithoutMetadata;
+      fixture.componentRef.setInput('object', mockItemWithoutMetadata);
       fixture.detectChanges();
     });
 
@@ -153,8 +151,8 @@ describe('JournalSearchResultListElementComponent', () => {
 
 describe('JournalSearchResultListElementComponent', () => {
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, JournalSearchResultListElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -164,20 +162,17 @@ describe('JournalSearchResultListElementComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         provideTranslateService(),
       ],
-    }).overrideComponent(JournalSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalSearchResultListElementComponent);
     journalListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to false', () => {
     beforeEach(() => {
-
-      journalListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
 

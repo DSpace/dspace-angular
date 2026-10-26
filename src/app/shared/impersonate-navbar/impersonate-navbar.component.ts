@@ -2,6 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import {
   Component,
   ElementRef,
+  OnDestroy,
   OnInit,
 } from '@angular/core';
 import { AuthService } from '@dspace/core/auth/auth.service';
@@ -32,7 +33,7 @@ import { AppState } from '../../app.reducer';
 /**
  * Navbar component for actions to take concerning impersonating users
  */
-export class ImpersonateNavbarComponent implements OnInit {
+export class ImpersonateNavbarComponent implements OnInit, OnDestroy {
 
   /**
    * Is the user currently impersonating another user?
@@ -59,6 +60,10 @@ export class ImpersonateNavbarComponent implements OnInit {
         this.elRef.nativeElement.classList.add('d-none');
       }
     }));
+  }
+
+  ngOnDestroy(): void {
+    this.subscriptions.forEach((subscription: Subscription) => subscription.unsubscribe());
   }
 
   /**

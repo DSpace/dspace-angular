@@ -1,9 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import {
-  TestBed,
-  waitForAsync,
-} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ActivatedRoute } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { AuthService } from '@dspace/core/auth/auth.service';
@@ -46,9 +43,8 @@ describe('OrgUnitListElementComponent', () => {
   let comp;
   let fixture;
 
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, OrgUnitListElementComponent],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
@@ -58,17 +54,16 @@ describe('OrgUnitListElementComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: AuthService, useValue: new AuthServiceMock() },
         { provide: AuthorizationDataService, useValue: {} },
+        provideAnimationsAsync(),
         provideTranslateService(),
       ],
-    }).overrideComponent(OrgUnitListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(OrgUnitListElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the org unit is rendered`, () => {
     beforeEach(() => {

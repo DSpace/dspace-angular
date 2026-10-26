@@ -1,9 +1,8 @@
 import { Location } from '@angular/common';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
-  fakeAsync,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -53,9 +52,9 @@ describe('BatchImportPageComponent', () => {
     });
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         FormsModule,
         RouterModule.forRoot([]),
@@ -68,14 +67,15 @@ describe('BatchImportPageComponent', () => {
         { provide: Location, useValue: locationStub },
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(BatchImportPageComponent, {
-        remove: {
-          imports: [FileDropzoneNoUploaderComponent],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(BatchImportPageComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [FileDropzoneNoUploaderComponent],
+      },
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(BatchImportPageComponent);
@@ -88,11 +88,11 @@ describe('BatchImportPageComponent', () => {
   });
 
   describe('if back button is pressed', () => {
-    beforeEach(fakeAsync(() => {
+    beforeEach(() => {
       const proceed = fixture.debugElement.query(By.css('#backButton')).nativeElement;
       proceed.click();
       fixture.detectChanges();
-    }));
+    });
     it('should do location.back', () => {
       expect(locationStub.back).toHaveBeenCalled();
     });
@@ -115,12 +115,12 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed button is pressed without validate only', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         component.validateOnly = false;
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('metadata-import script is invoked with --zip fileName and the mockFile', () => {
         const parameterValues: ProcessParameter[] = [
           Object.assign(new ProcessParameter(), { name: '--add' }),
@@ -137,12 +137,12 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed button is pressed with validate only', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         component.validateOnly = true;
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('metadata-import script is invoked with --zip fileName and the mockFile and -v validate-only', () => {
         const parameterValues: ProcessParameter[] = [
           Object.assign(new ProcessParameter(), { name: '--add' }),
@@ -160,13 +160,13 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed is pressed; but script invoke fails', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         jasmine.getEnv().allowRespy(true);
         spyOn(scriptService, 'invoke').and.returnValue(createFailedRemoteDataObject$('Error', 500));
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('error notification is shown', () => {
         expect(notificationService.error).toHaveBeenCalled();
       });
@@ -174,11 +174,12 @@ describe('BatchImportPageComponent', () => {
   });
 
   describe('if url is set', () => {
-    beforeEach(fakeAsync(() => {
+    beforeEach(async () => {
       component.isUpload = false;
       component.fileURL = 'example.fileURL.com';
+      fixture.changeDetectorRef.markForCheck();
       fixture.detectChanges();
-    }));
+    });
 
     it('should show the file url input', () => {
       const fileDropzone = fixture.debugElement.query(By.css('[data-test="file-dropzone"]'));
@@ -188,12 +189,12 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed button is pressed without validate only', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         component.validateOnly = false;
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('metadata-import script is invoked with --url and the file url', () => {
         const parameterValues: ProcessParameter[] = [
           Object.assign(new ProcessParameter(), { name: '--add' }),
@@ -210,12 +211,12 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed button is pressed with validate only', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         component.validateOnly = true;
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('metadata-import script is invoked with --url and the file url and -v validate-only', () => {
         const parameterValues: ProcessParameter[] = [
           Object.assign(new ProcessParameter(), { name: '--add' }),
@@ -233,13 +234,13 @@ describe('BatchImportPageComponent', () => {
     });
 
     describe('if proceed is pressed; but script invoke fails', () => {
-      beforeEach(fakeAsync(() => {
+      beforeEach(() => {
         jasmine.getEnv().allowRespy(true);
         spyOn(scriptService, 'invoke').and.returnValue(createFailedRemoteDataObject$('Error', 500));
         const proceed = fixture.debugElement.query(By.css('#proceedButton')).nativeElement;
         proceed.click();
         fixture.detectChanges();
-      }));
+      });
       it('error notification is shown', () => {
         expect(notificationService.error).toHaveBeenCalled();
       });

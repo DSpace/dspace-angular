@@ -4,7 +4,6 @@ import {
   NgClass,
 } from '@angular/common';
 import {
-  ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
@@ -14,10 +13,7 @@ import {
   Output,
   PLATFORM_ID,
 } from '@angular/core';
-import {
-  ActivatedRoute,
-  Router,
-} from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import {
   SortDirection,
   SortOptions,
@@ -205,23 +201,8 @@ export class ObjectCollectionComponent implements OnInit {
    */
   placeholderFontClass: string;
 
-
-
-
-  /**
-   * @param cdRef
-   *    ChangeDetectorRef service provided by Angular.
-   * @param route
-   *    Route is a singleton service provided by Angular.
-   * @param router
-   *    Router is a singleton service provided by Angular.
-   * @param elementRef
-   *    Used only to read DOM for the element width
-   */
   constructor(
-    private cdRef: ChangeDetectorRef,
     private route: ActivatedRoute,
-    private router: Router,
     private elementRef: ElementRef,
     @Inject(PLATFORM_ID) private platformId: any) {
   }

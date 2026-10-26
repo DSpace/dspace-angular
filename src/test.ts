@@ -2,21 +2,27 @@
 
 import 'zone.js/testing';
 
+import { provideZoneChangeDetection } from '@angular/core';
 import { getTestBed } from '@angular/core/testing';
 import {
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting,
-} from '@angular/platform-browser-dynamic/testing';
+  BrowserTestingModule,
+  platformBrowserTesting,
+} from '@angular/platform-browser/testing';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MockStore } from '@ngrx/store/testing';
 
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting(),
+  BrowserTestingModule,
+  platformBrowserTesting(),
   { teardown: { destroyAfterEach: false } },
 );
 
+jasmine.getEnv().beforeEach(() => {
+  getTestBed().configureTestingModule({
+    providers: [provideZoneChangeDetection()],
+  });
+});
 
 jasmine.getEnv().afterEach(() => {
   // If store is mocked, reset state after each test (see https://ngrx.io/guide/migration/v13)

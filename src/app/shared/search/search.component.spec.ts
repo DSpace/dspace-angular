@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   PLATFORM_ID,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -10,7 +11,6 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {
   ActivatedRoute,
   RouterModule,
@@ -219,7 +219,7 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
   searchConfigurationServiceStub.paginatedSearchOptions = new BehaviorSubject(new PaginatedSearchOptions({ pagination: { id: 'default' } as any }));
 
   TestBed.configureTestingModule({
-    imports: [RouterModule.forRoot([]), NoopAnimationsModule, NgbCollapseModule, compType, ...additionalDeclarations],
+    imports: [RouterModule.forRoot([]), NgbCollapseModule, compType, ...additionalDeclarations],
     providers: [
       { provide: SearchService, useValue: searchServiceStub },
       { provide: SearchManager, useValue: searchManagerStub },
@@ -257,6 +257,7 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
       { provide: PLATFORM_ID, useValue: 'browser' },
       { provide: PaginationService, useClass: PaginationServiceStub },
       provideTranslateService(),
+      provideZoneChangeDetection(),
     ],
   }).overrideComponent(compType, {
     add: {

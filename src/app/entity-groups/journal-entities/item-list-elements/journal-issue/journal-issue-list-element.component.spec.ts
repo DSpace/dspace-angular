@@ -1,8 +1,4 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import {
-  TestBed,
-  waitForAsync,
-} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
@@ -21,7 +17,6 @@ import { environment } from '../../../../../environments/environment.test';
 import { getMockThemeService } from '../../../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../shared/theme-support/theme.service';
 import { TruncatableService } from '../../../../shared/truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../shared/utils/truncate.pipe';
 import { JournalIssueListElementComponent } from './journal-issue-list-element.component';
 
 const mockItem: Item = Object.assign(new Item(), {
@@ -52,9 +47,11 @@ describe('JournalIssueListElementComponent', () => {
   let comp;
   let fixture;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, JournalIssueListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        JournalIssueListElementComponent,
+      ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -65,15 +62,13 @@ describe('JournalIssueListElementComponent', () => {
         { provide: AuthorizationDataService, useValue: {} },
         provideTranslateService(),
       ],
-    }).overrideComponent(JournalIssueListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalIssueListElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the journal issue is rendered`, () => {
     beforeEach(() => {

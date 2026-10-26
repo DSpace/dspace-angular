@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
   flush,
   TestBed,
   tick,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -41,7 +40,6 @@ import { SearchService } from '../../../search/search.service';
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../theme-support/theme.service';
 import { TruncatableService } from '../../../truncatable/truncatable.service';
-import { VarDirective } from '../../../utils/var.directive';
 import { ThemedItemListPreviewComponent } from '../item-list-preview/themed-item-list-preview.component';
 import { ClaimedSearchResultListElementComponent } from './claimed-search-result-list-element.component';
 
@@ -105,11 +103,10 @@ const objectCacheServiceMock = jasmine.createSpyObj('ObjectCacheService', {
 });
 
 describe('ClaimedSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
-        VarDirective,
         ClaimedSearchResultListElementComponent,
       ],
       providers: [
@@ -126,19 +123,18 @@ describe('ClaimedSearchResultListElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(ClaimedSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ThemedItemListPreviewComponent, ClaimedTaskActionsComponent],
       },
     }).compileComponents();
-  }));
-
-  beforeEach(waitForAsync(() => {
-    fixture = TestBed.createComponent(ClaimedSearchResultListElementComponent);
-    component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
+    fixture = TestBed.createComponent(ClaimedSearchResultListElementComponent);
+    component = fixture.componentInstance;
     component.dso = mockResultObject.indexableObject;
     fixture.detectChanges();
   });

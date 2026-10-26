@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { EventEmitter } from '@angular/core';
+import {
+  EventEmitter,
+  signal,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -60,10 +63,7 @@ describe('ItemCollectionMapperComponent', () => {
   let comp: ItemCollectionMapperComponent;
   let fixture: ComponentFixture<ItemCollectionMapperComponent>;
 
-  let route: ActivatedRoute;
   let router: Router;
-  let searchConfigService: SearchConfigurationService;
-  let searchService: SearchService;
   let notificationsService: NotificationsService;
   let itemDataService: ItemDataService;
 
@@ -116,6 +116,7 @@ describe('ItemCollectionMapperComponent', () => {
   };
   const translateServiceStub = {
     get: () => of('test-message of item ' + mockItem.name),
+    translate: () => signal('test-message of item ' + mockItem.name),
     onLangChange: new EventEmitter(),
     onTranslationChange: new EventEmitter(),
     onFallbackLangChange: new EventEmitter(),
@@ -129,6 +130,7 @@ describe('ItemCollectionMapperComponent', () => {
     TestBed.configureTestingModule({
       imports: [CommonModule, FormsModule, RouterModule.forRoot([]), NgbModule, ItemCollectionMapperComponent, CollectionSelectComponent, SearchFormComponent, PaginationComponent, EnumKeysPipe, VarDirective, ErrorComponent, LoadingComponent],
       providers: [
+        provideTranslateService(),
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: Router, useValue: routerStub },
         { provide: SearchConfigurationService, useValue: searchConfigServiceStub },
@@ -140,7 +142,6 @@ describe('ItemCollectionMapperComponent', () => {
         { provide: HostWindowService, useValue: new HostWindowServiceStub(0) },
         { provide: CollectionDataService, useValue: collectionDataServiceStub },
         { provide: AuthorizationDataService, useValue: authorizationDataService },
-        provideTranslateService(),
       ],
     }).compileComponents();
   }));
@@ -149,12 +150,9 @@ describe('ItemCollectionMapperComponent', () => {
     fixture = TestBed.createComponent(ItemCollectionMapperComponent);
     comp = fixture.componentInstance;
     fixture.detectChanges();
-    route = (comp as any).route;
     router = (comp as any).router;
-    searchConfigService = (comp as any).searchConfigService;
     notificationsService = (comp as any).notificationsService;
     itemDataService = (comp as any).itemDataService;
-    searchService = (comp as any).searchService;
   });
 
   it('should display the correct collection name', () => {

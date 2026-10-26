@@ -1,10 +1,10 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ActivatedRoute } from '@angular/router';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { Item } from '@dspace/core/shared/item.model';
@@ -40,22 +40,25 @@ describe('ItemAlertsComponent', () => {
     id: 'item-uuid',
   });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     authorizationService = jasmine.createSpyObj('authorizationService', ['isAuthorized']);
     dsoWithdrawnReinstateModalService = jasmine.createSpyObj('dsoWithdrawnReinstateModalService', ['openCreateWithdrawnReinstateModal']);
     correctionTypeDataService = jasmine.createSpyObj('correctionTypeDataService',  ['findByItem']);
-    TestBed.configureTestingModule({
-      imports: [ItemAlertsComponent, NoopAnimationsModule],
+    await TestBed.configureTestingModule({
+      imports: [
+        ItemAlertsComponent,
+      ],
       providers: [
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: AuthorizationDataService, useValue: authorizationService },
         { provide: DsoWithdrawnReinstateModalService, useValue: dsoWithdrawnReinstateModalService },
         { provide: CorrectionTypeDataService, useValue: correctionTypeDataService },
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .compileComponents();
-  }));
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ItemAlertsComponent);

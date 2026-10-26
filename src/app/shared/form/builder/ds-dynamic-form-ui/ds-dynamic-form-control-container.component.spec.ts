@@ -7,7 +7,6 @@ import {
   ComponentFixture,
   inject,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   FormsModule,
@@ -115,7 +114,7 @@ function getMockDsDynamicTypeBindRelationService(): DsDynamicTypeBindRelationSer
   });
 }
 
-describe('DsDynamicFormControlContainerComponent test suite', () => {
+describe('DsDynamicFormControlContainerComponent', () => {
 
   const vocabularyOptions: VocabularyOptions = {
     name: 'type_programme',
@@ -241,10 +240,8 @@ describe('DsDynamicFormControlContainerComponent test suite', () => {
 
   const actions$: ReplaySubject<any> = new ReplaySubject<any>(1);
 
-  beforeEach(waitForAsync(() => {
-
-    TestBed.configureTestingModule({
-
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         FormsModule,
         ReactiveFormsModule,
@@ -276,18 +273,14 @@ describe('DsDynamicFormControlContainerComponent test suite', () => {
         { provide: Actions, useValue: actions$ },
         provideTranslateService(),
       ],
-    }).compileComponents().then(() => {
+    }).compileComponents();
 
-      fixture = TestBed.createComponent(DsDynamicFormControlContainerComponent);
-
-      const ngZone = TestBed.inject(NgZone);
-
-
-      spyOn(ngZone, 'runOutsideAngular').and.callFake((fn) => fn());
-      component = fixture.componentInstance;
-      debugElement = fixture.debugElement;
-    });
-  }));
+    fixture = TestBed.createComponent(DsDynamicFormControlContainerComponent);
+    const ngZone = TestBed.inject(NgZone);
+    spyOn(ngZone, 'runOutsideAngular').and.callFake((fn) => fn());
+    component = fixture.componentInstance;
+    debugElement = fixture.debugElement;
+  });
 
   beforeEach(inject([DynamicFormService, FormBuilderService], (service: DynamicFormService, formBuilderService: FormBuilderService) => {
 
@@ -475,7 +468,7 @@ describe('DsDynamicFormControlContainerComponent test suite', () => {
   });
 
   it('should set aria-label when valid input and additional property ariaLabel exist and is on browser', () => {
-    (component as any).platformId = 'browser';
+    fixture.componentRef.setInput('platformId', 'browser');
     const inputEl = document.createElement('input');
     const hostEl = {
       querySelector: jasmine.createSpy('querySelector').and.returnValue(inputEl),

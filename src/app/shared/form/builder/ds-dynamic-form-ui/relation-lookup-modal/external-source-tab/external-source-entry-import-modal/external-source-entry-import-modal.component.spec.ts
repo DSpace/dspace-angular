@@ -1,9 +1,12 @@
 import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
+import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { RouterModule } from '@angular/router';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
@@ -76,14 +79,13 @@ describe('DsDynamicLookupRelationExternalSourceTabComponent', () => {
     modalStub = jasmine.createSpyObj('modal', ['close']);
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
         NgbModule,
         ExternalSourceEntryImportModalComponent,
-        NoopAnimationsModule,
       ],
       providers: [
         { provide: LookupRelationService, useValue: lookupRelationService },
@@ -91,14 +93,17 @@ describe('DsDynamicLookupRelationExternalSourceTabComponent', () => {
         { provide: NotificationsService, useValue: notificationsService },
         { provide: ItemDataService, useValue: itemService },
         { provide: NgbActiveModal, useValue: modalStub },
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .overrideComponent(ExternalSourceEntryImportModalComponent, {
-        remove: { imports: [ThemedSearchResultsComponent] },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(ExternalSourceEntryImportModalComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: { imports: [ThemedSearchResultsComponent] },
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ExternalSourceEntryImportModalComponent);

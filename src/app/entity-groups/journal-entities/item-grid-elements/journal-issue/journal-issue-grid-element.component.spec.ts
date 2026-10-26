@@ -1,10 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import {
-  TestBed,
-  waitForAsync,
-} from '@angular/core/testing';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Item } from '@dspace/core/shared/item.model';
@@ -14,11 +10,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { of } from 'rxjs';
 
 import { TruncatableService } from '../../../../shared/truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../shared/utils/truncate.pipe';
 import { JournalIssueSearchResultGridElementComponent } from '../search-result-grid-elements/journal-issue/journal-issue-search-result-grid-element.component';
 import { JournalIssueGridElementComponent } from './journal-issue-grid-element.component';
-
-
 
 const mockItem = Object.assign(new Item(), {
   bundles: createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), [])),
@@ -52,25 +45,29 @@ describe('JournalIssueGridElementComponent', () => {
     isCollapsed: (id: number) => of(true),
   };
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TruncatePipe, JournalIssueGridElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        JournalIssueGridElementComponent,
+      ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
       ],
     }).overrideComponent(JournalIssueGridElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [JournalIssueSearchResultGridElementComponent],
       },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalIssueGridElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the journal issue is rendered`, () => {
     beforeEach(() => {

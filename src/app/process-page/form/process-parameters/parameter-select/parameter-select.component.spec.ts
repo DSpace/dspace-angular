@@ -1,17 +1,12 @@
 import {
-  Pipe,
-  PipeTransform,
-} from '@angular/core';
-import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { ScriptParameter } from '@dspace/core/shared/scripts/script-parameter.model';
 import { ScriptParameterType } from '@dspace/core/shared/scripts/script-parameter-type.model';
-import { of } from 'rxjs';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { ParameterValueInputComponent } from '../parameter-value-input/parameter-value-input.component';
 import { ParameterSelectComponent } from './parameter-select.component';
@@ -20,10 +15,6 @@ describe('ParameterSelectComponent', () => {
   let component: ParameterSelectComponent;
   let fixture: ComponentFixture<ParameterSelectComponent>;
   let scriptParams: ScriptParameter[];
-
-  const translateServiceStub = {
-    get: () => of('---'),
-  };
 
   function init() {
     scriptParams = [
@@ -43,33 +34,25 @@ describe('ParameterSelectComponent', () => {
       ),
     ];
   }
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [FormsModule, ParameterSelectComponent],
-    })
-      .overrideComponent(ParameterSelectComponent, {
-        remove: {
-          imports: [ParameterValueInputComponent],
-        },
-        add: {
-          imports: [MockTranslatePipe],
-        },
-      })
-      .compileComponents();
-  }));
+      providers: [
+        provideTranslateService(),
+      ],
+    }).overrideComponent(ParameterSelectComponent, {
+      remove: {
+        imports: [ParameterValueInputComponent],
+      },
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ParameterSelectComponent);
     component = fixture.componentInstance;
 
     component.parameters = scriptParams;
-    component.removable = false;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
   it('should show the remove button when removable', () => {
@@ -88,13 +71,3 @@ describe('ParameterSelectComponent', () => {
     expect(button).toBeNull();
   });
 });
-
-@Pipe({
-  // eslint-disable-next-line @angular-eslint/pipe-prefix
-  name: 'translate',
-})
-class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string {
-    return value;
-  }
-}

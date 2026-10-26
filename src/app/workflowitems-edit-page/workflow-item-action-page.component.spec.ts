@@ -6,7 +6,6 @@ import { Component } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -29,6 +28,7 @@ import {
 } from '@dspace/core/utilities/remote-data.utils';
 import {
   provideTranslateService,
+  TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import {
@@ -41,13 +41,12 @@ import { VarDirective } from '../shared/utils/var.directive';
 import { WorkflowItemActionPageDirective } from './workflow-item-action-page.component';
 
 const type = 'testType';
-describe('WorkflowItemActionPageComponent', () => {
+describe('WorkflowItemActionPageDirective', () => {
   let component: WorkflowItemActionPageDirective;
   let fixture: ComponentFixture<WorkflowItemActionPageDirective>;
   let wfiService;
   let wfi;
   let itemRD$;
-  let id;
 
   function init() {
     wfiService = jasmine.createSpyObj('workflowItemService', {
@@ -56,13 +55,14 @@ describe('WorkflowItemActionPageComponent', () => {
     itemRD$ = createSuccessfulRemoteDataObject$(itemRD$);
     wfi = new WorkflowItem();
     wfi.item = itemRD$;
-    id = 'de11b5e5-064a-4e98-a7ac-a1a6a65ddf80';
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
-      imports: [TestComponent, VarDirective],
+    await TestBed.configureTestingModule({
+      imports: [
+        WorkflowItemActionPageDirective,
+      ],
       providers: [
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub({}, { wfi: createSuccessfulRemoteDataObject(wfi) }) },
         { provide: Router, useClass: RouterStub },
@@ -73,9 +73,8 @@ describe('WorkflowItemActionPageComponent', () => {
         { provide: RequestService, useClass: RequestServiceStub },
         provideTranslateService(),
       ],
-    })
-      .compileComponents();
-  }));
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TestComponent);
@@ -120,13 +119,13 @@ describe('WorkflowItemActionPageComponent', () => {
 
 @Component({
   selector: 'ds-workflow-item-test-action-page',
-  templateUrl: 'workflow-item-action-page.component.html',
+  templateUrl: './workflow-item-action-page.component.html',
   imports: [
     CommonModule,
     ModifyItemOverviewComponent,
+    TranslatePipe,
     VarDirective,
   ],
-  providers: [provideTranslateService()],
 })
 class TestComponent extends WorkflowItemActionPageDirective {
   constructor(protected route: ActivatedRoute,

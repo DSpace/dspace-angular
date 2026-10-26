@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -14,47 +13,46 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { AuthServiceMock } from '@dspace/core/testing/auth.service.mock';
 import { provideTranslateService } from '@ngx-translate/core';
 
+import { ThemedThumbnailComponent } from '../../../thumbnail/themed-thumbnail.component';
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../theme-support/theme.service';
 import { CollectionGridElementComponent } from './collection-grid-element.component';
 
-let collectionGridElementComponent: CollectionGridElementComponent;
-let fixture: ComponentFixture<CollectionGridElementComponent>;
-
-const mockCollectionWithAbstract: Collection = Object.assign(new Collection(), {
-  metadata: {
-    'dc.description.abstract': [
-      {
-        language: 'en_US',
-        value: 'Short description',
-      },
-    ],
-  },
-});
-
-const mockCollectionWithoutAbstract: Collection = Object.assign(new Collection(), {
-  metadata: {
-    'dc.title': [
-      {
-        language: 'en_US',
-        value: 'Test title',
-      },
-    ],
-  },
-});
-
-const linkService = jasmine.createSpyObj('linkService', {
-  resolveLink: mockCollectionWithAbstract,
-});
-
 describe('CollectionGridElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  let fixture: ComponentFixture<CollectionGridElementComponent>;
+
+  const mockCollectionWithAbstract: Collection = Object.assign(new Collection(), {
+    metadata: {
+      'dc.description.abstract': [
+        {
+          language: 'en_US',
+          value: 'Short description',
+        },
+      ],
+    },
+  });
+
+  const mockCollectionWithoutAbstract: Collection = Object.assign(new Collection(), {
+    metadata: {
+      'dc.title': [
+        {
+          language: 'en_US',
+          value: 'Test title',
+        },
+      ],
+    },
+  });
+
+  const linkService = jasmine.createSpyObj('linkService', {
+    resolveLink: mockCollectionWithAbstract,
+  });
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         CollectionGridElementComponent,
       ],
       providers: [
-        { provide: 'objectElementProvider', useValue: (mockCollectionWithAbstract) },
         { provide: LinkService, useValue: linkService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: ThemeService, useValue: getMockThemeService() },
@@ -63,18 +61,24 @@ describe('CollectionGridElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(CollectionGridElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          ThemedThumbnailComponent,
+        ],
+      },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(CollectionGridElementComponent);
-    collectionGridElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('When the collection has an abstract', () => {
     beforeEach(() => {
-      collectionGridElementComponent.object = mockCollectionWithAbstract;
+      fixture.componentRef.setInput('object', mockCollectionWithAbstract);
       fixture.detectChanges();
     });
 
@@ -86,7 +90,7 @@ describe('CollectionGridElementComponent', () => {
 
   describe('When the collection has no abstract', () => {
     beforeEach(() => {
-      collectionGridElementComponent.object = mockCollectionWithoutAbstract;
+      fixture.componentRef.setInput('object', mockCollectionWithoutAbstract);
       fixture.detectChanges();
     });
 

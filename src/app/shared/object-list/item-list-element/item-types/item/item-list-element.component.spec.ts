@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -26,7 +25,6 @@ import { environment } from '../../../../../../environments/environment.test';
 import { getMockThemeService } from '../../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../theme-support/theme.service';
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { ItemListElementComponent } from './item-list-element.component';
 
 const mockItem: Item = Object.assign(new Item(), {
@@ -75,16 +73,16 @@ describe('ItemListElementComponent', () => {
   let themeService: ThemeService;
   let truncatableService: TruncatableServiceStub;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     activatedRoute = new ActivatedRouteStub();
     authService = new AuthServiceStub();
     authorizationService = new AuthorizationDataServiceStub();
     themeService = getMockThemeService();
     truncatableService = new TruncatableServiceStub();
 
-    void TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
-        TruncatePipe,
+        ItemListElementComponent,
       ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
@@ -98,24 +96,21 @@ describe('ItemListElementComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    }).overrideComponent(ItemListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemListElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the publication is rendered`, () => {
     beforeEach(async () => {
-      comp.object = mockItem;
-      comp.ngOnChanges();
+      fixture.componentRef.setInput('object', mockItem);
       fixture.detectChanges();
       await fixture.whenStable();
-      fixture.detectChanges();
     });
 
     it(`should contain a PublicationListElementComponent`, () => {

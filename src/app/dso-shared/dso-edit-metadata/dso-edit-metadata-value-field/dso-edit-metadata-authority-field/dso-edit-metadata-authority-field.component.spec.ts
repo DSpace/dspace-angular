@@ -1,4 +1,8 @@
 import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
+import {
   ComponentFixture,
   TestBed,
   waitForAsync,
@@ -168,8 +172,12 @@ describe('DsoEditMetadataAuthorityFieldComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore({ initialState: { core: { index: { } } } }),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(DsoEditMetadataAuthorityFieldComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [
           DsDynamicScrollableDropdownComponent,

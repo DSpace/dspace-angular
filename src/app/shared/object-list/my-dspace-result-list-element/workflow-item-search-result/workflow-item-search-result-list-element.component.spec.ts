@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -7,7 +10,6 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
@@ -28,7 +30,6 @@ import { WorkflowitemActionsComponent } from '../../../mydspace-actions/workflow
 import { ListableObjectComponentLoaderComponent } from '../../../object-collection/shared/listable-object/listable-object-component-loader.component';
 import { TruncatableService } from '../../../truncatable/truncatable.service';
 import { WorkflowItemSearchResultListElementComponent } from './workflow-item-search-result-list-element.component';
-
 
 let component: WorkflowItemSearchResultListElementComponent;
 let fixture: ComponentFixture<WorkflowItemSearchResultListElementComponent>;
@@ -78,24 +79,29 @@ mockResultObject.indexableObject = Object.assign(new WorkflowItem(), { item: of(
 let linkService;
 
 describe('WorkflowItemSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     linkService = getMockLinkService();
-    TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, WorkflowItemSearchResultListElementComponent],
+    await TestBed.configureTestingModule({
+      imports: [
+        WorkflowItemSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: ItemDataService, useValue: {} },
         { provide: LinkService, useValue: linkService },
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environmentUseThumbs },
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(WorkflowItemSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ListableObjectComponentLoaderComponent, WorkflowitemActionsComponent, ThemedLoadingComponent],
       },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(WorkflowItemSearchResultListElementComponent);

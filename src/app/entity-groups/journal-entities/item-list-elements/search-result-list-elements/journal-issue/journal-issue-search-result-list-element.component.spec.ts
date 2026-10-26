@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -86,8 +89,8 @@ const enviromentNoThumbs = {
 };
 
 describe('JournalIssueSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         TruncatePipe,
         JournalIssueSearchResultListElementComponent,
@@ -100,20 +103,22 @@ describe('JournalIssueSearchResultListElementComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: APP_CONFIG, useValue: environmentUseThumbs },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(JournalIssueSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default } ,
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ThemedThumbnailComponent, ThemedBadgesComponent, TruncatableComponent, TruncatablePartComponent],
-      } },
-    ).compileComponents();
-  }));
+      },
+    }).compileComponents();
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalIssueSearchResultListElementComponent);
     journalIssueListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to true', () => {
     beforeEach(() => {
@@ -181,9 +186,8 @@ describe('JournalIssueSearchResultListElementComponent', () => {
 });
 
 describe('JournalIssueSearchResultListElementComponent', () => {
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, JournalIssueSearchResultListElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -194,9 +198,11 @@ describe('JournalIssueSearchResultListElementComponent', () => {
         provideTranslateService(),
       ],
     }).overrideComponent(JournalIssueSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(JournalIssueSearchResultListElementComponent);

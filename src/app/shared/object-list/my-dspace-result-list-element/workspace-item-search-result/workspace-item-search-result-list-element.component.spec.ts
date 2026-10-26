@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
   TestBed,
   tick,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -79,9 +78,9 @@ mockResultObject.indexableObject = Object.assign(new WorkspaceItem(), { item: of
 let linkService;
 
 describe('WorkspaceItemSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     linkService = getMockLinkService();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, WorkspaceItemSearchResultListElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -92,20 +91,19 @@ describe('WorkspaceItemSearchResultListElementComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
       ],
     }).overrideComponent(WorkspaceItemSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ListableObjectComponentLoaderComponent, WorkspaceitemActionsComponent, ThemedLoadingComponent],
       },
     }).compileComponents();
-  }));
-
-  beforeEach(waitForAsync(() => {
-    fixture = TestBed.createComponent(WorkspaceItemSearchResultListElementComponent);
-    component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
-    component.object = mockResultObject;
+    fixture = TestBed.createComponent(WorkspaceItemSearchResultListElementComponent);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('object', mockResultObject);
     fixture.detectChanges();
   });
 

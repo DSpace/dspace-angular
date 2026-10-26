@@ -1,10 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import {
-  TestBed,
-  waitForAsync,
-} from '@angular/core/testing';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { Item } from '@dspace/core/shared/item.model';
@@ -14,7 +11,6 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { of } from 'rxjs';
 
 import { TruncatableService } from '../../../../shared/truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../shared/utils/truncate.pipe';
 import { PersonSearchResultGridElementComponent } from '../search-result-grid-elements/person/person-search-result-grid-element.component';
 import { PersonGridElementComponent } from './person-grid-element.component';
 
@@ -50,23 +46,28 @@ describe('PersonGridElementComponent', () => {
     isCollapsed: (id: number) => of(true),
   };
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TruncatePipe, PersonGridElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        PersonGridElementComponent,
+      ],
       providers: [
         { provide: DSONameService, useValue: new DSONameServiceMock() },
         { provide: TruncatableService, useValue: truncatableServiceStub },
+        provideAnimationsAsync(),
       ],
     }).overrideComponent(PersonGridElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: { imports: [PersonSearchResultGridElementComponent] },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(PersonGridElementComponent);
     comp = fixture.componentInstance;
-  }));
+  });
 
   describe(`when the person is rendered`, () => {
     beforeEach(() => {

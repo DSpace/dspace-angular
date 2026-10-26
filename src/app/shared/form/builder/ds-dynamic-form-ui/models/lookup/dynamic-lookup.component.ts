@@ -42,7 +42,7 @@ import {
   DynamicFormValidationService,
 } from '@ng-dynamic-forms/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   of,
   Subscription,
@@ -71,7 +71,7 @@ import { DynamicLookupNameModel } from './dynamic-lookup-name.model';
     AuthorityConfidenceStateDirective,
     BtnDisabledDirective,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     NgbDropdownModule,
     NgbTooltip,
     NgClass,

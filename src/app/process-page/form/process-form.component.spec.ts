@@ -1,7 +1,7 @@
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import {
@@ -27,7 +27,6 @@ describe('ProcessFormComponent', () => {
   let component: ProcessFormComponent;
   let fixture: ComponentFixture<ProcessFormComponent>;
   let scriptService;
-  let router;
   let parameterValues;
   let script;
 
@@ -51,14 +50,11 @@ describe('ProcessFormComponent', () => {
         }),
       },
     );
-    router = {
-      navigateByUrl: () => undefined,
-    };
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         FormsModule,
         ProcessFormComponent,
@@ -71,16 +67,17 @@ describe('ProcessFormComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(ProcessFormComponent, {
-        remove: {
-          imports: [
-            ScriptsSelectComponent,
-          ],
-        },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(ProcessFormComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          ScriptsSelectComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ProcessFormComponent);

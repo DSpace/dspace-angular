@@ -1,13 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
@@ -19,8 +14,6 @@ import { DefaultChangeAnalyzer } from '@dspace/core/data/default-change-analyzer
 import { DSOChangeAnalyzer } from '@dspace/core/data/dso-change-analyzer.service';
 import { ItemDataService } from '@dspace/core/data/item-data.service';
 import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
-import { RemoteData } from '@dspace/core/data/remote-data';
-import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { HALEndpointService } from '@dspace/core/shared/hal-endpoint.service';
 import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
@@ -29,11 +22,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store } from '@ngrx/store';
-import { TranslateService } from '@ngx-translate/core';
-import {
-  Observable,
-  of,
-} from 'rxjs';
+import { provideTranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
 import { REQUEST } from '../../../../../../express.tokens';
 import { NameVariantService } from '../../../../../shared/form/builder/ds-dynamic-form-ui/relation-lookup-modal/name-variant.service';
@@ -74,14 +64,6 @@ const enviromentNoThumbs = {
       default: 15 * 60 * 1000,
     },
   },
-};
-
-const translateServiceStub = {
-  get: () => of('test' ),
-  instant: (key) => key,
-  onLangChange: new EventEmitter(),
-  onTranslationChange: new EventEmitter(),
-  onFallbackLangChange: new EventEmitter(),
 };
 
 function init() {
@@ -128,20 +110,14 @@ function init() {
   };
 }
 
-describe('PersonSearchResultListElementSubmissionComponent', () => {
-  const mockBitstreamDataService = {
-    getThumbnailFor(item: Item): Observable<RemoteData<Bitstream>> {
-      return createSuccessfulRemoteDataObject$(new Bitstream());
-    },
-  };
-  beforeEach(waitForAsync(() => {
+describe('PersonSearchResultListSubmissionElementComponent', () => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, PersonSearchResultListSubmissionElementComponent],
       providers: [
         { provide: TruncatableService, useValue: {} },
         { provide: NameVariantService, useValue: mockNameVariantService },
-        { provide: TranslateService, useValue: translateServiceStub },
         { provide: NgbModal, useValue: {} },
         { provide: ItemDataService, useValue: {} },
         { provide: SelectableListService, useValue: {} },
@@ -159,21 +135,19 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
         { provide: AuthService, useValue: {} },
         { provide: REQUEST, useValue: {} },
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideTranslateService(),
       ],
-    }).overrideComponent(PersonSearchResultListSubmissionElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(PersonSearchResultListSubmissionElementComponent);
     personListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('When the item has a job title', () => {
     beforeEach(() => {
-      personListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       personListElementComponent.dso = Object.assign(
         new Item(),
         {
@@ -204,7 +178,7 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
 
   describe('When the item has no job title', () => {
     beforeEach(() => {
-      personListElementComponent.object = mockItemWithoutMetadata;
+      fixture.componentRef.setInput('object', mockItemWithoutMetadata);
       fixture.detectChanges();
     });
 
@@ -216,7 +190,7 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
 
   describe('When the environment is set to show thumbnails', () => {
     beforeEach(() => {
-      personListElementComponent.object = mockItemWithoutMetadata;
+      fixture.componentRef.setInput('object', mockItemWithoutMetadata);
       personListElementComponent.linkType = CollectionElementLinkType.ExternalLink;
       fixture.detectChanges();
     });
@@ -229,19 +203,15 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
 });
 
 describe('PersonSearchResultListElementSubmissionComponent', () => {
-  const mockBitstreamDataService = {
-    getThumbnailFor(item: Item): Observable<RemoteData<Bitstream>> {
-      return createSuccessfulRemoteDataObject$(new Bitstream());
-    },
-  };
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, PersonSearchResultListSubmissionElementComponent],
+    await TestBed.configureTestingModule({
+      imports: [
+        PersonSearchResultListSubmissionElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: {} },
         { provide: NameVariantService, useValue: mockNameVariantService },
-        { provide: TranslateService, useValue: translateServiceStub },
         { provide: NgbModal, useValue: {} },
         { provide: ItemDataService, useValue: {} },
         { provide: SelectableListService, useValue: {} },
@@ -255,21 +225,19 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
         { provide: DSOChangeAnalyzer, useValue: {} },
         { provide: DefaultChangeAnalyzer, useValue: {} },
         { provide: APP_CONFIG, useValue: enviromentNoThumbs },
+        provideTranslateService(),
       ],
-    }).overrideComponent(PersonSearchResultListSubmissionElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(PersonSearchResultListSubmissionElementComponent);
     personListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('When the environment is not set to show thumbnails', () => {
     beforeEach(() => {
-      personListElementComponent.object = mockItemWithoutMetadata;
+      fixture.componentRef.setInput('object', mockItemWithoutMetadata);
       fixture.detectChanges();
     });
 

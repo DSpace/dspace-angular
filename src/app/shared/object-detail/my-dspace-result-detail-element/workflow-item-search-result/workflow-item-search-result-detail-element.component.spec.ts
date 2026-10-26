@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -62,8 +61,8 @@ const rd = createSuccessfulRemoteDataObject(item);
 mockResultObject.indexableObject = Object.assign(new WorkflowItem(), { item: of(rd) });
 
 describe('WorkflowItemSearchResultDetailElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, WorkflowItemSearchResultDetailElementComponent],
       providers: [
         { provide: 'objectElementProvider', useValue: (mockResultObject) },
@@ -72,17 +71,19 @@ describe('WorkflowItemSearchResultDetailElementComponent', () => {
         { provide: DSONameService, useClass: DSONameServiceMock },
       ],
     }).overrideComponent(WorkflowItemSearchResultDetailElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ItemDetailPreviewComponent, WorkflowitemActionsComponent],
       },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(WorkflowItemSearchResultDetailElementComponent);
     component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
     component.dso = mockResultObject.indexableObject;

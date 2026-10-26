@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -62,8 +61,8 @@ const rd = createSuccessfulRemoteDataObject(item);
 mockResultObject.indexableObject = Object.assign(new WorkspaceItem(), { item: of(rd) });
 
 describe('WorkspaceItemSearchResultDetailElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, WorkspaceItemSearchResultDetailElementComponent],
       providers: [
         { provide: 'objectElementProvider', useValue: (mockResultObject) },
@@ -72,7 +71,9 @@ describe('WorkspaceItemSearchResultDetailElementComponent', () => {
         { provide: DSONameService, useClass: DSONameServiceMock },
       ],
     }).overrideComponent(WorkspaceItemSearchResultDetailElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [
           ItemDetailPreviewComponent,
@@ -80,14 +81,11 @@ describe('WorkspaceItemSearchResultDetailElementComponent', () => {
         ],
       },
     }).compileComponents();
-  }));
-
-  beforeEach(waitForAsync(() => {
-    fixture = TestBed.createComponent(WorkspaceItemSearchResultDetailElementComponent);
-    component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
+    fixture = TestBed.createComponent(WorkspaceItemSearchResultDetailElementComponent);
+    component = fixture.componentInstance;
     component.dso = mockResultObject.indexableObject;
     fixture.detectChanges();
   });

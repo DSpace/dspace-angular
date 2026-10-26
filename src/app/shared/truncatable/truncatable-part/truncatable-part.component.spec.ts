@@ -1,21 +1,16 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {
   NativeWindowRef,
   NativeWindowService,
 } from '@dspace/core/services/window.service';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
-import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
-import {
-  provideTranslateService,
-  TranslateService,
-} from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { TruncatableService } from '../truncatable.service';
@@ -24,14 +19,12 @@ import { TruncatablePartComponent } from './truncatable-part.component';
 describe('TruncatablePartComponent', () => {
   let comp: TruncatablePartComponent;
   let fixture: ComponentFixture<TruncatablePartComponent>;
-  let translateService: TranslateService;
   const id1 = '123';
   const id2 = '456';
 
   let truncatableService: any;
 
   beforeEach(waitForAsync(() => {
-    translateService = getMockTranslateService();
     truncatableService = {
       isCollapsed: (id: string) => {
         if (id === id1) {
@@ -42,14 +35,13 @@ describe('TruncatablePartComponent', () => {
       },
     };
     void TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TruncatablePartComponent],
+      imports: [TruncatablePartComponent],
       providers: [
         { provide: NativeWindowService, useValue: new NativeWindowRef() },
         { provide: TruncatableService, useValue: truncatableService },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    }).overrideComponent(TruncatablePartComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
   }));
   beforeEach(() => {
@@ -123,14 +115,11 @@ describe('TruncatablePartComponent', () => {
 describe('TruncatablePartComponent', () => {
   let comp: TruncatablePartComponent;
   let fixture: ComponentFixture<TruncatablePartComponent>;
-  let translateService: TranslateService;
   const identifier = '1234567890';
   let truncatableService;
-  beforeEach(waitForAsync(() => {
-    translateService = getMockTranslateService();
-    void TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         TruncatablePartComponent,
       ],
       providers: [
@@ -138,10 +127,8 @@ describe('TruncatablePartComponent', () => {
         { provide: TruncatableService, useValue: mockTruncatableService },
         provideTranslateService(),
       ],
-    }).overrideComponent(TruncatablePartComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TruncatablePartComponent);

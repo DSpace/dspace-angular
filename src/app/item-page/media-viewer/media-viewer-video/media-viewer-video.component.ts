@@ -1,7 +1,8 @@
-
 import {
   Component,
   Input,
+  signal,
+  WritableSignal,
 } from '@angular/core';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
@@ -34,7 +35,7 @@ export class MediaViewerVideoComponent {
 
   isCollapsed = false;
 
-  currentIndex = 0;
+  currentIndex: WritableSignal<number> = signal(0);
 
   replacements = {
     video: './assets/images/replacement_video.svg',
@@ -77,21 +78,21 @@ export class MediaViewerVideoComponent {
    * @param index Selected index
    */
   selectedMedia(index: number) {
-    this.currentIndex = index;
+    this.currentIndex.set(index);
   }
 
   /**
    * This method increases the number of the currentIndex
    */
   nextMedia() {
-    this.currentIndex++;
+    this.currentIndex.set(this.currentIndex() + 1);
   }
 
   /**
    * This method decreases the number of the currentIndex
    */
   prevMedia() {
-    this.currentIndex--;
+    this.currentIndex.set(this.currentIndex() - 1);
   }
 
   /**

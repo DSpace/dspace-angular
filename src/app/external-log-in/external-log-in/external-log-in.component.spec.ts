@@ -1,6 +1,7 @@
 import {
   CUSTOM_ELEMENTS_SCHEMA,
   EventEmitter,
+  signal,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -79,6 +80,7 @@ describe('ExternalLogInComponent', () => {
   const translateServiceStub = {
     get: () => of('Info Text'),
     instant: (key: any) => 'Info Text',
+    translate: () => signal('Info Text'),
     onLangChange: new EventEmitter(),
     onTranslationChange: new EventEmitter(),
     onFallbackLangChange: new EventEmitter(),
@@ -93,12 +95,12 @@ describe('ExternalLogInComponent', () => {
         StoreModule.forRoot(authReducer, storeModuleConfig),
       ],
       providers: [
+        provideTranslateService(),
         { provide: TranslateService, useValue: translateServiceStub },
         { provide: AuthService, useValue: new AuthServiceMock() },
         { provide: NgbModal, useValue: modalService },
         provideMockStore({ initialState }),
         { provide: ThemeService, useValue: getMockThemeService() },
-        provideTranslateService(),
       ],
     }).overrideComponent(ExternalLogInComponent, {
       add: {

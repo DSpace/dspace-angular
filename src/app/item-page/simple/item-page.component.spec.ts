@@ -1,14 +1,15 @@
 import {
   ChangeDetectionStrategy,
+  CUSTOM_ELEMENTS_SCHEMA,
   PLATFORM_ID,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {
   ActivatedRoute,
   Router,
@@ -40,7 +41,6 @@ import { of } from 'rxjs';
 import { ErrorComponent } from '../../shared/error/error.component';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../shared/object-collection/shared/listable-object/listable-object-component-loader.component';
-import { VarDirective } from '../../shared/utils/var.directive';
 import { ThemedItemAlertsComponent } from '../alerts/themed-item-alerts.component';
 import { ItemVersionsComponent } from '../versions/item-versions.component';
 import { ItemVersionsNoticeComponent } from '../versions/notice/item-versions-notice.component';
@@ -87,12 +87,12 @@ describe('ItemPageComponent', () => {
   let hardRedirectService: HardRedirectService;
 
   const mockRoute = Object.assign(new ActivatedRouteStub(), {
-    data: of({ dso: createSuccessfulRemoteDataObject(mockItem) , links: [mocklink, mocklink2] }),
+    data: of({ dso: createSuccessfulRemoteDataObject(mockItem), links: [mocklink, mocklink2] }),
   });
 
   const getCoarLdnLocalInboxUrls = ['http://InboxUrls.org', 'http://InboxUrls2.org'];
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     authorizationDataService = jasmine.createSpyObj('authorizationDataService', {
       isAuthorized: of(false),
     });
@@ -120,8 +120,10 @@ describe('ItemPageComponent', () => {
       getCurrentRoute: {},
     });
 
-    TestBed.configureTestingModule({
-      imports: [BrowserAnimationsModule, ItemPageComponent, VarDirective],
+    await TestBed.configureTestingModule({
+      imports: [
+        ItemPageComponent,
+      ],
       providers: [
         { provide: ActivatedRoute, useValue: mockRoute },
         { provide: ItemDataService, useValue: {} },
@@ -133,28 +135,35 @@ describe('ItemPageComponent', () => {
         { provide: NotifyInfoService, useValue: notifyInfoService },
         { provide: PLATFORM_ID, useValue: 'server' },
         { provide: HardRedirectService, useValue: hardRedirectService },
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(ItemPageComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
-      remove: { imports: [
-        ThemedItemAlertsComponent,
-        ItemVersionsNoticeComponent,
-        ListableObjectComponentLoaderComponent,
-        ItemVersionsComponent,
-        ErrorComponent,
-        ThemedLoadingComponent,
-        NotifyRequestsStatusComponent,
-        QaEventNotificationComponent,
-      ] },
+      add: {
+        changeDetection: ChangeDetectionStrategy.Eager,
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          ThemedItemAlertsComponent,
+          ItemVersionsNoticeComponent,
+          ListableObjectComponentLoaderComponent,
+          ItemVersionsComponent,
+          ErrorComponent,
+          ThemedLoadingComponent,
+          NotifyRequestsStatusComponent,
+          QaEventNotificationComponent,
+        ],
+      },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemPageComponent);
     comp = fixture.componentInstance;
     fixture.detectChanges();
-  }));
+  });
 
   describe('when the item is loading', () => {
     beforeEach(() => {
@@ -219,6 +228,7 @@ describe('ItemPageComponent', () => {
     });
 
   });
+
   describe('when the item is withdrawn and the user is not an admin', () => {
     beforeEach(() => {
       comp.itemRD$ = createSuccessfulRemoteDataObject$(mockWithdrawnItem);

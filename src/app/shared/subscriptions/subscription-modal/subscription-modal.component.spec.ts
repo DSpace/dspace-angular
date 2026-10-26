@@ -1,9 +1,10 @@
-import { CommonModule } from '@angular/common';
-import { DebugElement } from '@angular/core';
+import {
+  DebugElement,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   ReactiveFormsModule,
@@ -29,6 +30,8 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 import { provideTranslateService } from '@ngx-translate/core';
 
+import { AlertComponent } from '../../alert/alert.component';
+import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/type-badge/themed-type-badge.component';
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../theme-support/theme.service';
 import { SubscriptionModalComponent } from './subscription-modal.component';
@@ -88,11 +91,9 @@ describe('SubscriptionModalComponent', () => {
     updateSubscription: createSuccessfulRemoteDataObject$({}),
   });
 
-  beforeEach(waitForAsync(() => {
-
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        CommonModule,
         NgbModalModule,
         ReactiveFormsModule,
         SubscriptionModalComponent,
@@ -104,10 +105,17 @@ describe('SubscriptionModalComponent', () => {
         { provide: SubscriptionsDataService, useValue: subscriptionServiceStub },
         { provide: ThemeService, useValue: getMockThemeService() },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
+    }).overrideComponent(SubscriptionModalComponent, {
+      add: {
+        imports: [
+          AlertComponent,
+          ThemedTypeBadgeComponent,
+        ],
+      },
     }).compileComponents();
-
-  }));
+  });
 
   describe('when submitting subscriptions', () => {
 

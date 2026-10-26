@@ -1,4 +1,7 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -54,9 +57,12 @@ describe('CommunityGridElementComponent', () => {
         { provide: LinkService, useValue: linkService },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(CommunityGridElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [ThemedThumbnailComponent],
       },

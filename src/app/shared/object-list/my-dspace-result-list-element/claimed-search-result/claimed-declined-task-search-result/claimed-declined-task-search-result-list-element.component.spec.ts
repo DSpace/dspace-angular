@@ -1,10 +1,8 @@
-import { ChangeDetectionStrategy } from '@angular/core';
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
@@ -23,7 +21,6 @@ import { environment } from '../../../../../../environments/environment';
 import { getMockThemeService } from '../../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../theme-support/theme.service';
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
-import { VarDirective } from '../../../../utils/var.directive';
 import { ClaimedDeclinedTaskSearchResultListElementComponent } from './claimed-declined-task-search-result-list-element.component';
 
 let component: ClaimedDeclinedTaskSearchResultListElementComponent;
@@ -68,11 +65,9 @@ mockResultObject.indexableObject = Object.assign(new ClaimedTask(), { workflowit
 const linkService = getMockLinkService();
 
 describe('ClaimedDeclinedTaskSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
-        VarDirective,
         ClaimedDeclinedTaskSearchResultListElementComponent,
       ],
       providers: [
@@ -82,18 +77,14 @@ describe('ClaimedDeclinedTaskSearchResultListElementComponent', () => {
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environment },
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    }).overrideComponent(ClaimedDeclinedTaskSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
-
-  beforeEach(waitForAsync(() => {
-    fixture = TestBed.createComponent(ClaimedDeclinedTaskSearchResultListElementComponent);
-    component = fixture.componentInstance;
-  }));
+  });
 
   beforeEach(() => {
+    fixture = TestBed.createComponent(ClaimedDeclinedTaskSearchResultListElementComponent);
+    component = fixture.componentInstance;
     component.dso = mockResultObject.indexableObject;
     fixture.detectChanges();
   });

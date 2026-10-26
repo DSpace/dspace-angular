@@ -1,12 +1,10 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { RouterModule } from '@angular/router';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { OrcidAuthService } from '@dspace/core/orcid/orcid-auth.service';
@@ -28,7 +26,7 @@ import { TestScheduler } from 'rxjs/testing';
 
 import { OrcidAuthComponent } from './orcid-auth.component';
 
-describe('OrcidAuthComponent test suite', () => {
+describe('OrcidAuthComponent', () => {
   let comp: OrcidAuthComponent;
   let fixture: ComponentFixture<OrcidAuthComponent>;
   let scheduler: TestScheduler;
@@ -118,7 +116,7 @@ describe('OrcidAuthComponent test suite', () => {
     },
   });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     orcidAuthService = jasmine.createSpyObj('researcherProfileService', {
       getOrcidAuthorizationScopes: jasmine.createSpy('getOrcidAuthorizationScopes'),
       getOrcidAuthorizationScopesByItem: jasmine.createSpy('getOrcidAuthorizationScopesByItem'),
@@ -129,33 +127,31 @@ describe('OrcidAuthComponent test suite', () => {
       unlinkOrcidByItem: jasmine.createSpy('unlinkOrcidByItem'),
     });
 
-    void TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         NgbAccordionModule,
         RouterModule.forRoot([]),
         OrcidAuthComponent,
-        NoopAnimationsModule,
       ],
       providers: [
         { provide: NativeWindowService, useFactory: NativeWindowMockFactory },
         { provide: NotificationsService, useClass: NotificationsServiceStub },
         { provide: OrcidAuthService, useValue: orcidAuthService },
+        provideAnimationsAsync(),
         provideTranslateService(),
       ],
-    }).overrideComponent(OrcidAuthComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     scheduler = getTestScheduler();
     fixture = TestBed.createComponent(OrcidAuthComponent);
     comp = fixture.componentInstance;
     orcidAuthService.getOrcidAuthorizationScopes.and.returnValue(of(orcidScopes));
-  }));
+  });
 
   describe('when orcid profile is not linked', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
       comp.item = mockItemUnlinkedToOrcid;
       orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([]);
       orcidAuthService.isLinkedToOrcid.and.returnValue(false);
@@ -163,7 +159,7 @@ describe('OrcidAuthComponent test suite', () => {
       orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(true));
       orcidAuthService.getOrcidAuthorizeUrl.and.returnValue(of('oarcidUrl'));
       fixture.detectChanges();
-    }));
+    });
 
     it('should create', fakeAsync(() => {
       const orcidLinked = fixture.debugElement.query(By.css('[data-test="orcidLinked"]'));
@@ -183,29 +179,29 @@ describe('OrcidAuthComponent test suite', () => {
   });
 
   describe('when orcid profile is linked', () => {
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
       comp.item = mockItemLinkedToOrcid;
       orcidAuthService.isLinkedToOrcid.and.returnValue(true);
-    }));
+    });
 
     describe('', () => {
 
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         comp.item = mockItemLinkedToOrcid;
         notificationsService = (comp as any).notificationsService;
         orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([...orcidScopes]);
         orcidAuthService.isLinkedToOrcid.and.returnValue(true);
         orcidAuthService.onlyAdminCanDisconnectProfileFromOrcid.and.returnValue(of(false));
         orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(true));
-      }));
+      });
 
       describe('and unlink is successfully', () => {
-        beforeEach(waitForAsync(() => {
+        beforeEach(() => {
           comp.item = mockItemLinkedToOrcid;
           orcidAuthService.unlinkOrcidByItem.and.returnValue(createSuccessfulRemoteDataObject$(new ResearcherProfile()));
           spyOn(comp.unlink, 'emit');
           fixture.detectChanges();
-        }));
+        });
 
         it('should show success notification', () => {
           scheduler.schedule(() => comp.unlinkOrcid());
@@ -217,11 +213,11 @@ describe('OrcidAuthComponent test suite', () => {
       });
 
       describe('and unlink is failed', () => {
-        beforeEach(waitForAsync(() => {
+        beforeEach(() => {
           comp.item = mockItemLinkedToOrcid;
           orcidAuthService.unlinkOrcidByItem.and.returnValue(createFailedRemoteDataObject$());
           fixture.detectChanges();
-        }));
+        });
 
         it('should show success notification', () => {
           scheduler.schedule(() => comp.unlinkOrcid());
@@ -233,15 +229,14 @@ describe('OrcidAuthComponent test suite', () => {
     });
 
     describe('and has orcid authorization scopes', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         comp.item = mockItemLinkedToOrcid;
         orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([...orcidScopes]);
         orcidAuthService.isLinkedToOrcid.and.returnValue(true);
         orcidAuthService.onlyAdminCanDisconnectProfileFromOrcid.and.returnValue(of(false));
         orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(true));
         fixture.detectChanges();
-      }));
+      });
 
       it('should create', fakeAsync(() => {
         const orcidLinked = fixture.debugElement.query(By.css('[data-test="orcidLinked"]'));
@@ -262,15 +257,14 @@ describe('OrcidAuthComponent test suite', () => {
     });
 
     describe('and has missing orcid authorization scopes', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         comp.item = mockItemLinkedToOrcid;
         orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([...partialOrcidScopes]);
         orcidAuthService.isLinkedToOrcid.and.returnValue(true);
         orcidAuthService.onlyAdminCanDisconnectProfileFromOrcid.and.returnValue(of(false));
         orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(true));
         fixture.detectChanges();
-      }));
+      });
 
       it('should create', fakeAsync(() => {
         const orcidLinked = fixture.debugElement.query(By.css('[data-test="orcidLinked"]'));
@@ -293,15 +287,14 @@ describe('OrcidAuthComponent test suite', () => {
     });
 
     describe('and only admin can unlink scopes', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         comp.item = mockItemLinkedToOrcid;
         orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([...orcidScopes]);
         orcidAuthService.isLinkedToOrcid.and.returnValue(true);
         orcidAuthService.onlyAdminCanDisconnectProfileFromOrcid.and.returnValue(of(true));
         orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(false));
         fixture.detectChanges();
-      }));
+      });
 
       it('should display warning panel', fakeAsync(() => {
         const unlinkOnlyAdmin = fixture.debugElement.query(By.css('[data-test="unlinkOnlyAdmin"]'));
@@ -313,15 +306,14 @@ describe('OrcidAuthComponent test suite', () => {
     });
 
     describe('and owner can unlink scopes', () => {
-
-      beforeEach(waitForAsync(() => {
+      beforeEach(() => {
         comp.item = mockItemLinkedToOrcid;
         orcidAuthService.getOrcidAuthorizationScopesByItem.and.returnValue([...orcidScopes]);
         orcidAuthService.isLinkedToOrcid.and.returnValue(true);
         orcidAuthService.onlyAdminCanDisconnectProfileFromOrcid.and.returnValue(of(true));
         orcidAuthService.ownerCanDisconnectProfileFromOrcid.and.returnValue(of(true));
         fixture.detectChanges();
-      }));
+      });
 
       it('should display warning panel', fakeAsync(() => {
         const unlinkOnlyAdmin = fixture.debugElement.query(By.css('[data-test="unlinkOnlyAdmin"]'));

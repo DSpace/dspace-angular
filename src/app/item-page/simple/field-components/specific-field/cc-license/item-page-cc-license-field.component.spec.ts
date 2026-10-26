@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
@@ -218,7 +216,7 @@ describe('ItemPageCcLicenseFieldComponent', () => {
   let fixture: ComponentFixture<ItemPageCcLicenseFieldComponent>;
   let configurationDataService = new ConfigurationDataServiceStub();
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     configurationDataService.findByPropertyName = jasmine.createSpy()
       .withArgs('cc.license.name').and.returnValue(createSuccessfulRemoteDataObject$({
         ... new ConfigurationProperty(),
@@ -232,7 +230,7 @@ describe('ItemPageCcLicenseFieldComponent', () => {
         values: [ 'dc.rights.uri' ],
       },
       ));
-    void TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         ItemPageCcLicenseFieldComponent,
       ],
@@ -241,16 +239,12 @@ describe('ItemPageCcLicenseFieldComponent', () => {
         { provide: ConfigurationDataService, useValue: configurationDataService },
         provideTranslateService(),
       ],
-    })
-      .overrideComponent(ItemPageCcLicenseFieldComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
-      })
-      .compileComponents();
-  }));
+    }).compileComponents();
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(ItemPageCcLicenseFieldComponent);
-  }));
+  });
 
   testCases.forEach((testCase) => {
     describe('', () => {

@@ -1,8 +1,6 @@
-import { Injector } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   ActivatedRoute,
@@ -57,16 +55,15 @@ describe('DsoEditMenuComponent', () => {
     index: 0,
   };
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     authorizationService = jasmine.createSpyObj('authorizationService', {
       isAuthorized: of(true),
     });
     spyOn(menuService, 'getMenuTopSections').and.returnValue(of([section]));
     spyOn(menuService, 'getSubSectionsByParentID').and.returnValue(of([subSection]));
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), DsoEditMenuComponent],
       providers: [
-        Injector,
         { provide: MenuService, useValue: menuService },
         { provide: AuthService, useClass: AuthServiceStub },
         { provide: ActivatedRoute, useValue: routeStub },
@@ -75,7 +72,7 @@ describe('DsoEditMenuComponent', () => {
         provideTranslateService(),
       ],
     }).compileComponents();
-  }));
+  });
 
   describe('onInit', () => {
     it('should create', () => {

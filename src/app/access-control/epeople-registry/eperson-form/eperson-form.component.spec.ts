@@ -1,8 +1,10 @@
-import { CommonModule } from '@angular/common';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import {
   FormsModule,
@@ -11,10 +13,7 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
-import {
-  BrowserModule,
-  By,
-} from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   Router,
@@ -55,13 +54,11 @@ import {
   of,
 } from 'rxjs';
 
-import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { FormComponent } from '../../../shared/form/form.component';
 import { getMockFormBuilderService } from '../../../shared/form/testing/form-builder-service.mock';
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { PaginationComponent } from '../../../shared/pagination/pagination.component';
-import { HasNoValuePipe } from '../../../shared/utils/has-no-value.pipe';
 import { GroupRegistryService } from '../../group-registry/group-registry.service';
 import { EPeopleRegistryComponent } from '../epeople-registry.component';
 import { EpeopleRegistryService } from '../epeople-registry.service';
@@ -89,7 +86,7 @@ describe('EPersonFormComponent', () => {
 
 
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     mockEPeople = [EPersonMock, EPersonMock2];
     epeopleRegistryServiceStub = {
       getActiveEPerson(): Observable<EPerson> {
@@ -230,11 +227,13 @@ describe('EPersonFormComponent', () => {
     paginationService = new PaginationServiceStub();
     route = new ActivatedRouteStub();
     router = new RouterStub();
-    TestBed.configureTestingModule({
-      imports: [CommonModule, NgbModule, FormsModule, ReactiveFormsModule, BtnDisabledDirective, BrowserModule,
+    await TestBed.configureTestingModule({
+      imports: [
+        NgbModule,
+        FormsModule,
+        ReactiveFormsModule,
         RouterModule.forRoot([]),
         EPersonFormComponent,
-        HasNoValuePipe,
       ],
       providers: [
         { provide: EPersonDataService, useValue: ePersonDataServiceStub },
@@ -252,13 +251,21 @@ describe('EPersonFormComponent', () => {
         { provide: Router, useValue: router },
         EPeopleRegistryComponent,
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .overrideComponent(EPersonFormComponent, {
-        remove: { imports: [    ThemedLoadingComponent, PaginationComponent,FormComponent] },
-      })
-      .compileComponents();
-  }));
+    }).overrideComponent(EPersonFormComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          FormComponent,
+          PaginationComponent,
+          ThemedLoadingComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
   epersonRegistrationService = jasmine.createSpyObj('epersonRegistrationService', {
     registerEmail: createSuccessfulRemoteDataObject$(null),

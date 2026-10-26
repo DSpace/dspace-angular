@@ -1,27 +1,16 @@
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
-import { authReducer } from '@dspace/core/auth/auth.reducer';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { AuthTokenInfo } from '@dspace/core/auth/models/auth-token-info.model';
 import { EPersonMock } from '@dspace/core/testing/eperson.mock';
-import {
-  Store,
-  StoreModule,
-} from '@ngrx/store';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
-import {
-  AppState,
-  storeModuleConfig,
-} from '../../app.reducer';
-import { VarDirective } from '../utils/var.directive';
 import { ImpersonateNavbarComponent } from './impersonate-navbar.component';
 
 describe('ImpersonateNavbarComponent', () => {
@@ -29,9 +18,8 @@ describe('ImpersonateNavbarComponent', () => {
   let fixture: ComponentFixture<ImpersonateNavbarComponent>;
   let authService: AuthService;
   let initialState: any;
-  let store: Store<AppState>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     authService = jasmine.createSpyObj('authService', {
       isImpersonating: false,
       stopImpersonatingAndRefresh: {},
@@ -50,22 +38,23 @@ describe('ImpersonateNavbarComponent', () => {
       },
     };
 
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
-        RouterModule.forRoot([]),
-        StoreModule.forRoot({ auth: authReducer }, storeModuleConfig),
-        ImpersonateNavbarComponent, VarDirective,
+        ImpersonateNavbarComponent,
       ],
       providers: [
         { provide: AuthService, useValue: authService },
         provideMockStore({ initialState }),
         provideTranslateService(),
       ],
+    }).overrideComponent(ImpersonateNavbarComponent, {
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
-    store = TestBed.inject(Store);
     fixture = TestBed.createComponent(ImpersonateNavbarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -74,6 +63,7 @@ describe('ImpersonateNavbarComponent', () => {
   describe('when the user is impersonating another user', () => {
     beforeEach(() => {
       component.isImpersonating$ = of(true);
+      fixture.changeDetectorRef.markForCheck();
       fixture.detectChanges();
     });
 

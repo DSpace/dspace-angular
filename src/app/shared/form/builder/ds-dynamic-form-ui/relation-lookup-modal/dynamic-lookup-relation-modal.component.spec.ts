@@ -1,11 +1,11 @@
 import {
   DebugElement,
   NgZone,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -35,7 +35,6 @@ import {
   Subscription,
 } from 'rxjs';
 
-import { BtnDisabledDirective } from '../../../../btn-disabled.directive';
 import { SelectableListService } from '../../../../object-list/selectable-list/selectable-list.service';
 import { SearchConfigurationService } from '../../../../search/search-configuration.service';
 import { DsDynamicLookupRelationModalComponent } from './dynamic-lookup-relation-modal.component';
@@ -121,10 +120,10 @@ describe('DsDynamicLookupRelationModalComponent', () => {
     submissionId = '1234';
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
-      imports: [NgbModule, DsDynamicLookupRelationModalComponent, BtnDisabledDirective],
+    await TestBed.configureTestingModule({
+      imports: [NgbModule, DsDynamicLookupRelationModalComponent],
       providers: [
         provideRouter(([])),
         {
@@ -154,10 +153,10 @@ describe('DsDynamicLookupRelationModalComponent', () => {
         NgbActiveModal,
         provideMockStore(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .compileComponents();
-  }));
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DsDynamicLookupRelationModalComponent);

@@ -14,7 +14,6 @@ import {
 } from '@dspace/config/app-config.interface';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
-import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataDirective } from '../../../../../shared/metadata.directive';
 import { ThemedBadgesComponent } from '../../../../../shared/object-collection/shared/badges/themed-badges.component';
@@ -37,7 +36,6 @@ import { ThemedThumbnailComponent } from '../../../../../thumbnail/themed-thumbn
     RouterLink,
     ThemedBadgesComponent,
     ThemedThumbnailComponent,
-    TranslatePipe,
     TruncatableComponent,
     TruncatablePartComponent,
   ],

@@ -1,7 +1,7 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
@@ -32,17 +32,19 @@ describe('ItemAdminSearchResultActionsComponent', () => {
     item.uuid = id;
   }
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     init();
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
         ItemAdminSearchResultActionsComponent,
       ],
-      providers: [provideTranslateService()],
-    })
-      .compileComponents();
-  }));
+      providers: [
+        provideTranslateService(),
+        provideZoneChangeDetection(),
+      ],
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ItemAdminSearchResultActionsComponent);

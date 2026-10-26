@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -22,7 +20,6 @@ import { of } from 'rxjs';
 import { getMockThemeService } from '../../../../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../../shared/theme-support/theme.service';
 import { TruncatableService } from '../../../../../shared/truncatable/truncatable.service';
-import { TruncatePipe } from '../../../../../shared/utils/truncate.pipe';
 import { PersonSearchResultListElementComponent } from './person-search-result-list-element.component';
 
 let personListElementComponent: PersonSearchResultListElementComponent;
@@ -78,9 +75,11 @@ const enviromentNoThumbs = {
 };
 
 describe('PersonSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, PersonSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        PersonSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
@@ -91,16 +90,13 @@ describe('PersonSearchResultListElementComponent', () => {
         { provide: AuthorizationDataService, useValue: {} },
         provideTranslateService(),
       ],
-    }).overrideComponent(PersonSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(PersonSearchResultListElementComponent);
     personListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to true', () => {
     beforeEach(() => {
@@ -143,10 +139,11 @@ describe('PersonSearchResultListElementComponent', () => {
 });
 
 describe('PersonSearchResultListElementComponent', () => {
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        PersonSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
@@ -157,20 +154,17 @@ describe('PersonSearchResultListElementComponent', () => {
         { provide: AuthorizationDataService, useValue: {} },
         provideTranslateService(),
       ],
-    }).overrideComponent(PersonSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(PersonSearchResultListElementComponent);
     personListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to false', () => {
     beforeEach(() => {
-
-      personListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
 

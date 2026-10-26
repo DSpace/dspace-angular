@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -78,8 +76,8 @@ const enviromentNoThumbs = {
 };
 
 describe('OrgUnitSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, OrgUnitSearchResultListElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -91,16 +89,13 @@ describe('OrgUnitSearchResultListElementComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         provideTranslateService(),
       ],
-    }).overrideComponent(OrgUnitSearchResultListElementComponent, {
-      set: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(OrgUnitSearchResultListElementComponent);
     orgUnitListElementComponent = fixture.componentInstance;
-
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to true', () => {
     beforeEach(() => {
@@ -143,9 +138,8 @@ describe('OrgUnitSearchResultListElementComponent', () => {
 });
 
 describe('OrgUnitSearchResultListElementComponent', () => {
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [TruncatePipe, OrgUnitSearchResultListElementComponent],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
@@ -155,20 +149,17 @@ describe('OrgUnitSearchResultListElementComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         provideTranslateService(),
       ],
-    }).overrideComponent(OrgUnitSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(OrgUnitSearchResultListElementComponent);
     orgUnitListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to false', () => {
     beforeEach(() => {
-
-      orgUnitListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
 

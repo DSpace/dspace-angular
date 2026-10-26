@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { EventEmitter } from '@angular/core';
+import {
+  EventEmitter,
+  signal,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -67,10 +70,7 @@ describe('CollectionItemMapperComponent', () => {
   let comp: CollectionItemMapperComponent;
   let fixture: ComponentFixture<CollectionItemMapperComponent>;
 
-  let route: ActivatedRoute;
   let router: Router;
-  let searchConfigService: SearchConfigurationService;
-  let searchService: SearchService;
   let notificationsService: NotificationsService;
   let itemDataService: ItemDataService;
 
@@ -125,6 +125,7 @@ describe('CollectionItemMapperComponent', () => {
   };
   const translateServiceStub = {
     get: () => of('test-message of collection ' + mockCollection.name),
+    translate: () => signal('test-message of collection ' + mockCollection.name),
     onLangChange: new EventEmitter(),
     onTranslationChange: new EventEmitter(),
     onFallbackLangChange: new EventEmitter(),
@@ -133,10 +134,6 @@ describe('CollectionItemMapperComponent', () => {
     search: () => of(emptyList),
     clearDiscoveryRequests: () => {},
   });
-  const collectionDataServiceStub = {
-    getMappedItems: () => of(emptyList),
-    clearMappedItemsRequests: () => {},
-  };
   const routeServiceStub = {
     getRouteParameterValue: () => {
       return of('');
@@ -145,11 +142,6 @@ describe('CollectionItemMapperComponent', () => {
       return of('');
     },
     getQueryParamsWithPrefix: () => {
-      return of('');
-    },
-  };
-  const fixedFilterServiceStub = {
-    getQueryByFilterName: () => {
       return of('');
     },
   };
@@ -181,6 +173,7 @@ describe('CollectionItemMapperComponent', () => {
     TestBed.configureTestingModule({
       imports: [CommonModule, FormsModule, RouterModule.forRoot([]), NgbModule, CollectionItemMapperComponent, ItemSelectComponent, SearchFormComponent, PaginationComponent, EnumKeysPipe, VarDirective, ErrorComponent, LoadingComponent],
       providers: [
+        provideTranslateService(),
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: Router, useValue: routerStub },
         { provide: SearchConfigurationService, useValue: searchConfigServiceStub },
@@ -196,7 +189,6 @@ describe('CollectionItemMapperComponent', () => {
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: ThemeService, useValue: getMockThemeService() },
-        provideTranslateService(),
       ],
     }).overrideComponent(CollectionItemMapperComponent, {
       set: {
@@ -213,10 +205,7 @@ describe('CollectionItemMapperComponent', () => {
     fixture = TestBed.createComponent(CollectionItemMapperComponent);
     comp = fixture.componentInstance;
     fixture.detectChanges();
-    route = (comp as any).route;
     router = (comp as any).router;
-    searchConfigService = (comp as any).searchConfigService;
-    searchService = (comp as any).searchService;
     notificationsService = (comp as any).notificationsService;
     itemDataService = (comp as any).itemDataService;
   });

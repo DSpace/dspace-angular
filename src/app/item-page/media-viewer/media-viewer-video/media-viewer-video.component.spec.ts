@@ -1,37 +1,28 @@
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
-import { MetadataFieldWrapperComponent } from '../../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
-import { FileSizePipe } from '../../../shared/utils/file-size-pipe';
-import { VarDirective } from '../../../shared/utils/var.directive';
 import { MediaViewerVideoComponent } from './media-viewer-video.component';
 
 describe('MediaViewerVideoComponent', () => {
   let component: MediaViewerVideoComponent;
   let fixture: ComponentFixture<MediaViewerVideoComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        BrowserAnimationsModule,
         MediaViewerVideoComponent,
-        VarDirective,
-        FileSizePipe,
-        MetadataFieldWrapperComponent,
       ],
       providers: [provideTranslateService()],
     }).compileComponents();
-  }));
+  });
 
   const mockBitstream: Bitstream = Object.assign(new Bitstream(), {
     sizeBytes: 10201,
@@ -77,7 +68,7 @@ describe('MediaViewerVideoComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(MediaViewerVideoComponent);
     component = fixture.componentInstance;
-    component.medias = mockMediaViewerItem;
+    fixture.componentRef.setInput('medias', mockMediaViewerItem);
     fixture.detectChanges();
   });
 
@@ -87,7 +78,7 @@ describe('MediaViewerVideoComponent', () => {
 
   describe('should show controller buttons when the having mode then one video', () => {
     beforeEach(() => {
-      component.medias = mockMediaViewerItems;
+      fixture.componentRef.setInput('medias', mockMediaViewerItems);
       fixture.detectChanges();
     });
 
@@ -98,27 +89,27 @@ describe('MediaViewerVideoComponent', () => {
 
     describe('when the "Next" button is clicked', () => {
       beforeEach(() => {
-        component.currentIndex = 0;
+        component.currentIndex.set(0);
         fixture.detectChanges();
       });
 
       it('should increase the index', () => {
         const viewMore = fixture.debugElement.query(By.css('.next'));
         viewMore.triggerEventHandler('click', null);
-        expect(component.currentIndex).toBe(1);
+        expect(component.currentIndex()).toBe(1);
       });
     });
 
     describe('when the "Previous" button is clicked', () => {
       beforeEach(() => {
-        component.currentIndex = 1;
+        component.currentIndex.set(1);
         fixture.detectChanges();
       });
 
       it('should decrease the index', () => {
         const viewMore = fixture.debugElement.query(By.css('.previous'));
         viewMore.triggerEventHandler('click', null);
-        expect(component.currentIndex).toBe(0);
+        expect(component.currentIndex()).toBe(0);
       });
     });
 
@@ -131,7 +122,7 @@ describe('MediaViewerVideoComponent', () => {
       it('should set the the index with the selected one', () => {
         const viewMore = fixture.debugElement.query(By.css('.list-element'));
         viewMore.triggerEventHandler('click', null);
-        expect(component.currentIndex).toBe(0);
+        expect(component.currentIndex()).toBe(0);
       });
     });
   });

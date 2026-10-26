@@ -1,15 +1,15 @@
 import {
   ChangeDetectionStrategy,
+  CUSTOM_ELEMENTS_SCHEMA,
   PLATFORM_ID,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import {
   ComponentFixture,
-  fakeAsync,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {
   ActivatedRoute,
   RouterModule,
@@ -41,8 +41,6 @@ import { DsoEditMenuComponent } from '../../shared/dso-page/dso-edit-menu/dso-ed
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { getMockThemeService } from '../../shared/theme-support/test/theme-service.mock';
 import { ThemeService } from '../../shared/theme-support/theme.service';
-import { TruncatePipe } from '../../shared/utils/truncate.pipe';
-import { VarDirective } from '../../shared/utils/var.directive';
 import { ThemedItemAlertsComponent } from '../alerts/themed-item-alerts.component';
 import { CollectionsComponent } from '../field-components/collections/collections.component';
 import { ThemedItemPageTitleFieldComponent } from '../simple/field-components/specific-field/title/themed-item-page-field.component';
@@ -96,7 +94,7 @@ describe('FullItemPageComponent', () => {
     type: 'test',
   };
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     routeData = {
       dso: createSuccessfulRemoteDataObject(mockItem),
       links: [mocklink, mocklink2],
@@ -131,8 +129,11 @@ describe('FullItemPageComponent', () => {
 
     headTagService = new HeadTagServiceMock();
 
-    TestBed.configureTestingModule({
-      imports: [RouterModule.forRoot([]), BrowserAnimationsModule, FullItemPageComponent, TruncatePipe, VarDirective],
+    await TestBed.configureTestingModule({
+      imports: [
+        FullItemPageComponent,
+        RouterModule.forRoot([]),
+      ],
       providers: [
         { provide: ActivatedRoute, useValue: routeStub },
         { provide: ItemDataService, useValue: {} },
@@ -145,31 +146,35 @@ describe('FullItemPageComponent', () => {
         { provide: PLATFORM_ID, useValue: 'server' },
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: HardRedirectService, useValue: {} },
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
-    })
-      .overrideComponent(FullItemPageComponent, {
-        remove: {
-          imports: [
-            ItemVersionsComponent,
-            ItemVersionsNoticeComponent,
-            ThemedLoadingComponent,
-            ThemedItemPageTitleFieldComponent,
-            DsoEditMenuComponent,
-            ThemedItemAlertsComponent,
-            CollectionsComponent,
-            ThemedFullFileSectionComponent,
-          ],
-        },
-        add: { changeDetection: ChangeDetectionStrategy.Default },
-      }).compileComponents();
-  }));
+    }).overrideComponent(FullItemPageComponent, {
+      add: {
+        changeDetection: ChangeDetectionStrategy.Eager,
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
+      remove: {
+        imports: [
+          ItemVersionsComponent,
+          ItemVersionsNoticeComponent,
+          ThemedLoadingComponent,
+          ThemedItemPageTitleFieldComponent,
+          DsoEditMenuComponent,
+          ThemedItemAlertsComponent,
+          CollectionsComponent,
+          ThemedFullFileSectionComponent,
+        ],
+      },
+    }).compileComponents();
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(FullItemPageComponent);
     comp = fixture.componentInstance;
     fixture.detectChanges();
-  }));
+  });
 
   afterEach(() => {
     fixture.debugElement.nativeElement.remove();
@@ -188,16 +193,16 @@ describe('FullItemPageComponent', () => {
     expect(simpleViewBtn).toBeTruthy();
   });
 
-  it('should not show simple view button when originated from workflow', fakeAsync(() => {
+  it('should not show simple view button when originated from workflow', async () => {
     routeData.wfi = createSuccessfulRemoteDataObject$({ id: 'wfiId' });
     comp.ngOnInit();
     fixture.detectChanges();
-    fixture.whenStable().then(() => {
-      expect(comp.fromSubmissionObject).toBe(true);
-      const simpleViewBtn = fixture.debugElement.query(By.css('.simple-view-link'));
-      expect(simpleViewBtn).toBeFalsy();
-    });
-  }));
+    await fixture.whenStable();
+
+    expect(comp.fromSubmissionObject).toBe(true);
+    const simpleViewBtn = fixture.debugElement.query(By.css('.simple-view-link'));
+    expect(simpleViewBtn).toBeFalsy();
+  });
 
   describe('when the item is withdrawn and the user is an admin', () => {
     beforeEach(() => {

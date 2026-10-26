@@ -1,14 +1,15 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ActivatedRoute } from '@angular/router';
 import { RemoteDataBuildService } from '@dspace/core/cache/builders/remote-data-build.service';
 import { ObjectCacheService } from '@dspace/core/cache/object-cache.service';
+import { coreReducers } from '@dspace/core/core.reducers';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { CommunityDataService } from '@dspace/core/data/community-data.service';
 import { DefaultChangeAnalyzer } from '@dspace/core/data/default-change-analyzer.service';
@@ -19,25 +20,24 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { HALEndpointService } from '@dspace/core/shared/hal-endpoint.service';
 import { Item } from '@dspace/core/shared/item.model';
+import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
 import { UUIDService } from '@dspace/core/shared/uuid.service';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { Store } from '@ngrx/store';
+import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import {
   Observable,
   of,
 } from 'rxjs';
 
-import { MetadataValue } from '../../../../../core/shared/metadata.models';
 import { ThemedThumbnailComponent } from '../../../../../thumbnail/themed-thumbnail.component';
 import { ThemedBadgesComponent } from '../../../../object-collection/shared/badges/themed-badges.component';
 import { TruncatableComponent } from '../../../../truncatable/truncatable.component';
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
 import { TruncatablePartComponent } from '../../../../truncatable/truncatable-part/truncatable-part.component';
-import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { ItemSearchResultGridElementComponent } from './item-search-result-grid-element.component';
 
 const mockItemWithMetadata: ItemSearchResult = new ItemSearchResult();
@@ -230,15 +230,12 @@ export function getEntityGridElementTestComponent(component, searchResultWithMet
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
         imports: [
-          NoopAnimationsModule,
-          TruncatePipe,
           component,
         ],
         providers: [
           { provide: TruncatableService, useValue: truncatableServiceStub },
           { provide: ObjectCacheService, useValue: {} },
           { provide: UUIDService, useValue: {} },
-          { provide: Store, useValue: {} },
           { provide: RemoteDataBuildService, useValue: {} },
           { provide: CommunityDataService, useValue: {} },
           { provide: HALEndpointService, useValue: {} },
@@ -248,10 +245,18 @@ export function getEntityGridElementTestComponent(component, searchResultWithMet
           { provide: DefaultChangeAnalyzer, useValue: {} },
           { provide: BitstreamDataService, useValue: mockBitstreamDataService },
           { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+          provideAnimationsAsync(),
+          provideMockStore({
+            initialState: {
+              core: coreReducers,
+            },
+          }),
           provideTranslateService(),
         ],
       }).overrideComponent(component, {
-        add: { changeDetection: ChangeDetectionStrategy.Default },
+        add: {
+          schemas: [CUSTOM_ELEMENTS_SCHEMA],
+        },
         remove: {
           imports: [
             ThemedThumbnailComponent, ThemedBadgesComponent, TruncatableComponent, TruncatablePartComponent,
@@ -260,10 +265,10 @@ export function getEntityGridElementTestComponent(component, searchResultWithMet
       }).compileComponents();
     }));
 
-    beforeEach(waitForAsync(() => {
+    beforeEach(() => {
       fixture = TestBed.createComponent(component);
       comp = fixture.componentInstance;
-    }));
+    });
 
     fieldsToCheck.forEach((field) => {
       describe(`when the item has "${field}" metadata`, () => {

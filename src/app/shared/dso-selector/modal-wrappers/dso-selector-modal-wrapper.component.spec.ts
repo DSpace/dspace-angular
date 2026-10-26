@@ -20,7 +20,10 @@ import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { provideTranslateService } from '@ngx-translate/core';
+import {
+  provideTranslateService,
+  TranslatePipe,
+} from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 
 import { DSOSelectorComponent } from '../dso-selector/dso-selector.component';
@@ -162,8 +165,8 @@ describe('DSOSelectorModalWrapperComponent', () => {
   templateUrl: './dso-selector-modal-wrapper.component.html',
   imports: [
     DSOSelectorComponent,
+    TranslatePipe,
   ],
-  providers: [provideTranslateService()],
 })
 class TestComponent extends DSOSelectorModalWrapperComponent implements OnInit {
   objectType = DSpaceObjectType.ITEM;

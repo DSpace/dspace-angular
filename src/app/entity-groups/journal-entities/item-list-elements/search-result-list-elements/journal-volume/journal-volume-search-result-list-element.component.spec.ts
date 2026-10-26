@@ -1,5 +1,7 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -22,7 +24,6 @@ import { getMockThemeService } from '../../../../../shared/theme-support/test/th
 import { TruncatableComponent } from '../../../../../shared/truncatable/truncatable.component';
 import { TruncatableService } from '../../../../../shared/truncatable/truncatable.service';
 import { TruncatablePartComponent } from '../../../../../shared/truncatable/truncatable-part/truncatable-part.component';
-import { TruncatePipe } from '../../../../../shared/utils/truncate.pipe';
 import { ThemedThumbnailComponent } from '../../../../../thumbnail/themed-thumbnail.component';
 import { JournalVolumeSearchResultListElementComponent } from './journal-volume-search-result-list-element.component';
 
@@ -85,25 +86,33 @@ const enviromentNoThumbs = {
 };
 
 describe('JournalVolumeSearchResultListElementComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, JournalVolumeSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        JournalVolumeSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
         { provide: APP_CONFIG, useValue: environmentUseThumbs },
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        provideZoneChangeDetection(),
       ],
     }).overrideComponent(JournalVolumeSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [
-          ThemedThumbnailComponent, NgClass, ThemedBadgesComponent, TruncatableComponent, TruncatablePartComponent,
+          ThemedBadgesComponent,
+          ThemedThumbnailComponent,
+          TruncatableComponent,
+          TruncatablePartComponent,
         ],
       },
     }).compileComponents();
-  }));
+  });
 
   beforeEach(waitForAsync(() => {
     fixture = TestBed.createComponent(JournalVolumeSearchResultListElementComponent);
@@ -177,9 +186,11 @@ describe('JournalVolumeSearchResultListElementComponent', () => {
 
 describe('JournalVolumeSearchResultListElementComponent', () => {
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [TruncatePipe, JournalVolumeSearchResultListElementComponent],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        JournalVolumeSearchResultListElementComponent,
+      ],
       providers: [
         { provide: TruncatableService, useValue: mockTruncatableService },
         { provide: DSONameService, useClass: DSONameServiceMock },
@@ -188,7 +199,9 @@ describe('JournalVolumeSearchResultListElementComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
       ],
     }).overrideComponent(JournalVolumeSearchResultListElementComponent, {
-      add: { changeDetection: ChangeDetectionStrategy.Default },
+      add: {
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      },
       remove: {
         imports: [
           ThemedThumbnailComponent,
@@ -198,16 +211,16 @@ describe('JournalVolumeSearchResultListElementComponent', () => {
         ],
       },
     }).compileComponents();
-  }));
+  });
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     fixture = TestBed.createComponent(JournalVolumeSearchResultListElementComponent);
     journalVolumeListElementComponent = fixture.componentInstance;
-  }));
+  });
 
   describe('with environment.browseBy.showThumbnails set to false', () => {
     beforeEach(() => {
-      journalVolumeListElementComponent.object = mockItemWithMetadata;
+      fixture.componentRef.setInput('object', mockItemWithMetadata);
       fixture.detectChanges();
     });
 

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -40,6 +43,9 @@ describe('MetadataDirective', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HostComponent],
+      providers: [
+        provideZoneChangeDetection(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HostComponent);

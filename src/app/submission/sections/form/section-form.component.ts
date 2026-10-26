@@ -1,4 +1,3 @@
-
 import {
   ChangeDetectorRef,
   Component,
@@ -14,7 +13,6 @@ import { SubmissionFormsConfigDataService } from '@dspace/core/config/submission
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { RequestService } from '@dspace/core/data/request.service';
 import { JsonPatchOperationPathCombiner } from '@dspace/core/json-patch/builder/json-patch-operation-path-combiner';
-import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { FormFieldPreviousValueObject } from '@dspace/core/shared/form/models/form-field-previous-value-object';
 import {
@@ -165,32 +163,11 @@ export class SubmissionSectionFormComponent extends SectionModelComponent implem
    */
   @ViewChild('formRef') private formRef: FormComponent;
 
-  /**
-   * Initialize instance variables
-   *
-   * @param {ChangeDetectorRef} cdr
-   * @param {FormBuilderService} formBuilderService
-   * @param {SectionFormOperationsService} formOperationsService
-   * @param {FormService} formService
-   * @param {SubmissionFormsConfigDataService} formConfigService
-   * @param {NotificationsService} notificationsService
-   * @param {SectionsService} sectionService
-   * @param {SubmissionService} submissionService
-   * @param {TranslateService} translate
-   * @param {SubmissionObjectService} submissionObjectService
-   * @param {ObjectCacheService} objectCache
-   * @param {RequestService} requestService
-   * @param {string} injectedCollectionId
-   * @param {string} entityType
-   * @param {SectionDataObject} injectedSectionData
-   * @param {string} injectedSubmissionId
-   */
   constructor(protected cdr: ChangeDetectorRef,
               protected formBuilderService: FormBuilderService,
               protected formOperationsService: SectionFormOperationsService,
               protected formService: FormService,
               protected formConfigService: SubmissionFormsConfigDataService,
-              protected notificationsService: NotificationsService,
               protected sectionService: SectionsService,
               protected submissionService: SubmissionService,
               protected translate: TranslateService,

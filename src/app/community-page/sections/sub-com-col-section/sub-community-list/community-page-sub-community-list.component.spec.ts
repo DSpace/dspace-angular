@@ -1,11 +1,13 @@
-import { DebugElement } from '@angular/core';
+import {
+  DebugElement,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
-  waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { RouterModule } from '@angular/router';
 import { CommunityDataService } from '@dspace/core/data/community-data.service';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
@@ -148,12 +150,11 @@ describe('CommunityPageSubCommunityListComponent', () => {
 
   themeService = getMockThemeService();
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
         NgbModule,
-        NoopAnimationsModule,
         CommunityPageSubCommunityListComponent,
       ],
       providers: [
@@ -166,10 +167,12 @@ describe('CommunityPageSubCommunityListComponent', () => {
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SearchConfigurationService, useValue: new SearchConfigurationServiceStub() },
+        provideAnimationsAsync(),
         provideTranslateService(),
+        provideZoneChangeDetection(),
       ],
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CommunityPageSubCommunityListComponent);
