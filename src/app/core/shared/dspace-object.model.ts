@@ -62,6 +62,13 @@ export class DSpaceObject extends ListableObject implements CacheableObject {
   type: ResourceType;
 
   /**
+   * The REST category and type of this object, e.g. 'core.item' or 'submission.workspaceitem'
+   */
+  @excludeFromEquals
+  @autoserialize
+  uniqueType: string;
+
+  /**
    * A shorthand to get this DSpaceObject's self link
    */
   get self(): string {

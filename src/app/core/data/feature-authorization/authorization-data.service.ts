@@ -7,9 +7,11 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
+  combineLatest,
   EMPTY,
   Observable,
   of,
+  throwError,
 } from 'rxjs';
 import {
   catchError,
@@ -19,6 +21,7 @@ import {
   reduce,
   switchMap,
   take,
+  tap,
 } from 'rxjs/operators';
 
 import { AuthService } from '../../auth/auth.service';
@@ -50,6 +53,18 @@ import {
   oneAuthorizationMatchesFeature,
 } from './authorization-utils';
 import { FeatureID } from './feature-id';
+import { ObjectAuthorizationsState } from './object-authorizations-state.model';
+
+/**
+ * How long batched grants are kept when the service doesn't define a responseMsToLive,
+ * matching the default of the RequestService
+ */
+const DEFAULT_BATCHED_GRANTS_MS_TO_LIVE = 15 * 60 * 1000;
+
+/**
+ * The key of the anonymous visitor, see {@link AuthorizationDataService#getCurrentUserKey}
+ */
+const ANONYMOUS_USER_KEY = 'anonymous';
 
 /**
  * A service to retrieve {@link Authorization}s from the REST API
@@ -60,8 +75,16 @@ import { FeatureID } from './feature-id';
 export class AuthorizationDataService extends BaseDataService<Authorization> implements SearchData<Authorization> {
   protected linkPath = 'authorizations';
   protected searchByObjectPath = 'object';
+  protected searchByObjectsPath = 'objects';
 
   private searchData: SearchDataImpl<Authorization>;
+
+  /**
+   * Grants retrieved with a batched "objects" search (see {@link getAuthorizationForObjects}), keyed by
+   * the current user (see {@link getCurrentUserKey}) and the object's self link, so that they're never
+   * reused for a different user.
+   */
+  private batchedGrants = new Map<string, { expiresAt: number, grants: { [featureId: string]: boolean } }>();
 
   constructor(
     protected requestService: RequestService,
@@ -80,6 +103,7 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
    * Set all authorization requests to stale
    */
   invalidateAuthorizationsRequestCache() {
+    this.batchedGrants.clear();
     this.requestService.setStaleByHrefSubstring(this.linkPath);
   }
 
@@ -101,10 +125,16 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
       return this.authService.isAuthenticationReady().pipe(
         filter((ready: boolean) => ready),
         take(1),
-        switchMap(() => this.authService.isAuthenticated().pipe(take(1))),
-        switchMap((authenticated: boolean) => authenticated
-          ? this.checkAuthorization(featureId, objectUrl, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale)
-          : this.checkAnonymousAuthorization(featureId, objectUrl, useCachedVersionIfAvailable, reRequestOnStale)),
+        switchMap(() => this.getCurrentUserKey()),
+        switchMap((userKey: string | null) => {
+          const batchedGrant = this.getBatchedGrant(userKey, featureId, objectUrl, useCachedVersionIfAvailable);
+          if (hasValue(batchedGrant)) {
+            return of(batchedGrant);
+          }
+          return userKey === ANONYMOUS_USER_KEY
+            ? this.checkAnonymousAuthorization(featureId, objectUrl, useCachedVersionIfAvailable, reRequestOnStale)
+            : this.checkAuthorization(featureId, objectUrl, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale);
+        }),
       );
     }
     return this.checkAuthorization(featureId, objectUrl, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale);
@@ -172,6 +202,177 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
       catchError(() => of([])),
       oneAuthorizationMatchesFeature(featureId),
     );
+  }
+
+  /**
+   * Get the grants of a list of features on a list of objects of the same type, using a single batched
+   * "objects" search (following all of its pages).
+   * When no EPerson is provided, the grants are kept for the current user, so that following
+   * {@link isAuthorized} checks of the same features on the same objects need no further request.
+   */
+  getAuthorizationForObjects(uuidList: string[], type: string, featuresId: FeatureID[] = [], ePersonUuid?: string, hrefs: string[] = [], useCachedVersionIfAvailable = true, reRequestOnStale = true): Observable<ObjectAuthorizationsState> {
+    const userKey$: Observable<string | null> = hasValue(ePersonUuid) ? of(null) : this.authService.isAuthenticationReady().pipe(
+      filter((ready: boolean) => ready),
+      take(1),
+      switchMap(() => this.getCurrentUserKey()),
+    );
+    return userKey$.pipe(
+      switchMap((userKey: string | null) => this.searchObjectsAuthorizations(uuidList, type, featuresId, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale).pipe(
+        switchMap((authorizations: Authorization[]) => this.toObjectAuthorizationsState(authorizations, featuresId, hrefs)),
+        tap((state: ObjectAuthorizationsState) => this.storeBatchedGrants(userKey, state)),
+      )),
+    );
+  }
+
+  /**
+   * Retrieve all the {@link Authorization}s (following every page) of a list of features on a list of objects,
+   * with their object and feature resolved.
+   * A 401 response is treated as no authorizations, any other failure results in an error.
+   */
+  searchObjectsAuthorizations(uuidList: string[], type: string, featuresId: FeatureID[] = [], ePersonUuid?: string, useCachedVersionIfAvailable = true, reRequestOnStale = true): Observable<Authorization[]> {
+    return this.findAllPages((page: number) => this.searchByObjects(
+      uuidList, type, featuresId, ePersonUuid, { elementsPerPage: 100, currentPage: page },
+      useCachedVersionIfAvailable, reRequestOnStale,
+      followLink<Authorization>('object'),
+      followLink<Authorization>('feature'),
+    ));
+  }
+
+  /**
+   * Search for a list of {@link Authorization}s using the "objects" search endpoint
+   */
+  searchByObjects(uuidList: string[], type: string, featuresId: FeatureID[] = [], ePersonUuid?: string, options: FindListOptions = {}, useCachedVersionIfAvailable = true, reRequestOnStale = true, ...linksToFollow: FollowLinkConfig<Authorization>[]): Observable<RemoteData<PaginatedList<Authorization>>> {
+    return this.searchBy(
+      this.searchByObjectsPath,
+      this.createSearchOptionsForObjects(uuidList, type, options, ePersonUuid, featuresId),
+      useCachedVersionIfAvailable,
+      reRequestOnStale,
+      ...linksToFollow,
+    );
+  }
+
+  /**
+   * The key the batched grants of the current visitor are kept with: {@link ANONYMOUS_USER_KEY} for anonymous
+   * visitors, the EPerson's ID for authenticated ones, or null when the authenticated EPerson isn't known yet
+   * (in which case nothing is kept nor reused).
+   */
+  private getCurrentUserKey(): Observable<string | null> {
+    return combineLatest([
+      this.authService.isAuthenticated(),
+      this.authService.getAuthenticatedUserIdFromStore(),
+    ]).pipe(
+      take(1),
+      map(([authenticated, userId]: [boolean, string]) => {
+        if (!authenticated) {
+          return ANONYMOUS_USER_KEY;
+        }
+        return hasValue(userId) ? `eperson:${userId}` : null;
+      }),
+    );
+  }
+
+  /**
+   * The grant of a feature on an object already retrieved for the current user by {@link getAuthorizationForObjects}, if any.
+   */
+  private getBatchedGrant(userKey: string | null, featureId: FeatureID, objectUrl: string, useCachedVersionIfAvailable: boolean): boolean | undefined {
+    if (!useCachedVersionIfAvailable || hasNoValue(userKey) || hasNoValue(objectUrl)) {
+      return undefined;
+    }
+    const batched = this.batchedGrants.get(`${userKey}|${objectUrl}`);
+    if (hasValue(batched) && batched.expiresAt > Date.now()) {
+      return batched.grants[featureId];
+    }
+    return undefined;
+  }
+
+  /**
+   * Keep the grants of a batched search for the given user, merged with the ones already kept for the same objects.
+   * Expired entries are removed, so that browsing many objects doesn't grow the map indefinitely.
+   */
+  private storeBatchedGrants(userKey: string | null, state: ObjectAuthorizationsState): void {
+    if (hasNoValue(userKey)) {
+      return;
+    }
+    const now = Date.now();
+    this.batchedGrants.forEach((entry, key) => {
+      if (entry.expiresAt <= now) {
+        this.batchedGrants.delete(key);
+      }
+    });
+    Object.keys(state).forEach((href: string) => {
+      const key = `${userKey}|${href}`;
+      const existing = this.batchedGrants.get(key);
+      this.batchedGrants.set(key, {
+        expiresAt: now + (this.responseMsToLive ?? DEFAULT_BATCHED_GRANTS_MS_TO_LIVE),
+        grants: Object.assign({}, hasValue(existing) ? existing.grants : {}, state[href]),
+      });
+    });
+  }
+
+  /**
+   * Retrieve all the pages of a paginated {@link Authorization}s search.
+   * A 401 response is treated as no authorizations, any other failure results in an error.
+   */
+  private findAllPages(search: (page: number) => Observable<RemoteData<PaginatedList<Authorization>>>, page = 1, collected: Authorization[] = []): Observable<Authorization[]> {
+    return search(page).pipe(
+      getFirstCompletedRemoteData(),
+      switchMap((rd: RemoteData<PaginatedList<Authorization>>) => {
+        if (rd.hasFailed) {
+          return rd.statusCode === 401 ? of(collected) : throwError(() => new Error(`The authorizations search failed with status ${rd.statusCode}`));
+        }
+        const all = [...collected, ...(rd.payload?.page ?? [])];
+        const totalPages = rd.payload?.pageInfo?.totalPages ?? 1;
+        return page < totalPages ? this.findAllPages(search, page + 1, all) : of(all);
+      }),
+    );
+  }
+
+  /**
+   * Map {@link Authorization}s to the grants of each feature on each object.
+   * Every given href and feature is included, with the feature not granted unless an authorization is found for it.
+   */
+  private toObjectAuthorizationsState(authorizations: Authorization[], featureIDs: FeatureID[], hrefs: string[]): Observable<ObjectAuthorizationsState> {
+    const state: ObjectAuthorizationsState = {};
+    hrefs.forEach((href: string) => {
+      state[href] = {};
+      featureIDs.forEach((id: FeatureID) => state[href][id] = false);
+    });
+
+    const withLinks = authorizations.filter((authorization: Authorization) => hasValue(authorization.object) && hasValue(authorization.feature));
+    if (withLinks.length === 0) {
+      return of(state);
+    }
+    return combineLatest(withLinks.map((authorization: Authorization) => combineLatest([
+      authorization.object.pipe(getFirstCompletedRemoteData()),
+      authorization.feature.pipe(getFirstCompletedRemoteData()),
+    ]))).pipe(
+      take(1),
+      map((pairs) => {
+        pairs.forEach(([objectRD, featureRD]) => {
+          if (hasValue(objectRD.payload?.self) && hasValue(featureRD.payload?.id)) {
+            state[objectRD.payload.self] = Object.assign({}, state[objectRD.payload.self], { [featureRD.payload.id]: true });
+          }
+        });
+        return state;
+      }),
+    );
+  }
+
+  /**
+   * Create {@link FindListOptions} with {@link RequestParam}s containing a "type", a series of "uuid" and "feature"
+   * and/or an "eperson" parameter
+   */
+  private createSearchOptionsForObjects(uuidList: string[], type: string, options: FindListOptions = {}, ePersonUuid?: string, featuresId: FeatureID[] = []): FindListOptions {
+    const params: RequestParam[] = isNotEmpty(options.searchParams) ? [...options.searchParams] : [];
+    params.push(new RequestParam('type', type));
+    uuidList.forEach((uuid: string) => params.push(new RequestParam('uuid', uuid)));
+    featuresId.forEach((feature: FeatureID) => params.push(new RequestParam('feature', feature)));
+    if (hasValue(ePersonUuid)) {
+      params.push(new RequestParam('eperson', ePersonUuid));
+    }
+    return Object.assign(new FindListOptions(), options, {
+      searchParams: params,
+    });
   }
 
   /**
