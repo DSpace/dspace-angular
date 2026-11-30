@@ -86,10 +86,16 @@
 
 .menu-toggle {
   position: absolute;
-  top: 0;
-  left: -30px;
+  top: 15px;
+  left: -15px;
   z-index: 1000;
   opacity: 0.5;
+  height: 32px;
+  width: 32px;
+  display: flex;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
 }
 
 .menu-toggle:hover {

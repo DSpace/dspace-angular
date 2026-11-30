@@ -10,6 +10,7 @@ import {
   provideRouter,
 } from '@angular/router';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
+import { RouteService } from '@dspace/core/services/route.service';
 import { HostWindowServiceStub } from '@dspace/core/testing/host-window-service.stub';
 import { loaderTabs } from '@dspace/core/testing/layout-tab.mocks';
 import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
@@ -17,6 +18,7 @@ import {
   TranslateLoader,
   TranslateModule,
 } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
 import { Item } from '../../core/shared/item.model';
 import { DynamicComponentLoaderDirective } from '../../shared/abstract-component-loader/dynamic-component-loader.directive';
@@ -66,6 +68,7 @@ describe('DynamicLayoutLoaderComponent', () => {
       ],
       providers: [
         provideRouter([]),
+        { provide: RouteService, useValue: { getPreviousUrl: () => of(''), storeUrlInSession: () => {}, getUrlFromSession: () => null } },
         { provide: ActivatedRoute, useValue: { snapshot: {
           paramMap: {
             get: (key: string) => {

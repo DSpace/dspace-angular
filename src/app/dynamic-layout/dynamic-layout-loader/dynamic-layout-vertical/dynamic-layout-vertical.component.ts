@@ -11,10 +11,11 @@ import {
 
 import { DsoEditMenuComponent } from '../../../shared/dso-page/dso-edit-menu/dso-edit-menu.component';
 import { HostWindowService } from '../../../shared/host-window.service';
+import { ThemedResultsBackButtonComponent } from '../../../shared/results-back-button/themed-results-back-button.component';
 import { dynamicLayoutPage } from '../../decorators/dynamic-layout-page.decorator';
 import { DynamicLayoutMatrixComponent } from '../../dynamic-layout-matrix/dynamic-layout-matrix.component';
 import { LayoutPage } from '../../enums/layout-page.enum';
-import { DynamicLayoutPageDirective } from '../../models/dynamic-layout-page.directive';
+import { DynamicLayoutBackButtonDirective } from '../../models/dynamic-layout-back-button.directive';
 import { DynamicLayoutNavbarComponent } from '../dynamic-layout-horizontal/dynamic-layout-navbar/dynamic-layout-navbar.component';
 import { DynamicLayoutSidebarComponent } from './dynamic-layout-sidebar/dynamic-layout-sidebar.component';
 
@@ -34,9 +35,10 @@ import { DynamicLayoutSidebarComponent } from './dynamic-layout-sidebar/dynamic-
     DynamicLayoutMatrixComponent,
     DynamicLayoutNavbarComponent,
     DynamicLayoutSidebarComponent,
+    ThemedResultsBackButtonComponent,
   ],
 })
-export class DynamicLayoutVerticalComponent extends DynamicLayoutPageDirective {
+export class DynamicLayoutVerticalComponent extends DynamicLayoutBackButtonDirective {
 
   /**
    * Tabs to render
