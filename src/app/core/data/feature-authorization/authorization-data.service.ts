@@ -112,6 +112,7 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
    */
   invalidateAuthorizationsRequestCache() {
     this.batchedGrants.clear();
+    this.anonymousFeatureIds.clear();
     this.requestService.setStaleByHrefSubstring(this.linkPath);
   }
 
