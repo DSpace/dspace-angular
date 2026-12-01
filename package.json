@@ -126,7 +126,7 @@
     "filesize": "^10.1.6",
     "http-proxy-middleware": "^2.0.11",
     "http-terminator": "^3.2.0",
-    "isbot": "^5.2.2",
+    "isbot": "^5.2.3",
     "js-cookie": "3.0.8",
     "js-yaml": "^4.3.2",
     "json5": "^2.2.3",
