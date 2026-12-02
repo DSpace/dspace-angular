@@ -9,9 +9,10 @@
         <tr>
           <td></td>
           @for (header of headers; track header) {
+            @let label = report.reportType === 'TotalDownloads' && header === 'views' ? 'downloads' : header;
             <th scope="col"
               class="{{header}}-header">
-              {{ 'statistics.table.header.' + header | translate  }}
+              {{ 'statistics.table.header.' + label | translate }}
             </th>
           }
         </tr>

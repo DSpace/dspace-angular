@@ -5298,6 +5298,8 @@
 
   "statistics.table.header.views": "Views",
 
+  "statistics.table.header.downloads": "Downloads",
+
   "statistics.table.no-name": "(object name could not be loaded)",
 
   "submission.edit.breadcrumbs": "Edit Submission",
