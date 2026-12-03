@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -506,6 +509,7 @@ describe('ResourcePolicyFormComponent test suite', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

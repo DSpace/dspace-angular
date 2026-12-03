@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -20,6 +21,7 @@ import { AdvancedWorkflowActionType } from '../advanced-workflow-action-type';
 @Component({
   selector: 'ds-advanced-workflow-actions-loader',
   templateUrl: '../../../shared/abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

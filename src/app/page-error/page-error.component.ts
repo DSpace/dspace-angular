@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-base-page-error',
   styleUrls: ['./page-error.component.scss'],
   templateUrl: './page-error.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

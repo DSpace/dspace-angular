@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -44,6 +45,7 @@ import { MetadataFieldWrapperComponent } from '../../../shared/metadata-field-wr
 @Component({
   selector: 'ds-item-page-collections',
   templateUrl: './collections.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     MetadataFieldWrapperComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -32,6 +33,7 @@ import {
 @Component({
   selector: 'ds-base-edit-community-selector',
   templateUrl: './edit-community-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AuthorizedCommunitySelectorComponent,
     TranslatePipe,

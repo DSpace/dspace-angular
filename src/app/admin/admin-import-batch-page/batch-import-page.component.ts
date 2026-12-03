@@ -1,5 +1,8 @@
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
@@ -32,6 +35,7 @@ import { FileDropzoneNoUploaderComponent } from '../../shared/upload/file-dropzo
 @Component({
   selector: 'ds-batch-import-page',
   templateUrl: './batch-import-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FileDropzoneNoUploaderComponent,
     FormsModule,

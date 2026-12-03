@@ -1,5 +1,8 @@
 /* eslint-disable max-classes-per-file */
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -20,6 +23,7 @@ import { ComcolBrowseByComponent } from './comcol-browse-by.component';
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<span id="ComcolBrowseByComponent"></span>',
 })
 class BrowseByTestComponent {
@@ -28,6 +32,7 @@ class BrowseByTestComponent {
 @Component({
   selector: 'ds-browse-by-switcher',
   templateUrl: '../../../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

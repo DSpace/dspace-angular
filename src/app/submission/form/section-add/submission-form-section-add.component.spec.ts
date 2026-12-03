@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DebugElement,
@@ -219,6 +220,7 @@ describe('SubmissionFormSectionAddComponent Component', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbModule,
   ],

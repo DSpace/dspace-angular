@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../../shared/theme-support/themed.component';
 import { ItemStatusComponent } from './item-status.component';
 
 @Component({
   selector: 'ds-item-status',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../shared/theme-support/themed.component.html',
 })
 export class ThemedItemStatusComponent extends ThemedComponent<ItemStatusComponent> {

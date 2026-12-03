@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgTemplateOutlet,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
 
@@ -21,6 +24,7 @@ import { ThemedSearchFormComponent } from '../../../../app/shared/search-form/th
   styleUrls: ['../../../../app/home-page/home-page.component.scss'],
   // templateUrl: './home-page.component.html'
   templateUrl: '../../../../app/home-page/home-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     HomeCoarComponent,

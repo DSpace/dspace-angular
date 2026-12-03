@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -29,6 +30,7 @@ import { SubscriptionModalComponent } from '../subscription-modal/subscription-m
   selector: '[ds-subscription-view]',
   templateUrl: './subscription-view.component.html',
   styleUrls: ['./subscription-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     RouterLink,

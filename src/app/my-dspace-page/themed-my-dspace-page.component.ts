@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { MyDSpacePageComponent } from './my-dspace-page.component';
@@ -8,6 +11,7 @@ import { MyDSpacePageComponent } from './my-dspace-page.component';
  */
 @Component({
   selector: 'ds-my-dspace-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../shared/theme-support/themed.component.html',
 })
 export class ThemedMyDSpacePageComponent extends ThemedComponent<MyDSpacePageComponent> {

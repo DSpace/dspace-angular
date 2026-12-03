@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -38,6 +39,7 @@ import { SearchResultListElementComponent } from '../../search-result-list-eleme
   selector: 'ds-workflow-item-my-dspace-result-list-element',
   styleUrls: ['../../search-result-list-element/search-result-list-element.component.scss'],
   templateUrl: './workflow-item-search-result-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ListableObjectComponentLoaderComponent,

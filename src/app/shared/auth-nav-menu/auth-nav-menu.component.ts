@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -56,6 +57,7 @@ import { ThemedUserMenuComponent } from './user-menu/themed-user-menu.component'
   templateUrl: './auth-nav-menu.component.html',
   styleUrls: ['./auth-nav-menu.component.scss'],
   animations: [fadeInOut, fadeOut],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -27,6 +28,7 @@ import { getFirstSucceededRemoteDataPayload } from '../../core/shared/operators'
     NgbTooltip,
   ],
   templateUrl: './orcid-badge-and-tooltip.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './orcid-badge-and-tooltip.component.scss',
 })
 export class OrcidBadgeAndTooltipComponent implements OnInit {

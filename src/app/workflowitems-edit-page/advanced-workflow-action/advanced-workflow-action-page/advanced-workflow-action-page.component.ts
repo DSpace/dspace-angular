@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { AdvancedWorkflowActionsLoaderComponent } from '../advanced-workflow-act
   selector: 'ds-advanced-workflow-action-page',
   templateUrl: './advanced-workflow-action-page.component.html',
   styleUrls: ['./advanced-workflow-action-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AdvancedWorkflowActionsLoaderComponent,
     TranslatePipe,

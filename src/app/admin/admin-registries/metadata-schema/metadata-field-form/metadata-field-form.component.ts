@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -31,6 +32,7 @@ import { RegistryService } from '../../registry/registry.service';
 @Component({
   selector: 'ds-metadata-field-form',
   templateUrl: './metadata-field-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FormComponent,

@@ -4,7 +4,7 @@
 
       <h1 id="header" class="border-bottom pb-2">{{'admin.registries.schema.head' | translate}}: "{{schema?.prefix}}"</h1>
 
-      <p id="description" class="pb-2">{{'admin.registries.schema.description' | translate:{ namespace: schema?.namespace } }}</p>
+      <p id="description" class="pb-2">{{'admin.registries.schema.description' | translate:{ namespace: $safeNavigationMigration(schema?.namespace) } }}</p>
 
       <ds-metadata-field-form
         [metadataSchema]="schema"
@@ -12,11 +12,11 @@
 
       <h2>{{'admin.registries.schema.fields.head' | translate}}</h2>
 
-      <ng-container *ngVar="(metadataFields$ | async)?.payload as fields">
+      <ng-container *ngVar="$safeNavigationMigration((metadataFields$ | async)?.payload) as fields">
         @if (fields?.totalElements > 0) {
           <ds-pagination
             [paginationOptions]="config"
-            [collectionSize]="fields?.totalElements"
+            [collectionSize]="$safeNavigationMigration(fields?.totalElements)"
             [hideGear]="false"
             [hidePagerWhenSinglePage]="true">
             <div class="table-responsive">
@@ -33,7 +33,7 @@
                   @for (field of fields?.page; track field) {
                     <tr
                       [ngClass]="{'table-primary' : (activeField$ | async)?.id === field.id}">
-                      <td *ngVar="(selectedMetadataFieldIDs$ | async)?.includes(field.id) as selected">
+                      <td *ngVar="$safeNavigationMigration((selectedMetadataFieldIDs$ | async)?.includes(field.id)) as selected">
                         <input type="checkbox"
                           [attr.aria-label]="(selected ? 'admin.registries.schema.fields.deselect' : 'admin.registries.schema.fields.select') | translate"
                           [checked]="selected"

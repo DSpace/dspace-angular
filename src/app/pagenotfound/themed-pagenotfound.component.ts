@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { PageNotFoundComponent } from './pagenotfound.component';
@@ -8,6 +11,7 @@ import { PageNotFoundComponent } from './pagenotfound.component';
  */
 @Component({
   selector: 'ds-pagenotfound',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedPageNotFoundComponent extends ThemedComponent<PageNotFoundComponent> {

@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BrowseEntry } from '@dspace/core/shared/browse-entry.model';
 import { Context } from '@dspace/core/shared/context.model';
@@ -14,6 +17,7 @@ import { BrowseEntryListElementComponent as BaseComponent } from '../../../../..
   styleUrls: ['../../../../../../app/shared/object-list/browse-entry-list-element/browse-entry-list-element.component.scss'],
   // templateUrl: './browse-entry-list-element.component.html',
   templateUrl: '../../../../../../app/shared/object-list/browse-entry-list-element/browse-entry-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

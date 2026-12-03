@@ -1,5 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
@@ -11,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'ds-modify-item-overview',
   templateUrl: './modify-item-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     KeyValuePipe,
     TranslatePipe,

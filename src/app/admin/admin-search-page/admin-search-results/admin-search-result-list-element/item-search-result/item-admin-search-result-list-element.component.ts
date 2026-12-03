@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Context } from '@dspace/core/shared/context.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
@@ -14,6 +17,7 @@ import { ItemAdminSearchResultActionsComponent } from '../../item-admin-search-r
   selector: 'ds-item-admin-search-result-list-element',
   styleUrls: ['./item-admin-search-result-list-element.component.scss'],
   templateUrl: './item-admin-search-result-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ItemAdminSearchResultActionsComponent,
     ListableObjectComponentLoaderComponent,

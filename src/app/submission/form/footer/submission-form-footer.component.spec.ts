@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   SimpleChange,
@@ -266,6 +267,7 @@ describe('SubmissionFormFooterComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbModule,
   ],

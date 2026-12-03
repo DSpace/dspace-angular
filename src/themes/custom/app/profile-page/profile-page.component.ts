@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgTemplateOutlet,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -23,6 +26,7 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
   styleUrls: ['../../../../app/profile-page/profile-page.component.scss'],
   // templateUrl: './profile-page.component.html'
   templateUrl: '../../../../app/profile-page/profile-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

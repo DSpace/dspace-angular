@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -25,6 +26,7 @@ import { SuggestionEvidencesComponent } from './suggestion-evidences/suggestion-
   styleUrls: ['./suggestion-list-element.component.scss'],
   templateUrl: './suggestion-list-element.component.html',
   animations: [fadeIn],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ItemSearchResultListElementComponent,
     SuggestionActionsComponent,

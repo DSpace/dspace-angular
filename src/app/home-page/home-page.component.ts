@@ -3,6 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -37,6 +38,7 @@ import { ThemedTopLevelCommunityListComponent } from './top-level-community-list
   selector: 'ds-base-home-page',
   styleUrls: ['./home-page.component.scss'],
   templateUrl: './home-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     HomeCoarComponent,

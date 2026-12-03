@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../../../../../../../../app/my-dspace-page/my-dspace-configuration.service';
@@ -32,6 +35,7 @@ import { VarDirective } from '../../../../../../../../../app/shared/utils/var.di
     fadeIn,
     fadeInOut,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ErrorComponent,

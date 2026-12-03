@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../theme-support/themed.component';
 import { LangSwitchComponent } from './lang-switch.component';
@@ -8,6 +11,7 @@ import { LangSwitchComponent } from './lang-switch.component';
  */
 @Component({
   selector: 'ds-lang-switch',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedLangSwitchComponent extends ThemedComponent<LangSwitchComponent> {

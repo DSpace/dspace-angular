@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ListableNotificationObject } from '@dspace/core/shared/listable-notification-object.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -14,6 +17,7 @@ import { AbstractListableElementComponent } from '../../object-collection/shared
   selector: 'ds-listable-notification-object',
   templateUrl: './listable-notification-object.component.html',
   styleUrls: ['./listable-notification-object.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

@@ -30,7 +30,7 @@ import { PaginationComponent } from '../pagination/pagination.component';
  * This component renders a paginated set of results in the detail view.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   selector: 'ds-object-detail',
   styleUrls: ['./object-detail.component.scss'],

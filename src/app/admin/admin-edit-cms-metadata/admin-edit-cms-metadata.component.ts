@@ -4,6 +4,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -30,6 +31,7 @@ import { AlertComponent } from '../../shared/alert/alert.component';
   selector: 'ds-edit-homepage-metadata',
   templateUrl: './admin-edit-cms-metadata.component.html',
   styleUrls: ['./admin-edit-cms-metadata.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

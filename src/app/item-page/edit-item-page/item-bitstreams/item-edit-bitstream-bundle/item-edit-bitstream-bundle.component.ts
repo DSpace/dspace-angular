@@ -5,6 +5,7 @@ import {
 } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -76,6 +77,7 @@ import {
   selector: 'ds-item-edit-bitstream-bundle',
   styleUrls: ['../item-bitstreams.component.scss', './item-edit-bitstream-bundle.component.scss'],
   templateUrl: './item-edit-bitstream-bundle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BrowserOnlyPipe,
     BtnDisabledDirective,

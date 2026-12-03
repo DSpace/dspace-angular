@@ -4,6 +4,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -81,6 +82,7 @@ export interface ProcessOverviewTableEntry {
   selector: 'ds-process-overview-table',
   styleUrls: ['./process-overview-table.component.scss'],
   templateUrl: './process-overview-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgbCollapseModule,

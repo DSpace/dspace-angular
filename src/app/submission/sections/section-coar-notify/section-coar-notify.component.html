@@ -25,9 +25,9 @@
                               [attr.aria-label]="ldnPattern.pattern+'.dropdownanchor'"
                               type="text"
                               [readonly]="true"
-                              [ngClass]="{'border-danger': (getShownSectionErrors$(ldnPattern.pattern, serviceIndex) | async)?.length > 0}"
+                              [ngClass]="{'border-danger': $safeNavigationMigration((getShownSectionErrors$(ldnPattern.pattern, serviceIndex) | async)?.length) > 0}"
                               class="form-control w-100 scrollable-dropdown-input"
-                              [value]="ldnServiceByPattern[ldnPattern.pattern].services[serviceIndex]?.name"
+                              [value]="$safeNavigationMigration(ldnServiceByPattern[ldnPattern.pattern].services[serviceIndex]?.name)"
                               (click)="myDropdown.open()"
                               />
                           </div>

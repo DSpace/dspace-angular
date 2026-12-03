@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -32,6 +33,7 @@ import { AdvancedWorkflowActionType } from '../advanced-workflow-action-type';
   templateUrl: './advanced-workflow-action-rating.component.html',
   styleUrls: ['./advanced-workflow-action-rating.component.scss'],
   preserveWhitespaces: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,

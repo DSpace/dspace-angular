@@ -4,6 +4,7 @@ import {
 } from '@angular/cdk/tree';
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -37,6 +38,7 @@ import { FlatNode } from '../flat-node.model';
   selector: 'ds-base-community-list',
   templateUrl: './community-list.component.html',
   styleUrls: ['./community-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CdkTreeModule,

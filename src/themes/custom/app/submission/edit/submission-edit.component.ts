@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { SubmissionEditComponent as BaseComponent } from '../../../../../app/submission/edit/submission-edit.component';
 import { ThemedSubmissionFormComponent } from '../../../../../app/submission/form/themed-submission-form.component';
@@ -9,6 +12,7 @@ import { ThemedSubmissionFormComponent } from '../../../../../app/submission/for
   styleUrls: ['../../../../../app/submission/edit/submission-edit.component.scss'],
   // templateUrl: './submission-edit.component.html'
   templateUrl: '../../../../../app/submission/edit/submission-edit.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedSubmissionFormComponent,
   ],

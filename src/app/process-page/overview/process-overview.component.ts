@@ -3,6 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -29,6 +30,7 @@ import { ProcessOverviewTableComponent } from './table/process-overview-table.co
 @Component({
   selector: 'ds-process-overview',
   templateUrl: './process-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

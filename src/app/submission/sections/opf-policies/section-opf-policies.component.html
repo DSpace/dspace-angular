@@ -16,7 +16,7 @@
   </div>
 }
 
-<ng-container *ngVar="(jiscOpfPoliciesData$ | async)?.opfResponse as opfData">
+<ng-container *ngVar="$safeNavigationMigration((jiscOpfPoliciesData$ | async)?.opfResponse) as opfData">
   @if (!hasNoData() && (!!opfData && !opfData.error)) {
     @for (journal of opfData.journals; track journal; let j = $index) {
       <div class="mb-3 border-bottom" data-test="collapse">

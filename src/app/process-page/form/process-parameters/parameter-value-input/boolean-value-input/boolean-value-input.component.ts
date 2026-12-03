@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
   Optional,
@@ -22,6 +23,7 @@ import { ValueInputComponent } from '../value-input.component';
   imports: [
     TranslatePipe,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   viewProviders: [
     {
       provide: ControlContainer,

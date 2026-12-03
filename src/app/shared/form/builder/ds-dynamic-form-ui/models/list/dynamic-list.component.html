@@ -5,7 +5,7 @@
       [attr.tabindex]="model.tabIndex"
       [id]="id"
       [formGroupName]="model.id"
-      [ngClass]="model.layout.element?.control">
+      [ngClass]="$safeNavigationMigration(model.layout.element?.control)">
       @for (columnItems of items; track columnItems) {
         <div class="col-sm">
           @for (item of columnItems; track item) {
@@ -23,9 +23,9 @@
                 (focus)="onFocus($event)"/>
               <label class="form-check-label"
                 [class.disabled]="model.disabled"
-                [ngClass]="model.layout.element?.control"
+                [ngClass]="$safeNavigationMigration(model.layout.element?.control)"
                 [for]="item.id">
-                <span [ngClass]="model.layout.element?.label" [innerHTML]="item.label"></span>
+                <span [ngClass]="$safeNavigationMigration(model.layout.element?.label)" [innerHTML]="item.label"></span>
               </label>
             </div>
           }
@@ -39,7 +39,7 @@
       class="row"
       [attr.tabindex]="model.tabIndex"
       [id]="id"
-      [ngClass]="model.layout.element?.control">
+      [ngClass]="$safeNavigationMigration(model.layout.element?.control)">
       @for (columnItems of items; track columnItems) {
         <div class="col-sm">
           @for (item of columnItems; track item) {
@@ -55,9 +55,9 @@
                 (focus)="onFocus($event)"/>
               <label class="form-check-label"
                 [class.disabled]="model.disabled"
-                [ngClass]="model.layout.element?.control"
+                [ngClass]="$safeNavigationMigration(model.layout.element?.control)"
                 [for]="item.id">
-                <span [ngClass]="model.layout.element?.label" [innerHTML]="item.label"></span>
+                <span [ngClass]="$safeNavigationMigration(model.layout.element?.label)" [innerHTML]="item.label"></span>
               </label>
             </div>
           }

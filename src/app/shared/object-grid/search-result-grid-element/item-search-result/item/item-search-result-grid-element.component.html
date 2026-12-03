@@ -6,7 +6,7 @@
     <a [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'" [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null" [routerLink]="[itemPageRoute]"
       class="card-img-top full-width" tabindex="-1" [attr.title]="'search.results.view-result' | translate">
       <div>
-        <ds-thumbnail [thumbnail]="dso?.thumbnail | async" [limitWidth]="false">
+        <ds-thumbnail [thumbnail]="$safeNavigationMigration(dso?.thumbnail) | async" [limitWidth]="false">
         </ds-thumbnail>
       </div>
     </a>
@@ -14,7 +14,7 @@
   @if (linkType === linkTypes.None) {
     <span class="card-img-top full-width">
       <div>
-        <ds-thumbnail [thumbnail]="dso?.thumbnail | async" [limitWidth]="false">
+        <ds-thumbnail [thumbnail]="$safeNavigationMigration(dso?.thumbnail) | async" [limitWidth]="false">
         </ds-thumbnail>
       </div>
     </span>

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { LogoutPageComponent } from './logout-page.component';
@@ -8,6 +11,7 @@ import { LogoutPageComponent } from './logout-page.component';
  */
 @Component({
   selector: 'ds-logout-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../shared/theme-support/themed.component.html',
 })
 export class ThemedLogoutPageComponent extends ThemedComponent<LogoutPageComponent> {

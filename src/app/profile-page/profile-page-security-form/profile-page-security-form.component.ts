@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -33,6 +34,7 @@ import { FormComponent } from '../../shared/form/form.component';
 @Component({
   selector: 'ds-profile-page-security-form',
   templateUrl: './profile-page-security-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     FormComponent,

@@ -3,7 +3,7 @@
     <ds-pagination
       [paginationOptions]="paginationOptions"
       [sortOptions]="sortOptions"
-      [collectionSize]="itemsRD?.payload?.totalElements"
+      [collectionSize]="$safeNavigationMigration(itemsRD?.payload?.totalElements)"
       [hidePagerWhenSinglePage]="true"
       [hideGear]="true">
       <div class="table-responsive mt-2">
@@ -24,9 +24,9 @@
                 <td><input #selectItemBtn [attr.aria-label]="(selectItemBtn.checked ? 'item.select.table.deselect' : 'item.select.table.select') | translate" [disabled]="(selectItem.canSelect$ | async) === false" class="item-checkbox" [ngModel]="selectItem.selected$ | async" (change)="switch(selectItem.dso.id)" type="checkbox" name="{{selectItem.dso.id}}"></td>
                 @if (!hideCollection) {
                   <td>
-                    <span *ngVar="(selectItem.dso.owningCollection | async)?.payload as collection">
+                    <span *ngVar="$safeNavigationMigration((selectItem.dso.owningCollection | async)?.payload) as collection">
                       @if (collection) {
-                        <a [routerLink]="['/collections', collection?.id]">
+                        <a [routerLink]="['/collections', $safeNavigationMigration(collection?.id)]">
                           {{ dsoNameService.getName(collection) }}
                         </a>
                       }

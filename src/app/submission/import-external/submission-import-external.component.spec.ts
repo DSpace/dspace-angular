@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   inject,
@@ -545,6 +548,7 @@ describe('SubmissionImportExternalComponent test suite', () => {
 // declare a test component
 @Component({
   selector: 'ds-test-cmp',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class TestComponent {

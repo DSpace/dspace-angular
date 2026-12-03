@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -253,6 +254,7 @@ describe('SubmissionSectionDuplicatesComponent test suite', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BrowserModule,
     FormsModule,

@@ -72,7 +72,7 @@
       [currentScope]="(currentScope$ | async)"
       [filters]="filtersRD$.asObservable()"
       [refreshFilters]="refreshFilters"
-      [resultCount]="(resultsRD$ | async)?.payload?.totalElements"
+      [resultCount]="$safeNavigationMigration((resultsRD$ | async)?.payload?.totalElements)"
       [searchOptions]="(searchOptions$ | async)"
       [sortOptionsList]="(sortOptionsList$ | async)"
       [currentSortOption]="(currentSortOptions$ | async)"
@@ -89,7 +89,7 @@
       [currentScope]="(currentScope$ | async)"
       [filters]="filtersRD$.asObservable()"
       [refreshFilters]="refreshFilters"
-      [resultCount]="(resultsRD$ | async)?.payload?.totalElements"
+      [resultCount]="$safeNavigationMigration((resultsRD$ | async)?.payload?.totalElements)"
       [searchOptions]="(searchOptions$ | async)"
       [sortOptionsList]="(sortOptionsList$ | async)"
       [currentSortOption]="(currentSortOptions$ | async)"
@@ -105,8 +105,8 @@
 
 <ng-template #searchForm>
   <ds-search-form id="search-form"
-    [query]="(searchOptions$ | async)?.query"
-    [scope]="(searchOptions$ | async)?.scope"
+    [query]="$safeNavigationMigration((searchOptions$ | async)?.query)"
+    [scope]="$safeNavigationMigration((searchOptions$ | async)?.scope)"
     [hideScopeInUrl]="hideScopeInUrl"
     [currentUrl]="searchLink"
     [showScopeSelector]="showScopeSelector"

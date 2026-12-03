@@ -24,7 +24,7 @@
             </span>
           }
         </span>
-        <span [innerHTML]="(systemWideAlert$ |async)?.message"></span>
+        <span [innerHTML]="$safeNavigationMigration((systemWideAlert$ |async)?.message)"></span>
       </div>
     </div>
   </div>

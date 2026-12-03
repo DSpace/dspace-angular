@@ -5,6 +5,7 @@ import {
 } from '@angular/cdk/drag-drop';
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -30,6 +31,7 @@ import { DsoEditMetadataValueHeadersComponent } from '../dso-edit-metadata-value
   selector: 'ds-dso-edit-metadata-field-values',
   styleUrls: ['./dso-edit-metadata-field-values.component.scss'],
   templateUrl: './dso-edit-metadata-field-values.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CdkDropList,

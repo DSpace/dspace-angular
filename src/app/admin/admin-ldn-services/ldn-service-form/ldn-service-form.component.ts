@@ -7,6 +7,7 @@ import {
 } from '@angular/animations';
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   OnDestroy,
@@ -70,6 +71,7 @@ import { notifyPatterns } from '../ldn-services-patterns/ldn-service-coar-patter
       transition('true <=> false', animate('300ms ease-in')),
     ]),
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgbDropdownModule,

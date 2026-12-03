@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Inject,
@@ -53,6 +54,7 @@ import { GroupSearchBoxComponent } from './group-search-box/group-search-box.com
   animations: [
     fadeInOut,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     EpersonSearchBoxComponent,

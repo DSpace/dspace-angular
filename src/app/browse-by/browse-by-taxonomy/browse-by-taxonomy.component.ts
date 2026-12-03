@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
@@ -35,6 +36,7 @@ import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
   selector: 'ds-browse-by-taxonomy',
   templateUrl: './browse-by-taxonomy.component.html',
   styleUrls: ['./browse-by-taxonomy.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
     TranslatePipe,

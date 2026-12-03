@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-12 mb-2">
         <h1>{{'item.bitstreams.upload.title' | translate}}</h1>
-        <ng-container *ngVar="(itemRD$ | async)?.payload as item">
+        <ng-container *ngVar="$safeNavigationMigration((itemRD$ | async)?.payload) as item">
           @if (item) {
             <div>
               <span class="fw-bold">{{'item.bitstreams.upload.item' | translate}}</span>

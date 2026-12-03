@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -51,6 +52,7 @@ import { MetadataFieldFormComponent } from './metadata-field-form/metadata-field
   selector: 'ds-metadata-schema',
   templateUrl: './metadata-schema.component.html',
   styleUrls: ['./metadata-schema.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     MetadataFieldFormComponent,

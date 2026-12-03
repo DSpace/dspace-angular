@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -12,6 +13,7 @@ import { ThemedConfigurationSearchPageComponent } from '../../../../search-page/
 @Component({
   selector: 'ds-related-entities-search',
   templateUrl: './related-entities-search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedConfigurationSearchPageComponent,
   ],

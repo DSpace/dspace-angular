@@ -1,6 +1,7 @@
 import { trigger } from '@angular/animations';
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -37,6 +38,7 @@ import { SuggestionTargetsStateService } from '../targets/suggestion-targets.sta
       fromTopEnter,
     ]),
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

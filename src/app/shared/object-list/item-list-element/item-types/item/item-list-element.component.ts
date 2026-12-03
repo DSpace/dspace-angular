@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnChanges,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { AbstractListableElementComponent } from '../../../../object-collection/
   selector: 'ds-item-list-element',
   styleUrls: ['./item-list-element.component.scss'],
   templateUrl: './item-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ListableObjectComponentLoaderComponent,
   ],

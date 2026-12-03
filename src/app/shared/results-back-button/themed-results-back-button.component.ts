@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -9,6 +10,7 @@ import { ResultsBackButtonComponent } from './results-back-button.component';
 
 @Component({
   selector: 'ds-results-back-button',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedResultsBackButtonComponent extends ThemedComponent<ResultsBackButtonComponent> {

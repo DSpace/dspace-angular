@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../../../../../theme-support/themed.component';
 import { ExternalSourceEntryImportModalComponent } from './external-source-entry-import-modal.component';
 
 @Component({
   selector: 'ds-external-source-entry-import-modal',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../../../../shared/theme-support/themed.component.html',
 })
 export class ThemedExternalSourceEntryImportModalComponent extends ThemedComponent<ExternalSourceEntryImportModalComponent> {

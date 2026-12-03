@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -52,6 +55,7 @@ import { ItemComponent } from '../shared/item.component';
     TranslatePipe,
   ],
   templateUrl: './dataset.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dataset.component.scss',
 })
 export class DatasetComponent extends ItemComponent {

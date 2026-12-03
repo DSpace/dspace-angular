@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { ItemPageTitleFieldComponent } from './item-page-title-field.component';
  */
 @Component({
   selector: 'ds-item-page-title-field',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../../shared/theme-support/themed.component.html',
 })
 export class ThemedItemPageTitleFieldComponent extends ThemedComponent<ItemPageTitleFieldComponent> {

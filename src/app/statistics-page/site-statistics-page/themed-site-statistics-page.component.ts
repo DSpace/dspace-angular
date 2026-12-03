@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { SiteStatisticsPageComponent } from './site-statistics-page.component';
@@ -8,6 +11,7 @@ import { SiteStatisticsPageComponent } from './site-statistics-page.component';
  */
 @Component({
   selector: 'ds-site-statistics-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedSiteStatisticsPageComponent extends ThemedComponent<SiteStatisticsPageComponent> {

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -24,6 +25,7 @@ import { EditRelationshipListComponent } from '../edit-relationship-list/edit-re
   selector: 'ds-edit-relationship-list-wrapper',
   styleUrls: ['./edit-relationship-list-wrapper.component.scss'],
   templateUrl: './edit-relationship-list-wrapper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     EditRelationshipListComponent,

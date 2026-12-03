@@ -9,6 +9,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   forwardRef,
@@ -46,6 +47,7 @@ import { DynamicRowArrayModel } from '../ds-dynamic-row-array-model';
   selector: 'ds-dynamic-form-array',
   templateUrl: './dynamic-form-array.component.html',
   styleUrls: ['./dynamic-form-array.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CdkDrag,
     CdkDragHandle,

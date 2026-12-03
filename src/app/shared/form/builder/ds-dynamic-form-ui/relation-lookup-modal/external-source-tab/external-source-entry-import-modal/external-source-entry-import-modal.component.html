@@ -21,7 +21,7 @@
     @if ((localEntitiesRD$ | async)?.payload?.page?.length > 0) {
       <ds-search-results
         [searchResults]="(localEntitiesRD$ | async)"
-        [sortConfig]="this.lookupRelationService.searchConfig?.sort"
+        [sortConfig]="$safeNavigationMigration(this.lookupRelationService.searchConfig?.sort)"
         [searchConfig]="this.lookupRelationService.searchConfig"
         [selectable]="true"
         [disableHeader]="true"

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -36,6 +37,7 @@ import {
 @Component({
   selector: 'ds-resource-policy-edit',
   templateUrl: './resource-policy-edit.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ResourcePolicyFormComponent,
     TranslatePipe,

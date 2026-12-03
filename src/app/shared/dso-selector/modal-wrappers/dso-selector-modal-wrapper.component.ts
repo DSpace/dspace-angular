@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -33,6 +34,7 @@ export enum SelectorActionType {
  */
 @Component({
   selector: 'ds-dso-selector-modal',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class DSOSelectorModalWrapperComponent implements OnInit {

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -17,6 +18,7 @@ import { ItemPageFieldComponent } from '../item-page-field.component';
 @Component({
   selector: 'ds-geospatial-item-page-field',
   templateUrl: './geospatial-item-page-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     GeospatialMapComponent,
     MetadataFieldWrapperComponent,

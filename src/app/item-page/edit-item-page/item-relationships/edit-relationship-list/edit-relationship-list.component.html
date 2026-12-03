@@ -10,7 +10,7 @@
     <ng-container *ngVar="updates | dsObjectValues as updateValues">
       <ds-pagination
         [paginationOptions]="paginationConfig"
-        [collectionSize]="(relationshipsRd$ | async)?.payload?.totalElements + (this.nbAddedFields$ | async)"
+        [collectionSize]="$safeNavigationMigration((relationshipsRd$ | async)?.payload?.totalElements) + (this.nbAddedFields$ | async)"
         [hideGear]="true"
         [hidePagerWhenSinglePage]="true">
         <div class="my-2">

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { FullFileSectionComponent } from './full-file-section.component';
  */
 @Component({
   selector: 'ds-item-page-full-file-section',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../../../shared/theme-support/themed.component.html',
 })
 export class ThemedFullFileSectionComponent extends ThemedComponent<FullFileSectionComponent> {

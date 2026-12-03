@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -18,6 +19,7 @@ import { BrowseBySwitcherComponent } from '../../../../browse-by/browse-by-switc
   selector: 'ds-comcol-browse-by',
   templateUrl: './comcol-browse-by.component.html',
   styleUrls: ['./comcol-browse-by.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowseBySwitcherComponent,

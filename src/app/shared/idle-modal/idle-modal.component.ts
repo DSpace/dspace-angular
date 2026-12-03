@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   OnInit,
@@ -17,6 +18,7 @@ import { AppState } from '../../app.reducer';
 @Component({
   selector: 'ds-idle-modal',
   templateUrl: 'idle-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

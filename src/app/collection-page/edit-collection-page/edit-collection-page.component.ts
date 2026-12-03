@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgClass,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router,
@@ -22,6 +25,7 @@ import { EditComColPageComponent } from '../../shared/comcol/comcol-forms/edit-c
   selector: 'ds-edit-collection',
   templateUrl: '../../shared/comcol/comcol-forms/edit-comcol-page/edit-comcol-page.component.html',
   styleUrls: ['./edit-collection-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgClass,

@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
@@ -13,6 +16,7 @@ import { StatisticsTableComponent } from '../../../../../app/statistics-page/sta
   styleUrls: ['../../../../../app/statistics-page/item-statistics-page/item-statistics-page.component.scss'],
   // templateUrl: './item-statistics-page.component.html',
   templateUrl: '../../../../../app/statistics-page/statistics-page/statistics-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     StatisticsTableComponent,

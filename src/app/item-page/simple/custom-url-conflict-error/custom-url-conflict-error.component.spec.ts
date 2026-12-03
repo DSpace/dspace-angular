@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -28,6 +31,7 @@ import { CustomUrlConflictErrorComponent } from './custom-url-conflict-error.com
 
 @Component({
   selector: 'ds-alert',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ng-content></ng-content>',
 })
 class AlertComponentStub {}

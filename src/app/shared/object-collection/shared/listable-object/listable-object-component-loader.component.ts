@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -22,6 +23,7 @@ import { getListableObjectComponent } from './listable-object.decorator';
   selector: 'ds-listable-object-component-loader',
   styleUrls: ['./listable-object-component-loader.component.scss'],
   templateUrl: '../../../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

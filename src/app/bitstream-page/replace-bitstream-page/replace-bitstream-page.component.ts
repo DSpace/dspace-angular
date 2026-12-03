@@ -4,6 +4,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -51,6 +52,7 @@ import { FileSizePipe } from '../../shared/utils/file-size-pipe';
   selector: 'ds-replace-bitstream-page',
   templateUrl: './replace-bitstream-page.component.html',
   styleUrls: ['./replace-bitstream-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

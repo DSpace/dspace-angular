@@ -3,6 +3,7 @@ import {
   NgComponentOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   Input,
@@ -25,6 +26,7 @@ import { getAuthMethodFor } from '../methods/log-in.methods-decorator';
   selector: 'ds-log-in-container',
   templateUrl: './log-in-container.component.html',
   styleUrls: ['./log-in-container.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgComponentOutlet,

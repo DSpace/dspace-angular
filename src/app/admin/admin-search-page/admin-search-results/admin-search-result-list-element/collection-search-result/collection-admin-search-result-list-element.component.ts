@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -19,6 +20,7 @@ import { SearchResultListElementComponent } from '../../../../../shared/object-l
   selector: 'ds-collection-admin-search-result-list-element',
   styleUrls: ['./collection-admin-search-result-list-element.component.scss'],
   templateUrl: './collection-admin-search-result-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CollectionSearchResultListElementComponent,
     RouterLink,

@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   forwardRef,
   Input,
@@ -35,6 +36,7 @@ import { InputSuggestionsComponent } from '../input-suggestions.component';
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ClickOutsideDirective,

@@ -13,7 +13,7 @@
               <ds-item-select class="mt-2"
                 [key]="'browse'"
                 [dsoRD$]="collectionItemsRD$"
-                [paginationOptions]="(searchOptions$ | async)?.pagination"
+                [paginationOptions]="$safeNavigationMigration((searchOptions$ | async)?.pagination)"
                 [confirmButton]="'collection.edit.item-mapper.remove'"
                 [cancelButton]="'collection.edit.item-mapper.cancel'"
                 [dangerConfirm]="true"
@@ -29,8 +29,8 @@
             <div class="row mt-2">
               <div class="col-12 col-lg-6">
                 <ds-search-form id="search-form"
-                  [query]="(searchOptions$ | async)?.query"
-                  [scope]="(searchOptions$ | async)?.scope"
+                  [query]="$safeNavigationMigration((searchOptions$ | async)?.query)"
+                  [scope]="$safeNavigationMigration((searchOptions$ | async)?.scope)"
                   [currentUrl]="'./'"
                   [inPlaceSearch]="true"
                   [searchPlaceholder]="'collection.edit.item-mapper.search-form.placeholder' | translate"
@@ -44,7 +44,7 @@
                 <ds-item-select class="mt-2"
                   [key]="'map'"
                   [dsoRD$]="mappedItemsRD$"
-                  [paginationOptions]="(searchOptions$ | async)?.pagination"
+                  [paginationOptions]="$safeNavigationMigration((searchOptions$ | async)?.pagination)"
                   [featureId]="FeatureIds.CanManageMappings"
                   [confirmButton]="'collection.edit.item-mapper.confirm'"
                   [cancelButton]="'collection.edit.item-mapper.cancel'"

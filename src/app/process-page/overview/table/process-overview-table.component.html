@@ -24,7 +24,7 @@
       @if (processesRD?.payload?.totalElements > 0) {
         <ds-pagination
           [paginationOptions]="(paginationOptions$ | async)"
-          [collectionSize]="processesRD?.payload?.totalElements"
+          [collectionSize]="$safeNavigationMigration(processesRD?.payload?.totalElements)"
           [retainScrollPosition]="true"
           [hideGear]="true">
           <div class="table-responsive mt-1">

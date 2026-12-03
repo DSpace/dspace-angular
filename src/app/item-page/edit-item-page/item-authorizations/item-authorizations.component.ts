@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -56,6 +57,7 @@ interface BundleBitstreamsMapEntry {
   selector: 'ds-item-authorizations',
   templateUrl: './item-authorizations.component.html',
   styleUrls: ['./item-authorizations.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

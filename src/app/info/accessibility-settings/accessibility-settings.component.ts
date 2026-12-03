@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -39,6 +40,7 @@ import { ContextHelpDirective } from '../../shared/context-help.directive';
 @Component({
   selector: 'ds-accessibility-settings',
   templateUrl: './accessibility-settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     CommonModule,

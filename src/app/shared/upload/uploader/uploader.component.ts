@@ -43,7 +43,7 @@ import { UploaderProperties } from './uploader-properties.model';
   selector: 'ds-uploader',
   templateUrl: 'uploader.component.html',
   styleUrls: ['uploader.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   imports: [
     BtnDisabledDirective,

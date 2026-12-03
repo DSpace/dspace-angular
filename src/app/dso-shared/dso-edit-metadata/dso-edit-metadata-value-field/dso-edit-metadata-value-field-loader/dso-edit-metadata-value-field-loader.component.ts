@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -22,6 +23,7 @@ import { getDsoEditMetadataValueFieldComponent } from './dso-edit-metadata-value
 @Component({
   selector: 'ds-dso-edit-metadata-value-field-loader',
   templateUrl: '../../../../shared/abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

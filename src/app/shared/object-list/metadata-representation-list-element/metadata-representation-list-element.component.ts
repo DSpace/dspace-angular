@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -7,6 +8,7 @@ import { MetadataRepresentation } from '@dspace/core/shared/metadata-representat
 
 @Component({
   selector: 'ds-metadata-representation-list-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 /**

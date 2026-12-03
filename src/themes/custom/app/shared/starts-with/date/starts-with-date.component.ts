@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -13,6 +16,7 @@ import { StartsWithDateComponent as BaseComponent } from '../../../../../../app/
   styleUrls: ['../../../../../../app/shared/starts-with/date/starts-with-date.component.scss'],
   // templateUrl: './starts-with-date.component.html',
   templateUrl: '../../../../../../app/shared/starts-with/date/starts-with-date.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

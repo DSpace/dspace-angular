@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -36,6 +37,7 @@ import { ThemedSearchComponent } from '../../../search/themed-search.component';
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedSearchComponent,

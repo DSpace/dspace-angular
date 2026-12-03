@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -26,6 +27,7 @@ import {
  */
 @Component({
   selector: 'ds-search-results',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../theme-support/themed.component.html',
 })
 export class ThemedSearchResultsComponent extends ThemedComponent<SearchResultsComponent> {

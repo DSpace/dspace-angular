@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { ObjectKeysPipe } from '../../../../shared/utils/object-keys-pipe';
   styleUrls: ['./suggestion-evidences.component.scss'],
   templateUrl: './suggestion-evidences.component.html',
   animations: [fadeIn],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ObjectKeysPipe,
     TranslatePipe,

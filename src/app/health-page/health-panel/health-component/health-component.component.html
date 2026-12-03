@@ -1,5 +1,5 @@
 @if (healthComponent?.components) {
-  @for (entry of healthComponent?.components | dsObjNgFor; track entry) {
+  @for (entry of $safeNavigationMigration(healthComponent?.components) | dsObjNgFor; track entry) {
     <div class="mb-3 border-bottom" data-test="collapse">
       <div class="w-100 d-flex gap-3 justify-content-between collapse-toggle" (click)="collapse.toggle()">
         <button type="button" class="btn btn-link p-0" (click)="$event.preventDefault()" [attr.aria-expanded]="!collapse.collapsed"
@@ -27,7 +27,7 @@
   }
 }
 @if (healthComponent?.details) {
-  @for (item of healthComponent?.details | dsObjNgFor; track item) {
+  @for (item of $safeNavigationMigration(healthComponent?.details) | dsObjNgFor; track item) {
     <div data-test="details">
       <p data-test="property"><span class="fw-bold">{{ getPropertyLabel(item.key) | titlecase }}</span> : {{item.value}}</p>
     </div>

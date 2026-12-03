@@ -1,5 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
   ViewChild,
@@ -29,6 +30,7 @@ import { FilteredCollections } from './filtered-collections.model';
   selector: 'ds-report-filtered-collections',
   templateUrl: './filtered-collections.component.html',
   styleUrls: ['./filtered-collections.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FiltersComponent,
     KeyValuePipe,

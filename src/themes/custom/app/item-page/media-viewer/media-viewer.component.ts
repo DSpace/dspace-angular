@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { MediaViewerComponent as BaseComponent } from '../../../../../app/item-page/media-viewer/media-viewer.component';
@@ -15,6 +18,7 @@ import { ThemedThumbnailComponent } from '../../../../../app/thumbnail/themed-th
   templateUrl: '../../../../../app/item-page/media-viewer/media-viewer.component.html',
   // styleUrls: ['./media-viewer.component.scss'],
   styleUrls: ['../../../../../app/item-page/media-viewer/media-viewer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedLoadingComponent,

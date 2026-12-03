@@ -103,7 +103,7 @@
            [readonly]="true"
            [disabled]="model.readOnly"
            [type]="model.inputType"
-           [value]="currentValue?.display"
+           [value]="$safeNavigationMigration(currentValue?.display)"
            (focus)="onFocus($event)"
            (change)="onChange($event)"
            (click)="openTree($event)"

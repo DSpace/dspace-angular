@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { QualityAssuranceTopicsComponent } from '../../notifications/qa/topics/quality-assurance-topics.component';
 
@@ -8,6 +11,7 @@ import { QualityAssuranceTopicsComponent } from '../../notifications/qa/topics/q
 @Component({
   selector: 'ds-notification-qa-page',
   templateUrl: './quality-assurance-topics-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     QualityAssuranceTopicsComponent,
   ],

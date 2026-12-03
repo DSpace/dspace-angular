@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { ThumbnailComponent } from './thumbnail.component';
 
 @Component({
   selector: 'ds-thumbnail',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedThumbnailComponent extends ThemedComponent<ThumbnailComponent> {

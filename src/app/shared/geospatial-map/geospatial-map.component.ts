@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Inject,
@@ -30,6 +31,7 @@ import { GeospatialMapDetail } from './models/geospatial-map-detail.model';
 @Component({
   selector: 'ds-geospatial-map',
   templateUrl: './geospatial-map.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./geospatial-map.component.scss'],
 })
 /**

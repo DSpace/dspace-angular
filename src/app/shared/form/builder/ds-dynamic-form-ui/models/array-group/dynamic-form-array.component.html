@@ -28,7 +28,7 @@
             (keydown.arrowDown)="handleArrowPress($event, dropList, length, idx, 'down')">
             <i class="drag-icon" [class.drag-disable]="dragDisabled" aria-hidden="true"></i>
           </div>
-          <ng-container *ngTemplateOutlet="startTemplate?.templateRef; context: groupModel"></ng-container>
+          <ng-container *ngTemplateOutlet="$safeNavigationMigration(startTemplate?.templateRef); context: groupModel"></ng-container>
           @for (_model of groupModel.group; track _model) {
             <ds-dynamic-form-control-container
               [bindId]="false"
@@ -47,7 +47,7 @@
               (dfFocus)="onFocus($event)"
             (ngbEvent)="onCustomEvent($event, null, true)"></ds-dynamic-form-control-container>
           }
-          <ng-container *ngTemplateOutlet="endTemplate?.templateRef; context: groupModel"></ng-container>
+          <ng-container *ngTemplateOutlet="$safeNavigationMigration(endTemplate?.templateRef); context: groupModel"></ng-container>
         </div>
       }
     </div>

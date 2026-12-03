@@ -1,5 +1,8 @@
 
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Collection } from '@dspace/core/shared/collection.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
@@ -11,6 +14,7 @@ import { AbstractListableElementComponent } from '../../object-collection/shared
   selector: 'ds-collection-list-element',
   styleUrls: ['./collection-list-element.component.scss'],
   templateUrl: './collection-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
   ],

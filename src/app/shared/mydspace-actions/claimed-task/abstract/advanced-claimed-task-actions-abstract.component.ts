@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   OnInit,
@@ -27,6 +28,7 @@ import { ClaimedTaskActionsAbstractComponent } from './claimed-task-actions-abst
  */
 @Component({
   selector: 'ds-advanced-claimed-task-action-abstract',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class AdvancedClaimedTaskActionsAbstractComponent extends ClaimedTaskActionsAbstractComponent implements OnInit {

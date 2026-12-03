@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -23,6 +24,7 @@ import { StartsWithType } from './starts-with-type';
  */
 @Component({
   selector: 'ds-start-with-abstract',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class StartsWithAbstractComponent implements OnInit, OnDestroy {

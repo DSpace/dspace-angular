@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { MetadataRepresentationListElementComponent } from '../metadata-represen
 @Component({
   selector: 'ds-authority-link-metadata-list-element',
   templateUrl: './authority-link-metadata-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataLinkViewComponent,
   ],

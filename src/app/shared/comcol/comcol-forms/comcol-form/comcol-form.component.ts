@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -71,6 +72,7 @@ import { ComcolPageLogoComponent } from '../../comcol-page-logo/comcol-page-logo
   selector: 'ds-comcol-form',
   styleUrls: ['./comcol-form.component.scss'],
   templateUrl: './comcol-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ComcolPageLogoComponent,

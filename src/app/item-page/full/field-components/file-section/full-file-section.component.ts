@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -52,6 +53,7 @@ import { FileSectionComponent } from '../../../simple/field-components/file-sect
   selector: 'ds-base-item-page-full-file-section',
   styleUrls: ['./full-file-section.component.scss'],
   templateUrl: './full-file-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FileSizePipe,

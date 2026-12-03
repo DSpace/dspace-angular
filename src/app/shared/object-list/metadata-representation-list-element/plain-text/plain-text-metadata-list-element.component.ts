@@ -1,5 +1,8 @@
 
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MetadataRepresentationType } from '@dspace/core/shared/metadata-representation/metadata-representation.model';
 import { VALUE_LIST_BROWSE_DEFINITION } from '@dspace/core/shared/value-list-browse-definition.resource-type';
@@ -11,6 +14,7 @@ import { MetadataRepresentationListElementComponent } from '../metadata-represen
 @Component({
   selector: 'ds-plain-text-metadata-list-element',
   templateUrl: './plain-text-metadata-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NormalizeLanguageCodePipe,
     RouterLink,

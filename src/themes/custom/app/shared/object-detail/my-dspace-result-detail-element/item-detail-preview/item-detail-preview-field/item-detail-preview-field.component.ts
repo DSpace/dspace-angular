@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { MetadataDirective } from '../../../../../../../../app/shared/metadata.directive';
@@ -9,6 +12,7 @@ import { ItemDetailPreviewFieldComponent as BaseComponent } from '../../../../..
   selector: 'ds-themed-item-detail-preview-field',
   // templateUrl: './item-detail-preview-field.component.html',
   templateUrl: '../../../../../../../../app/shared/object-detail/my-dspace-result-detail-element/item-detail-preview/item-detail-preview-field/item-detail-preview-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataDirective,
     MetadataFieldWrapperComponent,

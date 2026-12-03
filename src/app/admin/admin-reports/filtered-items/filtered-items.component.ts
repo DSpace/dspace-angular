@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
   ViewChild,
@@ -61,6 +62,7 @@ import { QueryPredicate } from './query-predicate.model';
   selector: 'ds-report-filtered-items',
   templateUrl: './filtered-items.component.html',
   styleUrls: ['./filtered-items.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

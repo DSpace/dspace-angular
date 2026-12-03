@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { ItemVersionsComponent } from '../../versions/item-versions.component';
 @Component({
   selector: 'ds-item-version-history',
   templateUrl: './item-version-history.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ItemVersionsComponent,

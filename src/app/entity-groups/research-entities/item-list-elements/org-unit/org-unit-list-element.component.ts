@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -11,6 +14,7 @@ import { OrgUnitSearchResultListElementComponent } from '../search-result-list-e
   selector: 'ds-org-unit-list-element',
   styleUrls: ['./org-unit-list-element.component.scss'],
   templateUrl: './org-unit-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     OrgUnitSearchResultListElementComponent,
   ],

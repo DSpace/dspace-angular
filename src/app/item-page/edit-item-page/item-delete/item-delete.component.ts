@@ -1,6 +1,7 @@
 /* eslint-disable max-classes-per-file */
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -105,6 +106,7 @@ class RelationshipDTO {
 @Component({
   selector: 'ds-item-delete',
   templateUrl: '../item-delete/item-delete.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

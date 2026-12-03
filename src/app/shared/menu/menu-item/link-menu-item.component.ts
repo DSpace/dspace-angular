@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -22,6 +23,7 @@ import { LinkMenuItemModel } from './models/link.model';
   selector: 'ds-link-menu-item',
   styleUrls: ['./menu-item.component.scss'],
   templateUrl: './link-menu-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgClass,
     RouterLink,

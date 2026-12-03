@@ -3,6 +3,7 @@ import {
   isPlatformServer,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -66,6 +67,7 @@ export const BBM_PAGINATION_ID = 'bbm';
   selector: 'ds-browse-by-metadata',
   styleUrls: ['./browse-by-metadata.component.scss'],
   templateUrl: './browse-by-metadata.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedBrowseByComponent,

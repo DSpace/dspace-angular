@@ -4,6 +4,7 @@ import {
   HttpClient,
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import {
   APP_ID,
@@ -16,7 +17,10 @@ import {
   provideZoneChangeDetection,
   TransferState,
 } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withNoIncrementalHydration,
+} from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { AuthRequestService } from '@dspace/core/auth/auth-request.service';
@@ -86,9 +90,9 @@ export function getRequest(transferState: TransferState): any {
 
 export const browserAppConfig: ApplicationConfig = mergeApplicationConfig({
   providers: [
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideAnimations(),
-    provideClientHydration(),
+    provideClientHydration(withNoIncrementalHydration()),
     provideZoneChangeDetection(),
     importProvidersFrom(
       // forRoot ensures the providers are only created once

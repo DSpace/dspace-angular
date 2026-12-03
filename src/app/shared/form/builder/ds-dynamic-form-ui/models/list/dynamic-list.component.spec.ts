@@ -1,5 +1,6 @@
 // Load the implementations that should be tested
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -306,6 +307,7 @@ describe('DsDynamicListComponent test suite', () => {
 // declare a test component
 @Component({
   selector: 'ds-test-cmp',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class TestComponent {

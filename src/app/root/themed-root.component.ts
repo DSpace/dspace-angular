@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -8,6 +9,7 @@ import { RootComponent } from './root.component';
 
 @Component({
   selector: 'ds-root',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedRootComponent extends ThemedComponent<RootComponent> {

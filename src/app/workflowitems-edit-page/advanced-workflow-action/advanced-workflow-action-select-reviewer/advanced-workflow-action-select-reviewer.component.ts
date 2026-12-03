@@ -4,6 +4,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -44,6 +45,7 @@ import { ReviewersListComponent } from './reviewers-list/reviewers-list.componen
   selector: 'ds-advanced-workflow-action-select-reviewer',
   templateUrl: './advanced-workflow-action-select-reviewer.component.html',
   styleUrls: ['./advanced-workflow-action-select-reviewer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { FileDownloadLinkComponent } from './file-download-link.component';
 
 @Component({
   selector: 'ds-file-download-link',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedFileDownloadLinkComponent extends ThemedComponent<FileDownloadLinkComponent> {

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DebugElement,
@@ -402,6 +403,7 @@ describe('DsDynamicRelationGroupComponent test suite', () => {
   imports: [
     NgbTooltip,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideTranslateService()],
 })
 class TestComponent {

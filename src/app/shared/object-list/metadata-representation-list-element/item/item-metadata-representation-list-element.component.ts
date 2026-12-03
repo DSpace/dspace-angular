@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -10,6 +11,7 @@ import { MetadataRepresentationListElementComponent } from '../metadata-represen
 
 @Component({
   selector: 'ds-item-metadata-representation-list-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 /**

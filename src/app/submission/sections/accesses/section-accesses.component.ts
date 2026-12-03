@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   ViewChild,
@@ -78,6 +79,7 @@ import { SectionAccessesService } from './section-accesses.service';
   selector: 'ds-section-accesses',
   templateUrl: './section-accesses.component.html',
   styleUrls: ['./section-accesses.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormComponent,
   ],

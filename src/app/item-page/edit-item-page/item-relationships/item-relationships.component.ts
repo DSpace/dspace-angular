@@ -3,6 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -53,6 +54,7 @@ import { EditRelationshipListWrapperComponent } from './edit-relationship-list-w
   selector: 'ds-item-relationships',
   styleUrls: ['./item-relationships.component.scss'],
   templateUrl: './item-relationships.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

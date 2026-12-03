@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   provideZoneChangeDetection,
@@ -614,6 +615,7 @@ describe('DsDynamicLookupComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicFormsCoreModule,
     FormsModule,

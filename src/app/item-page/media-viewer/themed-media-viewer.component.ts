@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { MediaViewerComponent } from './media-viewer.component';
  */
 @Component({
   selector: 'ds-media-viewer',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedMediaViewerComponent extends ThemedComponent<MediaViewerComponent> {

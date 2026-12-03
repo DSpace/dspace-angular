@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedRegisterEmailFormComponent } from 'src/app/register-email-form/themed-registry-email-form.component';
 
 import { RegisterEmailComponent as BaseComponent } from '../../../../../app/register-page/register-email/register-email.component';
@@ -9,6 +12,7 @@ import { RegisterEmailComponent as BaseComponent } from '../../../../../app/regi
   styleUrls: ['../../../../../app/register-page/register-email/register-email.component.scss'],
   // templateUrl: './register-email.component.html'
   templateUrl: '../../../../../app/register-page/register-email/register-email.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedRegisterEmailFormComponent,
   ],

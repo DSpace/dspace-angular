@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -49,6 +50,7 @@ export const CURATION_CFG = 'plugin.named.org.dspace.curate.CurationTask';
 @Component({
   selector: 'ds-curation-form',
   templateUrl: './curation-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

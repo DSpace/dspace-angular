@@ -13,7 +13,7 @@
               {{ dsoNameService.getName(file) }}
             </span>
 
-            <span>({{ file?.sizeBytes | dsFileSize }})</span>
+            <span>({{ $safeNavigationMigration(file?.sizeBytes) | dsFileSize }})</span>
 
             @if (!last) {
               <span [innerHTML]="separator"></span>

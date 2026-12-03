@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -33,6 +34,7 @@ import { getBitstreamFormatsModuleRoute } from '../../admin-registries-routing-p
 @Component({
   selector: 'ds-bitstream-format-form',
   templateUrl: './format-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormComponent,
   ],

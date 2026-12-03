@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { PrivacyComponent } from './privacy.component';
@@ -8,6 +11,7 @@ import { PrivacyComponent } from './privacy.component';
  */
 @Component({
   selector: 'ds-privacy',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedPrivacyComponent extends ThemedComponent<PrivacyComponent> {

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -65,6 +66,7 @@ import {
   styleUrls: ['./submission-import-external.component.scss'],
   templateUrl: './submission-import-external.component.html',
   animations: [fadeIn],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

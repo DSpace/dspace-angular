@@ -19,6 +19,7 @@ import { SearchService } from '../search/search.service';
 import { ViewModeSwitchComponent } from './view-mode-switch.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class DummyComponent {

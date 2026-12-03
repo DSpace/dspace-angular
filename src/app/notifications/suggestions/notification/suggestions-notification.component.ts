@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -22,6 +23,7 @@ import { SuggestionTargetsStateService } from '../targets/suggestion-targets.sta
     RouterLink,
     TranslatePipe,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./suggestions-notification.component.scss'],
 })
 export class SuggestionsNotificationComponent implements OnInit {

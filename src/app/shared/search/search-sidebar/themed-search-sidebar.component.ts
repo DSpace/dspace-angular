@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -23,6 +24,7 @@ import { SearchSidebarComponent } from './search-sidebar.component';
  */
 @Component({
   selector: 'ds-search-sidebar',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../theme-support/themed.component.html',
 })
 export class ThemedSearchSidebarComponent extends ThemedComponent<SearchSidebarComponent> {

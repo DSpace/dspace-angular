@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -39,6 +40,7 @@ import { AdminNotifyMetricsComponent } from './admin-notify-metrics/admin-notify
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AdminNotifyMetricsComponent,
     AsyncPipe,

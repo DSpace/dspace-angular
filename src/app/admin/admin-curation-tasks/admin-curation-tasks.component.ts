@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { CurationFormComponent } from '../../curation-form/curation-form.component';
@@ -9,6 +12,7 @@ import { CurationFormComponent } from '../../curation-form/curation-form.compone
 @Component({
   selector: 'ds-admin-curation-task',
   templateUrl: './admin-curation-tasks.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CurationFormComponent,
     TranslatePipe,

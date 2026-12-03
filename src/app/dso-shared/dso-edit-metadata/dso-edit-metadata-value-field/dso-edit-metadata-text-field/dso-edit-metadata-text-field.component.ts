@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -14,6 +17,7 @@ import { editMetadataValueFieldComponent } from '../dso-edit-metadata-value-fiel
   selector: 'ds-dso-edit-metadata-text-field',
   templateUrl: './dso-edit-metadata-text-field.component.html',
   styleUrls: ['./dso-edit-metadata-text-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DebounceDirective,
     FormsModule,

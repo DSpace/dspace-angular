@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { SubmissionUploadFilesComponent } from './submission-upload-files.compon
  */
 @Component({
   selector: 'ds-submission-upload-files',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../shared/theme-support/themed.component.html',
 })
 export class ThemedSubmissionUploadFilesComponent extends ThemedComponent<SubmissionUploadFilesComponent> {

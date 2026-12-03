@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { ItemOperation } from './itemOperation.model';
 @Component({
   selector: 'ds-item-operation',
   templateUrl: './item-operation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     NgbTooltip,

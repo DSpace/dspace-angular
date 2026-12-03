@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -55,6 +56,7 @@ import { getEntityEditRoute } from '../../item-page-routing-paths';
 @Component({
   selector: 'ds-upload-bitstream',
   templateUrl: './upload-bitstream.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     DsoInputSuggestionsComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { SearchFiltersComponent } from './search-filters.component';
  */
 @Component({
   selector: 'ds-search-filters',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../theme-support/themed.component.html',
 })
 export class ThemedSearchFiltersComponent extends ThemedComponent<SearchFiltersComponent> {

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { ProfilePageComponent } from './profile-page.component';
@@ -8,6 +11,7 @@ import { ProfilePageComponent } from './profile-page.component';
  */
 @Component({
   selector: 'ds-profile-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../shared/theme-support/themed.component.html',
 })
 export class ThemedProfilePageComponent extends ThemedComponent<ProfilePageComponent> {

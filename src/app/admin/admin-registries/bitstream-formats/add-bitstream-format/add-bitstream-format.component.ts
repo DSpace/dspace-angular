@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { BitstreamFormatDataService } from '@dspace/core/data/bitstream-format-data.service';
 import { RemoteData } from '@dspace/core/data/remote-data';
@@ -19,6 +22,7 @@ import { FormatFormComponent } from '../format-form/format-form.component';
 @Component({
   selector: 'ds-add-bitstream-format',
   templateUrl: './add-bitstream-format.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormatFormComponent,
     TranslatePipe,

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -17,6 +20,7 @@ import { StartsWithType } from '../starts-with-type';
   selector: 'ds-starts-with-text',
   styleUrls: ['./starts-with-text.component.scss'],
   templateUrl: './starts-with-text.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

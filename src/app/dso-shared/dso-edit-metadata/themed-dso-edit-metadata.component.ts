@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { DsoEditMetadataComponent } from './dso-edit-metadata.component';
 
 @Component({
   selector: 'ds-dso-edit-metadata',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedDsoEditMetadataComponent extends ThemedComponent<DsoEditMetadataComponent> {

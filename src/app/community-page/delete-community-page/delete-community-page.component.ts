@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router,
@@ -25,6 +28,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
   selector: 'ds-delete-community',
   styleUrls: ['./delete-community-page.component.scss'],
   templateUrl: './delete-community-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

@@ -4,6 +4,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Inject,
@@ -35,6 +36,7 @@ import { AbstractIncrementalListComponent } from '../abstract-incremental-list/a
   selector: 'ds-related-items',
   styleUrls: ['./related-items.component.scss'],
   templateUrl: './related-items.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ListableObjectComponentLoaderComponent,

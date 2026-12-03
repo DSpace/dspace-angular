@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Community } from '@dspace/core/shared/community.model';
 import { Context } from '@dspace/core/shared/context.model';
@@ -13,6 +16,7 @@ import { CommunityListElementComponent as BaseComponent } from '../../../../../.
   styleUrls: ['../../../../../../app/shared/object-list/community-list-element/community-list-element.component.scss'],
   // templateUrl: './community-list-element.component.html'
   templateUrl: '../../../../../../app/shared/object-list/community-list-element/community-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
   ],

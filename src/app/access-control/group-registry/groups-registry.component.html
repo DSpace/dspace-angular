@@ -39,7 +39,7 @@
       @if ((pageInfoState$ | async)?.totalElements > 0 && (loading$ | async) !== true) {
         <ds-pagination
           [paginationOptions]="config"
-          [collectionSize]="(pageInfoState$ | async)?.totalElements"
+          [collectionSize]="$safeNavigationMigration((pageInfoState$ | async)?.totalElements)"
           [hideGear]="true"
           [hidePagerWhenSinglePage]="true">
           <div  class="table-responsive">
@@ -58,7 +58,7 @@
                   <tr>
                     <td>{{groupDto.group.id}}</td>
                     <td>{{ dsoNameService.getName(groupDto.group) }}</td>
-                    <td>{{ dsoNameService.getName((groupDto.group.object | async)?.payload) }}</td>
+                    <td>{{ dsoNameService.getName($safeNavigationMigration((groupDto.group.object | async)?.payload)) }}</td>
                     <td>{{groupDto.epersons?.totalElements + groupDto.subgroups?.totalElements}}</td>
                     <td>
                       <div class="btn-group edit-field">

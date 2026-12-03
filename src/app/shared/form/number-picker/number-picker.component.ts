@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -30,6 +31,7 @@ import { BtnDisabledDirective } from '../../btn-disabled.directive';
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: NumberPickerComponent, multi: true },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     FormsModule,

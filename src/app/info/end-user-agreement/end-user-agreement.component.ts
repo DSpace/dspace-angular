@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -34,6 +35,7 @@ import { EndUserAgreementContentComponent } from './end-user-agreement-content/e
   selector: 'ds-base-end-user-agreement',
   templateUrl: './end-user-agreement.component.html',
   styleUrls: ['./end-user-agreement.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     EndUserAgreementContentComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -13,6 +14,7 @@ import { MetadataDirective } from '../../../../../shared/metadata.directive';
 @Component({
   selector: 'ds-base-item-page-title-field',
   templateUrl: './item-page-title-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataDirective,
     TranslatePipe,

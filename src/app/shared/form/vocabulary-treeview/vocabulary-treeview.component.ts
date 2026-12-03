@@ -4,6 +4,7 @@ import {
 } from '@angular/cdk/tree';
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -66,6 +67,7 @@ export type VocabularyTreeItemType = FormFieldMetadataValueObject | VocabularyEn
   selector: 'ds-vocabulary-treeview',
   templateUrl: './vocabulary-treeview.component.html',
   styleUrls: ['./vocabulary-treeview.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

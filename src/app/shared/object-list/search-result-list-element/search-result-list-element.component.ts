@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -24,6 +25,7 @@ import {
 
 @Component({
   selector: 'ds-search-result-list-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 export class SearchResultListElementComponent<T extends SearchResult<K>, K extends DSpaceObject> extends AbstractListableElementComponent<T> implements OnInit {

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -26,6 +27,7 @@ import { ComcolRoleComponent } from '../../../shared/comcol/comcol-forms/edit-co
 @Component({
   selector: 'ds-collection-roles',
   templateUrl: './collection-roles.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ComcolRoleComponent,

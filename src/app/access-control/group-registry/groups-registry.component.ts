@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -73,6 +74,7 @@ import { getGroupEditPageRouterLink } from '../access-control-routing-paths';
 @Component({
   selector: 'ds-groups-registry',
   templateUrl: './groups-registry.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

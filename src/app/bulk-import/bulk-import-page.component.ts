@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -53,6 +54,7 @@ interface BulkImportFormValues {
 @Component({
   selector: 'ds-bulk-import-page',
   templateUrl: './bulk-import-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     FileValidator,

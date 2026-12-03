@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -45,6 +46,7 @@ import { DsDynamicInputModel } from './ds-dynamic-input.model';
  */
 @Component({
   selector: 'ds-dynamic-vocabulary',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class DsDynamicVocabularyComponent extends DynamicFormControlComponent {

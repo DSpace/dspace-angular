@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { FileSectionComponent as BaseComponent } from '../../../../../../../app/item-page/simple/field-components/file-section/file-section.component';
@@ -16,6 +19,7 @@ import { VarDirective } from '../../../../../../../app/shared/utils/var.directiv
   // templateUrl: './file-section.component.html',
   templateUrl: '../../../../../../../app/item-page/simple/field-components/file-section/file-section.component.html',
   animations: [slideSidebarPadding],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FileSizePipe,

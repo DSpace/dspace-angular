@@ -26,20 +26,20 @@
           </li>
           <li [ngbNavItem]="'selected'" role="presentation">
             <a ngbNavLink>
-              {{'admin.access-control.bulk-access-browse.selected.header' | translate: {number: ((objectsSelected$ | async)?.payload?.totalElements) ? (objectsSelected$ | async)?.payload?.totalElements : '0'} }}
+              {{'admin.access-control.bulk-access-browse.selected.header' | translate: {number: ((objectsSelected$ | async)?.payload?.totalElements) ? $safeNavigationMigration((objectsSelected$ | async)?.payload?.totalElements) : '0'} }}
             </a>
             <ng-template ngbNavContent>
               <ds-pagination
                 [paginationOptions]="(paginationOptions$ | async)"
-                [collectionSize]="(objectsSelected$|async)?.payload?.totalElements"
+                [collectionSize]="$safeNavigationMigration((objectsSelected$|async)?.payload?.totalElements)"
                 [objects]="(objectsSelected$|async)"
                 [showPaginator]="false"
                 (prev)="pagePrev()"
                 (next)="pageNext()">
                 @if ((objectsSelected$|async)?.hasSucceeded) {
                   <ul class="list-unstyled ms-4">
-                    @for (object of (objectsSelected$|async)?.payload?.page | paginate: { itemsPerPage: (paginationOptions$ | async).pageSize,
-                      currentPage: (paginationOptions$ | async).currentPage, totalItems: (objectsSelected$|async)?.payload?.page.length }; track object; let i = $index; let last = $last) {
+                    @for (object of $safeNavigationMigration((objectsSelected$|async)?.payload?.page) | paginate: { itemsPerPage: (paginationOptions$ | async).pageSize,
+                      currentPage: (paginationOptions$ | async).currentPage, totalItems: $safeNavigationMigration((objectsSelected$|async)?.payload?.page.length) }; track object; let i = $index; let last = $last) {
                       <li
                         class="mt-4 mb-4 d-flex"
                         [attr.data-test]="'list-object' | dsBrowserOnly">

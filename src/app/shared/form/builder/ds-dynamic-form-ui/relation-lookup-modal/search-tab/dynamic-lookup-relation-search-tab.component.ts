@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -52,6 +53,7 @@ import { LookupRelationService } from '../lookup-relation.service';
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgbDropdownModule,

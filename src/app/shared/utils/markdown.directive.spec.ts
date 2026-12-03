@@ -1,5 +1,6 @@
 /* eslint-disable max-classes-per-file */
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { MarkdownDirective } from './markdown.directive';
 
 @Component({
   template: `<div [dsMarkdown]="'test<script>alert(1);</script>'"></div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MarkdownDirective,
   ],
@@ -24,6 +26,7 @@ class TestComponent {}
 
 @Component({
   template: `<div [dsMarkdown]="'Les informations demandés.es ne sont pas disponibles.'"></div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MarkdownDirective,
   ],

@@ -44,7 +44,7 @@
     @if ((localEntitiesRD$ | async)?.payload?.page?.length > 0 && (isLoading$ | async) !== true) {
       <ds-search-results
         [searchResults]="(localEntitiesRD$ | async)"
-        [sortConfig]="this.searchOptions?.sort"
+        [sortConfig]="$safeNavigationMigration(this.searchOptions?.sort)"
         [searchConfig]="this.searchOptions"
         [selectable]="true"
         [disableHeader]="true"

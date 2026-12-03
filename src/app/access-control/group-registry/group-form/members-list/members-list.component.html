@@ -6,7 +6,7 @@
   @if ((ePeopleMembersOfGroup | async)?.totalElements > 0) {
     <ds-pagination
       [paginationOptions]="config"
-      [collectionSize]="(ePeopleMembersOfGroup | async)?.totalElements"
+      [collectionSize]="$safeNavigationMigration((ePeopleMembersOfGroup | async)?.totalElements)"
       [hideGear]="true"
       [hidePagerWhenSinglePage]="true">
       <div class="table-responsive">
@@ -101,7 +101,7 @@
     @if ((ePeopleSearch | async)?.totalElements > 0) {
       <ds-pagination
         [paginationOptions]="configSearch"
-        [collectionSize]="(ePeopleSearch | async)?.totalElements"
+        [collectionSize]="$safeNavigationMigration((ePeopleSearch | async)?.totalElements)"
         [hideGear]="true"
         [hidePagerWhenSinglePage]="true">
         <div class="table-responsive">

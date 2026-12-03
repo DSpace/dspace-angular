@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedCommunityListComponent } from './community-list/themed-community-list.component';
@@ -10,6 +13,7 @@ import { ThemedCommunityListComponent } from './community-list/themed-community-
 @Component({
   selector: 'ds-base-community-list-page',
   templateUrl: './community-list-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedCommunityListComponent,
     TranslatePipe,

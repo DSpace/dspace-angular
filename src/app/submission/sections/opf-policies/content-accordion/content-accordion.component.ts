@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-content-accordion',
   templateUrl: './content-accordion.component.html',
   styleUrls: ['./content-accordion.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbCollapseModule,
     TitleCasePipe,

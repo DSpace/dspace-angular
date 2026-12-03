@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -30,6 +31,7 @@ import { ParameterValueInputComponent } from '../parameter-value-input/parameter
     useFactory: controlContainerFactory,
     deps: [[new Optional(), NgForm]],
   }],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ParameterValueInputComponent,

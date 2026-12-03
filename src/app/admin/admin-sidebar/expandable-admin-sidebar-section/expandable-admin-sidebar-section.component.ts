@@ -4,6 +4,7 @@ import {
   NgComponentOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   OnInit,
@@ -36,6 +37,7 @@ import { AdminSidebarSectionComponent } from '../admin-sidebar-section/admin-sid
   templateUrl: './expandable-admin-sidebar-section.component.html',
   styleUrls: ['./expandable-admin-sidebar-section.component.scss'],
   animations: [rotate, slide, bgColor],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,

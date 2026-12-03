@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -22,6 +23,7 @@ import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
   templateUrl: './log-out.component.html',
   styleUrls: ['./log-out.component.scss'],
   animations: [fadeOut],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,

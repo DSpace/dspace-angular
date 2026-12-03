@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -14,6 +15,7 @@ import { CollectionElementLinkType } from '../../collection-element-link.type';
 
 @Component({
   selector: 'ds-abstract-object-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 export class AbstractListableElementComponent<T extends ListableObject> {

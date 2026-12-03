@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -20,6 +21,7 @@ import {
 
 @Component({
   selector: 'ds-search-result-grid-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 export class SearchResultGridElementComponent<T extends SearchResult<K>, K extends DSpaceObject> extends AbstractListableElementComponent<T> implements OnInit {

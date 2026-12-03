@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -21,6 +22,7 @@ import { ReviewAccountInfoComponent } from './review-account-info/review-account
 @Component({
   templateUrl: './external-login-review-account-info-page.component.html',
   styleUrls: ['./external-login-review-account-info-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

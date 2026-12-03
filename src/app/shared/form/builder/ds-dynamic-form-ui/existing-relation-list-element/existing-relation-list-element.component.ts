@@ -1,6 +1,7 @@
 /* eslint-disable max-classes-per-file */
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -76,6 +77,7 @@ export abstract class Reorderable {
   selector: 'ds-existing-relation-list-element',
   templateUrl: './existing-relation-list-element.component.html',
   styleUrls: ['./existing-relation-list-element.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ListableObjectComponentLoaderComponent,

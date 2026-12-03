@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -23,6 +24,7 @@ import { ObjectListComponent } from './object-list.component';
  */
 @Component({
   selector: 'ds-object-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedObjectListComponent extends ThemedComponent<ObjectListComponent> {

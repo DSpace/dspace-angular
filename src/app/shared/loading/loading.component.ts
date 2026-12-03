@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -12,6 +13,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'ds-base-loading',
   styleUrls: ['./loading.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './loading.component.html',
 })
 export class LoadingComponent implements OnDestroy, OnInit {

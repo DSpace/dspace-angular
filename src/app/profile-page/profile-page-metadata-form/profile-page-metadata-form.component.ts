@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -33,6 +34,7 @@ import { FormComponent } from '../../shared/form/form.component';
 @Component({
   selector: 'ds-base-profile-page-metadata-form',
   templateUrl: './profile-page-metadata-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormComponent,
   ],

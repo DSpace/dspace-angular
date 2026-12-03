@@ -31,7 +31,7 @@
     @if (inPlaceSearch && (this.showAdvancedSearch$ | async) === true) {
       <ds-advanced-search
         [configuration]="configuration"
-        [filtersConfig]="(filters | async)?.payload"
+        [filtersConfig]="$safeNavigationMigration((filters | async)?.payload)"
         [inPlaceSearch]="inPlaceSearch"
         [scope]="currentScope">
       </ds-advanced-search>

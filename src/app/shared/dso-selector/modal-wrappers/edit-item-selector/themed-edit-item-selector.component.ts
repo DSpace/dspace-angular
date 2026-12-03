@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { EditItemSelectorComponent } from './edit-item-selector.component';
@@ -8,6 +11,7 @@ import { EditItemSelectorComponent } from './edit-item-selector.component';
  */
 @Component({
   selector: 'ds-edit-item-selector',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../theme-support/themed.component.html',
 })
 export class ThemedEditItemSelectorComponent

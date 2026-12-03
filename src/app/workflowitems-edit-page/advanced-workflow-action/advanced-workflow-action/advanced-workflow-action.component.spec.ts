@@ -1,5 +1,8 @@
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -124,6 +127,7 @@ describe('AdvancedWorkflowActionComponent', () => {
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
   template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class TestComponent extends AdvancedWorkflowActionComponent {

@@ -1,6 +1,7 @@
 
 import {
   AfterViewChecked,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Input,
@@ -18,6 +19,7 @@ import { TruncatableService } from '../truncatable.service';
   selector: 'ds-truncatable-part',
   templateUrl: './truncatable-part.component.html',
   styleUrls: ['./truncatable-part.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DragClickDirective,
     TranslatePipe,

@@ -36,7 +36,7 @@ import { renderSectionFor } from '../sections-decorator';
 @Component({
   selector: 'ds-submission-section-duplicates',
   templateUrl: './section-duplicates.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

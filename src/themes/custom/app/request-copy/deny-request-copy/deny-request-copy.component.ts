@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DenyRequestCopyComponent as BaseComponent } from 'src/app/request-copy/deny-request-copy/deny-request-copy.component';
 
@@ -13,6 +16,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
   styleUrls: ['../../../../../app/request-copy/deny-request-copy/deny-request-copy.component.scss'],
   // templateUrl: './deny-request-copy.component.html',
   templateUrl: '../../../../../app/request-copy/deny-request-copy/deny-request-copy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedEmailRequestCopyComponent,

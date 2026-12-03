@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -42,6 +45,7 @@ import { AbstractSimpleItemActionComponent } from './abstract-simple-item-action
 @Component({
   selector: 'ds-simple-action',
   templateUrl: './abstract-simple-item-action.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ModifyItemOverviewComponent,
     RouterLink,

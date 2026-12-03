@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -23,6 +24,7 @@ import { AlertType } from '../shared/alert/alert-type';
   selector: 'ds-base-external-login-page',
   templateUrl: './external-login-page.component.html',
   styleUrls: ['./external-login-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -6,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-privacy-content',
   templateUrl: './privacy-content.component.html',
   styleUrls: ['./privacy-content.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
     TranslatePipe,

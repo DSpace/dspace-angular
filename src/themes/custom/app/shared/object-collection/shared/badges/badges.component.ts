@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { BadgesComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/badges.component';
 
 import { ThemedAccessStatusBadgeComponent } from '../../../../../../../app/shared/object-collection/shared/badges/access-status-badge/themed-access-status-badge.component';
@@ -12,6 +15,7 @@ import { ThemedTypeBadgeComponent } from '../../../../../../../app/shared/object
   styleUrls: ['../../../../../../../app/shared/object-collection/shared/badges/badges.component.scss'],
   // templateUrl: './badges.component.html',
   templateUrl: '../../../../../../../app/shared/object-collection/shared/badges/badges.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedAccessStatusBadgeComponent,
     ThemedMyDSpaceStatusBadgeComponent,

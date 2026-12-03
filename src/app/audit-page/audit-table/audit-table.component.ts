@@ -5,6 +5,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -36,6 +37,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
 @Component({
   selector: 'ds-audit-table',
   templateUrl: './audit-table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     DatePipe,

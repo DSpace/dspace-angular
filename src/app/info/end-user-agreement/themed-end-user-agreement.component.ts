@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { EndUserAgreementComponent } from './end-user-agreement.component';
@@ -8,6 +11,7 @@ import { EndUserAgreementComponent } from './end-user-agreement.component';
  */
 @Component({
   selector: 'ds-end-user-agreement',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedEndUserAgreementComponent extends ThemedComponent<EndUserAgreementComponent> {

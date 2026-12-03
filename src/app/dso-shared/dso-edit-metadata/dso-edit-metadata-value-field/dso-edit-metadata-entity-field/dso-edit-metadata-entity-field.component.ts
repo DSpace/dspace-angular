@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -21,6 +22,7 @@ import { editMetadataValueFieldComponent } from '../dso-edit-metadata-value-fiel
   selector: 'ds-dso-edit-metadata-entity-field',
   templateUrl: './dso-edit-metadata-entity-field.component.html',
   styleUrls: ['./dso-edit-metadata-entity-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FormsModule,

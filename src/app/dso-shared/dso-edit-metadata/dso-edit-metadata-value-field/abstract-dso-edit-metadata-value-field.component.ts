@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -20,6 +21,7 @@ import { EditMetadataValueFieldType } from './dso-edit-metadata-field-type.enum'
  */
 @Component({
   selector: 'ds-abstract-dso-edit-metadata-value-field',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class AbstractDsoEditMetadataValueFieldComponent {

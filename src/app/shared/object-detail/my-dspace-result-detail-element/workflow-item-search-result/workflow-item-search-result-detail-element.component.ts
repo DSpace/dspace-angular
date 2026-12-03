@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -27,6 +28,7 @@ import { SearchResultDetailElementComponent } from '../search-result-detail-elem
   selector: 'ds-workflow-item-search-result-detail-element',
   styleUrls: ['../search-result-detail-element.component.scss'],
   templateUrl: './workflow-item-search-result-detail-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ItemDetailPreviewComponent,
     WorkflowitemActionsComponent,

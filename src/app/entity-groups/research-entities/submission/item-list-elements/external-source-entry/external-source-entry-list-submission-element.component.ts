@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -18,6 +19,7 @@ import { AbstractListableElementComponent } from '../../../../../shared/object-c
   selector: 'ds-external-source-entry-list-submission-element',
   styleUrls: ['./external-source-entry-list-submission-element.component.scss'],
   templateUrl: './external-source-entry-list-submission-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 /**

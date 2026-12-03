@@ -3,6 +3,7 @@ import {
   Location,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -41,6 +42,7 @@ import { ModifyItemOverviewComponent } from '../../item-page/edit-item-page/modi
   selector: 'ds-base-workspaceitems-delete-page',
   templateUrl: './workspaceitems-delete-page.component.html',
   styleUrls: ['./workspaceitems-delete-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,

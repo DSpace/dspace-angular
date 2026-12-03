@@ -1,4 +1,4 @@
-<ng-container *ngVar="(actionRD$ | async)?.payload as workflowAction">
+<ng-container *ngVar="$safeNavigationMigration((actionRD$ | async)?.payload) as workflowAction">
   <div class="mt-1 mb-3 space-children-mr">
     @for (option of workflowAction?.options; track option) {
       <ds-claimed-task-actions-loader

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -39,6 +40,7 @@ import { ScriptsSelectComponent } from './scripts-select/scripts-select.componen
   selector: 'ds-process-form',
   templateUrl: './process-form.component.html',
   styleUrls: ['./process-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ProcessParametersComponent,

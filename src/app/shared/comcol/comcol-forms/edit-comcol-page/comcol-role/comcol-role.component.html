@@ -8,7 +8,7 @@
     </h2>
 
     <div class="mt-2 mb-2">
-      <ds-alert [type]="'alert-info'" >{{'comcol-role.edit.' + (comcolRole$ | async)?.name + '.description' | translate}}</ds-alert>
+      <ds-alert [type]="'alert-info'" >{{'comcol-role.edit.' + $safeNavigationMigration((comcolRole$ | async)?.name) + '.description' | translate}}</ds-alert>
     </div>
 
     <div class="d-flex flex-md-row justify-content-between flex-column">
@@ -23,7 +23,7 @@
         }
         @if (hasAnonymousGroup$ | async) {
           <div>
-            {{'comcol-role.edit.' + (comcolRole$ | async)?.name + '.anonymous-group' | translate}}
+            {{'comcol-role.edit.' + $safeNavigationMigration((comcolRole$ | async)?.name) + '.anonymous-group' | translate}}
           </div>
         }
         @if (hasCustomGroup$ | async) {

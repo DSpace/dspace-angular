@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Inject,
@@ -64,6 +65,7 @@ import { renderSectionFor } from '../sections-decorator';
     NgClass,
     TranslatePipe,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [NgbDropdown],
 })
 @renderSectionFor(SectionsType.CoarNotify)

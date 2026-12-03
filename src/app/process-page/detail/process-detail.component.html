@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-10">
         <h1 class="flex-grow-1">
-          {{ 'process.detail.title' | translate:{ id: process?.processId, name: process?.scriptName } }}
+          {{ 'process.detail.title' | translate:{ id: $safeNavigationMigration(process?.processId), name: $safeNavigationMigration(process?.scriptName) } }}
         </h1>
       </div>
       @if (isRefreshing$ | async) {
@@ -23,7 +23,7 @@
         }
       </ds-process-detail-field>
     }
-    <div *ngVar="(filesRD$ | async)?.payload?.page as files">
+    <div *ngVar="$safeNavigationMigration((filesRD$ | async)?.payload?.page) as files">
       @if (files && files?.length > 0) {
         <ds-process-detail-field id="process-files"
           [title]="'process.detail.output-files'">
@@ -31,7 +31,7 @@
             @for (file of files; track file; let last = $last) {
               <ds-file-download-link [bitstream]="file" [showAccessStatusBadge]="false">
                 <span>{{getFileName(file)}}</span>
-                <span>({{(file?.sizeBytes) | dsFileSize }})</span>
+                <span>({{($safeNavigationMigration(file?.sizeBytes)) | dsFileSize }})</span>
               </ds-file-download-link>
             }
           </div>
@@ -58,7 +58,7 @@
     }
     @if (isProcessFinished(process)) {
       <ds-process-detail-field id="process-output" [title]="'process.detail.output'">
-        @if (!showOutputLogs && process?._links?.output?.href !== undefined) {
+        @if (!showOutputLogs && $safeNavigationMigration(process?._links?.output?.href) !== undefined) {
           <button id="showOutputButton"
             class="btn btn-primary" (click)="showProcessOutputLogs()">
             {{ 'process.detail.logs.button' | translate }}
@@ -81,7 +81,7 @@
       </ds-process-detail-field>
     }
     <ds-process-detail-field id="process-actions" [title]="'process.detail.actions'">
-      <button class="btn btn-success me-2" routerLink="/processes/new" [queryParams]="{id: process?.processId}"><i
+      <button class="btn btn-success me-2" routerLink="/processes/new" [queryParams]="{id: $safeNavigationMigration(process?.processId)}"><i
       class="fas fa-plus pe-2"></i>{{'process.detail.create' | translate}}</button>
       @if (isProcessFinished(process)) {
         <button id="delete" class="btn btn-danger"

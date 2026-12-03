@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   NgZone,
@@ -82,6 +83,7 @@ import { DsDynamicLookupRelationSelectionTabComponent } from './selection-tab/dy
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

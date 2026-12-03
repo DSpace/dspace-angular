@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -34,6 +35,7 @@ import { MyDSpaceNewSubmissionDropdownComponent } from './my-dspace-new-submissi
   selector: 'ds-my-dspace-new-submission',
   styleUrls: ['./my-dspace-new-submission.component.scss'],
   templateUrl: './my-dspace-new-submission.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MyDSpaceNewExternalDropdownComponent,
     MyDSpaceNewSubmissionDropdownComponent,

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -13,6 +16,7 @@ import { ThemedComponent } from './themed.component';
 
 @Component({
   selector: 'ds-test-themed-component',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './themed.component.html',
 })
 class TestThemedComponent extends ThemedComponent<TestComponent> {

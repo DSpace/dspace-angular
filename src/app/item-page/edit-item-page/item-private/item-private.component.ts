@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router,
@@ -20,6 +23,7 @@ import { AbstractSimpleItemActionComponent } from '../simple-item-action/abstrac
 @Component({
   selector: 'ds-item-private',
   templateUrl: '../simple-item-action/abstract-simple-item-action.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ModifyItemOverviewComponent,
     RouterLink,

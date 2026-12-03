@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnDestroy,
@@ -29,6 +30,7 @@ export interface SectionDataModel {
  */
 @Component({
   selector: 'ds-section-model',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class SectionModelComponent implements OnDestroy, OnInit, SectionDataModel {

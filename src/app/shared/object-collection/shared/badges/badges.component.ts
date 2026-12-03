@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -31,6 +32,7 @@ const MY_DSPACE_STATUS_CONTEXTS = [
   selector: 'ds-base-badges',
   templateUrl: './badges.component.html',
   styleUrls: ['./badges.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedAccessStatusBadgeComponent,
     ThemedMyDSpaceStatusBadgeComponent,

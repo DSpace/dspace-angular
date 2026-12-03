@@ -1,5 +1,6 @@
 // Load the implementations that should be tested
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -411,6 +412,7 @@ describe('DsDatePickerComponent test suite', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbModule,
   ],

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { AdminSearchPageComponent as BaseComponent } from '../../../../../app/admin/admin-search-page/admin-search-page.component';
 import { ThemedConfigurationSearchPageComponent } from '../../../../../app/search-page/themed-configuration-search-page.component';
@@ -9,6 +12,7 @@ import { ThemedConfigurationSearchPageComponent } from '../../../../../app/searc
   styleUrls: ['../../../../../app/admin/admin-search-page/admin-search-page.component.scss'],
   // templateUrl: './admin-search-page.component.html',
   templateUrl: '../../../../../app/admin/admin-search-page/admin-search-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedConfigurationSearchPageComponent,
   ],

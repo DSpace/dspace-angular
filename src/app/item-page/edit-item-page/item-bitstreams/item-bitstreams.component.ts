@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   HostListener,
@@ -79,6 +80,7 @@ import { ItemEditBitstreamBundleComponent } from './item-edit-bitstream-bundle/i
     TranslatePipe,
     VarDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [ObjectValuesPipe],
 })
 /**

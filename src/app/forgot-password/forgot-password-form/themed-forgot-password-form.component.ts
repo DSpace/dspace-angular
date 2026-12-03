@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { ForgotPasswordFormComponent } from './forgot-password-form.component';
@@ -8,6 +11,7 @@ import { ForgotPasswordFormComponent } from './forgot-password-form.component';
  */
 @Component({
   selector: 'ds-forgot-password-form',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedForgotPasswordFormComponent extends ThemedComponent<ForgotPasswordFormComponent> {

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ContentChildren,
@@ -26,6 +27,7 @@ import { DsDynamicFormControlContainerComponent } from './ds-dynamic-form-contro
 @Component({
   selector: 'ds-dynamic-form',
   templateUrl: './ds-dynamic-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     forwardRef(() => DsDynamicFormControlContainerComponent),
   ],

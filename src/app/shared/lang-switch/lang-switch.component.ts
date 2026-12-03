@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   OnInit,
@@ -18,6 +19,7 @@ import { environment } from '../../../environments/environment';
   selector: 'ds-base-lang-switch',
   styleUrls: ['lang-switch.component.scss'],
   templateUrl: 'lang-switch.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbDropdownModule,
     TranslatePipe,

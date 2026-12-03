@@ -1,5 +1,8 @@
 import { Location } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -23,6 +26,7 @@ import { FileDropzoneNoUploaderComponent } from '../../shared/upload/file-dropzo
 @Component({
   selector: 'ds-base-metadata-import-page',
   templateUrl: './metadata-import-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FileDropzoneNoUploaderComponent,
     FormsModule,

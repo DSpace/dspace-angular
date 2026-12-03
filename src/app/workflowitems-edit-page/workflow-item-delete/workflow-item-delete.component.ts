@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   Location,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router,
@@ -28,6 +31,7 @@ import { WorkflowItemActionPageDirective } from '../workflow-item-action-page.co
 @Component({
   selector: 'ds-base-workflow-item-delete',
   templateUrl: '../workflow-item-action-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,

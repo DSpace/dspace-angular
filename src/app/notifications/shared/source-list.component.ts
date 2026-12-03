@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   input,
   InputSignal,
@@ -24,6 +25,7 @@ export interface SourceObject {
   selector: 'ds-source-list',
   templateUrl: './source-list.component.html',
   styleUrls: ['./source-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DatePipe,
     PaginationComponent,

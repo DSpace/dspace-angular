@@ -1,5 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -250,6 +253,7 @@ describe('PersonSearchResultListElementSubmissionComponent', () => {
 
 @Component({
   selector: 'ds-mock-thumbnail',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div></div>',
 })
 export class ThumbnailStubComponent {

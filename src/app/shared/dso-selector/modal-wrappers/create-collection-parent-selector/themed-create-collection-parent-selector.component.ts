@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { CreateCollectionParentSelectorComponent } from './create-collection-parent-selector.component';
@@ -8,6 +11,7 @@ import { CreateCollectionParentSelectorComponent } from './create-collection-par
  */
 @Component({
   selector: 'ds-create-collection-parent-selector',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../theme-support/themed.component.html',
 })
 export class ThemedCreateCollectionParentSelectorComponent

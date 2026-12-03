@@ -63,7 +63,7 @@
           @if ((groups$ | async)?.payload?.totalElements > 0) {
             <ds-pagination
               [paginationOptions]="config"
-              [collectionSize]="(groups$ | async)?.payload?.totalElements"
+              [collectionSize]="$safeNavigationMigration((groups$ | async)?.payload?.totalElements)"
               [hideGear]="true"
               [hidePagerWhenSinglePage]="true"
               (pageChange)="onPageChange($event)">
@@ -87,7 +87,7 @@
                           </a>
                         </td>
                         <td class="align-middle">
-                          {{ dsoNameService.getName((group.object | async)?.payload) }}
+                          {{ dsoNameService.getName($safeNavigationMigration((group.object | async)?.payload)) }}
                         </td>
                       </tr>
                     }

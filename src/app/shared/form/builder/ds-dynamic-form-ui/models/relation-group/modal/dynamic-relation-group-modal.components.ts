@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -64,6 +65,7 @@ import { DynamicRelationGroupModel } from '../dynamic-relation-group.model';
   styleUrls: ['../dynamic-relation-group.component.scss'],
   templateUrl: './dynamic-relation-group-modal.component.html',
   animations: [shrinkInOut],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     FormComponent,

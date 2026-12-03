@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { PageErrorComponent } from './page-error.component';
@@ -8,6 +11,7 @@ import { PageErrorComponent } from './page-error.component';
  */
 @Component({
   selector: 'ds-page-error',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedPageErrorComponent extends ThemedComponent<PageErrorComponent> {

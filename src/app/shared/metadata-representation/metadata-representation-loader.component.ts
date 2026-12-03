@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -19,6 +20,7 @@ import { METADATA_REPRESENTATION_COMPONENT_FACTORY } from './metadata-representa
 @Component({
   selector: 'ds-metadata-representation-loader',
   templateUrl: '../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

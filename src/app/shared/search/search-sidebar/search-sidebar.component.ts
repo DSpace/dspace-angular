@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Inject,
@@ -42,6 +43,7 @@ import { SearchSwitchConfigurationComponent } from '../search-switch-configurati
   selector: 'ds-base-search-sidebar',
   styleUrls: ['./search-sidebar.component.scss'],
   templateUrl: './search-sidebar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AdvancedSearchComponent,
     AsyncPipe,

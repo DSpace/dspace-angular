@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { ItemAlertsComponent } from './item-alerts.component';
  */
 @Component({
   selector: 'ds-item-alerts',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedItemAlertsComponent extends ThemedComponent<ItemAlertsComponent> {

@@ -1,4 +1,4 @@
-<div *ngVar="(itemRD$ | async)?.payload as item">
+<div *ngVar="$safeNavigationMigration((itemRD$ | async)?.payload) as item">
   @if (item) {
     <ds-item-versions [item]="item" [displayWhenEmpty]="true" [displayTitle]="false"
     [displayActions]="true"></ds-item-versions>

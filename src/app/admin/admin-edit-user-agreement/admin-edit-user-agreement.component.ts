@@ -1,5 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -27,6 +28,7 @@ import { AlertComponent } from '../../shared/alert/alert.component';
 @Component({
   selector: 'ds-admin-edit-user-agreement',
   templateUrl: './admin-edit-user-agreement.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     FormsModule,

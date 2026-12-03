@@ -1,13 +1,17 @@
 /**
  * Themed wrapper for SubmissionEditComponent
  */
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { SubmissionEditComponent } from './submission-edit.component';
 
 @Component({
   selector: 'ds-submission-edit',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedSubmissionEditComponent extends ThemedComponent<SubmissionEditComponent> {

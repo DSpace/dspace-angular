@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'ds-base-type-badge',
   templateUrl: './type-badge.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

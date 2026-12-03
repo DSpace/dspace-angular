@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../../../../../../app/shared/btn-disabled.directive';
@@ -12,6 +15,7 @@ import { SubmissionFormFooterComponent as BaseComponent } from '../../../../../.
   styleUrls: ['../../../../../../app/submission/form/footer/submission-form-footer.component.scss'],
   // templateUrl: './submission-form-footer.component.html'
   templateUrl: '../../../../../../app/submission/form/footer/submission-form-footer.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,

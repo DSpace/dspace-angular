@@ -9,7 +9,7 @@
 <div class="row">
   <div class="col-12 col-md-3">
     <ds-metadata-field-wrapper [hideIfNoTextContent]="false">
-      <ds-thumbnail [thumbnail]="object?.thumbnail | async"
+      <ds-thumbnail [thumbnail]="$safeNavigationMigration(object?.thumbnail) | async"
         [defaultImage]="'assets/images/orgunit-placeholder.svg'"
         [alt]="'thumbnail.orgunit.alt'"
         [placeholder]="'thumbnail.orgunit.placeholder'"

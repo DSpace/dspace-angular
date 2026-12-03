@@ -1,5 +1,6 @@
 import { Location } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -30,6 +31,7 @@ import { WorkflowItemActionPageDirective } from '../../workflow-item-action-page
  */
 @Component({
   selector: 'ds-advanced-workflow-action',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class AdvancedWorkflowActionComponent extends WorkflowItemActionPageDirective implements OnInit {

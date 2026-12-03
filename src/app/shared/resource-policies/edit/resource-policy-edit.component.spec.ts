@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Injector,
@@ -233,6 +234,7 @@ describe('ResourcePolicyEditComponent test suite', () => {
 // declare a test component
 @Component({
   selector: 'ds-test-cmp',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class TestComponent {

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import {
   selector: 'ds-notify-info',
   templateUrl: './notify-info.component.html',
   styleUrls: ['./notify-info.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

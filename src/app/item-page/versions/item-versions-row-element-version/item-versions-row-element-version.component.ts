@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -68,6 +69,7 @@ import { ItemVersionsSummaryModalComponent } from '../item-versions-summary-moda
     TranslatePipe,
   ],
   templateUrl: './item-versions-row-element-version.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './item-versions-row-element-version.component.scss',
 })
 export class ItemVersionsRowElementVersionComponent implements OnInit {

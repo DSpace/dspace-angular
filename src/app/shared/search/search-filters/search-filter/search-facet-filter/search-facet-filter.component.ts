@@ -6,6 +6,7 @@ import {
   trigger,
 } from '@angular/animations';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -70,6 +71,7 @@ export const FACET_OPERATORS: string[] = [
 
 @Component({
   selector: 'ds-search-facet-filter',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 

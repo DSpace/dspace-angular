@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -26,6 +27,7 @@ import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wra
 @Component({
   selector: 'ds-item-page-license-field',
   templateUrl: './item-page-license-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ItemPageCcLicenseFieldComponent,

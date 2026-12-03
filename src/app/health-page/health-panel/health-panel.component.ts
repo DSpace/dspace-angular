@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -22,6 +23,7 @@ import { HealthStatusComponent } from './health-status/health-status.component';
   selector: 'ds-health-panel',
   templateUrl: './health-panel.component.html',
   styleUrls: ['./health-panel.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HealthComponentComponent,
     HealthStatusComponent,

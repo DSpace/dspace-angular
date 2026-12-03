@@ -1,6 +1,9 @@
 import { CdkTreeModule } from '@angular/cdk/tree';
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -14,6 +17,7 @@ import { TruncatablePartComponent } from '../../../../../app/shared/truncatable/
   // styleUrls: ['./community-list.component.scss'],
   // templateUrl: './community-list.component.html'
   templateUrl: '../../../../../app/community-list-page/community-list/community-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CdkTreeModule,

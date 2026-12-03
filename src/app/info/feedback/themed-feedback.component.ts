@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { FeedbackComponent } from './feedback.component';
@@ -8,6 +11,7 @@ import { FeedbackComponent } from './feedback.component';
  */
 @Component({
   selector: 'ds-feedback',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedFeedbackComponent extends ThemedComponent<FeedbackComponent> {

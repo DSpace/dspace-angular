@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -9,6 +10,7 @@ import { MetadataRepresentationListComponent } from './metadata-representation-l
 
 @Component({
   selector: 'ds-metadata-representation-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../shared/theme-support/themed.component.html',
 })
 export class ThemedMetadataRepresentationListComponent extends ThemedComponent<MetadataRepresentationListComponent> {

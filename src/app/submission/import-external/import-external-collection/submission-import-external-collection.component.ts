@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Output,
@@ -18,6 +19,7 @@ import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.c
   selector: 'ds-submission-import-external-collection',
   styleUrls: ['./submission-import-external-collection.component.scss'],
   templateUrl: './submission-import-external-collection.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgClass,
     ThemedCollectionDropdownComponent,

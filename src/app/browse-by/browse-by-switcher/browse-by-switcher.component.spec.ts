@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   SimpleChange,
 } from '@angular/core';
@@ -20,6 +21,7 @@ import { BrowseBySwitcherComponent } from './browse-by-switcher.component';
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<span id="BrowseByTestComponent"></span>',
 })
 class BrowseByTestComponent {

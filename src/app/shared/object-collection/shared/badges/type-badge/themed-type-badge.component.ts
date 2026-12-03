@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { TypeBadgeComponent } from './type-badge.component';
  */
 @Component({
   selector: 'ds-type-badge',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../theme-support/themed.component.html',
 })
 export class ThemedTypeBadgeComponent extends ThemedComponent<TypeBadgeComponent> {

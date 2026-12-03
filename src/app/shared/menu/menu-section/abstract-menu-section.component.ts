@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   Input,
@@ -46,6 +47,7 @@ export interface MenuSectionComponentDTO {
  */
 @Component({
   selector: 'ds-menu-section',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class AbstractMenuSectionComponent implements OnInit, OnChanges, OnDestroy {

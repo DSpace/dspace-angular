@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { SearchPageComponent } from './search-page.component';
@@ -8,6 +11,7 @@ import { SearchPageComponent } from './search-page.component';
  */
 @Component({
   selector: 'ds-search-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedSearchPageComponent extends ThemedComponent<SearchPageComponent> {

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -15,6 +18,7 @@ import { ErrorComponent } from '../../../../../../app/shared/error/error.compone
   templateUrl: '../../../../../../app/info/feedback/feedback-form/feedback-form.component.html',
   // styleUrls: ['./feedback-form.component.scss'],
   styleUrls: ['../../../../../../app/info/feedback/feedback-form/feedback-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     ErrorComponent,

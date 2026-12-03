@@ -7,6 +7,7 @@
  */
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -54,6 +55,7 @@ export interface ResourcePolicyCheckboxEntry {
   /* eslint-disable @angular-eslint/component-selector */
   selector: 'tr[ds-resource-policy-entry]',
   templateUrl: './resource-policy-entry.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FormsModule,

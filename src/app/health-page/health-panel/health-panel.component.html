@@ -12,7 +12,7 @@
             {{ getPanelLabel(entry.key) | titlecase }}
           </button>
           <div class="text-end d-flex gap-2">
-            <ds-health-status class="me-2" [status]="entry.value?.status"></ds-health-status>
+            <ds-health-status class="me-2" [status]="$safeNavigationMigration(entry.value?.status)"></ds-health-status>
           </div>
         </div>
       </ng-template>

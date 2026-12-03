@@ -14,7 +14,7 @@
                 <!-- Collection logo -->
                 @if (logoRD$) {
                   <ds-comcol-page-logo
-                    [logo]="(logoRD$ | async)?.payload"
+                    [logo]="$safeNavigationMigration((logoRD$ | async)?.payload)"
                     [alternateText]="'collection.logo' | translate">
                   </ds-comcol-page-logo>
                 }

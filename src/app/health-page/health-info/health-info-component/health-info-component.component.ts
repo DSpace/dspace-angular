@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { HealthComponentComponent } from '../../health-panel/health-component/he
   selector: 'ds-health-info-component',
   templateUrl: './health-info-component.component.html',
   styleUrls: ['./health-info-component.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbCollapseModule,
     ObjNgFor,

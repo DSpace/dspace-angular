@@ -28,10 +28,14 @@ import { SearchService } from './search.service';
 import { SearchConfigurationService } from './search-configuration.service';
 import anything = jasmine.anything;
 import SpyObj = jasmine.SpyObj;
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 @Component({
   template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class DummyComponent {

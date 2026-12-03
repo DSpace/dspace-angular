@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -15,6 +16,7 @@ import { EmailRequestCopyComponent } from './email-request-copy.component';
  */
 @Component({
   selector: 'ds-email-request-copy',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedEmailRequestCopyComponent extends ThemedComponent<EmailRequestCopyComponent> {

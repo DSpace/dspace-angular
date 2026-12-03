@@ -21,7 +21,7 @@
         @if (bitstreamsRD?.payload?.totalElements > 0) {
           <ds-pagination
             [paginationOptions]="pageConfig"
-            [collectionSize]="bitstreamsRD?.payload?.totalElements"
+            [collectionSize]="$safeNavigationMigration(bitstreamsRD?.payload?.totalElements)"
             [hideGear]="true"
             [hidePagerWhenSinglePage]="true"
             [retainScrollPosition]="true">
@@ -35,7 +35,7 @@
                     <span>{{ (bitstreamFormatDataService.findByBitstream(file) | async).payload?.shortDescription }}</span>
                   </div>
                    <div class="col-2">
-                    <span> {{ (file?.sizeBytes) | dsFileSize }}</span>
+                    <span> {{ ($safeNavigationMigration(file?.sizeBytes)) | dsFileSize }}</span>
                   </div>
                   <div class="col-1 text-center">
                     <ds-file-download-link [bitstream]="file" [item]="item">

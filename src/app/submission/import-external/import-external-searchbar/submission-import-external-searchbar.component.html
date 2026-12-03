@@ -13,7 +13,7 @@
       class="btn btn-outline-secondary w-fx"
       title="{{'submission.import-external.search.source.hint' |translate}}"
       ngbDropdownToggle>
-      {{'submission.import-external.source.' + selectedElement?.name | translate}}
+      {{'submission.import-external.source.' + $safeNavigationMigration(selectedElement?.name) | translate}}
     </button>
     <ul ngbDropdownMenu class="dropdown-menu scrollable-dropdown-menu w-100"
       aria-haspopup="true"
@@ -26,7 +26,7 @@
         [scrollWindow]="false">
         @for (source of sourceList; track source) {
           <button ngbDropdownItem class="dropdown-item text-truncate" (click)="makeSourceSelection(source)"
-            >{{ 'submission.import-external.source.' + source?.name | translate }}
+            >{{ 'submission.import-external.source.' + $safeNavigationMigration(source?.name) | translate }}
           </button>
         }
         @if (sourceListLoading) {

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -11,6 +14,7 @@ import { JournalVolumeSearchResultListElementComponent } from '../search-result-
   selector: 'ds-journal-volume-list-element',
   styleUrls: ['./journal-volume-list-element.component.scss'],
   templateUrl: './journal-volume-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     JournalVolumeSearchResultListElementComponent,
   ],

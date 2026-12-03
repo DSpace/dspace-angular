@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -28,6 +29,7 @@ import { HealthPanelComponent } from './health-panel/health-panel.component';
   selector: 'ds-health-page',
   templateUrl: './health-page.component.html',
   styleUrls: ['./health-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

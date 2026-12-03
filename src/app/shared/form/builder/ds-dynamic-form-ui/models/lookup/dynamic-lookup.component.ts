@@ -3,6 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -67,6 +68,7 @@ import { DynamicLookupNameModel } from './dynamic-lookup-name.model';
   selector: 'ds-dynamic-lookup',
   styleUrls: ['./dynamic-lookup.component.scss'],
   templateUrl: './dynamic-lookup.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AuthorityConfidenceStateDirective,
     BtnDisabledDirective,

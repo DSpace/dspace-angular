@@ -25,7 +25,7 @@
           <div>
             @if (objects.length > 1) {
                 <button class="btn btn-link btn-link-inline" (click)="decrease()">{{'item.page.related-items.view-less' |
-                  translate:{ amount: representations?.length } }}</button>
+                  translate:{ amount: $safeNavigationMigration(representations?.length) } }}</button>
             }
           </div>
         </div>

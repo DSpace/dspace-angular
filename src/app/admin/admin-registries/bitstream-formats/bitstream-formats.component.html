@@ -11,7 +11,7 @@
       @if ((bitstreamFormats$ | async)?.payload?.totalElements > 0) {
         <ds-pagination
           [paginationOptions]="pageConfig"
-          [collectionSize]="(bitstreamFormats$ | async)?.payload?.totalElements"
+          [collectionSize]="$safeNavigationMigration((bitstreamFormats$ | async)?.payload?.totalElements)"
           [hideGear]="false"
           [hidePagerWhenSinglePage]="true">
           <div class="table-responsive">
@@ -32,7 +32,7 @@
                       <label class="form-label mb-0">
                         <input type="checkbox"
                           [attr.aria-label]="'admin.registries.bitstream-formats.select' | translate"
-                          [checked]="(selectedBitstreamFormatIDs$ | async)?.includes(bitstreamFormat.id)"
+                          [checked]="$safeNavigationMigration((selectedBitstreamFormatIDs$ | async)?.includes(bitstreamFormat.id))"
                           (change)="selectBitStreamFormat(bitstreamFormat, $event)"
                           >
                         <span class="sr-only">{{'admin.registries.bitstream-formats.select' | translate}}&#125;</span>

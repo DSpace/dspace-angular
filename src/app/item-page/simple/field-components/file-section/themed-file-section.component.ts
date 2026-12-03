@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -9,6 +10,7 @@ import { FileSectionComponent } from './file-section.component';
 
 @Component({
   selector: 'ds-item-page-file-section',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../shared/theme-support/themed.component.html',
 })
 export class ThemedFileSectionComponent extends ThemedComponent<FileSectionComponent> {

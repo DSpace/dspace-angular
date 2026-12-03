@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { MyDSpaceStatusBadgeComponent } from './my-dspace-status-badge.component
  */
 @Component({
   selector: 'ds-my-dspace-status-badge',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../theme-support/themed.component.html',
 })
 export class ThemedMyDSpaceStatusBadgeComponent extends ThemedComponent<MyDSpaceStatusBadgeComponent> {

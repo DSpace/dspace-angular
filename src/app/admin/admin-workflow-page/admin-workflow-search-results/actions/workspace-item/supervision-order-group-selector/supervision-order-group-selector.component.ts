@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Output,
@@ -33,6 +34,7 @@ import { ErrorComponent } from '../../../../../../shared/error/error.component';
   selector: 'ds-supervision-group-selector',
   styleUrls: ['./supervision-order-group-selector.component.scss'],
   templateUrl: './supervision-order-group-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     EpersonGroupListComponent,
     ErrorComponent,

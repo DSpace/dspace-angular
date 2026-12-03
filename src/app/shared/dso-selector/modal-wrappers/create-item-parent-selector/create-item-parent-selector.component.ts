@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -36,6 +37,7 @@ import {
   // styleUrls: ['./create-item-parent-selector.component.scss'],
   // templateUrl: '../dso-selector-modal-wrapper.component.html',
   templateUrl: './create-item-parent-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AuthorizedCollectionSelectorComponent,
     TranslatePipe,

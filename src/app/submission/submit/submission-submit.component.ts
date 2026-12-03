@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   OnDestroy,
@@ -41,6 +42,7 @@ import { SubmissionService } from '../submission.service';
 @Component({
   selector: 'ds-base-submission-submit',
   styleUrls: ['./submission-submit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './submission-submit.component.html',
 })
 export class SubmissionSubmitComponent implements OnDestroy, OnInit {

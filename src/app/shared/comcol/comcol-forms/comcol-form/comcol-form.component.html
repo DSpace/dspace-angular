@@ -3,7 +3,7 @@
     <div class="col-12 d-inline-block">
       <label class="form-label">{{type.value + '.edit.logo.label' | translate}}</label>
     </div>
-    <ng-container *ngVar="(dso?.logo | async)?.payload as logo">
+    <ng-container *ngVar="$safeNavigationMigration(($safeNavigationMigration(dso?.logo) | async)?.payload) as logo">
       @if (logo) {
         <div class="col-12 d-inline-block alert" id="logo-section">
           <div class="row">

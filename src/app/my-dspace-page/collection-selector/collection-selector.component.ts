@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -13,6 +16,7 @@ import { ThemedCollectionDropdownComponent } from '../../shared/collection-dropd
   selector: 'ds-collection-selector',
   templateUrl: './collection-selector.component.html',
   styleUrls: ['./collection-selector.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedCollectionDropdownComponent,
     TranslatePipe,

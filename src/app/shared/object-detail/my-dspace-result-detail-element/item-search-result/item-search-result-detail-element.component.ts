@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Context } from '@dspace/core/shared/context.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
@@ -16,6 +19,7 @@ import { SearchResultDetailElementComponent } from '../search-result-detail-elem
   selector: 'ds-item-search-result-detail-element',
   styleUrls: ['../search-result-detail-element.component.scss', './item-search-result-detail-element.component.scss'],
   templateUrl: './item-search-result-detail-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ItemActionsComponent,
     ItemDetailPreviewComponent,

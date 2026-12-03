@@ -1,5 +1,8 @@
 /* eslint-disable max-classes-per-file */
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -236,12 +239,14 @@ describe('EditRelationshipComponent', () => {
 
 @Component({
   selector: 'ds-virtual-metadata',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class MockVirtualMetadataComponent {}
 
 @Component({
   selector: 'ds-listable-object-component-loader',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 export class MockListableObjectComponentLoaderComponent {}

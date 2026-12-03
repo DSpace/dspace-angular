@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { AdminWorkflowPageComponent } from './admin-workflow-page.component';
@@ -8,6 +11,7 @@ import { AdminWorkflowPageComponent } from './admin-workflow-page.component';
  */
 @Component({
   selector: 'ds-admin-workflow-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedAdminWorkflowPageComponent extends ThemedComponent<AdminWorkflowPageComponent> {

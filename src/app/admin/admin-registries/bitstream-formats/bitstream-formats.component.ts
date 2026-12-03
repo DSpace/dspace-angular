@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -37,6 +38,7 @@ import { BitstreamFormatService } from './bitstream-format.service';
 @Component({
   selector: 'ds-bitstream-formats',
   templateUrl: './bitstream-formats.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     PaginationComponent,

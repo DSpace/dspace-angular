@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { ItemPageComponent } from './item-page.component';
@@ -8,6 +11,7 @@ import { ItemPageComponent } from './item-page.component';
  */
 @Component({
   selector: 'ds-item-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 

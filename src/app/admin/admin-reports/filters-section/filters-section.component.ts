@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -22,6 +23,7 @@ import { FilterGroup } from './filter-group.model';
   selector: 'ds-filters',
   templateUrl: './filters-section.component.html',
   styleUrls: ['./filters-section.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ReactiveFormsModule,
     TranslatePipe,

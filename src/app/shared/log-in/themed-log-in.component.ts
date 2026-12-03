@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { LogInComponent } from './log-in.component';
  */
 @Component({
   selector: 'ds-log-in',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../theme-support/themed.component.html',
 })
 export class ThemedLogInComponent extends ThemedComponent<LogInComponent> {

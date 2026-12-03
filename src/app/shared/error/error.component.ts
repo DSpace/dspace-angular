@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -14,6 +15,7 @@ import { AlertType } from '../alert/alert-type';
   selector: 'ds-error',
   styleUrls: ['./error.component.scss'],
   templateUrl: './error.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
   ],

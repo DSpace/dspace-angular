@@ -15,14 +15,14 @@
     }
     @if (itemTemplateRD?.payload) {
       <button class="btn btn-primary"
-        [routerLink]="'/collections/' + (dsoRD$ | async)?.payload.uuid + '/itemtemplate'">
+        [routerLink]="'/collections/' + $safeNavigationMigration((dsoRD$ | async)?.payload.uuid) + '/itemtemplate'">
         <i class="fas fa-edit" aria-hidden="true"></i>
         <span class="d-none d-sm-inline">&nbsp;{{"collection.edit.template.edit-button" | translate}}</span>
       </button>
     }
   </div>
 </div>
-<ds-collection-form [dso]="(dsoRD$ | async)?.payload"
+<ds-collection-form [dso]="$safeNavigationMigration((dsoRD$ | async)?.payload)"
   [isCreation]="false"
   (submitForm)="onSubmit($event)"
   (back)="navigateToHomePage()"

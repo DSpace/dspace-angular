@@ -3,6 +3,7 @@ import {
   Location,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -74,6 +75,7 @@ import { CollectionSourceControlsComponent } from './collection-source-controls/
 @Component({
   selector: 'ds-collection-source',
   templateUrl: './collection-source.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

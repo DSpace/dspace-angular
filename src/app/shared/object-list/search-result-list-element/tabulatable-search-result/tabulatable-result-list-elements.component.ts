@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { PaginatedList } from '@dspace/core/data/paginated-list.model';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 
@@ -6,6 +9,7 @@ import { AbstractTabulatableElementComponent } from '../../../object-collection/
 
 @Component({
   selector: 'ds-search-result-table-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 /**

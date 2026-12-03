@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -15,6 +16,7 @@ import { CreateItemParentSelectorComponent } from './create-item-parent-selector
  */
 @Component({
   selector: 'ds-create-item-parent-selector',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../theme-support/themed.component.html',
 })
 export class ThemedCreateItemParentSelectorComponent extends ThemedComponent<CreateItemParentSelectorComponent> {

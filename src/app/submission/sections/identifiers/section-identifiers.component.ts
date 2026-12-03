@@ -32,7 +32,7 @@ import { renderSectionFor } from '../sections-decorator';
 @Component({
   selector: 'ds-submission-section-identifiers',
   templateUrl: './section-identifiers.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

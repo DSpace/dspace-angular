@@ -4,6 +4,7 @@ import {
   HttpXsrfTokenExtractor,
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -56,7 +57,7 @@ describe(`XsrfInterceptor`, () => {
           deps: [HttpXsrfTokenExtractor, CookieService],
           multi: true,
         },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],
     });

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -21,6 +22,7 @@ import { SearchConfigurationService } from '../search-configuration.service';
   selector: 'ds-base-search-settings',
   styleUrls: ['./search-settings.component.scss'],
   templateUrl: './search-settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     PageSizeSelectorComponent,

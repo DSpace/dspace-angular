@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgClass,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   RouterLink,
   RouterLinkActive,
@@ -19,6 +22,7 @@ import { UserMenuComponent as BaseComponent } from '../../../../../../app/shared
   templateUrl: '../../../../../../app/shared/auth-nav-menu/user-menu/user-menu.component.html',
   // styleUrls: ['user-menu.component.scss'],
   styleUrls: ['../../../../../../app/shared/auth-nav-menu/user-menu/user-menu.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     LogOutComponent,

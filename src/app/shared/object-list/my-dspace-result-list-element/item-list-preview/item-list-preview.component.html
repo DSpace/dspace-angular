@@ -1,7 +1,7 @@
 <div class="row">
   @if (showThumbnails) {
     <div class="col-3 col-md-2">
-      <ds-thumbnail [thumbnail]="item?.thumbnail | async" [limitWidth]="true">
+      <ds-thumbnail [thumbnail]="$safeNavigationMigration(item?.thumbnail) | async" [limitWidth]="true">
       </ds-thumbnail>
     </div>
   }

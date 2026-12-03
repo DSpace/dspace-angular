@@ -3,6 +3,7 @@ import {
   KeyValuePipe,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -56,6 +57,7 @@ import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/
   selector: 'ds-subscription-modal',
   templateUrl: './subscription-modal.component.html',
   styleUrls: ['./subscription-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

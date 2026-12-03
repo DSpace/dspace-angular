@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { BreadcrumbsComponent } from './breadcrumbs.component';
@@ -8,6 +11,7 @@ import { BreadcrumbsComponent } from './breadcrumbs.component';
  */
 @Component({
   selector: 'ds-breadcrumbs',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedBreadcrumbsComponent extends ThemedComponent<BreadcrumbsComponent> {

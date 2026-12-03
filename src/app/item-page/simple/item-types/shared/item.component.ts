@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -23,6 +24,7 @@ import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'ds-item',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 /**

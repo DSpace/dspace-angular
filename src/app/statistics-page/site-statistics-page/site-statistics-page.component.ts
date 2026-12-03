@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { SiteDataService } from '@dspace/core/data/site-data.service';
 import { Site } from '@dspace/core/shared/site.model';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -17,6 +20,7 @@ import { StatisticsTableComponent } from '../statistics-table/statistics-table.c
   selector: 'ds-base-site-statistics-page',
   templateUrl: '../statistics-page/statistics-page.component.html',
   styleUrls: ['./site-statistics-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     StatisticsTableComponent,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { ResourcePoliciesComponent } from '../../../shared/resource-policies/res
 @Component({
   selector: 'ds-collection-authorizations',
   templateUrl: './collection-authorizations.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ResourcePoliciesComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -39,6 +40,7 @@ import {
  */
 @Component({
   selector: 'ds-create-comcol',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class CreateComColPageComponent<TDomain extends Collection | Community> implements OnInit {

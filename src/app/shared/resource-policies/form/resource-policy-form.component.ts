@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -88,6 +89,7 @@ export interface ResourcePolicyEvent {
 @Component({
   selector: 'ds-resource-policy-form',
   templateUrl: './resource-policy-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

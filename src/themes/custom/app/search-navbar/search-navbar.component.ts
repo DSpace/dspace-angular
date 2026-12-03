@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -15,6 +18,7 @@ import { ClickOutsideDirective } from '../../../../app/shared/utils/click-outsid
   styleUrls: ['../../../../app/search-navbar/search-navbar.component.scss'],
   // templateUrl: './search-navbar.component.html'
   templateUrl: '../../../../app/search-navbar/search-navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BrowserOnlyPipe,
     ClickOutsideDirective,

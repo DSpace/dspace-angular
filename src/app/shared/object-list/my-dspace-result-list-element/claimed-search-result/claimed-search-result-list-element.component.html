@@ -5,7 +5,7 @@
     [badgeContext]="badgeContext"
   [workflowItem]="workflowitem$.value"></ds-item-list-preview>
   <!-- Display duplicate alert, if feature enabled and duplicates detected -->
-  <ng-container *ngVar="(duplicates$|async)?.length as duplicateCount">
+  <ng-container *ngVar="$safeNavigationMigration((duplicates$|async)?.length) as duplicateCount">
     @if (duplicateCount > 0) {
       <div [ngClass]="'row'">
         <div [ngClass]="'col-2'"></div>

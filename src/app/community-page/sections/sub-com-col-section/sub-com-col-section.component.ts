@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -19,6 +20,7 @@ import { ThemedCommunityPageSubCommunityListComponent } from './sub-community-li
   selector: 'ds-sub-com-col-section',
   templateUrl: './sub-com-col-section.component.html',
   styleUrls: ['./sub-com-col-section.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedCollectionPageSubCollectionListComponent,

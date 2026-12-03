@@ -1,13 +1,13 @@
 @if (!hasNoDownload) {
   @if (bitstreamPath$ | async; as bitstreamLink) {
     @if (canDownload$ | async) {
-      <button [routerLink]="bitstreamLink?.routerLink" [queryParams]="bitstreamLink?.queryParams" class="btn btn-outline-primary"
+      <button [routerLink]="$safeNavigationMigration(bitstreamLink?.routerLink)" [queryParams]="$safeNavigationMigration(bitstreamLink?.queryParams)" class="btn btn-outline-primary"
         data-test="download">
         <i class="fas fa-download"></i> {{ 'file-download-button.download' | translate }}
       </button>
     } @else {
-      <button [routerLink]="bitstreamLink?.routerLink"
-        [queryParams]="bitstreamLink?.queryParams"
+      <button [routerLink]="$safeNavigationMigration(bitstreamLink?.routerLink)"
+        [queryParams]="$safeNavigationMigration(bitstreamLink?.queryParams)"
         [dsBtnDisabled]="(canRequestACopy$ | async) !== true"
         class="btn btn-outline-primary"
         data-test="requestACopy">

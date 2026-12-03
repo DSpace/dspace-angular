@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -54,6 +55,7 @@ import { VarDirective } from '../../../../utils/var.directive';
   selector: 'ds-comcol-role',
   styleUrls: ['./comcol-role.component.scss'],
   templateUrl: './comcol-role.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

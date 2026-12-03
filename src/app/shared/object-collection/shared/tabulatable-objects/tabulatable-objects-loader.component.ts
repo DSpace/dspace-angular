@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -18,6 +19,7 @@ import { getTabulatableObjectsComponent } from './tabulatable-objects.decorator'
 @Component({
   selector: 'ds-tabulatable-objects-loader',
   templateUrl: '../../../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

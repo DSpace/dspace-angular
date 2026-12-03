@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -30,6 +31,7 @@ import { SearchResultGridElementComponent } from '../search-result-grid-element.
     'community-search-result-grid-element.component.scss',
   ],
   templateUrl: 'community-search-result-grid-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

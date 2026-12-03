@@ -1,6 +1,7 @@
 import {
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -82,7 +83,7 @@ describe('LangSwitchComponent', () => {
         providers: [
           TranslateService,
           { provide: LocaleService, useValue: getMockLocaleService() },
-          provideHttpClient(withInterceptorsFromDi()),
+          provideHttpClient(withXhr(), withInterceptorsFromDi()),
           provideHttpClientTesting(),
           provideTranslateService(),
         ],
@@ -168,7 +169,7 @@ describe('LangSwitchComponent', () => {
         providers: [
           TranslateService,
           { provide: LocaleService, useValue: getMockLocaleService() },
-          provideHttpClient(withInterceptorsFromDi()),
+          provideHttpClient(withXhr(), withInterceptorsFromDi()),
           provideHttpClientTesting(),
           provideTranslateService(),
         ],

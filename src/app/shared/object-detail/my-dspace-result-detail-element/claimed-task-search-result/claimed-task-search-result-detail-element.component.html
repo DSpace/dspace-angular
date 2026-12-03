@@ -1,5 +1,5 @@
 @if ((workflowitem$ | async) && (item$ | async)) {
-  <ds-item-detail-preview [item]="item$?.value"
+  <ds-item-detail-preview [item]="$safeNavigationMigration(item$?.value)"
     [object]="object"
     [showSubmitter]="showSubmitter"
     [badgeContext]="badgeContext">

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { ItemDetailPreviewFieldComponent } from './item-detail-preview-field.com
  */
 @Component({
   selector: 'ds-item-detail-preview-field',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../theme-support/themed.component.html',
 })
 export class ThemedItemDetailPreviewFieldComponent  extends ThemedComponent<ItemDetailPreviewFieldComponent> {

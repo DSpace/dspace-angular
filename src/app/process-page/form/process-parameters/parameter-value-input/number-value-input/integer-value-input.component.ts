@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -28,6 +29,7 @@ import { ValueInputComponent } from '../value-input.component';
       deps: [[new Optional(), NgForm]],
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     TranslatePipe,

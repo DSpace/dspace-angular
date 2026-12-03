@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -18,6 +19,7 @@ import { SearchService } from '../../search.service';
     NgxSkeletonLoaderModule,
   ],
   templateUrl: './search-results-skeleton.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search-results-skeleton.component.scss',
 })
 /**

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -27,6 +28,7 @@ import {
 @Component({
   selector: 'ds-version-page',
   templateUrl: './version-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./version-page.component.scss'],
 })
 export class VersionPageComponent implements OnInit {

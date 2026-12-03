@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -187,6 +188,7 @@ describe('MyDSpaceNewExternalDropdownComponent test', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class TestComponent {

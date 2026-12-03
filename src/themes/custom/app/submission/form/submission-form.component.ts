@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
@@ -16,6 +19,7 @@ import { ThemedSubmissionSectionContainerComponent } from '../../../../../app/su
   styleUrls: ['../../../../../app/submission/form/submission-form.component.scss'],
   // templateUrl: './submission-form.component.html'
   templateUrl: '../../../../../app/submission/form/submission-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     SubmissionFormCollectionComponent,

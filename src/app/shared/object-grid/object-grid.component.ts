@@ -45,7 +45,7 @@ import { PaginationComponent } from '../pagination/pagination.component';
 import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   selector: 'ds-object-grid',
   styleUrls: ['./object-grid.component.scss'],

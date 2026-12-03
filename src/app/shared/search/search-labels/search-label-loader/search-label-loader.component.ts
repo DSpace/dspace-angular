@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
@@ -14,6 +15,7 @@ import { getSearchLabelByOperator } from './search-label-loader.decorator';
 @Component({
   selector: 'ds-search-label-loader',
   templateUrl: '../../../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

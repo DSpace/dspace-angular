@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -33,6 +34,7 @@ import { ObjectSelectComponent } from '../object-select/object-select.component'
 @Component({
   selector: 'ds-item-select',
   templateUrl: './item-select.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

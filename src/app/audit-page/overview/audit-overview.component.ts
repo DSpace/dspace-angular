@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -32,6 +33,7 @@ import { AuditTableComponent } from '../audit-table/audit-table.component';
 @Component({
   selector: 'ds-audit-overview',
   templateUrl: './audit-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     AuditTableComponent,

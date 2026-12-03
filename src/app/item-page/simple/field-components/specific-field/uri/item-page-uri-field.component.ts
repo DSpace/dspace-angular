@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { ItemPageFieldComponent } from '../item-page-field.component';
 @Component({
   selector: 'ds-item-page-uri-field',
   templateUrl: './item-page-uri-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataUriValuesComponent,
   ],

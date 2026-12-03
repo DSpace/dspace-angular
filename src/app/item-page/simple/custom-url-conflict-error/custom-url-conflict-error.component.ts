@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -45,6 +46,7 @@ import { getItemEditRoute } from '../../item-page-routing-paths';
 @Component({
   selector: 'ds-custom-url-conflict-error',
   templateUrl: './custom-url-conflict-error.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

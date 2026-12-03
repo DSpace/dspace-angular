@@ -4,6 +4,7 @@ import {
 } from '@angular/common';
 import {
   AfterViewChecked,
+  ChangeDetectionStrategy,
   Component,
   HostListener,
   Injector,
@@ -35,6 +36,7 @@ import { NavbarSectionComponent } from '../navbar-section/navbar-section.compone
   templateUrl: './expandable-navbar-section.component.html',
   styleUrls: ['./expandable-navbar-section.component.scss'],
   animations: [slide],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     HoverOutsideDirective,

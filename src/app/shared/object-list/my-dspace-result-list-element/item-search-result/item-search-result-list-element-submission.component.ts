@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -20,6 +21,7 @@ import { ThemedItemListPreviewComponent } from '../item-list-preview/themed-item
   selector: 'ds-item-search-result-list-element-submission',
   styleUrls: ['../../search-result-list-element/search-result-list-element.component.scss', './item-search-result-list-element-submission.component.scss'],
   templateUrl: './item-search-result-list-element-submission.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ItemActionsComponent,
     NgClass,

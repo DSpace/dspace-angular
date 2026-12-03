@@ -3,7 +3,7 @@
     <ds-pagination
       [paginationOptions]="paginationOptions"
       [sortOptions]="sortOptions"
-      [collectionSize]="collectionsRD?.payload?.totalElements"
+      [collectionSize]="$safeNavigationMigration(collectionsRD?.payload?.totalElements)"
       [hidePagerWhenSinglePage]="true"
       [hideGear]="true">
       <div class="table-responsive mt-2">

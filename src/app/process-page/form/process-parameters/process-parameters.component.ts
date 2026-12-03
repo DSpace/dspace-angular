@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -34,6 +35,7 @@ import { ParameterSelectComponent } from './parameter-select/parameter-select.co
     useFactory: controlContainerFactory,
     deps: [[new Optional(), NgForm]],
   }],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ParameterSelectComponent,
     TranslatePipe,

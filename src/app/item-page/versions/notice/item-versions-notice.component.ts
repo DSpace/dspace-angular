@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -37,6 +38,7 @@ import { AlertType } from '../../../shared/alert/alert-type';
 @Component({
   selector: 'ds-item-versions-notice',
   templateUrl: './item-versions-notice.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

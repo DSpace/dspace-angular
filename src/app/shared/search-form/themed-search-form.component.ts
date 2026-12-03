@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -13,6 +14,7 @@ import { SearchFormComponent } from './search-form.component';
  */
 @Component({
   selector: 'ds-search-form',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedSearchFormComponent extends ThemedComponent<SearchFormComponent> {

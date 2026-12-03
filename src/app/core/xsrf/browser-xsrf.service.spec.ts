@@ -2,6 +2,7 @@ import {
   HttpClient,
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -25,7 +26,7 @@ describe(`BrowserXSRFService`, () => {
       imports: [],
       providers: [
         BrowserXSRFService,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
         { provide: APP_CONFIG, useValue:  envConfig },
       ],

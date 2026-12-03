@@ -48,7 +48,7 @@ import { SearchConfigurationService } from '../search/search-configuration.servi
   selector: 'ds-rss',
   styleUrls: ['rss.component.scss'],
   templateUrl: 'rss.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   imports: [
     AsyncPipe,

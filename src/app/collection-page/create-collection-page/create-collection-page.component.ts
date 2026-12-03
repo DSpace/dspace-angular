@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
@@ -24,6 +27,7 @@ import { CollectionFormComponent } from '../collection-form/collection-form.comp
   selector: 'ds-create-collection',
   styleUrls: ['./create-collection-page.component.scss'],
   templateUrl: './create-collection-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CollectionFormComponent,

@@ -1,6 +1,7 @@
 // Load the implementations that should be tested
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DebugElement,
@@ -422,6 +423,7 @@ describe('Pagination component', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: '<ds-pagination></ds-pagination>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbModule,
     NgxPaginationModule,

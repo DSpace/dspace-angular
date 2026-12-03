@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -11,6 +14,7 @@ import { ProjectSearchResultListElementComponent } from '../search-result-list-e
   selector: 'ds-project-list-element',
   styleUrls: ['./project-list-element.component.scss'],
   templateUrl: './project-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ProjectSearchResultListElementComponent,
   ],

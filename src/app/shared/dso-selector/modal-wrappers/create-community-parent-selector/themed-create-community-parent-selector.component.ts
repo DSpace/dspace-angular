@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { CreateCommunityParentSelectorComponent } from './create-community-parent-selector.component';
@@ -8,6 +11,7 @@ import { CreateCommunityParentSelectorComponent } from './create-community-paren
  */
 @Component({
   selector: 'ds-create-community-parent-selector',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../theme-support/themed.component.html',
 })
 export class ThemedCreateCommunityParentSelectorComponent

@@ -20,7 +20,7 @@
           }
         </label>
         <textarea [ngClass]="{ 'is-invalid' : isInvalid('review') }"
-          [required]="advancedInfo?.descriptionRequired" class="form-control" formControlName="review">
+          [required]="$safeNavigationMigration(advancedInfo?.descriptionRequired)" class="form-control" formControlName="review">
         </textarea>
         @if (isInvalid('review')) {
           <small class="invalid-feedback d-block">
@@ -33,7 +33,7 @@
           {{ 'advanced-workflow-action.rating.form.rating.label' | translate }}*
         </label>
         <div class="d-block">
-          <ngb-rating [max]="advancedInfo?.maxValue" [ngClass]="{ 'text-danger': isInvalid('rating') }"
+          <ngb-rating [max]="$safeNavigationMigration(advancedInfo?.maxValue)" [ngClass]="{ 'text-danger': isInvalid('rating') }"
             formControlName="rating">
           </ngb-rating>
         </div>

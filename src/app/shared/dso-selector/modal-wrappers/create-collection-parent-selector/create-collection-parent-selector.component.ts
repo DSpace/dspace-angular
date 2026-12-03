@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -36,6 +37,7 @@ import {
 @Component({
   selector: 'ds-base-create-collection-parent-selector',
   templateUrl: './create-collection-parent-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AuthorizedCommunitySelectorComponent,
     TranslatePipe,

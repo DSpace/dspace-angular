@@ -13,7 +13,7 @@ import { ObjectNotFoundComponent as BaseComponent } from '../../../../../app/loo
   styleUrls: ['../../../../../app/lookup-by-id/objectnotfound/objectnotfound.component.scss'],
   // templateUrl: './objectnotfound.component.html',
   templateUrl: '../../../../../app/lookup-by-id/objectnotfound/objectnotfound.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
     TranslatePipe,

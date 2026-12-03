@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { GrantRequestCopyComponent } from './grant-request-copy.component';
@@ -8,6 +11,7 @@ import { GrantRequestCopyComponent } from './grant-request-copy.component';
  */
 @Component({
   selector: 'ds-grant-request-copy',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 

@@ -1,5 +1,6 @@
 import { isPlatformServer } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnDestroy,
@@ -21,6 +22,7 @@ import { switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'ds-home-coar',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class HomeCoarComponent implements OnInit, OnDestroy {

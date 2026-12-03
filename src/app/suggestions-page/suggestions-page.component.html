@@ -31,7 +31,7 @@
               <ds-pagination
                 [paginationOptions]="paginationOptions"
                 [sortOptions]="paginationSortConfig"
-                [collectionSize]="suggestionsRD?.pageInfo?.totalElements" [hideGear]="false"
+                [collectionSize]="$safeNavigationMigration(suggestionsRD?.pageInfo?.totalElements)" [hideGear]="false"
                 [hidePagerWhenSinglePage]="false" [hidePaginationDetail]="false"
                 (paginationChange)="onPaginationChange()">
                 <ul class="list-unstyled">

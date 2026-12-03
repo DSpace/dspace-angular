@@ -1,5 +1,6 @@
 import { NgStyle } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -18,6 +19,7 @@ import { listableObjectComponent } from '../object-collection/shared/listable-ob
   selector: 'ds-notification-box',
   templateUrl: './notification-box.component.html',
   styleUrls: ['./notification-box.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HoverClassDirective,
     NgStyle,

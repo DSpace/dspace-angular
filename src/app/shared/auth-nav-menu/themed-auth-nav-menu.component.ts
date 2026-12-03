@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../theme-support/themed.component';
 import { AuthNavMenuComponent } from './auth-nav-menu.component';
@@ -8,6 +11,7 @@ import { AuthNavMenuComponent } from './auth-nav-menu.component';
  */
 @Component({
   selector: 'ds-auth-nav-menu',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedAuthNavMenuComponent extends ThemedComponent<AuthNavMenuComponent> {

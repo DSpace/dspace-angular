@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-metadata-information',
   templateUrl: './metadata-information.component.html',
   styleUrls: ['./metadata-information.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DatePipe,
     TranslatePipe,

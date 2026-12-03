@@ -53,7 +53,7 @@
               [hidePagerWhenSinglePage]="true"
               [hidePaginationDetail]="true"
               [paginationOptions]="optionsGroupsPagination"
-              [collectionSize]="groupsRD?.payload?.totalElements">
+              [collectionSize]="$safeNavigationMigration(groupsRD?.payload?.totalElements)">
               @if (groupsRD?.payload?.page; as groups) {
                 @if (groups?.length > 0) {
                   <div>
@@ -76,7 +76,7 @@
           <ds-error message="{{ 'error.profile-groups' | translate }}"></ds-error>
         }
       }
-      <ng-container *ngVar="(specialGroupsRD$ | async)?.payload?.page as specialGroups">
+      <ng-container *ngVar="$safeNavigationMigration((specialGroupsRD$ | async)?.payload?.page) as specialGroups">
         @if (specialGroups?.length > 0) {
           <div data-test="specialGroups">
             <h2 class="mt-4">{{'profile.special.groups.head' | translate}}</h2>

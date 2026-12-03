@@ -66,7 +66,7 @@ interface PaginationDetails {
   selector: 'ds-pagination',
   styleUrls: ['pagination.component.scss'],
   templateUrl: 'pagination.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   imports: [
     AsyncPipe,

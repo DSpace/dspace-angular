@@ -3,6 +3,7 @@ import {
   NgComponentOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   OnInit,
@@ -35,6 +36,7 @@ import { ThemeService } from '../../../theme-support/theme.service';
   selector: 'ds-dso-edit-menu-expandable-section',
   templateUrl: './dso-edit-menu-expandable-section.component.html',
   styleUrls: ['./dso-edit-menu-expandable-section.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { FileSectionComponent } from '../../../item-page/simple/field-components/file-section/file-section.component';
@@ -13,6 +16,7 @@ import { BitstreamAttachmentComponent } from '../bitstream-attachment.component'
 @Component({
   selector: 'ds-item-page-attachment-section',
   templateUrl: './attachment-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BitstreamAttachmentComponent,

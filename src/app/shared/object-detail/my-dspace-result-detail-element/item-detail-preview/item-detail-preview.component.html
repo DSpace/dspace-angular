@@ -8,16 +8,16 @@
         <div class="row mb-1">
           <div class="col-12 col-md-4">
             <ds-metadata-field-wrapper [hideIfNoTextContent]="false">
-              <ds-thumbnail [thumbnail]="item?.thumbnail | async"></ds-thumbnail>
+              <ds-thumbnail [thumbnail]="$safeNavigationMigration(item?.thumbnail) | async"></ds-thumbnail>
             </ds-metadata-field-wrapper>
             @if ((bitstreams$ | async); as bitstreams) {
               <ds-metadata-field-wrapper [label]="('item.page.files' | translate)">
                 @if (bitstreams?.length > 0) {
                   <div class="file-section">
                     @for (file of bitstreams; track file; let last = $last) {
-                      <button class="btn btn-link" (click)="downloadBitstreamFile(file?.uuid)">
+                      <button class="btn btn-link" (click)="downloadBitstreamFile($safeNavigationMigration(file?.uuid))">
                         <span>{{ dsoNameService.getName(file) }}</span>
-                        <span>({{(file?.sizeBytes) | dsFileSize }})</span>
+                        <span>({{($safeNavigationMigration(file?.sizeBytes)) | dsFileSize }})</span>
                         @if (!last) {
                           <span innerHTML="{{separator}}"></span>
                         }

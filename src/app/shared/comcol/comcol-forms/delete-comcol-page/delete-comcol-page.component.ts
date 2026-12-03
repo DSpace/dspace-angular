@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -36,6 +37,7 @@ import { getProcessDetailRoute } from '../../../../process-page/process-page-rou
  */
 @Component({
   selector: 'ds-delete-comcol',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class DeleteComColPageComponent<TDomain extends Community | Collection> implements OnInit {

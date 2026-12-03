@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SubmissionSectionUploadFileComponent as BaseComponent } from 'src/app/submission/sections/upload/file/section-upload-file.component';
 
@@ -12,6 +15,7 @@ import { SubmissionSectionUploadFileViewComponent } from '../../../../../../../a
   styleUrls: ['../../../../../../../app/submission/sections/upload/file/section-upload-file.component.scss'],
   // templateUrl: './section-upload-file.component.html'
   templateUrl: '../../../../../../../app/submission/sections/upload/file/section-upload-file.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

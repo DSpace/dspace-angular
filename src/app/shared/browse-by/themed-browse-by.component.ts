@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -23,6 +24,7 @@ import { BrowseByComponent } from './browse-by.component';
  */
 @Component({
   selector: 'ds-browse-by',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../theme-support/themed.component.html',
 })
 export class ThemedBrowseByComponent extends ThemedComponent<BrowseByComponent> {

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -27,6 +28,7 @@ import { renderSearchLabelFor } from '../search-label-loader/search-label-loader
   selector: 'ds-search-label-range',
   templateUrl: './search-label-range.component.html',
   styleUrls: ['./search-label-range.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

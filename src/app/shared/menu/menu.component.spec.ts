@@ -52,6 +52,7 @@ const mockMenuID = 'mock-menuID' as MenuID;
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 @rendersSectionForMenu(mockMenuID, true)
@@ -61,6 +62,7 @@ class TestExpandableMenuComponent {
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 @rendersSectionForMenu(mockMenuID, false)

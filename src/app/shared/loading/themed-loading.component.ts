@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -13,6 +14,7 @@ import { LoadingComponent } from './loading.component';
  */
 @Component({
   selector: 'ds-loading',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedLoadingComponent extends ThemedComponent<LoadingComponent> {

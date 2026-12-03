@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -15,6 +16,7 @@ import { map } from 'rxjs/operators';
 @Component({
   selector: 'ds-identifier-data',
   templateUrl: './identifier-data.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

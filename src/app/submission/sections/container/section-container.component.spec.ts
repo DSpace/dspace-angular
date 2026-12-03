@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
@@ -247,6 +248,7 @@ describe('SubmissionSectionContainerComponent', () => {
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbModule,
   ],

@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router,
@@ -18,6 +21,7 @@ import { CommunityFormComponent } from '../../community-form/community-form.comp
 @Component({
   selector: 'ds-community-metadata',
   templateUrl: './community-metadata.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CommunityFormComponent,

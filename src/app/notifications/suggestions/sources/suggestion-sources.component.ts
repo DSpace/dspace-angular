@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
@@ -38,6 +41,7 @@ import {
     TranslatePipe,
   ],
   templateUrl: './suggestion-sources.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './suggestion-sources.component.scss',
 })
 export class SuggestionSourcesComponent {

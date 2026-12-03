@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   OnInit,
@@ -48,6 +49,7 @@ import { getCollectionItemTemplateRoute } from '../../collection-page-routing-pa
 @Component({
   selector: 'ds-collection-metadata',
   templateUrl: './collection-metadata.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CollectionFormComponent,

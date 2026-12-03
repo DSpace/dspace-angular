@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
   Input,
@@ -38,6 +39,7 @@ import { PlacementDir } from './placement-dir.model';
     >
     </ds-context-help-wrapper>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ContextHelpWrapperComponent,
     NgbTooltip,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   provideZoneChangeDetection,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { MetadataDirective } from './metadata.directive';
   imports: [
     MetadataDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <span [dsMetadata]="mv"></span>
   `,

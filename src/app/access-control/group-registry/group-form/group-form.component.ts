@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -87,6 +88,7 @@ import { ValidateGroupExists } from './validators/group-exists.validator';
 @Component({
   selector: 'ds-group-form',
   templateUrl: './group-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

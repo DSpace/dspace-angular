@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -42,6 +43,7 @@ import { VarDirective } from '../../../../shared/utils/var.directive';
 @Component({
   selector: 'ds-base-item-page-file-section',
   templateUrl: './file-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     FileSizePipe,

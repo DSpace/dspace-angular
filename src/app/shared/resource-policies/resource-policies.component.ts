@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -54,6 +55,7 @@ import {
   selector: 'ds-resource-policies',
   styleUrls: ['./resource-policies.component.scss'],
   templateUrl: './resource-policies.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

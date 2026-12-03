@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -11,6 +12,7 @@ import { ComcolPageHandleComponent } from './comcol-page-handle.component';
  */
 @Component({
   selector: 'ds-comcol-page-handle',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../theme-support/themed.component.html',
 })
 

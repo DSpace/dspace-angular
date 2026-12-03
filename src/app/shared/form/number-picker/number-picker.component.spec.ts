@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -156,6 +157,7 @@ describe('NumberPickerComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: '<ds-number-picker></ds-number-picker>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     NgbModule,

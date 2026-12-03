@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -19,6 +20,7 @@ import { TabbedRelatedEntitiesSearchComponent } from '../tabbed-related-entities
 @Component({
   selector: 'ds-authority-related-entities-search',
   templateUrl: './authority-related-entities-search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgbNav,

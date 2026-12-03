@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { EditCommunitySelectorComponent } from './edit-community-selector.component';
@@ -8,6 +11,7 @@ import { EditCommunitySelectorComponent } from './edit-community-selector.compon
  */
 @Component({
   selector: 'ds-edit-community-selector',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../theme-support/themed.component.html',
 })
 export class ThemedEditCommunitySelectorComponent

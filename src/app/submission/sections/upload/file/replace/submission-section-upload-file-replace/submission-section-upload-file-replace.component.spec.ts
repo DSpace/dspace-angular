@@ -1,5 +1,6 @@
 import { Location } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -162,6 +163,7 @@ describe('SubmissionSectionUploadFileReplaceComponent', () => {
 
 @Component({
   selector: 'ds-uploader',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class TestUploaderComponent {

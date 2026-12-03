@@ -1,5 +1,6 @@
 import { NgComponentOutlet } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   OnInit,
@@ -18,6 +19,7 @@ import { ThemeService } from '../../shared/theme-support/theme.service';
   selector: 'ds-navbar-section',
   templateUrl: './navbar-section.component.html',
   styleUrls: ['./navbar-section.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgComponentOutlet,
   ],

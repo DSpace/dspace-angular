@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -29,6 +30,7 @@ export const ITEM_ACCESS_CONTROL_SELECT_BITSTREAMS_LIST_ID = 'item-access-contro
   selector: 'ds-item-access-control-select-bitstreams-modal',
   templateUrl: './item-access-control-select-bitstreams-modal.component.html',
   styleUrls: ['./item-access-control-select-bitstreams-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ObjectCollectionComponent,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -40,6 +41,7 @@ import { AbstractTrackableComponent } from '../../../shared/trackable/abstract-t
 
 @Component({
   selector: 'ds-abstract-item-update',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 /**

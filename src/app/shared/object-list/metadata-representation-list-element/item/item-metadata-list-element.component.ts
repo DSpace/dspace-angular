@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { MetadataRepresentationType } from '@dspace/core/shared/metadata-representation/metadata-representation.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -9,6 +12,7 @@ import { MetadataRepresentationListElementComponent } from '../metadata-represen
 @Component({
   selector: 'ds-item-metadata-list-element',
   templateUrl: './item-metadata-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ListableObjectComponentLoaderComponent,
   ],

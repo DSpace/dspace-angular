@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -41,6 +42,7 @@ import { SectionsService } from '../../../../sections.service';
   selector: 'ds-submission-section-upload-file-replace',
   templateUrl: './submission-section-upload-file-replace.component.html',
   styleUrls: ['./submission-section-upload-file-replace.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     FileSizePipe,

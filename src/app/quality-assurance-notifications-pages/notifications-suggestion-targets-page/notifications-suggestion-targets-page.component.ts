@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { SuggestionSourcesComponent } from '../../notifications/suggestions/sources/suggestion-sources.component';
 
@@ -6,6 +9,7 @@ import { SuggestionSourcesComponent } from '../../notifications/suggestions/sour
   selector: 'ds-notifications-reciter-page',
   templateUrl: './notifications-suggestion-targets-page.component.html',
   styleUrls: ['./notifications-suggestion-targets-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     SuggestionSourcesComponent,
   ],

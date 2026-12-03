@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -18,6 +19,7 @@ import { SearchResultGridElementComponent } from '../../../../../shared/object-g
   selector: 'ds-community-admin-search-result-grid-element',
   styleUrls: ['./community-admin-search-result-grid-element.component.scss'],
   templateUrl: './community-admin-search-result-grid-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommunitySearchResultGridElementComponent,
     RouterLink,

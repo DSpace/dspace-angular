@@ -1,6 +1,6 @@
 <ds-pagination
   [paginationOptions]="config"
-  [collectionSize]="objects?.payload?.totalElements"
+  [collectionSize]="$safeNavigationMigration(objects?.payload?.totalElements)"
   [objects]="objects"
   [sortOptions]="sortConfig"
   [hideGear]="hideGear"
@@ -36,7 +36,7 @@
             [index]="i"
             [context]="context"
             [linkType]="linkType"
-            [listID]="selectionConfig?.listId"
+            [listID]="$safeNavigationMigration(selectionConfig?.listId)"
           (contentChange)="contentChange.emit($event)"></ds-listable-object-component-loader>
         </li>
       }

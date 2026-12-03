@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -11,6 +14,7 @@ import { OrgUnitSearchResultGridElementComponent } from '../search-result-grid-e
   selector: 'ds-org-unit-grid-element',
   styleUrls: ['./org-unit-grid-element.component.scss'],
   templateUrl: './org-unit-grid-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     OrgUnitSearchResultGridElementComponent,
   ],

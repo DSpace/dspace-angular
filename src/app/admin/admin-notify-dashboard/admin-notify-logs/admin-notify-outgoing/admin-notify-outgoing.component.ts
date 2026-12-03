@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
 } from '@angular/core';
@@ -18,6 +19,7 @@ import { AdminNotifyLogsResultComponent } from '../admin-notify-logs-result/admi
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AdminNotifyLogsResultComponent,
     RouterLink,

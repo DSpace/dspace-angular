@@ -5,7 +5,7 @@
         <h1>{{ type + '.edit.head' | translate }}</h1>
         <div class="my-auto">
           <a class="btn btn-danger"
-            [routerLink]="((type === 'community') ? '/communities/' : '/collections/') + (dsoRD$ | async)?.payload.uuid + '/delete'"
+            [routerLink]="((type === 'community') ? '/communities/' : '/collections/') + $safeNavigationMigration((dsoRD$ | async)?.payload.uuid) + '/delete'"
             data-test="delete-button">
             <i class="fas fa-trash" aria-hidden="true"></i> {{type + '.edit.delete' | translate}}</a>
           </div>
@@ -30,7 +30,7 @@
             </div>
             <div class="col-12 text-end custom-alignment">
               @if (!hideReturnButton) {
-                <a [routerLink]="getPageUrl((dsoRD$ | async)?.payload)" class="btn btn-outline-secondary">
+                <a [routerLink]="getPageUrl($safeNavigationMigration((dsoRD$ | async)?.payload))" class="btn btn-outline-secondary">
                   <i class="fas fa-arrow-left" aria-hidden="true"></i> {{ type + '.edit.return' | translate }}
                 </a>
               }

@@ -36,17 +36,17 @@
                   </a>
                 }
                 @if (!isLink(rorValue)) {
-                  <a [href]="getSourceSubTypeIdentifier(metadata)?.link + '/' + item.firstMetadataValue(metadata)" target="_blank" >
+                  <a [href]="$safeNavigationMigration(getSourceSubTypeIdentifier(metadata)?.link) + '/' + item.firstMetadataValue(metadata)" target="_blank" >
                     {{ item.firstMetadataValue(metadata) }}
                   </a>
                 }
               </ng-container>
               <img
                 placement="top"
-                [ngbTooltip]="getSourceSubTypeIdentifier(metadata)?.link"
+                [ngbTooltip]="$safeNavigationMigration(getSourceSubTypeIdentifier(metadata)?.link)"
                 class="source-icon"
                 [alt]="'metadata-link-view.source.logo' | translate"
-                [ngSrc]="getSourceSubTypeIdentifier(metadata)?.icon"
+                [ngSrc]="$safeNavigationMigration(getSourceSubTypeIdentifier(metadata)?.icon)"
                 data-test="sourceIcon"
                 />
             </div>

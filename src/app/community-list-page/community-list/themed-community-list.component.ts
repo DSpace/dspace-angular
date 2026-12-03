@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { CommunityListComponent } from './community-list.component';
@@ -6,6 +9,7 @@ import { CommunityListComponent } from './community-list.component';
 
 @Component({
   selector: 'ds-community-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedCommunityListComponent extends ThemedComponent<CommunityListComponent> {

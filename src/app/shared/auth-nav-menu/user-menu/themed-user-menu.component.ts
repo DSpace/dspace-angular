@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -13,6 +14,7 @@ import { UserMenuComponent } from './user-menu.component';
  */
 @Component({
   selector: 'ds-user-menu',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../theme-support/themed.component.html',
 })
 export class ThemedUserMenuComponent extends ThemedComponent<UserMenuComponent>{

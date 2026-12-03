@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -9,6 +10,7 @@ import { CommunityPageSubCollectionListComponent } from './community-page-sub-co
 
 @Component({
   selector: 'ds-community-page-sub-collection-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../shared/theme-support/themed.component.html',
 })
 export class ThemedCollectionPageSubCollectionListComponent extends ThemedComponent<CommunityPageSubCollectionListComponent> {

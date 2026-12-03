@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
   OnInit,
@@ -163,6 +164,7 @@ describe('DSOSelectorModalWrapperComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   templateUrl: './dso-selector-modal-wrapper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DSOSelectorComponent,
     TranslatePipe,

@@ -28,7 +28,7 @@ import { TabulatableObjectsLoaderComponent } from '../object-collection/shared/t
 import { PaginationComponent } from '../pagination/pagination.component';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   selector: 'ds-object-table',
   templateUrl: './object-table.component.html',

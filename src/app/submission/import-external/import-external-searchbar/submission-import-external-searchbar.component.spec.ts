@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -187,6 +188,7 @@ describe('SubmissionImportExternalSearchbarComponent test suite', () => {
 // declare a test component
 @Component({
   selector: 'ds-test-cmp',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 class TestComponent {

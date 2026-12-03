@@ -1,5 +1,6 @@
 import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -119,6 +120,7 @@ describe('UploaderComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: `<ds-uploader></ds-uploader>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FileUploadModule,
     UploaderComponent,

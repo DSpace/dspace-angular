@@ -458,6 +458,7 @@ describe('FormComponent', () => {
     <ds-dynamic-form></ds-dynamic-form>
     <ds-form></ds-form>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DsDynamicFormComponent,
     DynamicFormsCoreModule,

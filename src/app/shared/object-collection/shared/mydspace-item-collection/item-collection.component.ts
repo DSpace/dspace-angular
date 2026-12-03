@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -30,6 +31,7 @@ import {
   selector: 'ds-item-collection',
   styleUrls: ['./item-collection.component.scss'],
   templateUrl: './item-collection.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

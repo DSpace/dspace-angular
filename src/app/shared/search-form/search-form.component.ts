@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -36,6 +37,7 @@ import { ScopeSelectorModalComponent } from './scope-selector-modal/scope-select
   selector: 'ds-base-search-form',
   styleUrls: ['./search-form.component.scss'],
   templateUrl: './search-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowserOnlyPipe,

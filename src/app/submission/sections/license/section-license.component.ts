@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import {
   AfterViewChecked,
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Inject,
@@ -64,6 +65,7 @@ import {
   styleUrls: ['./section-license.component.scss'],
   templateUrl: './section-license.component.html',
   providers: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FormComponent,

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -20,6 +21,7 @@ import { MetadataValuesComponent } from '../metadata-values/metadata-values.comp
   selector: 'ds-metadata-uri-values',
   styleUrls: ['./metadata-uri-values.component.scss'],
   templateUrl: './metadata-uri-values.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataFieldWrapperComponent,
     TranslatePipe,

@@ -62,7 +62,7 @@
               }
 
               @if (attachmentConf.name === 'checksum') {
-                @if (checksumInfo?.value === null || checksumInfo?.value === undefined) {
+                @if ($safeNavigationMigration(checksumInfo?.value) === null || $safeNavigationMigration(checksumInfo?.value) === undefined) {
                   <p class="text-muted">
                     {{'layout.advanced-attachment.label.not-present' | translate}}
                   </p>

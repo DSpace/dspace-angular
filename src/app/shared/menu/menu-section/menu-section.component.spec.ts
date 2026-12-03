@@ -22,6 +22,7 @@ import { AbstractMenuSectionComponent } from './abstract-menu-section.component'
 
 @Component({
   selector: 'ds-some-menu-section',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class SomeMenuSectionComponent extends AbstractMenuSectionComponent {

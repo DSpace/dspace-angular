@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   Inject,
   ViewChild,
@@ -56,6 +57,7 @@ import { renderSectionFor } from '../sections-decorator';
   selector: 'ds-submission-section-custom-url',
   templateUrl: './submission-section-custom-url.component.html',
   styleUrls: ['./submission-section-custom-url.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormComponent,
     TranslatePipe,

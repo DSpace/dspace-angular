@@ -36,6 +36,7 @@ export interface MenuSectionDTO {
  */
 @Component({
   selector: 'ds-menu',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class MenuComponent implements OnInit, OnDestroy {

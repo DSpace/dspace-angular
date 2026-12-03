@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ComponentRef,
   EventEmitter,
@@ -73,6 +74,7 @@ import { ThemedExternalSourceEntryImportModalComponent } from './external-source
     fadeIn,
     fadeInOut,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ErrorComponent,

@@ -12,7 +12,7 @@
   @if (showInvalid) {
     <div class="invalid-feedback show-feedback">{{ dsoType + '.edit.metadata.metadatafield.invalid' | translate }}</div>
   }
-  <div id="scrollable-metadata-field-selector" class="dropdown-menu scrollable-menu" [ngClass]="{'show': (mdFieldOptions$ | async)?.length > 0}">
+  <div id="scrollable-metadata-field-selector" class="dropdown-menu scrollable-menu" [ngClass]="{'show': $safeNavigationMigration((mdFieldOptions$ | async)?.length) > 0}">
     <div  class="dropdown-list">
       <div
         infiniteScroll

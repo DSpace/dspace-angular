@@ -2,7 +2,10 @@ import {
   CommonModule,
   Location,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -120,6 +123,7 @@ describe('WorkflowItemActionPageDirective', () => {
 @Component({
   selector: 'ds-workflow-item-test-action-page',
   templateUrl: './workflow-item-action-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     ModifyItemOverviewComponent,

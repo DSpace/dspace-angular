@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   ViewChild,
 } from '@angular/core';
@@ -25,6 +26,7 @@ const QUERY = 'test query';
                                     #configurationSearchPage>
       </ds-base-configuration-search-page>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ConfigurationSearchPageComponent,
   ],

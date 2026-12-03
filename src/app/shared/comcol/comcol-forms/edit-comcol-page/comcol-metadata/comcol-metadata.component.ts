@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -27,6 +28,7 @@ import {
 
 @Component({
   selector: 'ds-comcol-metadata',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class ComcolMetadataComponent<TDomain extends Community | Collection> implements OnInit {

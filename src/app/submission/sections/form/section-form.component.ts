@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Inject,
@@ -80,6 +81,7 @@ import { SectionFormOperationsService } from './section-form-operations.service'
   selector: 'ds-submission-section-form',
   styleUrls: ['./section-form.component.scss'],
   templateUrl: './section-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormComponent,
     ThemedLoadingComponent,

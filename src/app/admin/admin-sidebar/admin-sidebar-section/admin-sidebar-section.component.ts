@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   OnChanges,
@@ -27,6 +28,7 @@ import { BrowserOnlyPipe } from '../../../shared/utils/browser-only.pipe';
   selector: 'ds-admin-sidebar-section',
   templateUrl: './admin-sidebar-section.component.html',
   styleUrls: ['./admin-sidebar-section.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BrowserOnlyPipe,
     NgClass,

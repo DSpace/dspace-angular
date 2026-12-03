@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -8,6 +9,7 @@ import {
   selector: 'ds-comcol-page-header',
   styleUrls: ['./comcol-page-header.component.scss'],
   templateUrl: './comcol-page-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 export class ComcolPageHeaderComponent {

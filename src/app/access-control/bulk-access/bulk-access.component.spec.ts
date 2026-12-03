@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -65,6 +68,7 @@ describe('BulkAccessComponent', () => {
   @Component({
     selector: 'ds-bulk-access-settings',
     template: '',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     exportAs: 'dsBulkSettings',
   })
   class MockBulkAccessSettingsComponent {

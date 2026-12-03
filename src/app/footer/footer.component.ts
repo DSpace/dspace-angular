@@ -3,6 +3,7 @@ import {
   DatePipe,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnInit,
@@ -35,6 +36,7 @@ import { MarkdownViewerComponent } from '../shared/markdown-viewer/markdown-view
   selector: 'ds-base-footer',
   styleUrls: ['footer.component.scss'],
   templateUrl: 'footer.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     DatePipe,

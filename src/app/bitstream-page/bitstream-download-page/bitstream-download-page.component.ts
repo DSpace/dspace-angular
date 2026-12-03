@@ -4,6 +4,7 @@ import {
   Location,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   inject,
@@ -52,6 +53,7 @@ import { MatomoService } from '../../statistics/matomo.service';
 @Component({
   selector: 'ds-bitstream-download-page',
   templateUrl: './bitstream-download-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

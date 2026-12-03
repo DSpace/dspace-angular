@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -388,6 +389,7 @@ describe('ExpandableNavbarSectionComponent', () => {
 // declare a test component
 @Component({
   selector: 'ds-test-cmp',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <a role="menuitem">link</a>
   `,

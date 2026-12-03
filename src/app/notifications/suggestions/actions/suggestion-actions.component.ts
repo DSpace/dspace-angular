@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -27,6 +28,7 @@ import { SuggestionApproveAndImport } from '../list-element/suggestion-approve-a
   selector: 'ds-suggestion-actions',
   styleUrls: ['./suggestion-actions.component.scss'],
   templateUrl: './suggestion-actions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     EntityDropdownComponent,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnDestroy,
@@ -60,6 +61,7 @@ enum SubKey {
 @Component({
   selector: 'ds-subgroups-list',
   templateUrl: './subgroups-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ContextHelpDirective,

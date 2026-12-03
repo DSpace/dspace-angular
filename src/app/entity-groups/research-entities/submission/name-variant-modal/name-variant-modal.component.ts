@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-name-variant-modal',
   templateUrl: './name-variant-modal.component.html',
   styleUrls: ['./name-variant-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

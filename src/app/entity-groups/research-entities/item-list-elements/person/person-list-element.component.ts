@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -11,6 +14,7 @@ import { PersonSearchResultListElementComponent } from '../search-result-list-el
   selector: 'ds-person-list-element',
   styleUrls: ['./person-list-element.component.scss'],
   templateUrl: './person-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     PersonSearchResultListElementComponent,
   ],

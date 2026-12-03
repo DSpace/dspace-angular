@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -24,6 +25,7 @@ import { CurationFormComponent } from '../../../curation-form/curation-form.comp
 @Component({
   selector: 'ds-collection-curate',
   templateUrl: './collection-curate.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     CurationFormComponent,

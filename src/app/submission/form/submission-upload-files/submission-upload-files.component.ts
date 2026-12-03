@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
@@ -38,6 +39,7 @@ import parseSectionErrors from '../../utils/parseSectionErrors';
 @Component({
   selector: 'ds-base-submission-upload-files',
   templateUrl: './submission-upload-files.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     UploaderComponent,
   ],

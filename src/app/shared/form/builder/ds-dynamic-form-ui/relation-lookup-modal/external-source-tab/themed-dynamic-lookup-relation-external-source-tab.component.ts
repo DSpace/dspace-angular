@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -16,6 +17,7 @@ import { DsDynamicLookupRelationExternalSourceTabComponent } from './dynamic-loo
 
 @Component({
   selector: 'ds-dynamic-lookup-relation-external-source-tab',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../../theme-support/themed.component.html',
 })
 export class ThemedDynamicLookupRelationExternalSourceTabComponent extends ThemedComponent<DsDynamicLookupRelationExternalSourceTabComponent> {

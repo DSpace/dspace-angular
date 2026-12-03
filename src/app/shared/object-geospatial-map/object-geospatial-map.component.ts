@@ -23,7 +23,7 @@ import { GeospatialMapDetail } from '../geospatial-map/models/geospatial-map-det
 import { parseGeoJsonFromMetadataValue } from '../utils/geospatial.functions';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
   selector: 'ds-object-geospatial-map',
   styleUrls: ['./object-geospatial-map.component.scss'],

@@ -1,4 +1,4 @@
-<ds-community-form [dso]="(dsoRD$ | async)?.payload"
+<ds-community-form [dso]="$safeNavigationMigration((dsoRD$ | async)?.payload)"
                    [isCreation]="false"
                    (submitForm)="onSubmit($event)"
                    (back)="navigateToHomePage()"

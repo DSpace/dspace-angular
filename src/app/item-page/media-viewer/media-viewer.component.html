@@ -8,7 +8,7 @@
   @else {
     <div class="media-viewer">
       @if (mediaList.length > 0) {
-        <ng-container *ngVar="mediaOptions.video && ['audio', 'video'].includes(mediaList[0]?.format) as showVideo">
+        <ng-container *ngVar="mediaOptions.video && ['audio', 'video'].includes($safeNavigationMigration(mediaList[0]?.format)) as showVideo">
           <ng-container *ngVar="mediaOptions.image && mediaList[0]?.format === 'image' as showImage">
             @if (showVideo) {
               <ds-media-viewer-video [medias]="mediaList" [captions]="captions$ | async"></ds-media-viewer-video>
@@ -26,7 +26,7 @@
               }
               @if (!(mediaOptions.image && mediaOptions.video)) {
                 <ds-thumbnail
-                  [thumbnail]="(thumbnailsRD$ | async)?.payload?.page[0]">
+                  [thumbnail]="$safeNavigationMigration((thumbnailsRD$ | async)?.payload?.page[0])">
                 </ds-thumbnail>
               }
             }
@@ -34,7 +34,7 @@
         </ng-container>
       } @else {
         <ds-thumbnail
-          [thumbnail]="(thumbnailsRD$ | async)?.payload?.page[0]">
+          [thumbnail]="$safeNavigationMigration((thumbnailsRD$ | async)?.payload?.page[0])">
         </ds-thumbnail>
       }
     </div>

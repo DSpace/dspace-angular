@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
   Predicate,
@@ -35,6 +36,7 @@ import { ModifyItemOverviewComponent } from '../modify-item-overview/modify-item
 @Component({
   selector: 'ds-simple-action',
   templateUrl: './abstract-simple-item-action.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ModifyItemOverviewComponent,
     RouterLink,

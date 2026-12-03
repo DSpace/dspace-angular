@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
 import { DenyRequestCopyComponent } from './deny-request-copy.component';
@@ -8,6 +11,7 @@ import { DenyRequestCopyComponent } from './deny-request-copy.component';
  */
 @Component({
   selector: 'ds-deny-request-copy',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedDenyRequestCopyComponent extends ThemedComponent<DenyRequestCopyComponent> {

@@ -8,6 +8,7 @@
 
 import { NgStyle } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -45,6 +46,7 @@ import { environment } from '../../../../environments/environment';
   selector: 'ds-edit-metadata-security',
   templateUrl: './edit-metadata-security.component.html',
   styleUrls: ['./edit-metadata-security.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     NgStyle,

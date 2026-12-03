@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -42,6 +43,7 @@ import { VarDirective } from '../../../../shared/utils/var.directive';
     VarDirective,
   ],
   templateUrl: './extended-file-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './extended-file-section.component.scss',
 })
 export class ExtendedFileSectionComponent implements OnInit {

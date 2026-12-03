@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FindListOptions } from '@dspace/core/data/find-list-options.model';
 import { MetadataFieldDataService } from '@dspace/core/data/metadata-field-data.service';
@@ -43,6 +46,7 @@ import { RegistryService } from './registry.service';
 
 @Component({
   template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 class DummyComponent {

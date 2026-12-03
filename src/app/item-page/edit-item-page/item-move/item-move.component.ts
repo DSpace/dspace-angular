@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -44,6 +45,7 @@ import { getItemEditRoute } from '../../item-page-routing-paths';
 @Component({
   selector: 'ds-item-move',
   templateUrl: './item-move.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     AuthorizedCollectionSelectorComponent,

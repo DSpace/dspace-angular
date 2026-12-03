@@ -4,6 +4,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   forwardRef,
   Input,
@@ -31,6 +32,7 @@ import { InputSuggestion } from '../input-suggestions.model';
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ClickOutsideDirective,

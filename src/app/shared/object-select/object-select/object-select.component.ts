@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -30,6 +31,7 @@ import { ObjectSelectService } from '../object-select.service';
  */
 @Component({
   selector: 'ds-object-select-abstract',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class ObjectSelectComponent<TDomain extends DSpaceObject> implements OnInit, OnDestroy {

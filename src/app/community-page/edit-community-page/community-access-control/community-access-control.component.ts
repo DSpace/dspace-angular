@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { AccessControlFormContainerComponent } from '../../../shared/access-cont
   selector: 'ds-community-access-control',
   templateUrl: './community-access-control.component.html',
   styleUrls: ['./community-access-control.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AccessControlFormContainerComponent,
     AsyncPipe,

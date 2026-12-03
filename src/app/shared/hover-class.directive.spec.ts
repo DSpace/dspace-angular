@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -12,6 +13,7 @@ import { HoverClassDirective } from './hover-class.directive';
 
 @Component({
   template: `<div dsHoverClass="ds-hover"></div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HoverClassDirective,
   ],

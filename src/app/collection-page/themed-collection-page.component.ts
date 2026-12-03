@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { CollectionPageComponent } from './collection-page.component';
@@ -8,6 +11,7 @@ import { CollectionPageComponent } from './collection-page.component';
  */
 @Component({
   selector: 'ds-collection-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedCollectionPageComponent extends ThemedComponent<CollectionPageComponent> {

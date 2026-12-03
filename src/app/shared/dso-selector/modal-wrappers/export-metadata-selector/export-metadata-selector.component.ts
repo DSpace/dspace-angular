@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -56,6 +57,7 @@ import {
 @Component({
   selector: 'ds-export-metadata-selector',
   templateUrl: '../dso-selector-modal-wrapper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DSOSelectorComponent,
     TranslatePipe,

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { ForbiddenComponent } from './forbidden.component';
@@ -8,6 +11,7 @@ import { ForbiddenComponent } from './forbidden.component';
  */
 @Component({
   selector: 'ds-forbidden',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../shared/theme-support/themed.component.html',
 })
 export class ThemedForbiddenComponent extends ThemedComponent<ForbiddenComponent> {

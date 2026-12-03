@@ -3,6 +3,7 @@ import {
   NgOptimizedImage,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -30,6 +31,7 @@ import { MetadataLinkViewOrcidComponent } from '../metadata-link-view-orcid/meta
   selector: 'ds-metadata-link-view-popover',
   templateUrl: './metadata-link-view-popover.component.html',
   styleUrls: ['./metadata-link-view-popover.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     MetadataLinkViewAvatarPopoverComponent,

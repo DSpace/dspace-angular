@@ -3,6 +3,7 @@ import {
   NgTemplateOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -62,6 +63,7 @@ import { StickyPopoverDirective } from './sticky-popover.directive';
   selector: 'ds-metadata-link-view',
   templateUrl: './metadata-link-view.component.html',
   styleUrls: ['./metadata-link-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     EntityIconDirective,

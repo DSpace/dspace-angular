@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { WorkflowItemSendBackComponent } from './workflow-item-send-back.component';
@@ -9,6 +12,7 @@ import { WorkflowItemSendBackComponent } from './workflow-item-send-back.compone
 
 @Component({
   selector: 'ds-workflow-item-send-back',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedWorkflowItemSendBackComponent extends ThemedComponent<WorkflowItemSendBackComponent> {

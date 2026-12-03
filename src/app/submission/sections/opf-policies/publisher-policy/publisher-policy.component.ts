@@ -1,5 +1,6 @@
 import { KeyValuePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { ContentAccordionComponent } from '../content-accordion/content-accordio
   selector: 'ds-publisher-policy',
   templateUrl: './publisher-policy.component.html',
   styleUrls: ['./publisher-policy.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ContentAccordionComponent,
     KeyValuePipe,

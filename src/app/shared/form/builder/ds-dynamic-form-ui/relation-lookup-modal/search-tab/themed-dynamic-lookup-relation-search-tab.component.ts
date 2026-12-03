@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -19,6 +20,7 @@ import { DsDynamicLookupRelationSearchTabComponent } from './dynamic-lookup-rela
 
 @Component({
   selector: 'ds-dynamic-lookup-relation-search-tab',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../../theme-support/themed.component.html',
 })
 export class ThemedDynamicLookupRelationSearchTabComponent extends ThemedComponent<DsDynamicLookupRelationSearchTabComponent> {

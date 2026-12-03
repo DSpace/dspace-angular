@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -30,6 +31,7 @@ import { StringValueInputComponent } from './string-value-input/string-value-inp
   viewProviders: [{ provide: ControlContainer,
     useFactory: controlContainerFactory,
     deps: [[new Optional(), NgForm]] }],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BooleanValueInputComponent,
     DateValueInputComponent,

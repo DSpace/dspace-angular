@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-health-status',
   templateUrl: './health-status.component.html',
   styleUrls: ['./health-status.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbTooltip,
     TranslatePipe,

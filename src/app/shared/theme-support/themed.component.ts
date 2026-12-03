@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ComponentRef,
@@ -38,6 +39,7 @@ import { ThemeService } from './theme.service';
 @Component({
   selector: 'ds-themed',
   styleUrls: ['./themed.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './themed.component.html',
 })
 export abstract class ThemedComponent<T extends object> implements AfterViewInit, OnDestroy, OnChanges {

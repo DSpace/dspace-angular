@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../my-dspace-page/my-dspace-configuration.service';
 import { SearchConfigurationService } from '../shared/search/search-configuration.service';
@@ -13,6 +16,7 @@ import { ThemedSearchComponent } from '../shared/search/themed-search.component'
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedSearchComponent,
   ],

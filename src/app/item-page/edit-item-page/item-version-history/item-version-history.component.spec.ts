@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -69,6 +72,7 @@ describe('ItemVersionHistoryComponent', () => {
 
 @Component({
   selector: 'ds-item-versions',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class MockItemVersionsComponent {}

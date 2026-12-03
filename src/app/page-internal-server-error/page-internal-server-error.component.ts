@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-base-page-internal-server-error',
   styleUrls: ['./page-internal-server-error.component.scss'],
   templateUrl: './page-internal-server-error.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

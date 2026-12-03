@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -11,6 +12,7 @@ import { ComcolPageBrowseByComponent } from './comcol-page-browse-by.component';
  */
 @Component({
   selector: 'ds-comcol-page-browse-by',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../theme-support/themed.component.html',
 })
 export class ThemedComcolPageBrowseByComponent extends ThemedComponent<ComcolPageBrowseByComponent> {

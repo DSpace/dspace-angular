@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -31,6 +32,7 @@ import { DebounceDirective } from '../utils/debounce.directive';
 @Component({
   selector: 'ds-input-suggestions',
   templateUrl: './input-suggestions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ClickOutsideDirective,

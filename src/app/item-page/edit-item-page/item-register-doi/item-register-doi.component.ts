@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -33,6 +34,7 @@ import { AbstractSimpleItemActionComponent } from '../simple-item-action/abstrac
 @Component({
   selector: 'ds-item-register-doi',
   templateUrl: './item-register-doi-component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ModifyItemOverviewComponent,

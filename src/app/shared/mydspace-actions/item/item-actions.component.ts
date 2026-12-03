@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   Input,
@@ -29,6 +30,7 @@ import { MyDSpaceActionsComponent } from '../mydspace-actions';
   selector: 'ds-item-actions',
   styleUrls: ['./item-actions.component.scss'],
   templateUrl: './item-actions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbTooltip,
     RouterLink,

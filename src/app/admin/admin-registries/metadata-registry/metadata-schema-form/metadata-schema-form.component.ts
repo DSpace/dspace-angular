@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   OnDestroy,
@@ -35,6 +36,7 @@ import { RegistryService } from '../../registry/registry.service';
 @Component({
   selector: 'ds-metadata-schema-form',
   templateUrl: './metadata-schema-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FormComponent,

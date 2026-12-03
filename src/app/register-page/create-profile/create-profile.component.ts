@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -50,6 +51,7 @@ import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
   selector: 'ds-base-create-profile',
   styleUrls: ['./create-profile.component.scss'],
   templateUrl: './create-profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

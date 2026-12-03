@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -11,6 +12,7 @@ import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'ds-abstract-incremental-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 /**

@@ -7,7 +7,7 @@
     @if (header) {
       <span class="h5 px-2">{{header | translate}}</span>
     }
-    <ds-authorized-collection-selector [currentDSOId]="dsoRD?.payload.uuid"
+    <ds-authorized-collection-selector [currentDSOId]="$safeNavigationMigration(dsoRD?.payload.uuid)"
       [entityType]="entityType"
       [types]="selectorTypes"
       [action]="rpActionType"

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'ds-publication-information',
   templateUrl: './publication-information.component.html',
   styleUrls: ['./publication-information.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -24,6 +25,7 @@ import { ContextHelpWrapperComponent } from './context-help-wrapper/context-help
 
 @Component({
   template: `<div *dsContextHelp="contextHelpParams()">some text</div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ContextHelpDirective,
     NgbTooltip,

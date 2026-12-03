@@ -4,6 +4,7 @@ import {
   NgComponentOutlet,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   Input,
@@ -40,6 +41,7 @@ import { rendersSectionType } from '../sections-decorator';
   selector: 'ds-base-submission-section-container',
   templateUrl: './section-container.component.html',
   styleUrls: ['./section-container.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -23,6 +24,7 @@ import { VarDirective } from '../../../shared/utils/var.directive';
   selector: 'ds-access-by-token-notification',
   templateUrl: './access-by-token-notification.component.html',
   styleUrls: ['./access-by-token-notification.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

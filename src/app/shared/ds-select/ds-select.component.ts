@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -17,6 +18,7 @@ import { BtnDisabledDirective } from '../btn-disabled.directive';
   selector: 'ds-select',
   templateUrl: './ds-select.component.html',
   styleUrls: ['./ds-select.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
     NgbDropdownModule,

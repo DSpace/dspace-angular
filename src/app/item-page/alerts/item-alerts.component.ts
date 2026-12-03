@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
@@ -32,6 +33,7 @@ import {
   selector: 'ds-base-item-alerts',
   templateUrl: './item-alerts.component.html',
   styleUrls: ['./item-alerts.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -7,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'ds-process-detail-field',
   templateUrl: './process-detail-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

@@ -3,7 +3,7 @@
 } @else {
   <ds-pagination
     [paginationOptions]="pageConfig"
-    [collectionSize]="audits?.totalElements"
+    [collectionSize]="$safeNavigationMigration(audits?.totalElements)"
     [hideGear]="true"
     [hidePagerWhenSinglePage]="true">
     <div class="table-responsive">

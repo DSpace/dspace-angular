@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { map } from 'rxjs/operators';
  */
 @Component({
   selector: 'ds-edit-comcol',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class EditComColPageComponent<TDomain extends DSpaceObject> implements OnInit {

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemedLoadingComponent } from '../../../../app/shared/loading/themed-loading.component';
@@ -11,6 +14,7 @@ import { ThumbnailComponent as BaseComponent } from '../../../../app/thumbnail/t
   styleUrls: ['../../../../app/thumbnail/thumbnail.component.scss'],
   // templateUrl: './thumbnail.component.html',
   templateUrl: '../../../../app/thumbnail/thumbnail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     SafeUrlPipe,
     ThemedLoadingComponent,

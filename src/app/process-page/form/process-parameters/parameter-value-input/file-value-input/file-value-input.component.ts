@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Optional,
 } from '@angular/core';
@@ -25,6 +26,7 @@ import { ValueInputComponent } from '../value-input.component';
   viewProviders: [{ provide: ControlContainer,
     useFactory: controlContainerFactory,
     deps: [[new Optional(), NgForm]] }],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FileValidator,
     FileValueAccessorDirective,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -82,6 +83,7 @@ import { ValidateEmailNotTaken } from './validators/email-taken.validator';
 @Component({
   selector: 'ds-eperson-form',
   templateUrl: './eperson-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

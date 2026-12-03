@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { BrowseBySwitcherComponent } from '../browse-by-switcher/browse-by-switc
   selector: 'ds-browse-by-page',
   templateUrl: './browse-by-page.component.html',
   styleUrls: ['./browse-by-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BrowseBySwitcherComponent,

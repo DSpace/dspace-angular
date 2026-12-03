@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
 } from '@angular/core';
@@ -39,6 +40,7 @@ import { PublisherPolicyComponent } from './publisher-policy/publisher-policy.co
   selector: 'ds-section-opf-policies',
   templateUrl: './section-opf-policies.component.html',
   styleUrls: ['./section-opf-policies.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

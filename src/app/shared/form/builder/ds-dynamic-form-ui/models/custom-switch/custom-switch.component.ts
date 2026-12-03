@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -22,6 +23,7 @@ import { DynamicCustomSwitchModel } from './custom-switch.model';
   selector: 'ds-custom-switch',
   styleUrls: ['./custom-switch.component.scss'],
   templateUrl: './custom-switch.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgClass,
     ReactiveFormsModule,

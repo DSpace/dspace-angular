@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -40,6 +41,7 @@ interface RelatedBitstream {
   selector: 'ds-edit-bitstream-page-alerts',
   styleUrls: ['./edit-bitstream-page-alerts.component.scss'],
   templateUrl: './edit-bitstream-page-alerts.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     RouterLink,

@@ -6,7 +6,7 @@
   @if ((subGroups$ | async)?.payload?.totalElements > 0) {
     <ds-pagination
       [paginationOptions]="config"
-      [collectionSize]="(subGroups$ | async)?.payload?.totalElements"
+      [collectionSize]="$safeNavigationMigration((subGroups$ | async)?.payload?.totalElements)"
       [hideGear]="true"
       [hidePagerWhenSinglePage]="true">
       <div class="table-responsive">
@@ -29,7 +29,7 @@
                     {{ dsoNameService.getName(group) }}
                   </a>
                 </td>
-                <td class="align-middle">{{ dsoNameService.getName((group.object | async)?.payload)}}</td>
+                <td class="align-middle">{{ dsoNameService.getName($safeNavigationMigration((group.object | async)?.payload))}}</td>
                 <td class="align-middle">
                   <div class="btn-group edit-field">
                     <button (click)="deleteSubgroupFromGroup(group)"
@@ -89,7 +89,7 @@
   @if ((searchResults$ | async)?.payload?.totalElements > 0) {
     <ds-pagination
       [paginationOptions]="configSearch"
-      [collectionSize]="(searchResults$ | async)?.payload?.totalElements"
+      [collectionSize]="$safeNavigationMigration((searchResults$ | async)?.payload?.totalElements)"
       [hideGear]="true"
       [hidePagerWhenSinglePage]="true">
       <div class="table-responsive">
@@ -112,7 +112,7 @@
                     {{ dsoNameService.getName(group) }}
                   </a>
                 </td>
-                <td class="align-middle">{{ dsoNameService.getName((group.object | async)?.payload) }}</td>
+                <td class="align-middle">{{ dsoNameService.getName($safeNavigationMigration((group.object | async)?.payload)) }}</td>
                 <td class="align-middle">
                   <div class="btn-group edit-field">
                     <button (click)="addSubgroupToGroup(group)"

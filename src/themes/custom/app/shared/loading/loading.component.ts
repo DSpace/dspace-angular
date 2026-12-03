@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { LoadingComponent as BaseComponent } from '../../../../../app/shared/loading/loading.component';
 
@@ -6,6 +9,7 @@ import { LoadingComponent as BaseComponent } from '../../../../../app/shared/loa
   selector: 'ds-themed-loading',
   styleUrls: ['../../../../../app/shared/loading/loading.component.scss'],
   // styleUrls: ['./loading.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../../../../app/shared/loading/loading.component.html',
   // templateUrl: './loading.component.html'
 })

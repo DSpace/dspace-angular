@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { BtnDisabledDirective } from './btn-disabled.directive';
   template: `
     <button [dsBtnDisabled]="isDisabled">Test Button</button>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BtnDisabledDirective,
   ],

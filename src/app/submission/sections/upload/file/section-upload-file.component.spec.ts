@@ -3,6 +3,7 @@ import {
   CommonModule,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
@@ -304,6 +305,7 @@ describe('SubmissionSectionUploadFileComponent', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: '{{ obs | async }}',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgbModule,

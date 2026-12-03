@@ -86,7 +86,7 @@ class="fas fa-save"></i>
 <ds-collection-source-controls
   [isEnabled]="(hasChanges$ | async) !== true"
   [shouldShow]="contentSource?.harvestType !== harvestTypeNone"
-  [collection]="(collectionRD$ |async)?.payload"
+  [collection]="$safeNavigationMigration((collectionRD$ |async)?.payload)"
   >
 </ds-collection-source-controls>
 

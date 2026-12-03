@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgClass,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   RouterLink,
   RouterOutlet,
@@ -27,6 +30,7 @@ import { SystemWideAlertBannerComponent } from '../../../../app/system-wide-aler
   // templateUrl: './root.component.html',
   templateUrl: '../../../../app/root/root.component.html',
   animations: [slideSidebarPadding],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     LiveRegionComponent,

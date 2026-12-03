@@ -4,7 +4,7 @@
       @if (entry.value !== '') {
         <h3>
           {{entry.value}}
-          <span class="text-muted">({{fileData?.sizeBytes | dsFileSize}})</span>
+          <span class="text-muted">({{$safeNavigationMigration(fileData?.sizeBytes) | dsFileSize}})</span>
         </h3>
       }
       @if (entry.value === '') {

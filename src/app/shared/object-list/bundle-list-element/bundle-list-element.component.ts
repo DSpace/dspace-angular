@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { Bundle } from '@dspace/core/shared/bundle.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 
@@ -7,6 +10,7 @@ import { AbstractListableElementComponent } from '../../object-collection/shared
 
 @Component({
   selector: 'ds-bundle-list-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './bundle-list-element.component.html',
 })
 /**

@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   ViewChild,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { AccessControlFormContainerComponent } from '../../../shared/access-cont
   templateUrl: 'bulk-access-settings.component.html',
   styleUrls: ['./bulk-access-settings.component.scss'],
   exportAs: 'dsBulkSettings',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AccessControlFormContainerComponent,
     NgbAccordionModule,

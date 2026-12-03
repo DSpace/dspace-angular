@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Injector,
   Input,
@@ -28,6 +29,7 @@ import { MyDSpaceActionsComponent } from '../mydspace-actions';
   selector: 'ds-workflowitem-actions',
   styleUrls: ['./workflowitem-actions.component.scss'],
   templateUrl: './workflowitem-actions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbTooltip,
     RouterLink,

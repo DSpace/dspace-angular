@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -32,6 +33,7 @@ import {
 @Component({
   selector: 'ds-base-edit-collection-selector',
   templateUrl: './edit-collection-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AuthorizedCollectionSelectorComponent,
     TranslatePipe,

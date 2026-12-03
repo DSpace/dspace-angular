@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -22,6 +23,7 @@ import { ObjNgFor } from '../../../shared/utils/object-ngfor.pipe';
   selector: 'ds-health-component',
   templateUrl: './health-component.component.html',
   styleUrls: ['./health-component.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     NgbCollapseModule,

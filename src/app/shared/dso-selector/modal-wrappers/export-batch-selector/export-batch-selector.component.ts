@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -55,6 +56,7 @@ import {
 @Component({
   selector: 'ds-export-batch-selector',
   templateUrl: '../dso-selector-modal-wrapper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DSOSelectorComponent,
     TranslatePipe,

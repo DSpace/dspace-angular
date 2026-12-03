@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -29,6 +30,7 @@ import {
   selector: 'ds-item-submitter',
   styleUrls: ['./item-submitter.component.scss'],
   templateUrl: './item-submitter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

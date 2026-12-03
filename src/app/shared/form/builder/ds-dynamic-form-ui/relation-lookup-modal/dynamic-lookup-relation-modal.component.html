@@ -35,7 +35,7 @@
       </li>
       @for (source of (externalSourcesRD$ | async); track source; let idx = $index) {
         <li ngbNavItem role="presentation">
-          <a ngbNavLink>{{'submission.sections.describe.relationship-lookup.search-tab.tab-title.' + source.id | translate  : { count: (totalExternal$ | async)?.[idx] } }}</a>
+          <a ngbNavLink>{{'submission.sections.describe.relationship-lookup.search-tab.tab-title.' + source.id | translate  : { count: $safeNavigationMigration((totalExternal$ | async)?.[idx]) } }}</a>
           <ng-template ngbNavContent>
             <ds-dynamic-lookup-relation-external-source-tab
               [label]="label"
@@ -55,7 +55,7 @@
       }
       @if (!isEditRelationship) {
         <li ngbNavItem role="presentation">
-          <a ngbNavLink>{{'submission.sections.describe.relationship-lookup.selection-tab.tab-title' | translate : { count: (selection$ | async)?.length } }}</a>
+          <a ngbNavLink>{{'submission.sections.describe.relationship-lookup.selection-tab.tab-title' | translate : { count: $safeNavigationMigration((selection$ | async)?.length) } }}</a>
           <ng-template ngbNavContent>
             <ds-dynamic-lookup-relation-selection-tab
               [selection$]="selection$"

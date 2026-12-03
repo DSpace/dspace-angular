@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -43,6 +44,7 @@ import {
   templateUrl: './access-control-form-container.component.html',
   styleUrls: ['./access-control-form-container.component.scss'],
   exportAs: 'dsAccessControlForm',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AccessControlArrayFormComponent,
     AlertComponent,

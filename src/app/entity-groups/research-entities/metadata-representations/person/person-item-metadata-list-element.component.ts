@@ -1,5 +1,8 @@
 
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MetadataRepresentationType } from '@dspace/core/shared/metadata-representation/metadata-representation.model';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
@@ -13,6 +16,7 @@ import { TruncatableComponent } from '../../../../shared/truncatable/truncatable
 @Component({
   selector: 'ds-person-item-metadata-list-element',
   templateUrl: './person-item-metadata-list-element.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataDirective,
     NgbTooltip,

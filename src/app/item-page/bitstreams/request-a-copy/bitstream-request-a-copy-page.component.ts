@@ -3,6 +3,7 @@ import {
   Location,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
@@ -77,6 +78,7 @@ import { AltchaCaptchaComponent } from './altcha-captcha.component';
     RouterLink,
     TranslatePipe,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 /**

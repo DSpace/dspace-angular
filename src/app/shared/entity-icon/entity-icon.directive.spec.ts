@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -112,6 +115,7 @@ describe('EntityIconDirective', () => {
                       [entityType]="metadata.entityType"
                       [entityStyle]="metadata.entityStyle"
                       [fallbackOnDefault]="fallbackOnDefault">{{ metadata.value }}</span></div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
       EntityIconDirective,
     ],

@@ -3,6 +3,7 @@ import {
   LowerCasePipe,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnDestroy,
@@ -60,6 +61,7 @@ import { renderFacetFor } from '../search-filter-type-decorator';
   styleUrls: ['./search-hierarchy-filter.component.scss'],
   templateUrl: './search-hierarchy-filter.component.html',
   animations: [facetLoad],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FilterInputSuggestionsComponent,

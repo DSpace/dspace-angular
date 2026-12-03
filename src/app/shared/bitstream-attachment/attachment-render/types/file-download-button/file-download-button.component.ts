@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { FileDownloadLinkComponent } from '../../../../file-download-link/file-d
   selector: 'ds-file-download-button',
   templateUrl: './file-download-button.component.html',
   styleUrls: ['./file-download-button.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     BtnDisabledDirective,

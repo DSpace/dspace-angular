@@ -3,6 +3,7 @@ import {
   Location,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -49,6 +50,7 @@ import { AuditTableComponent } from '../audit-table/audit-table.component';
 @Component({
   selector: 'ds-object-audit-logs',
   templateUrl: './object-audit-logs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     AuditTableComponent,

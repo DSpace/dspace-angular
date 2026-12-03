@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedFeedbackFormComponent } from './feedback-form/themed-feedback-form.component';
 
@@ -6,6 +9,7 @@ import { ThemedFeedbackFormComponent } from './feedback-form/themed-feedback-for
   selector: 'ds-base-feedback',
   templateUrl: './feedback.component.html',
   styleUrls: ['./feedback.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ThemedFeedbackFormComponent,
   ],

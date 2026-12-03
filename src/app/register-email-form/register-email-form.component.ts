@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
@@ -63,6 +64,7 @@ export const TYPE_REQUEST_REGISTER = 'register';
 @Component({
   selector: 'ds-base-register-email-form',
   templateUrl: './register-email-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

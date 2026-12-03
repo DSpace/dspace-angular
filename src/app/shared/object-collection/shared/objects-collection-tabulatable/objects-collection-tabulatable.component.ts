@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -14,6 +15,7 @@ import { CollectionElementLinkType } from '../../collection-element-link.type';
 
 @Component({
   selector: 'ds-objects-collection-tabulatable',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 

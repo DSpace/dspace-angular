@@ -30,7 +30,7 @@ import { DsDynamicFormControlContainerComponent } from '../../ds-dynamic-form-co
 @Component({
   selector: 'ds-dynamic-form-group',
   templateUrl: './dynamic-form-group.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     forwardRef(() => DsDynamicFormControlContainerComponent),
     NgClass,

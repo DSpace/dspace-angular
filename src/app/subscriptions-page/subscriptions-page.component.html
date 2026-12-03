@@ -12,7 +12,7 @@
             @if (subscriptions?.pageInfo?.totalElements > 0 && (loading$ | async) !== true) {
               <ds-pagination
                 [paginationOptions]="config"
-                [collectionSize]="subscriptions?.pageInfo?.totalElements"
+                [collectionSize]="$safeNavigationMigration(subscriptions?.pageInfo?.totalElements)"
                 [hideGear]="true"
                 [hidePagerWhenSinglePage]="true">
                 <div class="table-responsive">
@@ -28,8 +28,8 @@
                     <tbody>
                       @for (subscription of subscriptions?.page; track subscription) {
                         <tr ds-subscription-view
-                          [dso]="(subscription?.resource | async)?.payload"
-                          [eperson]="(subscription?.eperson | async)?.payload?.id"
+                          [dso]="$safeNavigationMigration(($safeNavigationMigration(subscription?.resource) | async)?.payload)"
+                          [eperson]="$safeNavigationMigration(($safeNavigationMigration(subscription?.eperson) | async)?.payload?.id)"
                           [subscription]="subscription"
                           (reload)="refresh()">
                         </tr>

@@ -3,6 +3,7 @@ import {
   TitleCasePipe,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -51,6 +52,7 @@ import { FileDownloadButtonComponent } from './attachment-render/types/file-down
   selector: 'ds-bitstream-attachment',
   templateUrl: './bitstream-attachment.component.html',
   styleUrls: ['./bitstream-attachment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     FileDownloadButtonComponent,

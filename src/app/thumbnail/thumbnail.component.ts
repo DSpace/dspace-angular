@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   Input,
@@ -35,6 +36,7 @@ import { SafeUrlPipe } from '../shared/utils/safe-url-pipe';
   selector: 'ds-base-thumbnail',
   styleUrls: ['./thumbnail.component.scss'],
   templateUrl: './thumbnail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     SafeUrlPipe,
     ThemedLoadingComponent,

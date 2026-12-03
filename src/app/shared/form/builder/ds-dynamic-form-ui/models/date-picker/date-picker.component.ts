@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   DOCUMENT,
   EventEmitter,
@@ -34,6 +35,7 @@ export const DS_DATE_PICKER_SEPARATOR = '-';
   selector: 'ds-date-picker',
   styleUrls: ['./date-picker.component.scss'],
   templateUrl: './date-picker.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     NgClass,

@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { Observable } from 'rxjs';
   imports: [
     AsyncPipe,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./ePerson-data.component.scss'],
 })
 /**

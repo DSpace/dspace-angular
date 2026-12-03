@@ -1,5 +1,6 @@
 // Load the implementations that should be tested
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
 } from '@angular/core';
@@ -313,6 +314,7 @@ describe('DsDynamicTagComponent test suite', () => {
 @Component({
   selector: 'ds-test-cmp',
   template: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DynamicFormsCoreModule,
     FormsModule,
     NgbModule,

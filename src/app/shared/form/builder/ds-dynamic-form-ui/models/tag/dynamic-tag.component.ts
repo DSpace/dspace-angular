@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   EventEmitter,
@@ -65,6 +66,7 @@ import { DynamicTagModel } from './dynamic-tag.model';
   selector: 'ds-dynamic-tag',
   styleUrls: ['./dynamic-tag.component.scss'],
   templateUrl: './dynamic-tag.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ChipsComponent,
     FormsModule,

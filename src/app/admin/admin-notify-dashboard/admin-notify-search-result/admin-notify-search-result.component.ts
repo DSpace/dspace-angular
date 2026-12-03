@@ -3,6 +3,7 @@ import {
   DatePipe,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   OnDestroy,
@@ -40,6 +41,7 @@ import { AdminNotifyDetailModalComponent } from '../admin-notify-detail-modal/ad
       useClass: SearchConfigurationService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     DatePipe,

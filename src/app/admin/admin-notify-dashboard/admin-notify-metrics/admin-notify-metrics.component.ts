@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { NotificationBoxComponent } from '../../../shared/notification-box/notif
 @Component({
   selector: 'ds-admin-notify-metrics',
   templateUrl: './admin-notify-metrics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NotificationBoxComponent,
     TranslatePipe,

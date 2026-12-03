@@ -9,7 +9,7 @@
               <ds-comcol-page-header [name]="dsoNameService.getName(communityPayload)"></ds-comcol-page-header>
               <!-- Community logo -->
               @if (logoRD$) {
-                <ds-comcol-page-logo [logo]="(logoRD$ | async)?.payload" [alternateText]="'community.logo' | translate">
+                <ds-comcol-page-logo [logo]="$safeNavigationMigration((logoRD$ | async)?.payload)" [alternateText]="'community.logo' | translate">
                 </ds-comcol-page-logo>
               }
               <!-- Handle -->

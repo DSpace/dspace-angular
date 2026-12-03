@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Output,
@@ -20,6 +21,7 @@ import { SearchEvent } from '../eperson-group-list-event-type';
 @Component({
   selector: 'ds-eperson-search-box',
   templateUrl: './eperson-search-box.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

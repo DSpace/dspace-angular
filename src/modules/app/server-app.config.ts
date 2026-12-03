@@ -3,6 +3,7 @@ import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import {
   APP_ID,
@@ -70,7 +71,7 @@ export function createTranslateLoader(transferState: TransferState) {
 
 export const serverAppConfig: ApplicationConfig = mergeApplicationConfig({
   providers: [
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideAnimations(),
     provideServerRendering(),
     importProvidersFrom(

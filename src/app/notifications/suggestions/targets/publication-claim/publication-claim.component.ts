@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   input,
   OnDestroy,
@@ -37,6 +38,7 @@ import { SuggestionTargetsStateService } from '../suggestion-targets.state.servi
   selector: 'ds-publication-claim',
   templateUrl: './publication-claim.component.html',
   styleUrls: ['./publication-claim.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     PaginationComponent,

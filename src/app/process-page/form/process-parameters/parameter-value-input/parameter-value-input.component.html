@@ -1,5 +1,5 @@
 <div>
-  @switch (parameter?.type) {
+  @switch ($safeNavigationMigration(parameter?.type)) {
     @case (parameterTypes.STRING) {
       <ds-string-value-input [initialValue]="initialValue" (updateValue)="updateValue.emit($event)" [index]="index"></ds-string-value-input>
     }

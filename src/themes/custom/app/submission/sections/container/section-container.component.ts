@@ -3,7 +3,10 @@ import {
   NgClass,
   NgComponentOutlet,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -17,6 +20,7 @@ import { SectionsDirective } from '../../../../../../app/submission/sections/sec
   styleUrls: ['../../../../../../app/submission/sections/container/section-container.component.scss'],
   // templateUrl: './section-container.component.html'
   templateUrl: '../../../../../../app/submission/sections/container/section-container.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

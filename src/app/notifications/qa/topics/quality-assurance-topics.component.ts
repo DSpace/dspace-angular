@@ -4,6 +4,7 @@ import {
 } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
@@ -51,6 +52,7 @@ import { NotificationsStateService } from '../../notifications-state.service';
   selector: 'ds-quality-assurance-topic',
   templateUrl: './quality-assurance-topics.component.html',
   styleUrls: ['./quality-assurance-topics.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

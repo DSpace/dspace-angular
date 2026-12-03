@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { SubmissionImportExternalComponent } from './submission-import-external.component';
@@ -8,6 +11,7 @@ import { SubmissionImportExternalComponent } from './submission-import-external.
  */
 @Component({
   selector: 'ds-submission-import-external',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../../shared/theme-support/themed.component.html',
 })
 export class ThemedSubmissionImportExternalComponent extends ThemedComponent<SubmissionImportExternalComponent> {

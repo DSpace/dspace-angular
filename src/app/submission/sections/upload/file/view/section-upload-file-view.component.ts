@@ -1,5 +1,6 @@
 
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -23,6 +24,7 @@ import { SubmissionSectionUploadAccessConditionsComponent } from '../../accessCo
 @Component({
   selector: 'ds-submission-section-upload-file-view',
   templateUrl: './section-upload-file-view.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FileSizePipe,
     SubmissionSectionUploadAccessConditionsComponent,

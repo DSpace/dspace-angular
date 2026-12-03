@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -19,6 +20,7 @@ import {
  */
 @Component({
   selector: 'ds-search-result-detail-element',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: ``,
 })
 export class SearchResultDetailElementComponent<T extends SearchResult<K>, K extends DSpaceObject> extends AbstractListableElementComponent<T> implements OnInit {

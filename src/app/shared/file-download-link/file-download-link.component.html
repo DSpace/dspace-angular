@@ -5,8 +5,8 @@
 @let canDownload = canDownload$ | async;
 @let canDownloadWithToken = canDownloadWithToken$ | async;
 
-<a [routerLink]="bitstreamPath?.routerLink" class="d-block dont-break-out mb-1"
-  [queryParams]="bitstreamPath?.queryParams"
+<a [routerLink]="$safeNavigationMigration(bitstreamPath?.routerLink)" class="d-block dont-break-out mb-1"
+  [queryParams]="$safeNavigationMigration(bitstreamPath?.queryParams)"
    [target]="isBlank ? '_blank': '_self'"
    [ngClass]="cssClasses"
   [attr.aria-label]="getDownloadLinkTitle(canDownload, canDownloadWithToken, dsoNameService.getName(bitstream))"

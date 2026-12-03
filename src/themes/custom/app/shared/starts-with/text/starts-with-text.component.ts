@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -13,6 +16,7 @@ import { StartsWithTextComponent as BaseComponent } from '../../../../../../app/
   styleUrls: ['../../../../../../app/shared/starts-with/text/starts-with-text.component.scss'],
   // templateUrl: './starts-with-text.component.html',
   templateUrl: '../../../../../../app/shared/starts-with/text/starts-with-text.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

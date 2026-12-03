@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -18,6 +19,7 @@ import { allMetadataWithHitHighlights } from '../../../../utils/highlighted-meta
 @Component({
   selector: 'ds-base-item-detail-preview-field',
   templateUrl: './item-detail-preview-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MetadataDirective,
     MetadataFieldWrapperComponent,

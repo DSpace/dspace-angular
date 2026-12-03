@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { renderFilterType } from '../search-filter-type-decorator';
   selector: 'ds-search-facet-filter-wrapper',
   styleUrls: ['./search-facet-filter-wrapper.component.scss'],
   templateUrl: '../../../../abstract-component-loader/abstract-component-loader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DynamicComponentLoaderDirective,
   ],

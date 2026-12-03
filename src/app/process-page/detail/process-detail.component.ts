@@ -5,6 +5,7 @@ import {
 } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
   NgZone,
@@ -73,6 +74,7 @@ import { ProcessDetailFieldComponent } from './process-detail-field/process-deta
 @Component({
   selector: 'ds-process-detail',
   templateUrl: './process-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     DatePipe,

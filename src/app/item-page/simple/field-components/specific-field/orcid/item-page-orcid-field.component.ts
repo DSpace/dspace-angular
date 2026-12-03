@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -25,6 +26,7 @@ import { ItemPageFieldComponent } from '../item-page-field.component';
   selector: 'ds-item-page-orcid-field',
   templateUrl: './item-page-orcid-field.component.html',
   styleUrls: ['./item-page-orcid-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     TranslatePipe,

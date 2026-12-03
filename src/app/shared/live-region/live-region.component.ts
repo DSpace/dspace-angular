@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -20,6 +21,7 @@ import { LiveRegionService } from './live-region.service';
   selector: `ds-live-region`,
   templateUrl: './live-region.component.html',
   styleUrls: ['./live-region.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     NgClass,

@@ -8,7 +8,7 @@
   </div>
   @if ((ldnServicesRD$ | async)?.payload?.totalElements > 0) {
     <ds-pagination
-      [collectionSize]="(ldnServicesRD$ | async)?.payload?.totalElements"
+      [collectionSize]="$safeNavigationMigration((ldnServicesRD$ | async)?.payload?.totalElements)"
       [hideGear]="true"
       [hidePagerWhenSinglePage]="true"
       [paginationOptions]="pageConfig">

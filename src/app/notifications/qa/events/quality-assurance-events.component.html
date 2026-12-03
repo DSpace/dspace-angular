@@ -73,7 +73,7 @@
                           <a
                             target="_blank"
                             rel="noopener noreferrer"
-                          [routerLink]="['/items', eventElement?.target?.id]">{{eventElement.title}}</a>
+                          [routerLink]="['/items', $safeNavigationMigration(eventElement?.target?.id)]">{{eventElement.title}}</a>
                         }
                         @if (!eventElement?.target) {
                           <span>{{eventElement.title}}</span>

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -10,6 +11,7 @@ import {
  */
 @Component({
   selector: 'ds-value-input',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export abstract class ValueInputComponent<T> {

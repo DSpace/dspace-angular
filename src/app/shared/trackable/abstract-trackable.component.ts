@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
 } from '@angular/core';
@@ -13,6 +14,7 @@ import { Observable } from 'rxjs';
  */
 @Component({
   selector: 'ds-abstract-trackable',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class AbstractTrackableComponent implements OnInit {

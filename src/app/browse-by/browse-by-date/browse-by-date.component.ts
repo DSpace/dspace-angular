@@ -3,6 +3,7 @@ import {
   isPlatformServer,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Inject,
@@ -58,6 +59,7 @@ import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
   selector: 'ds-browse-by-date',
   styleUrls: ['../browse-by-metadata/browse-by-metadata.component.scss'],
   templateUrl: '../browse-by-metadata/browse-by-metadata.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ThemedBrowseByComponent,

@@ -1,5 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -14,6 +17,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
   styleUrls: ['./edit-item-template-page.component.scss'],
   // templateUrl: './edit-item-template-page.component.html',
   templateUrl: '../../../../../app/collection-page/edit-item-template-page/edit-item-template-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AlertComponent,
     AsyncPipe,

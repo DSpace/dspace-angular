@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Inject,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { TextMenuItemModel } from './models/text.model';
   selector: 'ds-text-menu-item',
   styleUrls: ['./menu-item.component.scss'],
   templateUrl: './text-menu-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
   ],

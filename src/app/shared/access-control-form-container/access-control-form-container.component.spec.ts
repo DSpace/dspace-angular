@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import {
   ComponentFixture,
   fakeAsync,
@@ -32,6 +35,7 @@ describe('AccessControlFormContainerComponent', () => {
   @Component({
     selector: 'ds-ngb-modal',
     template: '',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
       FormsModule,
       NgbDatepickerModule,

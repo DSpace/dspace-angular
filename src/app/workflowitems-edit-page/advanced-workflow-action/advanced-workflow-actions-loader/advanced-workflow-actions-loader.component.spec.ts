@@ -94,6 +94,7 @@ describe('AdvancedWorkflowActionsLoaderComponent', () => {
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<span id="AdvancedWorkflowActionsLoaderComponent"></span>',
 })
 // @rendersAdvancedWorkflowTaskOption(ADVANCED_WORKFLOW_ACTION_TEST)

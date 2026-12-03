@@ -11,7 +11,7 @@
       @if ((metadataSchemas | async)?.payload?.totalElements > 0) {
         <ds-pagination
           [paginationOptions]="config"
-          [collectionSize]="(metadataSchemas | async)?.payload?.totalElements"
+          [collectionSize]="$safeNavigationMigration((metadataSchemas | async)?.payload?.totalElements)"
           [hideGear]="true"
           [hidePagerWhenSinglePage]="true">
           <div class="table-responsive">
@@ -31,7 +31,7 @@
                     <td>
                       <label class="form-label mb-0">
                         <input type="checkbox"
-                          [checked]="(selectedMetadataSchemaIDs$ | async)?.includes(schema.id)"
+                          [checked]="$safeNavigationMigration((selectedMetadataSchemaIDs$ | async)?.includes(schema.id))"
                           (change)="selectMetadataSchema(schema, $event)"
                           >
                         <span class="sr-only">{{(((selectedMetadataSchemaIDs$ | async)?.includes(schema.id)) ? 'admin.registries.metadata.schemas.deselect' : 'admin.registries.metadata.schemas.select') | translate}}</span>

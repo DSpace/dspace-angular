@@ -3,6 +3,7 @@ import {
   NgClass,
 } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   forwardRef,
   Input,
@@ -30,6 +31,7 @@ import { DebounceDirective } from '../../../../../../shared/utils/debounce.direc
       multi: true,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
     ClickOutsideDirective,

@@ -47,7 +47,7 @@
       @if ((pageInfoState$ | async)?.totalElements > 0 && (searching$ | async) !== true) {
         <ds-pagination
           [paginationOptions]="config"
-          [collectionSize]="(pageInfoState$ | async)?.totalElements"
+          [collectionSize]="$safeNavigationMigration((pageInfoState$ | async)?.totalElements)"
           [hideGear]="true"
           [hidePagerWhenSinglePage]="true">
           <div class="table-responsive">

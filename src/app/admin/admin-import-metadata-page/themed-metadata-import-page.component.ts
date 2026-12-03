@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { MetadataImportPageComponent } from './metadata-import-page.component';
@@ -8,6 +11,7 @@ import { MetadataImportPageComponent } from './metadata-import-page.component';
  */
 @Component({
   selector: 'ds-metadata-import-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: '../../shared/theme-support/themed.component.html',
 })
 export class ThemedMetadataImportPageComponent extends ThemedComponent<MetadataImportPageComponent> {

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 
 import { ThemedComponent } from '../shared/theme-support/themed.component';
 import { ExternalLoginReviewAccountInfoPageComponent } from './external-login-review-account-info-page.component';
@@ -8,6 +11,7 @@ import { ExternalLoginReviewAccountInfoPageComponent } from './external-login-re
  */
 @Component({
   selector: 'ds-external-login-page',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './../shared/theme-support/themed.component.html',
 })
 export class ThemedExternalLoginReviewAccountInfoPageComponent extends ThemedComponent<ExternalLoginReviewAccountInfoPageComponent> {

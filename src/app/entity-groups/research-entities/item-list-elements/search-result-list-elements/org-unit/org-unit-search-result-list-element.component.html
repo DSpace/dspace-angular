@@ -5,7 +5,7 @@
         <a [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
           [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"
           [routerLink]="[itemPageRoute]" class="dont-break-out" tabindex="-1">
-          <ds-thumbnail [thumbnail]="dso?.thumbnail | async"
+          <ds-thumbnail [thumbnail]="$safeNavigationMigration(dso?.thumbnail) | async"
             [defaultImage]="'assets/images/orgunit-placeholder.svg'"
             [alt]="'thumbnail.orgunit.alt'"
             [placeholder]="'thumbnail.orgunit.placeholder'">
@@ -14,7 +14,7 @@
       }
       @if (linkType === linkTypes.None) {
         <span class="dont-break-out">
-          <ds-thumbnail [thumbnail]="dso?.thumbnail | async"
+          <ds-thumbnail [thumbnail]="$safeNavigationMigration(dso?.thumbnail) | async"
             [defaultImage]="'assets/images/orgunit-placeholder.svg'"
             [alt]="'thumbnail.orgunit.alt'"
             [placeholder]="'thumbnail.orgunit.placeholder'">
