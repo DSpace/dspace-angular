@@ -457,7 +457,9 @@ describe('DsDynamicFormControlContainerComponent', () => {
   it('should not call handleAriaLabelForLibraryComponents if is SSR', () => {
     (component as any).platformId = 'server';
     (component as any).componentRef = {
-      instance: new DynamicNGBootstrapInputComponent(null, null),
+      instance: TestBed.runInInjectionContext(
+        () => new DynamicNGBootstrapInputComponent(),
+      ),
       location: { nativeElement: document.createElement('div') },
     } as any;
     fixture.detectChanges();
@@ -475,7 +477,9 @@ describe('DsDynamicFormControlContainerComponent', () => {
     };
 
     (component as any).componentRef = {
-      instance: new DynamicNGBootstrapInputComponent(null, null),
+      instance: TestBed.runInInjectionContext(
+        () => new DynamicNGBootstrapInputComponent(),
+      ),
       location: { nativeElement: hostEl },
     } as any;
     (component as any).renderer = renderer;

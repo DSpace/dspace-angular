@@ -14,6 +14,7 @@ import { RemoteData } from '@dspace/core/data/remote-data';
 import { PaginationComponentOptions } from '@dspace/core/pagination/pagination-component-options.model';
 import { ListableObject } from '@dspace/core/shared/object-collection/listable-object.model';
 import { PageInfo } from '@dspace/core/shared/page-info.model';
+import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
@@ -103,6 +104,8 @@ export class BulkAccessBrowseComponent implements OnInit, OnDestroy {
    * Array to track all subscriptions and unsubscribe them onDestroy
    */
   private subs: Subscription[] = [];
+
+  protected readonly ViewMode = ViewMode;
 
   constructor(private selectableListService: SelectableListService) {}
 

@@ -212,7 +212,6 @@ export class DsDynamicFormControlContainerComponent extends DynamicFormControlCo
   private readonly liveRegionService = inject(LiveRegionService);
 
   constructor(
-    protected componentFactoryResolver: ComponentFactoryResolver,
     protected dynamicFormComponentService: DynamicFormComponentService,
     protected layoutService: DynamicFormLayoutService,
     protected validationService: DynamicFormValidationService,
@@ -235,7 +234,7 @@ export class DsDynamicFormControlContainerComponent extends DynamicFormControlCo
     protected renderer: Renderer2,
     @Inject(PLATFORM_ID) protected platformId: string,
   ) {
-    super(ref, componentFactoryResolver, layoutService, validationService, dynamicFormComponentService, relationService);
+    super(ref, layoutService, validationService, dynamicFormComponentService, relationService);
     this.fetchThumbnail = this.appConfig.browseBy.showThumbnails;
   }
 

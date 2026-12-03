@@ -32,6 +32,7 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -50,6 +51,7 @@ import { DSOSelectorComponent } from '../dso-selector.component';
     AsyncPipe,
     FormsModule,
     HoverClassDirective,
+    InfiniteScrollDirective,
     ListableObjectComponentLoaderComponent,
     NgClass,
     ReactiveFormsModule,

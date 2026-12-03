@@ -37,7 +37,7 @@
       [collectionPolicyType]="collectionPolicyType"
       [configMetadataForm]="(configMetadataForm$ | async)"
       [fileId]="fileEntry.uuid"
-      [fileIndex]="i"
+      [fileIndex]="i.toString()"
       [fileName]="fileNames[i]"
       [sectionId]="sectionData.id"
     [submissionId]="submissionId"></ds-submission-upload-section-file>

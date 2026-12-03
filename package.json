@@ -57,16 +57,14 @@
   },
   "private": true,
   "overrides": {
+    "@danielhokanson/ng-dynamic-forms-ui-ng-bootstrap": {
+      "@ng-bootstrap/ng-bootstrap": "$@ng-bootstrap/ng-bootstrap"
+    },
     "@ng-bootstrap/ng-bootstrap": {
       "@angular/common": "$@angular/common",
       "@angular/core": "$@angular/core",
       "@angular/forms": "$@angular/forms",
       "@angular/localize": "$@angular/localize"
-    },
-    "@4science_ng-dynamic-forms/core": {
-      "@angular/common": "$@angular/common",
-      "@angular/core": "$@angular/core",
-      "@angular/forms": "$@angular/forms"
     },
     "@nicky-lenaers/ngx-scroll-to": {
       "@angular/common": "$@angular/common",
@@ -82,8 +80,6 @@
     }
   },
   "dependencies": {
-    "@4science_ng-dynamic-forms/core": "^19.1.0",
-    "@4science_ng-dynamic-forms/ui-ng-bootstrap": "^19.1.0",
     "@angular/animations": "^22.3.4",
     "@angular/cdk": "^22.3.5",
     "@angular/common": "^22.3.4",
@@ -95,6 +91,8 @@
     "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.4",
     "@angular/ssr": "^22.3.2",
+    "@danielhokanson/ng-dynamic-forms-core": "^22.0.0",
+    "@danielhokanson/ng-dynamic-forms-ui-ng-bootstrap": "^22.0.0",
     "@ng-bootstrap/ng-bootstrap": "^15.1.2",
     "@ngrx/effects": "^22.0.1",
     "@ngrx/router-store": "^22.0.1",
@@ -219,7 +217,7 @@
     "karma-jasmine-html-reporter": "^1.5.0",
     "karma-mocha-reporter": "2.2.5",
     "ng-mocks": "^14.18.1",
-    "ngx-mask": "^16.4.2",
+    "ngx-mask": "^22.3.2",
     "postcss": "^8.5",
     "postcss-import": "^14.0.0",
     "postcss-loader": "^4.0.3",

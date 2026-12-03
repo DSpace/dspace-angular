@@ -36,12 +36,10 @@ import {
   DYNAMIC_FORM_CONTROL_TYPE_RADIO_GROUP,
   DynamicFormArrayGroupModel,
   DynamicFormArrayModel,
-  DynamicFormComponentService,
   DynamicFormControlEvent,
   DynamicFormControlModel,
   DynamicFormGroupModel,
   DynamicFormService,
-  DynamicFormValidationService,
   DynamicPathable,
   parseReviver,
 } from '@ng-dynamic-forms/core';
@@ -85,12 +83,10 @@ export class FormBuilderService extends DynamicFormService {
   private typeField: string;
 
   constructor(
-    componentService: DynamicFormComponentService,
-    validationService: DynamicFormValidationService,
     protected rowParser: RowParser,
     @Optional() protected configService: ConfigurationDataService,
   ) {
-    super(componentService, validationService);
+    super();
     this.formModels = new Map();
     this.formGroups = new Map();
     // If optional config service was passed, perform an initial set of type field (default dc_type) for type binds

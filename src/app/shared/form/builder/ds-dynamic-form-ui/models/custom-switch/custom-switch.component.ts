@@ -10,10 +10,6 @@ import {
   ReactiveFormsModule,
   UntypedFormGroup,
 } from '@angular/forms';
-import {
-  DynamicFormLayoutService,
-  DynamicFormValidationService,
-} from '@ng-dynamic-forms/core';
 import { DynamicNGBootstrapCheckboxComponent } from '@ng-dynamic-forms/ui-ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -75,7 +71,4 @@ export class CustomSwitchComponent extends DynamicNGBootstrapCheckboxComponent {
    */
   @Output() focus = new EventEmitter<any>();
 
-  constructor(layoutService: DynamicFormLayoutService, validationService: DynamicFormValidationService) {
-    super(layoutService, validationService);
-  }
 }

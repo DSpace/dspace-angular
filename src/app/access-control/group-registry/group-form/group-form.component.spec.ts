@@ -198,7 +198,7 @@ describe('GroupFormComponent', () => {
       getValidators(validatorsConfig) {
         return this.getValidatorFns(validatorsConfig);
       },
-      getValidatorFns(validatorsConfig, validatorsToken = this._NG_VALIDATORS) {
+      getValidatorFns(this: any, validatorsConfig, validatorsToken = this._NG_VALIDATORS) {
         let validatorFns = [];
         if (this.isObject(validatorsConfig)) {
           validatorFns = Object.keys(validatorsConfig).map(validatorConfigKey => {
@@ -212,7 +212,7 @@ describe('GroupFormComponent', () => {
         }
         return validatorFns;
       },
-      getValidatorFn(validatorName, validatorArgs = null, validatorsToken = this._NG_VALIDATORS) {
+      getValidatorFn(this: any, validatorName, validatorArgs = null, validatorsToken = this._NG_VALIDATORS) {
         let validatorFn;
         if (Validators.hasOwnProperty(validatorName)) { // Built-in Angular Validators
           validatorFn = Validators[validatorName];
