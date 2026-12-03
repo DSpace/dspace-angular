@@ -93,7 +93,7 @@ describe('My DSpace page', () => {
       cy.get('[data-bs-dismiss="alert"]').click({ multiple: true });
 
       // This is the GET command that will actually run the search
-      cy.intercept('GET', '/server/api/discover/search/objects*').as('search-results');
+      cy.intercept('GET', '/server/api/discover/searchresults/search/objects*').as('search-results');
       // On MyDSpace, find the submission we just created via its ID
       cy.get('[data-test="search-box"]').type(id);
       cy.get('[data-test="search-button"]').click();
@@ -165,7 +165,7 @@ describe('My DSpace page', () => {
     //Intercept the request to filter and the request of filter.
     cy.intercept({
       method: 'GET',
-      url: '/server/api/discover/search/objects**',
+      url: '/server/api/discover/searchresults/search/objects**',
     }).as('filterByItem');
 
     //Apply the filter to the “archived” items.
@@ -252,7 +252,7 @@ describe('My DSpace page', () => {
     //Intercept to await backend response
     cy.intercept({
       method: 'GET',
-      url: '/server/api/discover/search/objects**',
+      url: '/server/api/discover/searchresults/search/objects**',
     }).as('workflowSearch');
 
     //Change view to see workflow tasks

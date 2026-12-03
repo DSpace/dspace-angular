@@ -58,7 +58,7 @@ describe('Metadata XSS sanitization', () => {
     cy.get('[data-bs-dismiss="alert"]').click({ multiple: true });
 
     // Search for the item we just created via its unique title
-    cy.intercept('GET', '/server/api/discover/search/objects*').as('search-results');
+    cy.intercept('GET', '/server/api/discover/searchresults/search/objects*').as('search-results');
     cy.get('[data-test="search-box"]').type(UNIQUE_TITLE);
     cy.get('[data-test="search-button"]').click();
     cy.wait('@search-results');
