@@ -51,7 +51,7 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -82,7 +82,7 @@ import { SearchService } from '../../search/search.service';
     AsyncPipe,
     FormsModule,
     HoverClassDirective,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     ListableObjectComponentLoaderComponent,
     NgClass,
     ReactiveFormsModule,

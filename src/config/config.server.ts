@@ -202,13 +202,13 @@ export const buildAppConfig = (destConfigPath?: string, mapping?: ServerHashedFi
 
   switch (env) {
     case 'production':
-      console.info(`Building ${red.bold(`production`)} app config`);
+      console.info(`Building ${bold(red(`production`))} app config`);
       break;
     case 'test':
-      console.info(`Building ${blue.bold(`test`)} app config`);
+      console.info(`Building ${bold(blue(`test`))} app config`);
       break;
     default:
-      console.info(`Building ${green.bold(`development`)} app config`);
+      console.info(`Building ${bold(green(`development`))} app config`);
   }
 
   // override with default config

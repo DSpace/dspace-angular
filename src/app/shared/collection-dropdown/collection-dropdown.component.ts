@@ -30,7 +30,7 @@ import {
 } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   from as observableFrom,
@@ -76,7 +76,7 @@ export interface CollectionListEntry {
   imports: [
     AsyncPipe,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     ReactiveFormsModule,
     ThemedLoadingComponent,
     TranslatePipe,

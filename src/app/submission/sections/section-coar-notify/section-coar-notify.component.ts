@@ -34,7 +34,7 @@ import {
   NgbDropdownModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   Observable,
   Subscription,
@@ -60,7 +60,7 @@ import { renderSectionFor } from '../sections-decorator';
   styleUrls: ['./section-coar-notify.component.scss'],
   imports: [
     AsyncPipe,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     NgbDropdownModule,
     NgClass,
     TranslatePipe,

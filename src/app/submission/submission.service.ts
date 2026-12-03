@@ -21,6 +21,7 @@ import {
   getPaginatedListPayload,
   getRemoteDataPayload,
 } from '@dspace/core/shared/operators';
+import { SubmitDataResponseDefinitionObject } from '@dspace/core/shared/submit-data-response-definition.model';
 import { MetadataSecurityConfiguration } from '@dspace/core/submission/models/metadata-security-configuration';
 import { SubmissionError } from '@dspace/core/submission/models/submission-error.model';
 import { SubmissionObject } from '@dspace/core/submission/models/submission-object.model';
@@ -220,7 +221,7 @@ export class SubmissionService {
     options.params = params;
 
     return this.restService.postToEndpoint(this.workspaceLinkPath, {}, null, options).pipe(
-      map((workspaceitem: SubmissionObject[]) => workspaceitem[0] as SubmissionObject),
+      map((workspaceitem: SubmitDataResponseDefinitionObject) => workspaceitem[0] as SubmissionObject),
       catchError(() => of({} as SubmissionObject)));
   }
 
@@ -263,7 +264,7 @@ export class SubmissionService {
     options.params = params;
 
     return this.restService.postToEndpoint(this.workspaceLinkPath, {}, null, options).pipe(
-      map((workspaceitem: SubmissionObject[]) => workspaceitem[0] as SubmissionObject));
+      map((workspaceitem: SubmitDataResponseDefinitionObject) => workspaceitem[0] as SubmissionObject));
   }
 
   /**
@@ -748,9 +749,8 @@ export class SubmissionService {
    */
   retrieveSubmission(submissionId, projections: string[] = [], isEditMode = false): Observable<RemoteData<SubmissionObject>> {
     return this.restService.getDataById(this.getSubmissionObjectLinkName(), submissionId, false, projections, isEditMode).pipe(
-      find((submissionObjects: SubmissionObject[]) => isNotUndefined(submissionObjects)),
-      map((submissionObjects: SubmissionObject[]) => createSuccessfulRemoteDataObject(
-        submissionObjects[0])),
+      find((submissionObjects: SubmitDataResponseDefinitionObject) => isNotUndefined(submissionObjects)),
+      map((submissionObjects: SubmitDataResponseDefinitionObject) => createSuccessfulRemoteDataObject(submissionObjects[0] as SubmissionObject)),
       catchError((errorResponse: unknown) => {
         if (errorResponse instanceof ErrorResponse) {
           return createFailedRemoteDataObject$<SubmissionObject>(errorResponse.errorMessage, errorResponse.statusCode);

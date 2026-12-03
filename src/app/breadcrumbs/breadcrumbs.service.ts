@@ -79,8 +79,8 @@ export class BreadcrumbsService {
     ) {
       const { provider, key, url } = data.breadcrumb;
       if (!last) {
-        return combineLatest(provider.getBreadcrumbs(key, url), this.resolveBreadcrumbs(route.firstChild))
-          .pipe(map((crumbs) => [].concat.apply([], crumbs)));
+        return combineLatest([provider.getBreadcrumbs(key, url) as Observable<Breadcrumb[]>, this.resolveBreadcrumbs(route.firstChild)])
+          .pipe(map((crumbs) => ([] as Breadcrumb[]).concat.apply([], crumbs)));
       } else {
         return provider.getBreadcrumbs(key, url);
       }

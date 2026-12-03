@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectorRef,
   Pipe,
@@ -16,10 +15,8 @@ import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
 import { getTestScheduler } from 'jasmine-marbles';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { TestScheduler } from 'rxjs/testing';
 
-import { ThemedLoadingComponent } from '../loading/themed-loading.component';
 import { EntityDropdownComponent } from './entity-dropdown.component';
 
 @Pipe({
@@ -89,10 +86,6 @@ describe('EntityDropdownComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         EntityDropdownComponent,
-        MockTranslatePipe,
-        InfiniteScrollModule,
-        ThemedLoadingComponent,
-        AsyncPipe,
       ],
       providers: [
         { provide: EntityTypeDataService, useValue: entityTypeServiceMock },

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
@@ -72,7 +71,6 @@ describe('App component', () => {
 
     return {
       imports: [
-        CommonModule,
         StoreModule.forRoot(authReducer, storeModuleConfig),
       ],
       providers: [

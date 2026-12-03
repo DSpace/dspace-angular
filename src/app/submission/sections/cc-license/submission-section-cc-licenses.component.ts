@@ -38,7 +38,7 @@ import {
   NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   Observable,
@@ -73,7 +73,7 @@ import { renderSectionFor } from '../sections-decorator';
     AsyncPipe,
     DsSelectComponent,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     NgbDropdownModule,
     ThemedLoadingComponent,
     TranslatePipe,

@@ -28,7 +28,7 @@ import { createSuccessfulRemoteDataObject } from '@dspace/core/utilities/remote-
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   Observable,
   of,
@@ -71,7 +71,7 @@ export interface ExternalSourceData {
     BtnDisabledDirective,
     CommonModule,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     NgbDropdownModule,
     TranslatePipe,
   ],

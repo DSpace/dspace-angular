@@ -28,9 +28,9 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
+  FileDropDirective,
   FileItem,
   FileUploader,
-  FileUploadModule,
 } from 'ng2-file-upload';
 import { of } from 'rxjs';
 
@@ -48,7 +48,7 @@ import { UploaderProperties } from './uploader-properties.model';
   imports: [
     BtnDisabledDirective,
     CommonModule,
-    FileUploadModule,
+    FileDropDirective,
     TranslatePipe,
   ],
 })

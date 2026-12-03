@@ -1,4 +1,3 @@
-// Load the implementations that should be tested
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -45,7 +44,6 @@ import {
 } from '@ng-dynamic-forms/core';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 import { SubmissionService } from '../../../../../../submission/submission.service';
 import { FormBuilderService } from '../../../form-builder.service';
@@ -77,11 +75,8 @@ export const SD_TEST_MODEL_CONFIG = {
   hasSelectableMetadata: false,
 };
 
-describe('Dynamic Dynamic Scrollable Dropdown component', () => {
-
-  let testComp: TestComponent;
+describe('DsDynamicScrollableDropdownComponent', () => {
   let scrollableDropdownComp: DsDynamicScrollableDropdownComponent;
-  let testFixture: ComponentFixture<TestComponent>;
   let scrollableDropdownFixture: ComponentFixture<DsDynamicScrollableDropdownComponent>;
   let html;
   let modelValue;
@@ -95,7 +90,6 @@ describe('Dynamic Dynamic Scrollable Dropdown component', () => {
       imports: [
         DynamicFormsCoreModule,
         FormsModule,
-        InfiniteScrollModule,
         ReactiveFormsModule,
         NgbModule,
         DsDynamicScrollableDropdownComponent,
@@ -130,8 +124,7 @@ describe('Dynamic Dynamic Scrollable Dropdown component', () => {
                                       (change)="onValueChange($event)"
                                       (focus)="onFocus($event)"></ds-dynamic-scrollable-dropdown>`;
 
-      testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-      testComp = testFixture.componentInstance;
+      createTestComponent(html, TestComponent);
     });
 
     it('should create DsDynamicScrollableDropdownComponent', inject([DsDynamicScrollableDropdownComponent], (app: DsDynamicScrollableDropdownComponent) => {
@@ -254,7 +247,6 @@ describe('Dynamic Dynamic Scrollable Dropdown component', () => {
   imports: [
     DynamicFormsCoreModule,
     FormsModule,
-    InfiniteScrollModule,
     NgbModule,
     ReactiveFormsModule,
   ],

@@ -12,8 +12,8 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
 import {
+  FileDropDirective,
   FileUploader,
-  FileUploadModule,
 } from 'ng2-file-upload';
 import {
   Observable,
@@ -36,7 +36,7 @@ import { UploaderOptions } from '../uploader/uploader-options.model';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
-    FileUploadModule,
+    FileDropDirective,
     FormsModule,
     TranslatePipe,
   ],

@@ -27,7 +27,6 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
-import { FileUploadModule } from 'ng2-file-upload';
 import { UiSwitchModule } from 'ngx-ui-switch';
 import { Observable } from 'rxjs';
 import {
@@ -58,7 +57,6 @@ import { FileSizePipe } from '../../shared/utils/file-size-pipe';
     BtnDisabledDirective,
     ErrorComponent,
     FileSizePipe,
-    FileUploadModule,
     NgClass,
     ThemedLoadingComponent,
     TranslatePipe,
@@ -71,7 +69,7 @@ import { FileSizePipe } from '../../shared/utils/file-size-pipe';
  *
  * The component is reached via the Bitstream admin "Edit" page and is protected by
  * {@link replaceBitstreamPageGuard}, which verifies that the current user holds the
- * {@link FeatureID.CanReplaceBitstream} authorization feature for this Bitstream.
+ * {@link FeatureID.CanReplaceBitstreamAdmin} authorization feature for this Bitstream.
  *
  * On save the component issues a `PUT` request to `bitstreams/{uuid}/content`, which is the
  * standard DSpace REST endpoint for replacing Bitstream file content.  On success the Bitstream

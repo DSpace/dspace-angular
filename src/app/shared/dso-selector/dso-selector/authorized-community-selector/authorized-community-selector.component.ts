@@ -11,31 +11,31 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
+import { CommunityDataService } from '@dspace/core/data/community-data.service';
+import { FindListOptions } from '@dspace/core/data/find-list-options.model';
+import {
+  buildPaginatedList,
+  PaginatedList,
+} from '@dspace/core/data/paginated-list.model';
+import { RemoteData } from '@dspace/core/data/remote-data';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ActionType } from '@dspace/core/resource-policy/models/action-type.model';
+import { Community } from '@dspace/core/shared/community.model';
+import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { CommunitySearchResult } from '@dspace/core/shared/object-collection/community-search-result.model';
+import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { DSONameService } from '../../../../core/breadcrumbs/dso-name.service';
-import { CommunityDataService } from '../../../../core/data/community-data.service';
-import { FindListOptions } from '../../../../core/data/find-list-options.model';
-import {
-  buildPaginatedList,
-  PaginatedList,
-} from '../../../../core/data/paginated-list.model';
-import { RemoteData } from '../../../../core/data/remote-data';
-import { Community } from '../../../../core/shared/community.model';
-import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
-import { getFirstCompletedRemoteData } from '../../../../core/shared/operators';
 import { HoverClassDirective } from '../../../hover-class.directive';
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../object-collection/shared/listable-object/listable-object-component-loader.component';
@@ -51,7 +51,7 @@ import { DSOSelectorComponent } from '../dso-selector.component';
     AsyncPipe,
     FormsModule,
     HoverClassDirective,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     ListableObjectComponentLoaderComponent,
     NgClass,
     ReactiveFormsModule,

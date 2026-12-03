@@ -19,7 +19,7 @@ import { ItemType } from '@dspace/core/shared/item-relationships/item-type.model
 import { getFirstSucceededRemoteWithNotEmptyData } from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   Observable,
@@ -40,7 +40,7 @@ import { ThemedLoadingComponent } from '../loading/themed-loading.component';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     ThemedLoadingComponent,
     TranslatePipe,
   ],

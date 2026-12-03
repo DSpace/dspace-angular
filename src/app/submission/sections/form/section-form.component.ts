@@ -7,11 +7,9 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ObjectCacheService } from '@dspace/core/cache/object-cache.service';
-import { ConfigObject } from '@dspace/core/config/models/config.model';
 import { FormRowModel } from '@dspace/core/config/models/config-submission-form.model';
 import { SubmissionFormsModel } from '@dspace/core/config/models/config-submission-forms.model';
 import { SubmissionFormsConfigDataService } from '@dspace/core/config/submission-forms-config-data.service';
-import { RemoteData } from '@dspace/core/data/remote-data';
 import { RequestService } from '@dspace/core/data/request.service';
 import { JsonPatchOperationPathCombiner } from '@dspace/core/json-patch/builder/json-patch-operation-path-combiner';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
@@ -191,7 +189,7 @@ export class SubmissionSectionFormComponent extends SectionModelComponent implem
     this.formId = this.formService.getUniqueId(this.sectionData.id);
     this.sectionService.dispatchSetSectionFormId(this.submissionId, this.sectionData.id, this.formId);
     this.formConfigService.findByHref(this.sectionData.config).pipe(
-      map((configData: RemoteData<ConfigObject>) => configData.payload),
+      getRemoteDataPayload(),
       tap((config: SubmissionFormsModel) => this.formConfig = config),
       mergeMap(() => {
         const findById$ = this.submissionObjectService.findById(this.submissionId, false, true, followLink('item')).pipe(

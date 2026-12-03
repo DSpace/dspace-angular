@@ -17,6 +17,7 @@
     "importHelpers": true,
     "noImplicitAny": false,
     "strictNullChecks": false,
+    "strictFunctionTypes": false,
     "skipDefaultLibCheck": true,
     "pretty": true,
     "target": "ES2022",
@@ -43,7 +44,6 @@
     }
   },
   "angularCompilerOptions": {
-    "fullTemplateTypeCheck": true,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "extendedDiagnostics": {

@@ -177,8 +177,8 @@ export default tseslint.config(
       '@angular-eslint/no-attribute-decorator': 'error',
       '@angular-eslint/no-output-native': 'warn',
       '@angular-eslint/no-output-on-prefix': 'warn',
-      '@angular-eslint/no-conflicting-lifecycle': 'warn',
       '@angular-eslint/use-lifecycle-interface': 'error',
+      '@angular-eslint/prefer-on-push-component-change-detection': 'warn',
 
       '@typescript-eslint/no-inferrable-types': [
         'error',

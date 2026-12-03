@@ -30,7 +30,6 @@ export interface HttpOptions {
   headers?: HttpHeaders;
   params?: HttpParams;
   observe?: 'body' | 'events' | 'response';
-  reportProgress?: boolean;
   responseType?: 'arraybuffer' | 'blob' | 'json' | 'text';
   withCredentials?: boolean;
 }

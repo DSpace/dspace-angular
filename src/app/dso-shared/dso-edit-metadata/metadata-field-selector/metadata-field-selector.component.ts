@@ -36,7 +36,7 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   combineLatest as observableCombineLatest,
@@ -54,6 +54,7 @@ import {
 } from 'rxjs/operators';
 
 import { RegistryService } from '../../../admin/admin-registries/registry/registry.service';
+import { HoverClassDirective } from '../../../shared/hover-class.directive';
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { ClickOutsideDirective } from '../../../shared/utils/click-outside.directive';
 
@@ -66,7 +67,8 @@ import { ClickOutsideDirective } from '../../../shared/utils/click-outside.direc
     AsyncPipe,
     ClickOutsideDirective,
     FormsModule,
-    InfiniteScrollModule,
+    HoverClassDirective,
+    InfiniteScrollDirective,
     NgClass,
     ReactiveFormsModule,
     ThemedLoadingComponent,

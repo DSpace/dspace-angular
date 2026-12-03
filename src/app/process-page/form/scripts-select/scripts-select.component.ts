@@ -29,7 +29,7 @@ import { Script } from '@dspace/core/shared/scripts/script.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   Subscription,
@@ -58,7 +58,7 @@ const SCRIPT_QUERY_PARAMETER = 'script';
   imports: [
     AsyncPipe,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     NgbDropdownModule,
     ThemedLoadingComponent,
     TranslatePipe,

@@ -28,12 +28,12 @@ import { distinctNext } from '@dspace/core/shared/distinct-next';
 import {
   NgbModal,
   NgbModalConfig,
+  NgbModalRef,
 } from '@ng-bootstrap/ng-bootstrap';
 import {
   select,
   Store,
 } from '@ngrx/store';
-import { TranslateService } from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
@@ -100,7 +100,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     @Inject(DOCUMENT) private document: any,
     @Inject(PLATFORM_ID) private platformId: any,
     private themeService: ThemeService,
-    private translate: TranslateService,
     private store: Store<HostWindowState>,
     private authService: AuthService,
     private router: Router,
@@ -125,7 +124,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     /** Implement behavior for interface {@link ModalBeforeDismiss} */
-    this.modalConfig.beforeDismiss = async function () {
+    this.modalConfig.beforeDismiss = async function (this: NgbModalRef) {
       if (typeof this?.componentInstance?.beforeDismiss === 'function') {
         return this.componentInstance.beforeDismiss();
       }

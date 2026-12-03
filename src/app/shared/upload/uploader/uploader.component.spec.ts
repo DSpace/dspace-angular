@@ -18,7 +18,6 @@ import { CookieServiceMock } from '@dspace/core/testing/cookie.service.mock';
 import { HttpXsrfTokenExtractorMock } from '@dspace/core/testing/http-xsrf-token-extractor.mock';
 import { createTestComponent } from '@dspace/core/testing/utils.test';
 import { provideTranslateService } from '@ngx-translate/core';
-import { FileUploadModule } from 'ng2-file-upload';
 
 import { LiveRegionService } from '../../live-region/live-region.service';
 import { getLiveRegionServiceStub } from '../../live-region/live-region.service.stub';
@@ -26,8 +25,6 @@ import { UploaderComponent } from './uploader.component';
 import { UploaderOptions } from './uploader-options.model';
 
 describe('UploaderComponent', () => {
-
-  let testComp: TestComponent;
   let testFixture: ComponentFixture<TestComponent>;
   let html;
   let authService: jasmine.SpyObj<AuthService>;
@@ -39,7 +36,6 @@ describe('UploaderComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        FileUploadModule,
         UploaderComponent,
         TestComponent,
       ],
@@ -65,7 +61,6 @@ describe('UploaderComponent', () => {
                    (onCompleteItem)="onCompleteItem($event)"></ds-uploader>`;
 
     testFixture = createTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
-    testComp = testFixture.componentInstance;
   });
 
   it('should create Uploader Component', inject([UploaderComponent], (app: UploaderComponent) => {
@@ -122,7 +117,6 @@ describe('UploaderComponent', () => {
   template: `<ds-uploader></ds-uploader>`,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    FileUploadModule,
     UploaderComponent,
   ],
 })
