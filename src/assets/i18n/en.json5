@@ -33,6 +33,10 @@
 
   "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have verified your ORCID account email address and shared it with DSpace. If the error persists, contact the administrator.",
 
+  "error-page.oidc.generic-error": "An error occurred during login via OpenID.  If the error persists, contact the administrator",
+
+  "error-page.oidc.email-unverified": "The email address sent to DSpace by your OpenID login provider has not been verified. Please follow the instructions with your authentication provider to verify your email address, and then try to log in again. If you have an existing DSpace account, ensure that the email address you are using with your login provider matches your DSpace user account. If the error persists, contact the administrator",
+
   "listelement.badge.access-status": "Access status:",
 
   "access-status.embargo.listelement.badge": "Embargo",
