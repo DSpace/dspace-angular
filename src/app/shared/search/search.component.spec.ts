@@ -15,7 +15,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
-import { SearchManager } from '@dspace/core/browse/search-manager';
 import {
   SortDirection,
   SortOptions,
@@ -148,9 +147,6 @@ const searchServiceStub = jasmine.createSpyObj('SearchService', {
   getScopes: of(['test-scope']),
   trackSearch: {},
 }) as SearchService;
-const searchManagerStub = jasmine.createSpyObj('SearchManager', {
-  search: mockResultsRD$,
-});
 const searchResultsServiceStub = jasmine.createSpyObj('searchResultsService', {
   searchObjects: mockResultsRD$,
 });
@@ -238,7 +234,6 @@ export function configureSearchComponentTestingModule(compType, additionalDeclar
     imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([]), NoopAnimationsModule, NgbCollapseModule, compType, ...additionalDeclarations],
     providers: [
       { provide: SearchService, useValue: searchServiceStub },
-      { provide: SearchManager, useValue: searchManagerStub },
       { provide: SearchResultsDataService, useValue: searchResultsServiceStub },
       { provide: SearchFacetDataService, useValue: facetServiceStub },
       { provide: DiscoveryConfigurationDataService, useValue: discoveryConfigurationServiceStub },
@@ -483,7 +478,7 @@ describe('SearchComponent', () => {
     });
 
     afterEach(() => {
-      searchManagerStub.search.and.returnValue(mockResultsRD$);
+      searchResultsServiceStub.searchObjects.and.returnValue(mockResultsRD$);
       paginationServiceStub.updateRoute.calls.reset();
     });
 
@@ -494,7 +489,7 @@ describe('SearchComponent', () => {
         pageInfo: Object.assign(new PageInfo(), { totalPages: 3, totalElements: 25, elementsPerPage: 10, currentPage: 5 }),
       });
       const emptyResultsRD = createSuccessfulRemoteDataObject(emptySearchResults);
-      searchManagerStub.search.and.returnValue(of(emptyResultsRD));
+      searchResultsServiceStub.searchObjects.and.returnValue(of(emptyResultsRD));
 
       fixture.detectChanges();
       tick(100);
@@ -521,7 +516,7 @@ describe('SearchComponent', () => {
         pageInfo: Object.assign(new PageInfo(), { totalPages: 3, totalElements: 25, elementsPerPage: 10, currentPage: 2 }),
       });
       const resultsRD = createSuccessfulRemoteDataObject(searchResultsPage2);
-      searchManagerStub.search.and.returnValue(of(resultsRD));
+      searchResultsServiceStub.searchObjects.and.returnValue(of(resultsRD));
 
       fixture.detectChanges();
       tick(100);
