@@ -10172,7 +10172,7 @@
   "access-condition-option.openaccess": "Nyilvános",
 
   // "access-condition-option.embargo": "Embargo (open access from a date)",
-  "access-condition-option.embargo": "Nyilvános egy dátumtól",
+  "access-condition-option.embargo": "Embargó (nyilvános egy dátumtól)",
 
   // "access-condition-option.lease": "Lease (open access until a date)",
   "access-condition-option.lease": "Nyilvános egy dátumig",
