@@ -1,0 +1,17 @@
+<div id="dynamic-layout-leading" class="d-flex flex-column pt-3">
+  @let showBackButton = (showBackButton$ | async);
+  @if (showContextMenu || showBackButton) {
+    <div class="container d-flex align-items-start mb-3">
+      @if (showBackButton) {
+        <ds-results-back-button [back]="back"></ds-results-back-button>
+      }
+      @if (showContextMenu) {
+        <ds-dso-edit-menu class="ms-auto"></ds-dso-edit-menu>
+      }
+    </div>
+  }
+
+  @if (tab) {
+    <ds-dynamic-layout-matrix [tab]="tab" [item]="item"></ds-dynamic-layout-matrix>
+  }
+</div>
