@@ -52,6 +52,7 @@ import { BtnDisabledDirective } from '../../../../../shared/btn-disabled.directi
 import { FormBuilderService } from '../../../../../shared/form/builder/form-builder.service';
 import { FormComponent } from '../../../../../shared/form/form.component';
 import { FormService } from '../../../../../shared/form/form.service';
+import { accessConditionLabel } from '../../../../../shared/utils/access-condition-name.pipe';
 import { SubmissionService } from '../../../../submission.service';
 import { SectionUploadService } from '../../section-upload.service';
 import { POLICY_DEFAULT_WITH_LIST } from '../../section-upload-constants';
@@ -343,7 +344,7 @@ implements OnInit, OnDestroy {
       for (const accessCondition of this.availableAccessConditionOptions) {
         accessConditionTypeOptions.push(
           {
-            label: accessCondition.name,
+            label: accessConditionLabel(this.translateService, accessCondition.name),
             value: accessCondition.name,
           },
         );

@@ -11,6 +11,9 @@ import { Group } from '@dspace/core/eperson/models/group.model';
 import { ResourcePolicy } from '@dspace/core/resource-policy/models/resource-policy.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { isEmpty } from '@dspace/shared/utils/empty.util';
+import { TranslateModule } from '@ngx-translate/core';
+
+import { AccessConditionNamePipe } from '../../../../shared/utils/access-condition-name.pipe';
 
 /**
  * This component represents a badge that describe an access condition
@@ -18,7 +21,10 @@ import { isEmpty } from '@dspace/shared/utils/empty.util';
 @Component({
   selector: 'ds-submission-section-upload-access-conditions',
   templateUrl: './submission-section-upload-access-conditions.component.html',
-  imports: [],
+  imports: [
+    AccessConditionNamePipe,
+    TranslateModule,
+  ],
 })
 export class SubmissionSectionUploadAccessConditionsComponent implements OnInit {
 
