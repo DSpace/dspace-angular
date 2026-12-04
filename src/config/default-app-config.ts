@@ -1,5 +1,6 @@
 import { LayoutConfig } from '@dspace/config/layout-config.interfaces';
 import { SearchResultConfig } from '@dspace/config/search-result-config.interface';
+import { FeatureID } from '@dspace/core/data/feature-authorization/feature-id';
 
 import { AccessibilitySettingsConfig } from './accessibility-settings.config';
 import { ActuatorsConfig } from './actuators.config';
@@ -850,6 +851,14 @@ export class DefaultAppConfig implements AppConfig {
         metadata: ['dc.contributor.author'],
       },
     ],
+    // Authorization features to prefetch for the results of a search, with a single batched request per object type.
+    discoveryAuthorizationFeaturesConfig: {
+      'workspace': {
+        'submission.workspaceitem': [
+          FeatureID.CanEditItem,
+        ],
+      },
+    },
   };
 
   /**
