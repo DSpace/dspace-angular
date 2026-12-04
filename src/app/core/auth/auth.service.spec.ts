@@ -61,6 +61,8 @@ import { authReducer } from './auth.reducer';
 import {
   AuthService,
   IMPERSONATING_COOKIE,
+  TOKEN_COOKIE_DEFAULT_LIFETIME,
+  TOKEN_COOKIE_EXPIRY_GRACE_PERIOD,
 } from './auth.service';
 import { AuthRequestService } from './auth-request.service';
 import { AuthMethod } from './models/auth.method';
@@ -443,6 +445,30 @@ describe('AuthService test', () => {
     it('should save token into storage', () => {
       authService.storeToken(token);
       expect(storage.set).toHaveBeenCalled();
+    });
+
+    it('should expire the token cookie a grace period after the token expires', () => {
+      authService.storeToken(token);
+      const options = (storage.set as jasmine.Spy).calls.mostRecent().args[2];
+      expect(options.expires.getTime()).toBe(token.expires + TOKEN_COOKIE_EXPIRY_GRACE_PERIOD);
+    });
+
+    it('should expire the token cookie after the token when the token outlives 24 hours', () => {
+      const longToken = new AuthTokenInfo('test_token_long');
+      longToken.expires = dateOfTest + (1000 * 60 * 60 * 72);
+      authService.storeToken(longToken);
+      const options = (storage.set as jasmine.Spy).calls.mostRecent().args[2];
+      expect(options.expires.getTime()).toBe(longToken.expires + TOKEN_COOKIE_EXPIRY_GRACE_PERIOD);
+    });
+
+    it('should fall back to the default cookie lifetime when the token has no expiry', () => {
+      const invalidToken = new AuthTokenInfo('not_a_jwt');
+      expect(invalidToken.expires).toBe(0);
+      const before = Date.now();
+      authService.storeToken(invalidToken);
+      const options = (storage.set as jasmine.Spy).calls.mostRecent().args[2];
+      expect(options.expires.getTime()).toBeGreaterThanOrEqual(before + TOKEN_COOKIE_DEFAULT_LIFETIME);
+      expect(options.expires.getTime()).toBeLessThanOrEqual(Date.now() + TOKEN_COOKIE_DEFAULT_LIFETIME);
     });
 
     it('should remove token from storage', () => {
