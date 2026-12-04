@@ -8,7 +8,10 @@ import { By } from '@angular/platform-browser';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
 import { UsageReport } from '@dspace/core/statistics/models/usage-report.model';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  TranslateModule,
+  TranslateService,
+} from '@ngx-translate/core';
 
 import { StatisticsTableComponent } from './statistics-table.component';
 
@@ -96,5 +99,40 @@ describe('StatisticsTableComponent', () => {
       expect(de.query(By.css('td.item_2-downloads-data')).nativeElement.innerText)
         .toEqual('8');
     });
+  });
+
+  describe('when the report contains a metric count', () => {
+    beforeEach(() => {
+      const translate = TestBed.inject(TranslateService);
+      translate.setTranslation('en', {
+        'statistics.table.header.views': 'Views',
+        'statistics.table.header.downloads': 'Downloads',
+      });
+      translate.use('en');
+    });
+
+    const cases = [
+      { reportType: 'TotalDownloads', metric: 'views', pointType: 'bitstream', expectedLabel: 'Downloads' },
+      { reportType: 'TotalDownloads', metric: 'downloads', pointType: 'bitstream', expectedLabel: 'Downloads' },
+      { reportType: 'TotalVisits', metric: 'views', pointType: 'item', expectedLabel: 'Views' },
+    ];
+
+    for (const { reportType, metric, pointType, expectedLabel } of cases) {
+      it(`should label the ${metric} metric in ${reportType} as ${expectedLabel}`, () => {
+        component.report = Object.assign(new UsageReport(), {
+          reportType,
+          points: [
+            { id: 'report_point', label: 'Report point', type: pointType, values: { [metric]: 8 } },
+          ],
+        });
+        component.ngOnInit();
+        fixture.detectChanges();
+
+        expect(de.query(By.css(`th[scope="col"].${metric}-header`)).nativeElement.textContent.trim())
+          .toBe(expectedLabel);
+        expect(de.query(By.css(`td.report_point-${metric}-data`)).nativeElement.textContent.trim())
+          .toBe('8');
+      });
+    }
   });
 });
