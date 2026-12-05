@@ -5821,6 +5821,12 @@
 
   "submission.sections.ccLicense.none": "No licenses available",
 
+  "submission.sections.ccLicense.help-me-choose": "Not sure which license to choose? Help me choose",
+
+  "submission.sections.ccLicense.know-my-license": "I know which license I want",
+
+  "submission.sections.ccLicense.info": "More information about these options",
+
   "submission.sections.ccLicense.option.select": "Select an option…",
 
   "submission.sections.ccLicense.link": "You’ve selected the following license:",
@@ -7952,4 +7958,25 @@
 
   "cc-license.sampling.option.ncsamplingplus.label": "NonCommercial Sampling Plus",
   "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes.",
+
+  "cc-license.picker.label": "Select your license",
+  "cc-license.picker.hint": "Choose the license that applies to your Submission, for example as stated on the copyright page or on the publisher's website. Not sure which license to choose? Use \"Help me choose\" below the list.",
+
+  "cc-license.picker.option.by.hint": "Visitors may copy, distribute, display, perform and modify your Submission for any purpose, including commercial purposes, as long as they give credit.",
+
+  "cc-license.picker.option.by-sa.hint": "Visitors may copy, distribute, display, perform and modify your Submission for any purpose, including commercial purposes, as long as they give credit and distribute modified versions under the same terms.",
+
+  "cc-license.picker.option.by-nc.hint": "Visitors may copy, distribute, display, perform and modify your Submission, as long as they give credit, but only for non-commercial purposes.",
+
+  "cc-license.picker.option.by-nc-sa.hint": "Visitors may copy, distribute, display, perform and modify your Submission, as long as they give credit and distribute modified versions under the same terms, but only for non-commercial purposes.",
+
+  "cc-license.picker.option.by-nd.hint": "Visitors may copy and distribute unaltered versions of your Submission for any purpose, including commercial purposes, as long as they give credit.",
+
+  "cc-license.picker.option.by-nc-nd.hint": "Visitors may copy and distribute unaltered versions of your Submission, as long as they give credit, but only for non-commercial purposes.",
+
+  "cc-license.picker.option.zero.hint": "You give up all your copyright and related rights in your Submission worldwide, as far as the law allows, and dedicate it to the public domain. Visitors may copy, modify, distribute and perform your Submission for any purpose, including commercial purposes, without asking permission or giving credit.",
+
+  "cc-license.picker.option.mark.hint": "Only for works that are already free of known copyright restrictions, e.g. because their copyright has expired. It labels the work as being in the public domain; it does not waive any rights of your own.",
+
+  "cc-license.picker.option.certification.hint": "Certifies that the work is in the public domain in the United States. Creative Commons has retired this tool; for new works use CC0 or the Public Domain Mark instead.",
 }
