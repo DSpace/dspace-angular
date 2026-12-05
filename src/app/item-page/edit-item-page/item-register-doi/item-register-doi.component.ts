@@ -15,7 +15,10 @@ import { NotificationsService } from '@dspace/core/notification-system/notificat
 import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Identifier } from '@dspace/core/shared/identifiers-data/identifier.model';
 import { Item } from '@dspace/core/shared/item.model';
-import { getFirstSucceededRemoteData } from '@dspace/core/shared/operators';
+import {
+  getFirstCompletedRemoteData,
+  getFirstSucceededRemoteData,
+} from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
   TranslateModule,
@@ -27,6 +30,7 @@ import {
   map,
 } from 'rxjs/operators';
 
+import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { ModifyItemOverviewComponent } from '../modify-item-overview/modify-item-overview.component';
 import { AbstractSimpleItemActionComponent } from '../simple-item-action/abstract-simple-item-action.component';
 
@@ -35,6 +39,7 @@ import { AbstractSimpleItemActionComponent } from '../simple-item-action/abstrac
   templateUrl: './item-register-doi-component.html',
   imports: [
     AsyncPipe,
+    BtnDisabledDirective,
     ModifyItemOverviewComponent,
     RouterLink,
     TranslateModule,
@@ -49,6 +54,15 @@ export class ItemRegisterDoiComponent extends AbstractSimpleItemActionComponent 
   doiToUpdateMessage = 'item.edit.' + this.messageKey + '.to-update';
   identifiers$: Observable<Identifier[]>;
   processing = false;
+
+  /**
+   * Registering a DOI does not change the Item itself, so any successfully retrieved Item means the
+   * action is done. Without a predicate, processRestResponse() threw a TypeError after a successful
+   * registration: no notification was shown and the page did not move on, so users clicked again
+   * and got a misleading "Error registering DOI" for a DOI that had already been queued.
+   * The status page fetches identifiers without the cache, so it shows the new DOI status.
+   */
+  protected predicate = (rd: RemoteData<Item>) => hasValue(rd.payload);
 
   constructor(protected route: ActivatedRoute,
               protected router: Router,
@@ -102,15 +116,17 @@ export class ItemRegisterDoiComponent extends AbstractSimpleItemActionComponent 
    * Request that a pending, minted or null DOI be queued for registration
    */
   registerDoi() {
+    if (this.processing) {
+      return;
+    }
     this.processing = true;
-    this.identifierDataService.registerIdentifier(this.item, 'doi').subscribe(
-      (response: RemoteData<Item>) => {
-        if (response.hasCompleted) {
-          this.processing = false;
-          this.processRestResponse(response);
-        }
-      },
-    );
+    this.identifierDataService.registerIdentifier(this.item, 'doi').pipe(
+      getFirstCompletedRemoteData(),
+    ).subscribe({
+      // Both outcomes navigate back to the edit page, so the button stays disabled until then.
+      next: (response: RemoteData<Item>) => this.processRestResponse(response),
+      error: () => this.processing = false,
+    });
   }
 
 }
