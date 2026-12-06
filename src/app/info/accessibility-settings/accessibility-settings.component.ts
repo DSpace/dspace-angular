@@ -24,7 +24,6 @@ import {
   distinctUntilChanged,
   map,
 } from 'rxjs/operators';
-import { AlertType } from 'src/app/shared/alert/alert-type';
 
 import {
   AccessibilitySetting,
@@ -32,6 +31,7 @@ import {
   AccessibilitySettingsService,
 } from '../../accessibility/accessibility-settings.service';
 import { AlertComponent } from '../../shared/alert/alert.component';
+import { AlertType } from '../../shared/alert/alert-type';
 import { ContextHelpDirective } from '../../shared/context-help.directive';
 
 /**

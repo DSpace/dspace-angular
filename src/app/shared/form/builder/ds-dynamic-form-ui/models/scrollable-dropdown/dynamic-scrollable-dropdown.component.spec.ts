@@ -46,8 +46,8 @@ import {
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { SubmissionService } from 'src/app/submission/submission.service';
 
+import { SubmissionService } from '../../../../../../submission/submission.service';
 import { FormBuilderService } from '../../../form-builder.service';
 import { DsDynamicScrollableDropdownComponent } from './dynamic-scrollable-dropdown.component';
 import { DynamicScrollableDropdownModel } from './dynamic-scrollable-dropdown.model';

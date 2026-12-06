@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { ThumbnailComponent } from 'src/app/thumbnail/thumbnail.component';
 
+import { ThumbnailComponent } from '../../../thumbnail/thumbnail.component';
 import { getDefaultImageUrlByEntityType } from '../../image.utils';
 import { ThemedLoadingComponent } from '../../loading/themed-loading.component';
 import { SafeUrlPipe } from '../../utils/safe-url-pipe';

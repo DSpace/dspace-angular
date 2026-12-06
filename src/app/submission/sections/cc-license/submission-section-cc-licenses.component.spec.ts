@@ -17,8 +17,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { provideTranslateService } from '@ngx-translate/core';
 import { cold } from 'jasmine-marbles';
 import { Subject } from 'rxjs';
-import { FormBuilderService } from 'src/app/shared/form/builder/form-builder.service';
 
+import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { SectionDataObject } from '../models/section-data.model';
 import { SectionsService } from '../sections.service';

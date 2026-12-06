@@ -44,9 +44,9 @@ import {
   take,
   tap,
 } from 'rxjs/operators';
-import { AlertType } from 'src/app/shared/alert/alert-type';
 
 import { AlertComponent } from '../../shared/alert/alert.component';
+import { AlertType } from '../../shared/alert/alert-type';
 import { fadeIn } from '../../shared/animations/fade';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { ObjectCollectionComponent } from '../../shared/object-collection/object-collection.component';

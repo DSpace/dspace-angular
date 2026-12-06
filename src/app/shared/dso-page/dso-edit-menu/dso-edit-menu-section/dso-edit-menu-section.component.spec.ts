@@ -17,10 +17,10 @@ import { CSSVariableServiceStub } from '@dspace/core/testing/css-variable-servic
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { MenuItemType } from 'src/app/shared/menu/menu-item-type.model';
 
 import { MenuService } from '../../../menu/menu.service';
 import { OnClickMenuItemModel } from '../../../menu/menu-item/models/onclick.model';
+import { MenuItemType } from '../../../menu/menu-item-type.model';
 import { MenuServiceStub } from '../../../menu/menu-service.stub';
 import { CSSVariableService } from '../../../sass-helper/css-variable.service';
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';

@@ -10,8 +10,8 @@ import findIndex from 'lodash/findIndex';
 import isEqual from 'lodash/isEqual';
 import isObject from 'lodash/isObject';
 import { BehaviorSubject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 
+import { environment } from '../../../../../environments/environment';
 import { ChipsItem } from './chips-item.model';
 
 export class Chips {

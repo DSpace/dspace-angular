@@ -11,10 +11,10 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
-import { LogOutComponent } from 'src/app/shared/log-out/log-out.component';
 
 import { UserMenuComponent as BaseComponent } from '../../../../../../app/shared/auth-nav-menu/user-menu/user-menu.component';
+import { ThemedLoadingComponent } from '../../../../../../app/shared/loading/themed-loading.component';
+import { LogOutComponent } from '../../../../../../app/shared/log-out/log-out.component';
 
 @Component({
   selector: 'ds-themed-user-menu',

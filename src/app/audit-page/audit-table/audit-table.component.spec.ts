@@ -14,8 +14,8 @@ import { AuditMock } from '@dspace/core/testing/audit.mock';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
-import { PaginationComponent } from 'src/app/shared/pagination/pagination.component';
 
+import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { AuditTableComponent } from './audit-table.component';
 
 describe('AuditTableComponent', () => {

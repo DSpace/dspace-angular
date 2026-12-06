@@ -8,12 +8,12 @@ import { RouterLink } from '@angular/router';
 import { isNotEmpty } from '@dspace/shared/utils/empty.util';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AbstractMenuSectionComponent } from 'src/app/shared/menu/menu-section/abstract-menu-section.component';
 
 import { BtnDisabledDirective } from '../../../btn-disabled.directive';
 import { MenuService } from '../../../menu/menu.service';
 import { MenuID } from '../../../menu/menu-id.model';
 import { rendersSectionForMenu } from '../../../menu/menu-section.decorator';
+import { AbstractMenuSectionComponent } from '../../../menu/menu-section/abstract-menu-section.component';
 import { ThemeService } from '../../../theme-support/theme.service';
 
 /**

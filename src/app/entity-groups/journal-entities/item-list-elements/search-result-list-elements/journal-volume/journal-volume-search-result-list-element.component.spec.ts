@@ -17,10 +17,10 @@ import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { of } from 'rxjs';
-import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
 import { ThemedBadgesComponent } from '../../../../../shared/object-collection/shared/badges/themed-badges.component';
 import { getMockThemeService } from '../../../../../shared/theme-support/test/theme-service.mock';
+import { ThemeService } from '../../../../../shared/theme-support/theme.service';
 import { TruncatableComponent } from '../../../../../shared/truncatable/truncatable.component';
 import { TruncatableService } from '../../../../../shared/truncatable/truncatable.service';
 import { TruncatablePartComponent } from '../../../../../shared/truncatable/truncatable-part/truncatable-part.component';

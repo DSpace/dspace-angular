@@ -5,13 +5,13 @@ import {
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
+import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
+import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { ConfigurationProperty } from '@dspace/core/shared/configuration-property.model';
+import { Item } from '@dspace/core/shared/item.model';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { AuthorizationDataService } from 'src/app/core/data/feature-authorization/authorization-data.service';
-import { Bitstream } from 'src/app/core/shared/bitstream.model';
-import { Item } from 'src/app/core/shared/item.model';
 
 import { FileDownloadButtonComponent } from './file-download-button.component';
 

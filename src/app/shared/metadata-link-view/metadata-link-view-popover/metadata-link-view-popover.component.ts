@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { IdentifierSubtypesConfig } from '@dspace/config/identifier-subtypes-config.interface';
 import { MetadataLinkViewPopoverDataConfig } from '@dspace/config/metadata-link-view-popoverdata-config.interface';
+import { AuthorithyIcon } from '@dspace/config/submission-config.interface';
 import { getItemPageRoute } from '@dspace/core/router/utils/dso-route.utils';
 import { Item } from '@dspace/core/shared/item.model';
 import {
@@ -19,9 +20,8 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AuthorithyIcon } from 'src/config/submission-config.interface';
-import { environment } from 'src/environments/environment';
 
+import { environment } from '../../../../environments/environment';
 import { VarDirective } from '../../utils/var.directive';
 import { MetadataLinkViewAvatarPopoverComponent } from '../metadata-link-view-avatar-popover/metadata-link-view-avatar-popover.component';
 import { MetadataLinkViewOrcidComponent } from '../metadata-link-view-orcid/metadata-link-view-orcid.component';

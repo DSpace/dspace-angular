@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
+import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { GrantRequestCopyComponent } from './grant-request-copy.component';
 
 /**

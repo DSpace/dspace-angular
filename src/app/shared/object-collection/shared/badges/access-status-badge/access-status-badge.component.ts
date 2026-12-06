@@ -2,10 +2,15 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  Inject,
   Input,
   OnDestroy,
   OnInit,
 } from '@angular/core';
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '@dspace/config/app-config.interface';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { AccessStatusObject } from '@dspace/core/shared/access-status.model';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
@@ -23,7 +28,6 @@ import {
   catchError,
   map,
 } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'ds-base-access-status-badge',
@@ -60,12 +64,8 @@ export class AccessStatusBadgeComponent implements OnDestroy, OnInit {
    */
   subs: Subscription[] = [];
 
-  /**
-   * Initialize instance variables
-   *
-   * @param {LinkService} linkService
-   */
   constructor(
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
     private linkService: LinkService,
   ) { }
 
@@ -95,7 +95,7 @@ export class AccessStatusBadgeComponent implements OnDestroy, OnInit {
    * Method to handle the object type Item
    */
   private handleItem() {
-    this.showAccessStatus = environment.item.showAccessStatuses;
+    this.showAccessStatus = this.appConfig.item.showAccessStatuses;
     if (!this.showAccessStatus) {
       // Do not show the badge if the feature is inactive.
       return;
@@ -120,7 +120,7 @@ export class AccessStatusBadgeComponent implements OnDestroy, OnInit {
    * Method to handle the object type Bitstream
    */
   private handleBitstream() {
-    this.showAccessStatus = environment.item.bitstream.showAccessStatuses;
+    this.showAccessStatus = this.appConfig.item.bitstream.showAccessStatuses;
     if (!this.showAccessStatus) {
       // Do not show the badge if the feature is inactive.
       return;

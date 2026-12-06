@@ -43,10 +43,10 @@ import {
   Subscription,
 } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
-import { BtnDisabledDirective } from 'src/app/shared/btn-disabled.directive';
 
 import { SubmissionService } from '../../../../../../../submission/submission.service';
 import { shrinkInOut } from '../../../../../../animations/shrink';
+import { BtnDisabledDirective } from '../../../../../../btn-disabled.directive';
 import { FormComponent } from '../../../../../form.component';
 import { FormService } from '../../../../../form.service';
 import { FormBuilderService } from '../../../../form-builder.service';

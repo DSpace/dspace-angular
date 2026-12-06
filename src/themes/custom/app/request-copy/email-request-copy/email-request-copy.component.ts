@@ -9,8 +9,8 @@ import {
 import { FormsModule } from '@angular/forms';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EmailRequestCopyComponent as BaseComponent } from 'src/app/request-copy/email-request-copy/email-request-copy.component';
 
+import { EmailRequestCopyComponent as BaseComponent } from '../../../../../app/request-copy/email-request-copy/email-request-copy.component';
 import { BtnDisabledDirective } from '../../../../../app/shared/btn-disabled.directive';
 
 @Component({

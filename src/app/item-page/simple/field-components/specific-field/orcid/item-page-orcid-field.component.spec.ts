@@ -2,16 +2,16 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
+import { APP_CONFIG } from '@dspace/config/app-config.interface';
+import { BrowseService } from '@dspace/core/browse/browse.service';
+import { BrowseDefinitionDataService } from '@dspace/core/browse/browse-definition-data.service';
+import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
+import { ConfigurationProperty } from '@dspace/core/shared/configuration-property.model';
+import { Item } from '@dspace/core/shared/item.model';
+import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { APP_CONFIG } from 'src/config/app-config.interface';
 
-import { createSuccessfulRemoteDataObject$ } from '../../../../../../app/core/utilities/remote-data.utils';
-import { BrowseService } from '../../../../../core/browse/browse.service';
-import { BrowseDefinitionDataService } from '../../../../../core/browse/browse-definition-data.service';
-import { ConfigurationDataService } from '../../../../../core/data/configuration-data.service';
-import { ConfigurationProperty } from '../../../../../core/shared/configuration-property.model';
-import { Item } from '../../../../../core/shared/item.model';
 import { ItemPageOrcidFieldComponent } from './item-page-orcid-field.component';
 
 describe('ItemPageOrcidFieldComponent', () => {

@@ -21,14 +21,14 @@ import {
 import { mockTruncatableService } from '@dspace/core/testing/mock-trucatable.service';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { MetadataLinkViewComponent } from 'src/app/shared/metadata-link-view/metadata-link-view.component';
-import { TruncatableComponent } from 'src/app/shared/truncatable/truncatable.component';
-import { TruncatablePartComponent } from 'src/app/shared/truncatable/truncatable-part/truncatable-part.component';
-import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.component';
 
+import { ThemedThumbnailComponent } from '../../../../../../thumbnail/themed-thumbnail.component';
+import { MetadataLinkViewComponent } from '../../../../../metadata-link-view/metadata-link-view.component';
 import { getMockThemeService } from '../../../../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../../../../theme-support/theme.service';
+import { TruncatableComponent } from '../../../../../truncatable/truncatable.component';
 import { TruncatableService } from '../../../../../truncatable/truncatable.service';
+import { TruncatablePartComponent } from '../../../../../truncatable/truncatable-part/truncatable-part.component';
 import { ItemSearchResultListElementComponent } from './item-search-result-list-element.component';
 
 let publicationListElementComponent: ItemSearchResultListElementComponent;

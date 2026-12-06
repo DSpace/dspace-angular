@@ -26,11 +26,11 @@ import { getMockRequestService } from '@dspace/core/testing/request.service.mock
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { getMockSearchService } from '@dspace/core/testing/search-service.mock';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
 import { DynamicComponentLoaderDirective } from '../../../abstract-component-loader/dynamic-component-loader.directive';
 import { SearchService } from '../../../search/search.service';
 import { getMockThemeService } from '../../../theme-support/test/theme-service.mock';
+import { ThemeService } from '../../../theme-support/theme.service';
 import { ClaimedTaskType } from '../claimed-task-type';
 import { ClaimedTaskActionsEditMetadataComponent } from '../edit-metadata/claimed-task-actions-edit-metadata.component';
 import { ClaimedTaskActionsLoaderComponent } from './claimed-task-actions-loader.component';

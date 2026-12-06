@@ -26,10 +26,10 @@ import {
   firstValueFrom,
 } from 'rxjs';
 import { take } from 'rxjs/operators';
-import { mockSecurityConfig } from 'src/app/submission/utils/submission.mock';
 
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
+import { mockSecurityConfig } from '../../submission/utils/submission.mock';
 import { DsoEditMetadataComponent } from './dso-edit-metadata.component';
 import { DsoEditMetadataFieldValuesComponent } from './dso-edit-metadata-field-values/dso-edit-metadata-field-values.component';
 import { DsoEditMetadataHeadersComponent } from './dso-edit-metadata-headers/dso-edit-metadata-headers.component';

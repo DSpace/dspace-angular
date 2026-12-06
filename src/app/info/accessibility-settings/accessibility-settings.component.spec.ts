@@ -11,10 +11,10 @@ import { AuthServiceStub } from '@dspace/core/testing/auth-service.stub';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { ContextHelpDirective } from 'src/app/shared/context-help.directive';
 
 import { AccessibilitySettingsService } from '../../accessibility/accessibility-settings.service';
 import { getAccessibilitySettingsServiceStub } from '../../accessibility/accessibility-settings.service.stub';
+import { ContextHelpDirective } from '../../shared/context-help.directive';
 import { AccessibilitySettingsComponent } from './accessibility-settings.component';
 
 

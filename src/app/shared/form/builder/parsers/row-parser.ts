@@ -11,8 +11,8 @@ import {
   DynamicFormGroupModelConfig,
 } from '@ng-dynamic-forms/core';
 import uniqueId from 'lodash/uniqueId';
-import { SubmissionVisibility } from 'src/app/submission/utils/visibility.util';
 
+import { SubmissionVisibility } from '../../../../submission/utils/visibility.util';
 import { DynamicRowGroupModel } from '../ds-dynamic-form-ui/models/ds-dynamic-row-group-model';
 import {
   CONFIG_DATA,

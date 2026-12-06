@@ -24,12 +24,12 @@ import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { RegistryService } from 'src/app/admin/admin-registries/registry/registry.service';
-import { mockSecurityConfig } from 'src/app/submission/utils/submission.mock';
 
+import { RegistryService } from '../../../admin/admin-registries/registry/registry.service';
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { ThemedTypeBadgeComponent } from '../../../shared/object-collection/shared/badges/type-badge/themed-type-badge.component';
 import { VarDirective } from '../../../shared/utils/var.directive';
+import { mockSecurityConfig } from '../../../submission/utils/submission.mock';
 import {
   DsoEditMetadataChangeType,
   DsoEditMetadataValue,

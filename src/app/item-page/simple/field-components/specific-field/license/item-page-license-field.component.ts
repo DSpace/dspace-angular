@@ -6,6 +6,14 @@ import {
   OnInit,
   ViewContainerRef,
 } from '@angular/core';
+import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
+import { ConfigurationProperty } from '@dspace/core/shared/configuration-property.model';
+import { Item } from '@dspace/core/shared/item.model';
+import { Metadata } from '@dspace/core/shared/metadata.utils';
+import {
+  getFirstCompletedRemoteData,
+  getRemoteDataPayload,
+} from '@dspace/core/shared/operators';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { isCcLicense } from '@dspace/shared/utils/license.utils';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -13,16 +21,9 @@ import {
   map,
   Observable,
 } from 'rxjs';
-import { ConfigurationDataService } from 'src/app/core/data/configuration-data.service';
-import { ConfigurationProperty } from 'src/app/core/shared/configuration-property.model';
-import { Item } from 'src/app/core/shared/item.model';
-import { Metadata } from 'src/app/core/shared/metadata.utils';
-import {
-  getFirstCompletedRemoteData,
-  getRemoteDataPayload,
-} from 'src/app/core/shared/operators';
-import { ItemPageCcLicenseFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/cc-license/item-page-cc-license-field.component';
-import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
+
+import { MetadataFieldWrapperComponent } from '../../../../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
+import { ItemPageCcLicenseFieldComponent } from '../cc-license/item-page-cc-license-field.component';
 
 @Component({
   selector: 'ds-item-page-license-field',

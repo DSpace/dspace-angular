@@ -67,7 +67,6 @@ import {
   map,
   switchMap,
 } from 'rxjs/operators';
-import { ObservablesDictionary } from 'src/app/shared/utils/observables-dictionary';
 
 import { getEntityEditRoute } from '../../item-page/item-page-routing-paths';
 import { ErrorComponent } from '../../shared/error/error.component';
@@ -78,6 +77,7 @@ import { DynamicScrollableDropdownModel } from '../../shared/form/builder/ds-dyn
 import { FormComponent } from '../../shared/form/form.component';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { FileSizePipe } from '../../shared/utils/file-size-pipe';
+import { ObservablesDictionary } from '../../shared/utils/observables-dictionary';
 import { VarDirective } from '../../shared/utils/var.directive';
 import { ThemedThumbnailComponent } from '../../thumbnail/themed-thumbnail.component';
 import { EditBitstreamPageAlertsComponent } from '../edit-bitstream-page-alerts/edit-bitstream-page-alerts.component';

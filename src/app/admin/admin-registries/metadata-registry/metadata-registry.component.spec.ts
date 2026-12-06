@@ -27,8 +27,8 @@ import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { FormBuilderService } from 'src/app/shared/form/builder/form-builder.service';
 
+import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { FormService } from '../../../shared/form/form.service';
 import { getMockFormBuilderService } from '../../../shared/form/testing/form-builder-service.mock';
 import { getMockFormService } from '../../../shared/form/testing/form-service.mock';

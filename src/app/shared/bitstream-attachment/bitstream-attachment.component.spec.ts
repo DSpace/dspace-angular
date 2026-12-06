@@ -11,9 +11,9 @@ import { Item } from '@dspace/core/shared/item.model';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.component';
 
 import { environment } from '../../../environments/environment';
+import { ThemedThumbnailComponent } from '../../thumbnail/themed-thumbnail.component';
 import { TruncatableComponent } from '../truncatable/truncatable.component';
 import { TruncatablePartComponent } from '../truncatable/truncatable-part/truncatable-part.component';
 import { FileSizePipe } from '../utils/file-size-pipe';

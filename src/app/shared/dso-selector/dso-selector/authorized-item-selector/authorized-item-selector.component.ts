@@ -11,9 +11,20 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
+import { FindListOptions } from '@dspace/core/data/find-list-options.model';
+import { ItemDataService } from '@dspace/core/data/item-data.service';
+import {
+  buildPaginatedList,
+  PaginatedList,
+} from '@dspace/core/data/paginated-list.model';
+import { RemoteData } from '@dspace/core/data/remote-data';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
+import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
+import { Item } from '@dspace/core/shared/item.model';
 import { ItemSearchResult } from '@dspace/core/shared/object-collection/item-search-result.model';
+import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { SearchResult } from '@dspace/core/shared/search/models/search-result.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import {
@@ -23,22 +34,11 @@ import {
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { ItemDataService } from 'src/app/core/data/item-data.service';
-import { Item } from 'src/app/core/shared/item.model';
-import { SearchService } from 'src/app/shared/search/search.service';
 
-import { DSONameService } from '../../../../core/breadcrumbs/dso-name.service';
-import { FindListOptions } from '../../../../core/data/find-list-options.model';
-import {
-  buildPaginatedList,
-  PaginatedList,
-} from '../../../../core/data/paginated-list.model';
-import { RemoteData } from '../../../../core/data/remote-data';
-import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
-import { getFirstCompletedRemoteData } from '../../../../core/shared/operators';
 import { HoverClassDirective } from '../../../hover-class.directive';
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../object-collection/shared/listable-object/listable-object-component-loader.component';
+import { SearchService } from '../../../search/search.service';
 import { SelectorActionType } from '../../modal-wrappers/dso-selector-modal-wrapper.component';
 import { DSOSelectorComponent } from '../dso-selector.component';
 

@@ -2,6 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  Inject,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -12,6 +13,10 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from '@angular/forms';
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '@dspace/config/app-config.interface';
 import { RestRequestMethod } from '@dspace/config/rest-request-method';
 import { CollectionDataService } from '@dspace/core/data/collection-data.service';
 import { CommunityDataService } from '@dspace/core/data/community-data.service';
@@ -41,10 +46,9 @@ import {
   map,
   Observable,
 } from 'rxjs';
-import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
-import { environment } from 'src/environments/environment';
 
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
+import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { FiltersComponent } from '../filters-section/filters-section.component';
 import { FilteredItemsExportCsvComponent } from './filtered-items-export-csv/filtered-items-export-csv.component';
 import {
@@ -99,6 +103,7 @@ export class FilteredItemsComponent implements OnInit {
   csvExportEnabled$: Observable<boolean>;
 
   constructor(
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
     private communityService: CommunityDataService,
     private collectionService: CollectionDataService,
     private metadataSchemaService: MetadataSchemaDataService,
@@ -353,8 +358,8 @@ export class FilteredItemsComponent implements OnInit {
     if (params.length > 0) {
       params = `?${params}`;
     }
-    const scheme = environment.rest.ssl ? 'https' : 'http';
-    const urlRestApp = `${scheme}://${environment.rest.host}:${environment.rest.port}${environment.rest.nameSpace}`;
+    const scheme = this.appConfig.rest.ssl ? 'https' : 'http';
+    const urlRestApp = `${scheme}://${this.appConfig.rest.host}:${this.appConfig.rest.port}${this.appConfig.rest.nameSpace}`;
     return this.restService.request(RestRequestMethod.GET, `${urlRestApp}/api/contentreport/filtereditems${params}`);
   }
 

@@ -1,7 +1,7 @@
 import { FormFieldMetadataValueObject } from '@dspace/core/shared/form/models/form-field-metadata-value.model';
+import { METADATA_SECURITY_TYPE } from '@dspace/core/submission/models/metadata-security-config.resource-type';
 import { SubmissionVisibilityValue } from '@dspace/core/submission/models/section-visibility.model';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
-import { METADATA_SECURITY_TYPE } from 'src/app/core/submission/models/metadata-security-config.resource-type';
 
 import { SubmissionDefinitionsModel } from '../../core/config/models/config-submission-definitions.model';
 import { buildPaginatedList } from '../../core/data/paginated-list.model';

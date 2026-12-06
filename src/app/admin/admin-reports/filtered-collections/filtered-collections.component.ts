@@ -2,6 +2,7 @@ import { KeyValuePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  Inject,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -9,6 +10,10 @@ import {
   FormBuilder,
   FormGroup,
 } from '@angular/forms';
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '@dspace/config/app-config.interface';
 import { RestRequestMethod } from '@dspace/config/rest-request-method';
 import { DspaceRestService } from '@dspace/core/dspace-rest/dspace-rest.service';
 import { RawRestResponse } from '@dspace/core/dspace-rest/raw-rest-response.model';
@@ -18,7 +23,6 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { environment } from 'src/environments/environment';
 
 import { FiltersComponent } from '../filters-section/filters-section.component';
 import { FilteredCollections } from './filtered-collections.model';
@@ -45,6 +49,7 @@ export class FilteredCollectionsComponent implements OnInit {
   @ViewChild('acc') accordionComponent: NgbAccordion;
 
   constructor(
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
     private formBuilder: FormBuilder,
     private restService: DspaceRestService) {}
 
@@ -79,8 +84,8 @@ export class FilteredCollectionsComponent implements OnInit {
     if (params.length > 0) {
       params = `?${params}`;
     }
-    const scheme = environment.rest.ssl ? 'https' : 'http';
-    const urlRestApp = `${scheme}://${environment.rest.host}:${environment.rest.port}${environment.rest.nameSpace}`;
+    const scheme = this.appConfig.rest.ssl ? 'https' : 'http';
+    const urlRestApp = `${scheme}://${this.appConfig.rest.host}:${this.appConfig.rest.port}${this.appConfig.rest.nameSpace}`;
     return this.restService.request(RestRequestMethod.GET, `${urlRestApp}/api/contentreport/filteredcollections${params}`);
   }
 

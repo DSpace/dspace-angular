@@ -21,9 +21,9 @@ import {
   isEmpty,
 } from '@dspace/shared/utils/empty.util';
 import { TranslatePipe } from '@ngx-translate/core';
-import { BtnDisabledDirective } from 'src/app/shared/btn-disabled.directive';
 
 import { environment } from '../../../../environments/environment';
+import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 
 /**
  * Component that renders a set of toggle buttons allowing the user to select

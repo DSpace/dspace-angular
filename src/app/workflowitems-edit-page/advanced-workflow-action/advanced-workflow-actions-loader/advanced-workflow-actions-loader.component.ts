@@ -8,8 +8,8 @@ import { Router } from '@angular/router';
 import { PAGE_NOT_FOUND_PATH } from '@dspace/core/router/core-routing-paths';
 import { GenericConstructor } from '@dspace/core/shared/generic-constructor';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { AbstractComponentLoaderComponent } from 'src/app/shared/abstract-component-loader/abstract-component-loader.component';
 
+import { AbstractComponentLoaderComponent } from '../../../shared/abstract-component-loader/abstract-component-loader.component';
 import { DynamicComponentLoaderDirective } from '../../../shared/abstract-component-loader/dynamic-component-loader.directive';
 import { getAdvancedComponentByWorkflowTaskOption } from '../../../shared/mydspace-actions/claimed-task/switcher/claimed-task-actions-decorator';
 import { ThemeService } from '../../../shared/theme-support/theme.service';

@@ -13,9 +13,9 @@ import {
   map,
   switchMap,
 } from 'rxjs/operators';
-import { SearchService } from 'src/app/shared/search/search.service';
 
 import { environment } from '../../../environments/environment';
+import { SearchService } from '../../shared/search/search.service';
 import { ItemDataService } from '../data/item-data.service';
 import { PaginatedList } from '../data/paginated-list.model';
 import { RemoteData } from '../data/remote-data';

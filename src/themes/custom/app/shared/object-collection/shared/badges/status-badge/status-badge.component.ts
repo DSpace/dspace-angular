@@ -3,7 +3,8 @@ import {
   Component,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { StatusBadgeComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/status-badge/status-badge.component';
+
+import { StatusBadgeComponent as BaseComponent } from '../../../../../../../../app/shared/object-collection/shared/badges/status-badge/status-badge.component';
 
 @Component({
   selector: 'ds-themed-status-badge',

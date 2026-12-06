@@ -8,11 +8,11 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AlertComponent } from 'src/app/shared/alert/alert.component';
-import { GoogleRecaptchaComponent } from 'src/app/shared/google-recaptcha/google-recaptcha.component';
 
 import { RegisterEmailFormComponent as BaseComponent } from '../../../../app/register-email-form/register-email-form.component';
+import { AlertComponent } from '../../../../app/shared/alert/alert.component';
 import { BtnDisabledDirective } from '../../../../app/shared/btn-disabled.directive';
+import { GoogleRecaptchaComponent } from '../../../../app/shared/google-recaptcha/google-recaptcha.component';
 
 @Component({
   selector: 'ds-themed-register-email-form',

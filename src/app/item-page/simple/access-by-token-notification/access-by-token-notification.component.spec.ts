@@ -18,8 +18,8 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { SplitPipe } from 'src/app/shared/utils/split.pipe';
 
+import { SplitPipe } from '../../../shared/utils/split.pipe';
 import { VarDirective } from '../../../shared/utils/var.directive';
 import { AccessByTokenNotificationComponent } from './access-by-token-notification.component';
 

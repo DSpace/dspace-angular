@@ -24,7 +24,8 @@ import {
   Observable,
   of,
 } from 'rxjs';
-import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
+
+import { MetadataFieldWrapperComponent } from '../../../../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
 
 
 @Component({

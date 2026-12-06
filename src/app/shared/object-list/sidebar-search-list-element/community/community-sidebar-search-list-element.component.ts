@@ -14,11 +14,11 @@ import { Context } from '@dspace/core/shared/context.model';
 import { CommunitySearchResult } from '@dspace/core/shared/object-collection/community-search-result.model';
 import { ViewMode } from '@dspace/core/shared/view-mode.model';
 import { TranslatePipe } from '@ngx-translate/core';
-import { listableObjectComponent } from 'src/app/shared/object-collection/shared/listable-object/listable-object.decorator';
-import { TruncatableService } from 'src/app/shared/truncatable/truncatable.service';
-import { TruncatablePartComponent } from 'src/app/shared/truncatable/truncatable-part/truncatable-part.component';
 
 import { MetadataDirective } from '../../../metadata.directive';
+import { listableObjectComponent } from '../../../object-collection/shared/listable-object/listable-object.decorator';
+import { TruncatableService } from '../../../truncatable/truncatable.service';
+import { TruncatablePartComponent } from '../../../truncatable/truncatable-part/truncatable-part.component';
 import { SidebarSearchListElementComponent } from '../sidebar-search-list-element.component';
 
 

@@ -8,9 +8,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
 
 import { FooterComponent as BaseComponent } from '../../../../app/footer/footer.component';
+import { MarkdownViewerComponent } from '../../../../app/shared/markdown-viewer/markdown-viewer.component';
 
 @Component({
   selector: 'ds-themed-footer',

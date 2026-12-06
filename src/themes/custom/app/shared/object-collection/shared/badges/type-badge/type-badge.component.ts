@@ -3,7 +3,8 @@ import {
   Component,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { TypeBadgeComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/type-badge/type-badge.component';
+
+import { TypeBadgeComponent as BaseComponent } from '../../../../../../../../app/shared/object-collection/shared/badges/type-badge/type-badge.component';
 
 @Component({
   selector: 'ds-themed-type-badge',

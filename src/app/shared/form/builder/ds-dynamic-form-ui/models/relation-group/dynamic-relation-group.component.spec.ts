@@ -48,14 +48,14 @@ import {
   Observable,
   of,
 } from 'rxjs';
-import { ChipsComponent } from 'src/app/shared/form/chips/chips.component';
-import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
 
 import { environment } from '../../../../../../../environments/environment.test';
 import { SubmissionService } from '../../../../../../submission/submission.service';
 import { SubmissionObjectService } from '../../../../../../submission/submission-object.service';
 import { LiveRegionService } from '../../../../../live-region/live-region.service';
 import { getLiveRegionServiceStub } from '../../../../../live-region/live-region.service.stub';
+import { ThemedLoadingComponent } from '../../../../../loading/themed-loading.component';
+import { ChipsComponent } from '../../../../chips/chips.component';
 import { Chips } from '../../../../chips/models/chips.model';
 import { FormComponent } from '../../../../form.component';
 import { FormService } from '../../../../form.service';

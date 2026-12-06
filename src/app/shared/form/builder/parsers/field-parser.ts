@@ -21,8 +21,8 @@ import {
 import { DynamicFormControlLayout } from '@ng-dynamic-forms/core';
 import { TranslateService } from '@ngx-translate/core';
 import uniqueId from 'lodash/uniqueId';
-import { SubmissionVisibility } from 'src/app/submission/utils/visibility.util';
 
+import { SubmissionVisibility } from '../../../../submission/utils/visibility.util';
 import {
   DsDynamicInputModel,
   DsDynamicInputModelConfig,

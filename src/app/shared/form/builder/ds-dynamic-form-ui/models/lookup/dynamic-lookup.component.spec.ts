@@ -41,9 +41,9 @@ import {
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { SubmissionService } from 'src/app/submission/submission.service';
 import { v4 as uuidv4 } from 'uuid';
 
+import { SubmissionService } from '../../../../../../submission/submission.service';
 import { ObjNgFor } from '../../../../../utils/object-ngfor.pipe';
 import { AuthorityConfidenceStateDirective } from '../../../../directives/authority-confidence-state.directive';
 import { FormBuilderService } from '../../../form-builder.service';

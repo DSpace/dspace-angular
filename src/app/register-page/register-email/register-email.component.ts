@@ -2,9 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { ThemedRegisterEmailFormComponent } from 'src/app/register-email-form/themed-registry-email-form.component';
 
 import { TYPE_REQUEST_REGISTER } from '../../register-email-form/register-email-form.component';
+import { ThemedRegisterEmailFormComponent } from '../../register-email-form/themed-registry-email-form.component';
 
 @Component({
   selector: 'ds-base-register-email',

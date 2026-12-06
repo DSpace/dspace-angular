@@ -16,7 +16,8 @@ import {
   combineLatest,
   Subscription,
 } from 'rxjs';
-import { MarkdownViewerComponent } from 'src/app/shared/markdown-viewer/markdown-viewer.component';
+
+import { MarkdownViewerComponent } from '../../../shared/markdown-viewer/markdown-viewer.component';
 
 @Component({
   selector: 'ds-end-user-agreement-content',

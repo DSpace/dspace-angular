@@ -42,13 +42,13 @@ import {
   Observable,
   of,
 } from 'rxjs';
-import { DsoEditMenuComponent } from 'src/app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
-import { HostWindowService } from 'src/app/shared/host-window.service';
-import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
-import { SelectableListService } from 'src/app/shared/object-list/selectable-list/selectable-list.service';
-import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
+import { DsoEditMenuComponent } from '../../shared/dso-page/dso-edit-menu/dso-edit-menu.component';
+import { HostWindowService } from '../../shared/host-window.service';
+import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
+import { SelectableListService } from '../../shared/object-list/selectable-list/selectable-list.service';
 import { getMockThemeService } from '../../shared/theme-support/test/theme-service.mock';
+import { ThemeService } from '../../shared/theme-support/theme.service';
 import { EnumKeysPipe } from '../../shared/utils/enum-keys-pipe';
 import { VarDirective } from '../../shared/utils/var.directive';
 import {

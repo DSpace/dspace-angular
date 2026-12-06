@@ -10,6 +10,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { FormBuilder } from '@angular/forms';
+import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { DspaceRestService } from '@dspace/core/dspace-rest/dspace-rest.service';
 import { RawRestResponse } from '@dspace/core/dspace-rest/raw-rest-response.model';
 import {
@@ -19,6 +20,7 @@ import {
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
+import { environment } from '../../../../environments/environment.test';
 import { FilteredCollectionsComponent } from './filtered-collections.component';
 
 describe('FiltersComponent', () => {
@@ -47,6 +49,7 @@ describe('FiltersComponent', () => {
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
         provideTranslateService(),
+        { provide: APP_CONFIG, useValue: environment },
       ],
     });
   }));

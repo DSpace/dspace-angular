@@ -27,7 +27,6 @@ import {
   map,
   take,
 } from 'rxjs/operators';
-import { BtnDisabledDirective } from 'src/app/shared/btn-disabled.directive';
 
 import { AuthService } from '../core/auth/auth.service';
 import { DSONameService } from '../core/breadcrumbs/dso-name.service';
@@ -37,6 +36,7 @@ import { RequestService } from '../core/data/request.service';
 import { redirectOn4xx } from '../core/shared/authorized.operators';
 import { Collection } from '../core/shared/collection.model';
 import { getFirstCompletedRemoteData } from '../core/shared/operators';
+import { BtnDisabledDirective } from '../shared/btn-disabled.directive';
 import { FileValidator } from '../shared/utils/require-file.validator';
 
 /**

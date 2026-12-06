@@ -4,9 +4,9 @@ import {
   Component,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SubmissionSectionUploadFileComponent as BaseComponent } from 'src/app/submission/sections/upload/file/section-upload-file.component';
 
 import { BtnDisabledDirective } from '../../../../../../../app/shared/btn-disabled.directive';
+import { SubmissionSectionUploadFileComponent as BaseComponent } from '../../../../../../../app/submission/sections/upload/file/section-upload-file.component';
 import { SubmissionSectionUploadFileViewComponent } from '../../../../../../../app/submission/sections/upload/file/view/section-upload-file-view.component';
 
 @Component({

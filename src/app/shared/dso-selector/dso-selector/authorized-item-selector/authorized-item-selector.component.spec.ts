@@ -4,17 +4,17 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
+import { ItemDataService } from '@dspace/core/data/item-data.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
+import { DSpaceObjectType } from '@dspace/core/shared/dspace-object-type.model';
+import { Item } from '@dspace/core/shared/item.model';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ItemDataService } from 'src/app/core/data/item-data.service';
-import { Item } from 'src/app/core/shared/item.model';
-import { SearchService } from 'src/app/shared/search/search.service';
 
-import { DSpaceObjectType } from '../../../../core/shared/dspace-object-type.model';
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../object-collection/shared/listable-object/listable-object-component-loader.component';
+import { SearchService } from '../../../search/search.service';
 import { VarDirective } from '../../../utils/var.directive';
 import { AuthorizedItemSelectorComponent } from './authorized-item-selector.component';
 

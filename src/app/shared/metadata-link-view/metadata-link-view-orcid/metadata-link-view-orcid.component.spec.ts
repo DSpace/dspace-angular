@@ -4,10 +4,10 @@ import {
 } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConfigurationDataService } from '@dspace/core/data/configuration-data.service';
+import { Item } from '@dspace/core/shared/item.model';
+import { MetadataValue } from '@dspace/core/shared/metadata.models';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
-import { Item } from 'src/app/core/shared/item.model';
-import { MetadataValue } from 'src/app/core/shared/metadata.models';
 
 import { MetadataLinkViewOrcidComponent } from './metadata-link-view-orcid.component';
 

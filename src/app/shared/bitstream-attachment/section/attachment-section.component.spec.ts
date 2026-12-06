@@ -20,8 +20,8 @@ import { XSRFService } from '@dspace/core/xsrf/xsrf.service';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { environment } from 'src/environments/environment';
 
+import { environment } from '../../../../environments/environment.test';
 import { MetadataFieldWrapperComponent } from '../../metadata-field-wrapper/metadata-field-wrapper.component';
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../theme-support/theme.service';

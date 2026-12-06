@@ -4,7 +4,8 @@ import {
   Component,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AccessStatusBadgeComponent as BaseComponent } from 'src/app/shared/object-collection/shared/badges/access-status-badge/access-status-badge.component';
+
+import { AccessStatusBadgeComponent as BaseComponent } from '../../../../../../../../app/shared/object-collection/shared/badges/access-status-badge/access-status-badge.component';
 
 @Component({
   selector: 'ds-themed-access-status-badge',

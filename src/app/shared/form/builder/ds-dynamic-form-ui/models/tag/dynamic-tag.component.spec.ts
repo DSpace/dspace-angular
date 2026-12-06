@@ -42,8 +42,8 @@ import {
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { SubmissionService } from 'src/app/submission/submission.service';
 
+import { SubmissionService } from '../../../../../../submission/submission.service';
 import { Chips } from '../../../../chips/models/chips.model';
 import { FormBuilderService } from '../../../form-builder.service';
 import { DsDynamicTagComponent } from './dynamic-tag.component';

@@ -14,10 +14,10 @@ import {
 import { PAGE_NOT_FOUND_PATH } from '@dspace/core/router/core-routing-paths';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ThemeService } from 'src/app/shared/theme-support/theme.service';
 
 import { DynamicComponentLoaderDirective } from '../../../shared/abstract-component-loader/dynamic-component-loader.directive';
 import { getMockThemeService } from '../../../shared/theme-support/test/theme-service.mock';
+import { ThemeService } from '../../../shared/theme-support/theme.service';
 import { AdvancedWorkflowActionType } from '../advanced-workflow-action-type';
 import { AdvancedWorkflowActionsLoaderComponent } from './advanced-workflow-actions-loader.component';
 

@@ -56,9 +56,9 @@ import {
   take,
   tap,
 } from 'rxjs/operators';
-import { FormBuilderService } from 'src/app/shared/form/builder/form-builder.service';
-import { SubmissionService } from 'src/app/submission/submission.service';
 
+import { SubmissionService } from '../../../../../../submission/submission.service';
+import { FormBuilderService } from '../../../form-builder.service';
 import { DsDynamicVocabularyComponent } from '../dynamic-vocabulary.component';
 import { DynamicScrollableDropdownModel } from './dynamic-scrollable-dropdown.model';
 

@@ -13,8 +13,8 @@ import {
   map,
   Observable,
 } from 'rxjs';
-import { getBulkImportRoute } from 'src/app/collection-page/collection-page-routing-paths';
 
+import { getBulkImportRoute } from '../../../collection-page/collection-page-routing-paths';
 import { LinkMenuItemModel } from '../menu-item/models/link.model';
 import { MenuItemType } from '../menu-item-type.model';
 import { PartialMenuSection } from '../menu-provider.model';

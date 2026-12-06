@@ -53,9 +53,9 @@ import {
   switchMap,
   take,
 } from 'rxjs/operators';
-import { AlertComponent } from 'src/app/shared/alert/alert.component';
-import { AlertType } from 'src/app/shared/alert/alert-type';
 
+import { AlertComponent } from '../../../shared/alert/alert.component';
+import { AlertType } from '../../../shared/alert/alert-type';
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { ResponsiveTableSizes } from '../../../shared/responsive-table-sizes/responsive-table-sizes';

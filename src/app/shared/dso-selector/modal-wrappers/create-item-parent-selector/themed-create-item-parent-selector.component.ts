@@ -7,8 +7,8 @@ import {
 } from '@angular/core';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
-import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
+import { ThemedComponent } from '../../../theme-support/themed.component';
 import { CreateItemParentSelectorComponent } from './create-item-parent-selector.component';
 
 /**

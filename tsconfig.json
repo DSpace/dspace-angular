@@ -5,7 +5,6 @@
     "rewriteTsconfig": false
   },
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "declaration": false,
     "emitDecoratorMetadata": false,
@@ -32,14 +31,14 @@
     "useDefineForClassFields": false,
     "useUnknownInCatchVariables": true,
     "paths": {
-      "@dspace/core/*": ["src/app/core/*"],
-      "@dspace/config/*": ["src/config/*"],
-      "@dspace/shared/utils/*": ["src/app/utils/*"],
+      "@dspace/core/*": ["./src/app/core/*"],
+      "@dspace/config/*": ["./src/config/*"],
+      "@dspace/shared/utils/*": ["./src/app/utils/*"],
       "@ng-dynamic-forms/core": [
-        "node_modules/@4science_ng-dynamic-forms/core"
+        "./node_modules/@4science_ng-dynamic-forms/core"
       ],
       "@ng-dynamic-forms/ui-ng-bootstrap": [
-        "node_modules/@4science_ng-dynamic-forms/ui-ng-bootstrap"
+        "./node_modules/@4science_ng-dynamic-forms/ui-ng-bootstrap"
       ]
     }
   },

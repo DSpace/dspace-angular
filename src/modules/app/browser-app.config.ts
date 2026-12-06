@@ -66,13 +66,13 @@ import {
   withRouteData,
   withRouter,
 } from 'ngx-matomo-client';
-import { customMatomoScriptFactory } from 'src/app/statistics/matomo.factory';
-import { MatomoService } from 'src/app/statistics/matomo.service';
 
 import { commonAppConfig } from '../../app/app.config';
 import { storeModuleConfig } from '../../app/app.reducer';
 import { MissingTranslationHelper } from '../../app/shared/translate/missing-translation.helper';
 import { GoogleAnalyticsService } from '../../app/statistics/google-analytics.service';
+import { customMatomoScriptFactory } from '../../app/statistics/matomo.factory';
+import { MatomoService } from '../../app/statistics/matomo.service';
 import { SubmissionService } from '../../app/submission/submission.service';
 import { REQUEST } from '../../express.tokens';
 import { TranslateBrowserLoader } from '../../ngx-translate-loaders/translate-browser.loader';

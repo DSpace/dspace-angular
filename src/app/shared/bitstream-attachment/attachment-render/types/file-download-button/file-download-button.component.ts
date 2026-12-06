@@ -6,8 +6,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { BtnDisabledDirective } from 'src/app/shared/btn-disabled.directive';
 
+import { BtnDisabledDirective } from '../../../../btn-disabled.directive';
 import { FileDownloadLinkComponent } from '../../../../file-download-link/file-download-link.component';
 
 

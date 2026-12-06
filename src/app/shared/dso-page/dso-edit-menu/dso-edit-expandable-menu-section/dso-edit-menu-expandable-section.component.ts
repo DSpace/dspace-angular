@@ -20,13 +20,13 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { MenuID } from 'src/app/shared/menu/menu-id.model';
-import { MenuSection } from 'src/app/shared/menu/menu-section.model';
-import { AbstractMenuSectionComponent } from 'src/app/shared/menu/menu-section/abstract-menu-section.component';
 
 import { BtnDisabledDirective } from '../../../btn-disabled.directive';
 import { MenuService } from '../../../menu/menu.service';
+import { MenuID } from '../../../menu/menu-id.model';
 import { rendersSectionForMenu } from '../../../menu/menu-section.decorator';
+import { MenuSection } from '../../../menu/menu-section.model';
+import { AbstractMenuSectionComponent } from '../../../menu/menu-section/abstract-menu-section.component';
 import { ThemeService } from '../../../theme-support/theme.service';
 
 /**

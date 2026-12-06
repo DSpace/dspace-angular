@@ -5,13 +5,13 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
+import { Bitstream } from '@dspace/core/shared/bitstream.model';
+import { Item } from '@dspace/core/shared/item.model';
+import { MetadataValueFilter } from '@dspace/core/shared/metadata.models';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
-import { Bitstream } from 'src/app/core/shared/bitstream.model';
-import { Item } from 'src/app/core/shared/item.model';
-import { MetadataValueFilter } from 'src/app/core/shared/metadata.models';
-import { environment } from 'src/environments/environment.test';
 
+import { environment } from '../../../../environments/environment.test';
 import { MetadataLinkViewAvatarPopoverComponent } from '../metadata-link-view-avatar-popover/metadata-link-view-avatar-popover.component';
 import { MetadataLinkViewOrcidComponent } from '../metadata-link-view-orcid/metadata-link-view-orcid.component';
 import { MetadataLinkViewPopoverComponent } from './metadata-link-view-popover.component';

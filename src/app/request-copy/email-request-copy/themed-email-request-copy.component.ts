@@ -7,8 +7,8 @@ import {
 } from '@angular/core';
 import { RequestCopyEmail } from '@dspace/core/shared/request-copy-email.model';
 import { Observable } from 'rxjs';
-import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
+import { ThemedComponent } from '../../shared/theme-support/themed.component';
 import { EmailRequestCopyComponent } from './email-request-copy.component';
 
 /**

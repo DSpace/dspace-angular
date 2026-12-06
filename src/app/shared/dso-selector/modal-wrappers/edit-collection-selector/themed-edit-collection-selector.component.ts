@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { ThemedComponent } from 'src/app/shared/theme-support/themed.component';
 
+import { ThemedComponent } from '../../../theme-support/themed.component';
 import { EditCollectionSelectorComponent } from './edit-collection-selector.component';
 
 /**

@@ -4,6 +4,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { LinkService } from '@dspace/core/cache/builders/link.service';
 import { APP_DATA_SERVICES_MAP } from '@dspace/core/data-services-map-type';
 import { AccessStatusObject } from '@dspace/core/shared/access-status.model';
@@ -13,8 +14,8 @@ import { Item } from '@dspace/core/shared/item.model';
 import { getMockLinkService } from '@dspace/core/testing/link-service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
 import { provideTranslateService } from '@ngx-translate/core';
-import { environment } from 'src/environments/environment';
 
+import { environment } from '../../../../../../environments/environment.test';
 import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { AccessStatusBadgeComponent } from './access-status-badge.component';
 
@@ -74,6 +75,7 @@ describe('AccessStatusBadgeComponent', () => {
       providers: [
         { provide: LinkService, useValue: linkService },
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
+        { provide: APP_CONFIG, useValue: environment },
         provideTranslateService(),
       ],
     }).compileComponents();

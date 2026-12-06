@@ -54,9 +54,9 @@ import {
   map,
   switchMap,
 } from 'rxjs/operators';
-import { ThemedBrowseByComponent } from 'src/app/shared/browse-by/themed-browse-by.component';
 
 import { environment } from '../../../environments/environment';
+import { ThemedBrowseByComponent } from '../../shared/browse-by/themed-browse-by.component';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { StartsWithType } from '../../shared/starts-with/starts-with-type';
 import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
