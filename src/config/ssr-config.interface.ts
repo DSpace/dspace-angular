@@ -56,4 +56,15 @@ export interface SSRConfig extends Config {
    * Whether to enable rendering of browse component on SSR
    */
   enableBrowseComponent: boolean;
+
+  /**
+   * When set to true, server-side rendered pages served to bots/crawlers (as detected by isbot) are stripped of
+   * all Angular <script> tags (except JSON-LD structured data). This way crawlers that execute JavaScript do not
+   * bootstrap the application client-side, which avoids additional REST requests to the backend.
+   * Defaults to false.
+   *
+   * Note: content that is only rendered client-side (e.g. the search and browse components, when
+   * enableSearchComponent / enableBrowseComponent are disabled) is then no longer visible to crawlers.
+   */
+  stripScriptsForBots: boolean;
 }
