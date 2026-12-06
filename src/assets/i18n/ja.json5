@@ -7323,364 +7323,274 @@
   "logout.title": "Logout",
 
   // "menu.header.nav.description": "Admin navigation bar",
-  // TODO New key - Add a translation
-  "menu.header.nav.description": "Admin navigation bar",
+  "menu.header.nav.description": "管理用ナビゲーションバー",
 
   // "menu.header.admin": "Management",
-  // TODO New key - Add a translation
-  "menu.header.admin": "Management",
+  "menu.header.admin": "管理",
 
   // "menu.header.image.logo": "Repository logo",
-  // TODO New key - Add a translation
-  "menu.header.image.logo": "Repository logo",
+  "menu.header.image.logo": "リポジトリのロゴ",
 
   // "menu.header.admin.description": "Management menu",
-  // TODO New key - Add a translation
-  "menu.header.admin.description": "Management menu",
+  "menu.header.admin.description": "管理メニュー",
 
   // "menu.section.access_control": "Access Control",
-  // TODO New key - Add a translation
-  "menu.section.access_control": "Access Control",
+  "menu.section.access_control": "アクセス制御",
 
   // "menu.section.access_control_authorizations": "Authorizations",
-  // TODO New key - Add a translation
-  "menu.section.access_control_authorizations": "Authorizations",
+  "menu.section.access_control_authorizations": "権限",
 
   // "menu.section.access_control_bulk": "Bulk Access Management",
-  // TODO New key - Add a translation
-  "menu.section.access_control_bulk": "Bulk Access Management",
+  "menu.section.access_control_bulk": "アクセス一括管理",
 
   // "menu.section.access_control_groups": "Groups",
-  // TODO New key - Add a translation
-  "menu.section.access_control_groups": "Groups",
+  "menu.section.access_control_groups": "グループ",
 
   // "menu.section.access_control_people": "People",
-  // TODO New key - Add a translation
-  "menu.section.access_control_people": "People",
+  "menu.section.access_control_people": "ユーザー",
 
   // "menu.section.audit": "Audit Logs",
-  // TODO New key - Add a translation
-  "menu.section.audit": "Audit Logs",
+  "menu.section.audit": "監査ログ",
 
   // "menu.section.reports": "Reports",
-  // TODO New key - Add a translation
-  "menu.section.reports": "Reports",
+  "menu.section.reports": "レポート",
 
   // "menu.section.reports.collections": "Filtered Collections",
-  // TODO New key - Add a translation
-  "menu.section.reports.collections": "Filtered Collections",
+  "menu.section.reports.collections": "フィルタ済みコレクション",
 
   // "menu.section.reports.queries": "Metadata Query",
-  // TODO New key - Add a translation
-  "menu.section.reports.queries": "Metadata Query",
+  "menu.section.reports.queries": "メタデータクエリ",
 
   // "menu.section.admin_search": "Admin Search",
-  // TODO New key - Add a translation
-  "menu.section.admin_search": "Admin Search",
+  "menu.section.admin_search": "管理者検索",
 
   // "menu.section.browse_community": "This Community",
-  // TODO New key - Add a translation
-  "menu.section.browse_community": "This Community",
+  "menu.section.browse_community": "このコミュニティ",
 
   // "menu.section.browse_community_by_author": "By Author",
-  // TODO New key - Add a translation
-  "menu.section.browse_community_by_author": "By Author",
+  "menu.section.browse_community_by_author": "著者別",
 
   // "menu.section.browse_community_by_issue_date": "By Issue Date",
-  // TODO New key - Add a translation
-  "menu.section.browse_community_by_issue_date": "By Issue Date",
+  "menu.section.browse_community_by_issue_date": "発行日別",
 
   // "menu.section.browse_community_by_title": "By Title",
-  // TODO New key - Add a translation
-  "menu.section.browse_community_by_title": "By Title",
+  "menu.section.browse_community_by_title": "タイトル別",
 
   // "menu.section.browse_global": "All of DSpace",
-  // TODO New key - Add a translation
-  "menu.section.browse_global": "All of DSpace",
+  "menu.section.browse_global": "DSpace 全体",
 
   // "menu.section.browse_global_by_author": "By Author",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_author": "By Author",
+  "menu.section.browse_global_by_author": "著者別",
 
   // "menu.section.browse_global_by_dateissued": "By Issue Date",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_dateissued": "By Issue Date",
+  "menu.section.browse_global_by_dateissued": "発行日別",
 
   // "menu.section.browse_global_by_subject": "By Subject",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_subject": "By Subject",
+  "menu.section.browse_global_by_subject": "件名別",
 
   // "menu.section.browse_global_by_srsc": "By Subject Category",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_srsc": "By Subject Category",
+  "menu.section.browse_global_by_srsc": "件名カテゴリ別",
 
   // "menu.section.browse_global_by_nsi": "By Norwegian Science Index",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_nsi": "By Norwegian Science Index",
+  "menu.section.browse_global_by_nsi": "ノルウェー科学指標別",
 
   // "menu.section.browse_global_by_title": "By Title",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_by_title": "By Title",
+  "menu.section.browse_global_by_title": "タイトル別",
 
   // "menu.section.browse_global_communities_and_collections": "Communities & Collections",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_communities_and_collections": "Communities & Collections",
+  "menu.section.browse_global_communities_and_collections": "コミュニティとコレクション",
 
   // "menu.section.browse_global_geospatial_map": "By Geolocation (Map)",
-  // TODO New key - Add a translation
-  "menu.section.browse_global_geospatial_map": "By Geolocation (Map)",
+  "menu.section.browse_global_geospatial_map": "地理位置別（地図）",
 
   // "menu.section.control_panel": "Control Panel",
-  // TODO New key - Add a translation
-  "menu.section.control_panel": "Control Panel",
+  "menu.section.control_panel": "コントロールパネル",
 
   // "menu.section.curation_task": "Curation Task",
-  // TODO New key - Add a translation
-  "menu.section.curation_task": "Curation Task",
+  "menu.section.curation_task": "キュレーションタスク",
 
   // "menu.section.edit": "Edit",
-  // TODO New key - Add a translation
-  "menu.section.edit": "Edit",
+  "menu.section.edit": "編集",
 
   // "menu.section.edit_collection": "Collection",
-  // TODO New key - Add a translation
-  "menu.section.edit_collection": "Collection",
+  "menu.section.edit_collection": "コレクション",
 
   // "menu.section.edit_community": "Community",
-  // TODO New key - Add a translation
-  "menu.section.edit_community": "Community",
+  "menu.section.edit_community": "コミュニティ",
 
   // "menu.section.edit_item": "Item",
-  // TODO New key - Add a translation
-  "menu.section.edit_item": "Item",
+  "menu.section.edit_item": "アイテム",
 
   // "menu.section.export": "Export",
-  // TODO New key - Add a translation
-  "menu.section.export": "Export",
+  "menu.section.export": "エクスポート",
 
   // "menu.section.export_collection": "Collection",
-  // TODO New key - Add a translation
-  "menu.section.export_collection": "Collection",
+  "menu.section.export_collection": "コレクション",
 
   // "menu.section.export_community": "Community",
-  // TODO New key - Add a translation
-  "menu.section.export_community": "Community",
+  "menu.section.export_community": "コミュニティ",
 
   // "menu.section.export_item": "Item",
-  // TODO New key - Add a translation
-  "menu.section.export_item": "Item",
+  "menu.section.export_item": "アイテム",
 
   // "menu.section.export_metadata": "Metadata",
-  // TODO New key - Add a translation
-  "menu.section.export_metadata": "Metadata",
+  "menu.section.export_metadata": "メタデータ",
 
   // "menu.section.export_batch": "Batch Export (ZIP)",
-  // TODO New key - Add a translation
-  "menu.section.export_batch": "Batch Export (ZIP)",
+  "menu.section.export_batch": "一括エクスポート (ZIP)",
 
   // "menu.section.icon.access_control": "Access Control menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.access_control": "Access Control menu section",
+  "menu.section.icon.access_control": "アクセス制御メニューのセクション",
 
   // "menu.section.icon.reports": "Reports menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.reports": "Reports menu section",
+  "menu.section.icon.reports": "レポートメニューのセクション",
 
   // "menu.section.icon.admin_search": "Admin search menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.admin_search": "Admin search menu section",
+  "menu.section.icon.admin_search": "管理者検索メニューのセクション",
 
   // "menu.section.icon.control_panel": "Control Panel menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.control_panel": "Control Panel menu section",
+  "menu.section.icon.control_panel": "コントロールパネルメニューのセクション",
 
   // "menu.section.icon.curation_tasks": "Curation Task menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.curation_tasks": "Curation Task menu section",
+  "menu.section.icon.curation_tasks": "キュレーションタスクメニューのセクション",
 
   // "menu.section.icon.edit": "Edit menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.edit": "Edit menu section",
+  "menu.section.icon.edit": "編集メニューのセクション",
 
   // "menu.section.icon.export": "Export menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.export": "Export menu section",
+  "menu.section.icon.export": "エクスポートメニューのセクション",
 
   // "menu.section.icon.find": "Find menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.find": "Find menu section",
+  "menu.section.icon.find": "検索メニューのセクション",
 
   // "menu.section.icon.health": "Health check menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.health": "Health check menu section",
+  "menu.section.icon.health": "ヘルスチェックメニューのセクション",
 
   // "menu.section.icon.import": "Import menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.import": "Import menu section",
+  "menu.section.icon.import": "インポートメニューのセクション",
 
   // "menu.section.icon.new": "New menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.new": "New menu section",
+  "menu.section.icon.new": "新規メニューのセクション",
 
   // "menu.section.icon.pin": "Pin sidebar",
-  // TODO New key - Add a translation
-  "menu.section.icon.pin": "Pin sidebar",
+  "menu.section.icon.pin": "サイドバーを固定",
 
   // "menu.section.icon.unpin": "Unpin sidebar",
-  // TODO New key - Add a translation
-  "menu.section.icon.unpin": "Unpin sidebar",
+  "menu.section.icon.unpin": "サイドバーの固定を解除",
 
   // "menu.section.icon.notifications": "Notifications menu section",
-  // TODO New key - Add a translation
-  "menu.section.icon.notifications": "Notifications menu section",
+  "menu.section.icon.notifications": "通知メニューのセクション",
 
   // "menu.section.import": "Import",
-  // TODO New key - Add a translation
-  "menu.section.import": "Import",
+  "menu.section.import": "インポート",
 
   // "menu.section.import_batch": "Batch Import (ZIP)",
-  // TODO New key - Add a translation
-  "menu.section.import_batch": "Batch Import (ZIP)",
+  "menu.section.import_batch": "一括インポート (ZIP)",
 
   // "menu.section.import_metadata": "Metadata",
-  // TODO New key - Add a translation
-  "menu.section.import_metadata": "Metadata",
+  "menu.section.import_metadata": "メタデータ",
 
   // "menu.section.new": "New",
-  // TODO New key - Add a translation
-  "menu.section.new": "New",
+  "menu.section.new": "新規",
 
   // "menu.section.new_collection": "Collection",
-  // TODO New key - Add a translation
-  "menu.section.new_collection": "Collection",
+  "menu.section.new_collection": "コレクション",
 
   // "menu.section.new_community": "Community",
-  // TODO New key - Add a translation
-  "menu.section.new_community": "Community",
+  "menu.section.new_community": "コミュニティ",
 
   // "menu.section.new_item": "Item",
-  // TODO New key - Add a translation
-  "menu.section.new_item": "Item",
+  "menu.section.new_item": "アイテム",
 
   // "menu.section.new_item_version": "Item Version",
-  // TODO New key - Add a translation
-  "menu.section.new_item_version": "Item Version",
+  "menu.section.new_item_version": "アイテムのバージョン",
 
   // "menu.section.new_process": "Process",
-  // TODO New key - Add a translation
-  "menu.section.new_process": "Process",
+  "menu.section.new_process": "プロセス",
 
   // "menu.section.notifications": "Notifications",
-  // TODO New key - Add a translation
-  "menu.section.notifications": "Notifications",
+  "menu.section.notifications": "通知",
 
   // "menu.section.quality-assurance": "Quality Assurance",
-  // TODO New key - Add a translation
-  "menu.section.quality-assurance": "Quality Assurance",
+  "menu.section.quality-assurance": "品質保証",
 
   // "menu.section.notifications_publication-claim": "Publication Claim",
-  // TODO New key - Add a translation
-  "menu.section.notifications_publication-claim": "Publication Claim",
+  "menu.section.notifications_publication-claim": "出版物のクレーム",
 
   // "menu.section.pin": "Pin sidebar",
-  // TODO New key - Add a translation
-  "menu.section.pin": "Pin sidebar",
+  "menu.section.pin": "サイドバーを固定",
 
   // "menu.section.unpin": "Unpin sidebar",
-  // TODO New key - Add a translation
-  "menu.section.unpin": "Unpin sidebar",
+  "menu.section.unpin": "サイドバーの固定を解除",
 
   // "menu.section.processes": "Processes",
-  // TODO New key - Add a translation
-  "menu.section.processes": "Processes",
+  "menu.section.processes": "プロセス",
 
   // "menu.section.health": "Health",
-  // TODO New key - Add a translation
-  "menu.section.health": "Health",
+  "menu.section.health": "ヘルス",
 
   // "menu.section.registries": "Registries",
-  // TODO New key - Add a translation
-  "menu.section.registries": "Registries",
+  "menu.section.registries": "レジストリ",
 
   // "menu.section.registries_format": "Format",
-  // TODO New key - Add a translation
-  "menu.section.registries_format": "Format",
+  "menu.section.registries_format": "フォーマット",
 
   // "menu.section.registries_metadata": "Metadata",
-  // TODO New key - Add a translation
-  "menu.section.registries_metadata": "Metadata",
+  "menu.section.registries_metadata": "メタデータ",
 
   // "menu.section.statistics": "Statistics",
-  // TODO New key - Add a translation
-  "menu.section.statistics": "Statistics",
+  "menu.section.statistics": "統計",
 
   // "menu.section.statistics_task": "Statistics Task",
-  // TODO New key - Add a translation
-  "menu.section.statistics_task": "Statistics Task",
+  "menu.section.statistics_task": "統計タスク",
 
   // "menu.section.toggle.access_control": "Toggle Access Control section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.access_control": "Toggle Access Control section",
+  "menu.section.toggle.access_control": "アクセス制御セクションの切り替え",
 
   // "menu.section.toggle.reports": "Toggle Reports section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.reports": "Toggle Reports section",
+  "menu.section.toggle.reports": "レポートセクションの切り替え",
 
   // "menu.section.toggle.control_panel": "Toggle Control Panel section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.control_panel": "Toggle Control Panel section",
+  "menu.section.toggle.control_panel": "コントロールパネルセクションの切り替え",
 
   // "menu.section.toggle.curation_task": "Toggle Curation Task section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.curation_task": "Toggle Curation Task section",
+  "menu.section.toggle.curation_task": "キュレーションタスクセクションの切り替え",
 
   // "menu.section.toggle.edit": "Toggle Edit section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.edit": "Toggle Edit section",
+  "menu.section.toggle.edit": "編集セクションの切り替え",
 
   // "menu.section.toggle.export": "Toggle Export section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.export": "Toggle Export section",
+  "menu.section.toggle.export": "エクスポートセクションの切り替え",
 
   // "menu.section.toggle.find": "Toggle Find section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.find": "Toggle Find section",
+  "menu.section.toggle.find": "検索セクションの切り替え",
 
   // "menu.section.toggle.import": "Toggle Import section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.import": "Toggle Import section",
+  "menu.section.toggle.import": "インポートセクションの切り替え",
 
   // "menu.section.toggle.new": "Toggle New section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.new": "Toggle New section",
+  "menu.section.toggle.new": "新規セクションの切り替え",
 
   // "menu.section.toggle.registries": "Toggle Registries section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.registries": "Toggle Registries section",
+  "menu.section.toggle.registries": "レジストリセクションの切り替え",
 
   // "menu.section.toggle.statistics_task": "Toggle Statistics Task section",
-  // TODO New key - Add a translation
-  "menu.section.toggle.statistics_task": "Toggle Statistics Task section",
+  "menu.section.toggle.statistics_task": "統計タスクセクションの切り替え",
 
   // "menu.section.workflow": "Administer Workflow",
-  // TODO New key - Add a translation
-  "menu.section.workflow": "Administer Workflow",
+  "menu.section.workflow": "ワークフロー管理",
 
   // "menu.section.FULL": "Edit",
-  // TODO New key - Add a translation
-  "menu.section.FULL": "Edit",
+  "menu.section.FULL": "編集",
 
   // "menu.section.OWNER": "Edit",
-  // TODO New key - Add a translation
-  "menu.section.OWNER": "Edit",
+  "menu.section.OWNER": "編集",
 
   // "menu.section.DIRECTOR": "Edit",
-  // TODO New key - Add a translation
-  "menu.section.DIRECTOR": "Edit",
+  "menu.section.DIRECTOR": "編集",
 
   // "menu.section.INVESTIGATOR": "Edit",
-  // TODO New key - Add a translation
-  "menu.section.INVESTIGATOR": "Edit",
+  "menu.section.INVESTIGATOR": "編集",
 
   // "metadata-export-search.tooltip": "Export search results as CSV",
   // TODO New key - Add a translation
@@ -7875,8 +7785,7 @@
   "mydspace.view-btn": "View",
 
   // "nav.expandable-navbar-section-suffix": "(submenu)",
-  // TODO New key - Add a translation
-  "nav.expandable-navbar-section-suffix": "(submenu)",
+  "nav.expandable-navbar-section-suffix": "(サブメニュー)",
 
   // "notification.suggestion": "We found <b>{{count}} publications</b> in the {{source}} that seems to be related to your profile.<br>",
   // TODO New key - Add a translation
@@ -7891,72 +7800,55 @@
   "notification.suggestion.please": "Please",
 
   // "nav.browse.header": "All of DSpace",
-  // TODO New key - Add a translation
-  "nav.browse.header": "All of DSpace",
+  "nav.browse.header": "DSpace 全体",
 
   // "nav.community-browse.header": "By Community",
-  // TODO New key - Add a translation
-  "nav.community-browse.header": "By Community",
+  "nav.community-browse.header": "コミュニティ別",
 
   // "nav.context-help-toggle": "Toggle context help",
-  // TODO New key - Add a translation
-  "nav.context-help-toggle": "Toggle context help",
+  "nav.context-help-toggle": "コンテキストヘルプの切り替え",
 
   // "nav.language": "Language switch",
-  // TODO New key - Add a translation
-  "nav.language": "Language switch",
+  "nav.language": "言語の切り替え",
 
   // "nav.login": "Log In",
-  // TODO New key - Add a translation
-  "nav.login": "Log In",
+  "nav.login": "ログイン",
 
   // "nav.user-profile-menu-and-logout": "User profile menu and log out",
-  // TODO New key - Add a translation
-  "nav.user-profile-menu-and-logout": "User profile menu and log out",
+  "nav.user-profile-menu-and-logout": "ユーザープロフィールメニューとログアウト",
 
   // "nav.logout": "Log Out",
-  // TODO New key - Add a translation
-  "nav.logout": "Log Out",
+  "nav.logout": "ログアウト",
 
   // "nav.main.description": "Main navigation bar",
-  // TODO New key - Add a translation
-  "nav.main.description": "Main navigation bar",
+  "nav.main.description": "メインナビゲーションバー",
 
   // "nav.mydspace": "MyDSpace",
-  // TODO New key - Add a translation
   "nav.mydspace": "MyDSpace",
 
   // "nav.profile": "Profile",
-  // TODO New key - Add a translation
-  "nav.profile": "Profile",
+  "nav.profile": "プロフィール",
 
   // "nav.search": "Search",
-  // TODO New key - Add a translation
-  "nav.search": "Search",
+  "nav.search": "検索",
 
   // "nav.search.button": "Submit search",
-  // TODO New key - Add a translation
-  "nav.search.button": "Submit search",
+  "nav.search.button": "検索を実行",
 
   // "nav.statistics.header": "Statistics",
-  // TODO New key - Add a translation
-  "nav.statistics.header": "Statistics",
+  "nav.statistics.header": "統計",
 
   // "nav.stop-impersonating": "Stop impersonating EPerson",
-  // TODO New key - Add a translation
-  "nav.stop-impersonating": "Stop impersonating EPerson",
+  "nav.stop-impersonating": "EPerson のなりすましを停止",
 
   // "nav.subscriptions": "Subscriptions",
-  // TODO New key - Add a translation
-  "nav.subscriptions": "Subscriptions",
+  "nav.subscriptions": "購読",
 
   // "nav.toggle": "Toggle navigation",
-  // TODO New key - Add a translation
-  "nav.toggle": "Toggle navigation",
+  "nav.toggle": "ナビゲーションの切り替え",
 
   // "nav.user.description": "User profile bar",
-  // TODO New key - Add a translation
-  "nav.user.description": "User profile bar",
+  "nav.user.description": "ユーザープロフィールバー",
 
   // "listelement.badge.dso-type": "Item type:",
   // TODO New key - Add a translation
@@ -13327,8 +13219,7 @@
   "system-wide-alert-banner.countdown.minutes": "{{minutes}} minute(s):",
 
   // "menu.section.system-wide-alert": "System-wide Alert",
-  // TODO New key - Add a translation
-  "menu.section.system-wide-alert": "System-wide Alert",
+  "menu.section.system-wide-alert": "システム全体のアラート",
 
   // "system-wide-alert.form.header": "System-wide Alert",
   // TODO New key - Add a translation
@@ -14123,16 +14014,13 @@
   "item.page.supplemented": "Supplemented By",
 
   // "menu.section.icon.ldn_services": "LDN Services overview",
-  // TODO New key - Add a translation
-  "menu.section.icon.ldn_services": "LDN Services overview",
+  "menu.section.icon.ldn_services": "LDN サービスの概要",
 
   // "menu.section.services": "LDN Services",
-  // TODO New key - Add a translation
-  "menu.section.services": "LDN Services",
+  "menu.section.services": "LDN サービス",
 
   // "menu.section.services_new": "LDN Service",
-  // TODO New key - Add a translation
-  "menu.section.services_new": "LDN Service",
+  "menu.section.services_new": "LDN サービス",
 
   // "quality-assurance.topics.description-with-target": "Below you can see all the topics received from the subscriptions to {{source}} in regards to the",
   // TODO New key - Add a translation
@@ -14391,11 +14279,9 @@
   "admin.notify.dashboard": "Dashboard",
 
   // "menu.section.notify_dashboard": "Dashboard",
-  // TODO New key - Add a translation
-  "menu.section.notify_dashboard": "Dashboard",
+  "menu.section.notify_dashboard": "ダッシュボード",
 
   // "menu.section.coar_notify": "COAR Notify",
-  // TODO New key - Add a translation
   "menu.section.coar_notify": "COAR Notify",
 
   // "admin-notify-dashboard.title": "Notify Dashboard",
@@ -15635,12 +15521,10 @@
   "admin.edit-cms-metadata.error": "An error occurred while updating the metadata",
 
   // "menu.section.edit-cms-metadata": "Edit CMS Metadata",
-  // TODO New key - Add a translation
-  "menu.section.edit-cms-metadata": "Edit CMS Metadata",
+  "menu.section.edit-cms-metadata": "CMS メタデータの編集",
 
   // "menu.section.cms.edit.metadata.head": "Edit Metadata",
-  // TODO New key - Add a translation
-  "menu.section.cms.edit.metadata.head": "Edit Metadata",
+  "menu.section.cms.edit.metadata.head": "メタデータの編集",
 
   // "admin.edit-user-agreement.breadcrumbs": "Edit User Agreement",
   // TODO New key - Add a translation
@@ -15667,8 +15551,7 @@
   "admin.edit-user-agreement.confirm.yes": "Yes, update and force",
 
   // "menu.section.edit-user-agreement": "Edit User Agreement",
-  // TODO New key - Add a translation
-  "menu.section.edit-user-agreement": "Edit User Agreement",
+  "menu.section.edit-user-agreement": "利用規約の編集",
 
   // "admin.edit-user-agreement.save-button": "Save",
   // TODO New key - Add a translation
