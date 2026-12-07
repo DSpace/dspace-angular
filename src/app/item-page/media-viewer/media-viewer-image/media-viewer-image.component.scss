@@ -1,20 +1,107 @@
-:host ::ng-deep {
-  .ngx-gallery {
-    width: unset !important;
-    height: unset !important;
+.gallery-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+
+  &:disabled {
+    cursor: default;
   }
+}
 
-  ngx-gallery-image {
-    max-width: 340px !important;
+.gallery-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
-    .ngx-gallery-image {
-      background-position: left;
-    }
+.gallery-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+
+  &::backdrop {
+    background: black;
   }
+}
 
-  ngx-gallery-image:after {
-    padding-top: 75%;
+.gallery-toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  z-index: 10;
+}
+
+.gallery-toolbar button, .gallery-arrow {
+  border: none;
+  background: transparent;
+  color: white;
+  padding: 12px;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.embla {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  img {
     display: block;
-    content: '';
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    user-select: none;
   }
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.gallery-arrow-prev {
+  left: 16px;
+}
+
+.gallery-arrow-next {
+  right: 16px;
 }

@@ -1,7 +1,51 @@
 <div [class.change-gallery]="isAuthenticated$ | async">
-  <ngx-gallery
-    class="ngx-gallery"
-    [options]="galleryOptions"
-    [images]="galleryImages"
-  ></ngx-gallery>
+  @if (galleryImages.length) {
+    <button (click)="openPreview(previewDialog)" [attr.aria-label]="'media-viewer.open-image-preview' | translate"
+            [dsBtnDisabled]="preview === false" class="gallery-trigger" type="button">
+      <img [src]="galleryImages[0].thumbnail" alt="Image preview" class="gallery-thumbnail">
+    </button>
+  }
+  <dialog #previewDialog (close)="onPreviewClosed()" [attr.aria-label]="'media-viewer.image-viewer' | translate"
+          class="gallery-dialog">
+    <div class="gallery-toolbar">
+      <button (click)="zoomIn()" [attr.aria-label]="'media-viewer.zoom-in' | translate" type="button">
+        <i aria-hidden="true" class="fas fa-search-plus"></i>
+      </button>
+      <button (click)="zoomOut()" [attr.aria-label]="'media-viewer.zoom-out' | translate" type="button">
+        <i aria-hidden="true" class="fas fa-search-minus"></i>
+      </button>
+      <button (click)="rotate()" [attr.aria-label]="'media-viewer.rotate-image' | translate" type="button">
+        <i aria-hidden="true" class="fas fa-redo"></i>
+      </button>
+      <button (click)="resetImage()" [attr.aria-label]="'media-viewer.reset-image' | translate" type="button">
+        <i aria-hidden="true" class="fas fa-sync-alt"></i>
+      </button>
+      <button (click)="closePreview(previewDialog)" [attr.aria-label]="'media-viewer.close' | translate" autofocus
+              type="button">
+        <i aria-hidden="true" class="fas fa-times"></i>
+      </button>
+    </div>
+    @if (previewOpen) {
+      <div [options]="galleryOptions" class="embla" emblaCarousel>
+        <div class="embla__container">
+          @for (galleryImage of galleryImages; track $index) {
+            <div class="embla__slide">
+              <img [src]="galleryImage.fullSize" [style.transform]="'scale(' + zoom + ') rotate(' + rotation + 'deg)'"
+                   alt="Full-size image" draggable="false">
+            </div>
+          }
+        </div>
+      </div>
+      @if (galleryImages.length > 1) {
+        <button (click)="previous()" [attr.aria-label]="'media-viewer.previous' | translate"
+                class="gallery-arrow gallery-arrow-prev" type="button">
+          <i aria-hidden="true" class="fas fa-chevron-left"></i>
+        </button>
+        <button (click)="next()" [attr.aria-label]="'media-viewer.next' | translate"
+                class="gallery-arrow gallery-arrow-next" type="button">
+          <i aria-hidden="true" class="fas fa-chevron-right"></i>
+        </button>
+      }
+    }
+  </dialog>
 </div>

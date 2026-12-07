@@ -4499,6 +4499,20 @@
 
   "publication.search.title": "Publication Search",
 
+  "media-viewer.open-image-preview": "Open image preview",
+
+  "media-viewer.image-viewer": "Image viewer",
+
+  "media-viewer.close": "Close preview",
+
+  "media-viewer.zoom-in": "Zoom in",
+
+  "media-viewer.zoom-out": "Zoom out",
+
+  "media-viewer.rotate-image": "Rotate image",
+
+  "media-viewer.reset-image": "Reset image",
+
   "media-viewer.next": "Next",
 
   "media-viewer.previous": "Previous",
