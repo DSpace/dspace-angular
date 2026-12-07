@@ -107,6 +107,9 @@ export class LogInExternalProviderComponent implements OnInit {
       } else if (isEmpty(redirectRoute)) {
         redirectRoute = '/';
       }
+      // Remember where to send the user after login. Most external providers (SAML, OIDC, ORCID)
+      // send the user back to the UI base URL, so the redirect has to be restored from this cookie.
+      this.authService.setRedirectUrl(redirectRoute);
       const externalServerUrl = this.authService.getExternalServerRedirectUrl(
         this._window.nativeWindow.origin,
         redirectRoute,

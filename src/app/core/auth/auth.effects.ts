@@ -279,7 +279,7 @@ export class AuthEffects {
     .pipe(ofType(AuthActionTypes.LOG_OUT_SUCCESS),
       tap(() => this.authService.removeToken()),
       tap(() => this.authService.clearRedirectUrl()),
-      tap(() => this.authService.refreshAfterLogout()),
+      tap(() => this.authService.refreshAfterLogout(true)),
     ), { dispatch: false });
 
   public redirectToLoginTokenExpired$: Observable<Action> = createEffect(() => this.actions$
