@@ -4513,6 +4513,10 @@
 
   "media-viewer.reset-image": "Reset image",
 
+  "media-viewer.fullscreen": "Enter fullscreen",
+
+  "media-viewer.exit-fullscreen": "Exit fullscreen",
+
   "media-viewer.next": "Next",
 
   "media-viewer.previous": "Previous",

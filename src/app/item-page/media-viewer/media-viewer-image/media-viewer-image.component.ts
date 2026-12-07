@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import {
   Component,
+  HostListener,
   Input,
   OnChanges,
   OnInit,
@@ -43,6 +44,7 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
   galleryImages: GalleryImage[] = [];
   isAuthenticated$: Observable<boolean>;
   previewOpen = false;
+  isFullscreen = false;
   zoom = 1;
   rotation = 0;
 
@@ -59,6 +61,11 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
 
   ngOnInit(): void {
     this.isAuthenticated$ = this.authService.isAuthenticated();
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    this.isFullscreen = !!document.fullscreenElement;
   }
 
   convertToGalleryImage(medias: MediaViewerItem[]): GalleryImage[] {
@@ -79,12 +86,30 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
   }
 
   closePreview(dialog: HTMLDialogElement): void {
+    void this.exitFullscreen();
     dialog.close();
   }
 
   onPreviewClosed(): void {
+    void this.exitFullscreen();
     this.previewOpen = false;
     this.resetImage();
+  }
+
+  async toggleFullscreen(element: HTMLElement): Promise<void> {
+    if (this.isFullscreen) {
+      await this.exitFullscreen();
+      return;
+    }
+    await element.requestFullscreen();
+  }
+
+  async exitFullscreen(): Promise<void> {
+    if (!document.fullscreenElement) {
+      this.isFullscreen = false;
+      return;
+    }
+    await document.exitFullscreen();
   }
 
   zoomIn(): void {
