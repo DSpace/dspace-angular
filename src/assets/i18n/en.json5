@@ -4801,8 +4801,6 @@
 
   "resource-policies.form.policy-type.label": "Select the policy type",
 
-  "resource-policies.form.policy-type.required": "You must select the resource policy type.",
-
   "resource-policies.table.headers.action": "Action",
 
   "resource-policies.table.headers.date.end": "End Date",

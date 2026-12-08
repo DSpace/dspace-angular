@@ -540,6 +540,19 @@ describe('ResourcePolicyFormComponent test suite', () => {
       expect(formGroup.valid).toBeTrue();
     });
 
+    it('should build a valid form for an existing policy that has no type', () => {
+      compAsAny.ePersonService.findByHref.and.returnValue(of(createSuccessfulRemoteDataObject({})));
+      compAsAny.groupService.findByHref.and.returnValue(of(createSuccessfulRemoteDataObject(GroupMock)));
+      comp.resourcePolicy = Object.assign(new ResourcePolicy(), resourcePolicy, { policyType: null });
+      comp.ngOnInit();
+
+      const formGroup = TestBed.inject(DynamicFormService).createFormGroup(comp.formModel);
+
+      expect(formGroup.get('policyType').value).toBeNull();
+      expect(formGroup.get('action').value).toBe(ActionType.READ);
+      expect(formGroup.valid).toBeTrue();
+    });
+
     it('should still require an action', () => {
       const formGroup = TestBed.inject(DynamicFormService).createFormGroup([
         new DynamicSelectModel(RESOURCE_POLICY_FORM_POLICY_TYPE_CONFIG),
