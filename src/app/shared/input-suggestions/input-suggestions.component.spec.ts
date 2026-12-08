@@ -66,7 +66,7 @@ describe('InputSuggestionsComponent', () => {
 
     it('should not have any element in focus', () => {
       const activeElement = el.ownerDocument.activeElement;
-      expect(activeElement.nodeName.toLowerCase()).not.toEqual('a');
+      expect(activeElement.nodeName.toLowerCase()).not.toEqual('button');
     });
 
     describe('when key up is pressed', () => {
@@ -89,7 +89,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the last element ', () => {
-        const lastLink = de.query(By.css('.dropdown-list > div:last-child a'));
+        const lastLink = de.query(By.css('.dropdown-list > div:last-child button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(lastLink.nativeElement);
       });
@@ -115,7 +115,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the first element ', () => {
-        const firstLink = de.query(By.css('.dropdown-list > div:first-child a'));
+        const firstLink = de.query(By.css('.dropdown-list > div:first-child button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(firstLink.nativeElement);
       });
@@ -129,7 +129,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the second element', () => {
-        const secondLink = de.query(By.css('.dropdown-list > div:nth-child(2) a'));
+        const secondLink = de.query(By.css('.dropdown-list > div:nth-child(2) button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(secondLink.nativeElement);
       });
@@ -138,7 +138,7 @@ describe('InputSuggestionsComponent', () => {
 
   describe('when the first element is in focus', () => {
     beforeEach(() => {
-      const firstLink = de.query(By.css('.dropdown-list > div:first-child a'));
+      const firstLink = de.query(By.css('.dropdown-list > div:first-child button'));
       firstLink.nativeElement.focus();
       comp.selectedIndex = 0;
       fixture.detectChanges();
@@ -152,7 +152,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the last element ', () => {
-        const lastLink = de.query(By.css('.dropdown-list > div:last-child a'));
+        const lastLink = de.query(By.css('.dropdown-list > div:last-child button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(lastLink.nativeElement);
       });
@@ -165,7 +165,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the second element ', () => {
-        const secondLink = de.query(By.css('.dropdown-list > div:nth-child(2) a'));
+        const secondLink = de.query(By.css('.dropdown-list > div:nth-child(2) button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(secondLink.nativeElement);
       });
@@ -174,7 +174,7 @@ describe('InputSuggestionsComponent', () => {
 
   describe('when the last element is in focus', () => {
     beforeEach(() => {
-      const lastLink = de.query(By.css('.dropdown-list > div:last-child a'));
+      const lastLink = de.query(By.css('.dropdown-list > div:last-child button'));
       lastLink.nativeElement.focus();
       comp.selectedIndex = suggestions.length - 1;
       fixture.detectChanges();
@@ -188,7 +188,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the second last element ', () => {
-        const secondLastLink = de.query(By.css('.dropdown-list > div:nth-last-child(2) a'));
+        const secondLastLink = de.query(By.css('.dropdown-list > div:nth-last-child(2) button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(secondLastLink.nativeElement);
       });
@@ -201,7 +201,7 @@ describe('InputSuggestionsComponent', () => {
       });
 
       it('should put the focus on the first element ', () => {
-        const firstLink = de.query(By.css('.dropdown-list > div:first-child a'));
+        const firstLink = de.query(By.css('.dropdown-list > div:first-child button'));
         const activeElement = el.ownerDocument.activeElement;
         expect(activeElement).toEqual(firstLink.nativeElement);
       });
@@ -307,12 +307,54 @@ describe('InputSuggestionsComponent', () => {
     const clickedIndex = 0;
     beforeEach(() => {
       spyOn(comp, 'onClickSuggestion');
-      const clickedLink = de.query(By.css('.dropdown-list > div:nth-child(' + (clickedIndex + 1) + ') a'));
+      const clickedLink = de.query(By.css('.dropdown-list > div:nth-child(' + (clickedIndex + 1) + ') button'));
       clickedLink.triggerEventHandler('click', {});
       fixture.detectChanges();
     });
     it('should call onClickSuggestion() with the suggestion as a parameter', () => {
       expect(comp.onClickSuggestion).toHaveBeenCalledWith(suggestions[clickedIndex].value);
+    });
+  });
+
+  describe('suggestion elements', () => {
+    it('should be buttons that do not submit the form', () => {
+      const items = de.queryAll(By.css('.dropdown-list .dropdown-item'));
+      expect(items.length).toBe(suggestions.length);
+      items.forEach((item) => {
+        expect(item.nativeElement.tagName).toBe('BUTTON');
+        expect(item.nativeElement.getAttribute('type')).toBe('button');
+        expect(item.nativeElement.hasAttribute('href')).toBeFalse();
+      });
+    });
+  });
+
+  describe('when a key is pressed', () => {
+    let inputFocusSpy: jasmine.Spy;
+    let suggestionElement: HTMLElement;
+    beforeEach(() => {
+      inputFocusSpy = spyOn(comp.queryInput.nativeElement, 'focus');
+      suggestionElement = de.query(By.css('.dropdown-list > div:nth-child(1) button')).nativeElement;
+    });
+
+    it('should keep the focus on a suggestion when Space is pressed on it', () => {
+      comp.onKeydown({ key: ' ', target: suggestionElement } as any);
+      expect(inputFocusSpy).not.toHaveBeenCalled();
+    });
+
+    it('should move the focus to the input when Space is pressed elsewhere', () => {
+      comp.onKeydown({ key: ' ', target: comp.queryInput.nativeElement } as any);
+      expect(inputFocusSpy).toHaveBeenCalled();
+    });
+
+    it('should move the focus to the input when another key is pressed on a suggestion', () => {
+      comp.onKeydown({ key: 'a', target: suggestionElement } as any);
+      expect(inputFocusSpy).toHaveBeenCalled();
+    });
+
+    it('should not move the focus when Enter or Tab is pressed on a suggestion', () => {
+      comp.onKeydown({ key: 'Enter', target: suggestionElement } as any);
+      comp.onKeydown({ key: 'Tab', target: suggestionElement } as any);
+      expect(inputFocusSpy).not.toHaveBeenCalled();
     });
   });
 });

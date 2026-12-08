@@ -17,9 +17,9 @@
     <div class="dropdown-list">
       @for (suggestionOption of suggestions; track suggestionOption) {
         <div>
-          <a href="javascript:void(0);" class="d-block dropdown-item"  (click)="onClickSuggestion(suggestionOption.value)" #suggestion>
+          <button type="button" class="d-block dropdown-item" (click)="onClickSuggestion(suggestionOption.value)" #suggestion>
             <span [innerHTML]="suggestionOption.displayValue"></span>
-          </a>
+          </button>
         </div>
       }
     </div>

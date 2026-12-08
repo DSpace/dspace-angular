@@ -188,12 +188,24 @@ export class InputSuggestionsComponent implements ControlValueAccessor, OnChange
 
   /**
    * When any key is pressed (except for the Enter & Tab button) the query input should move to the input field
+   * Space on a focused suggestion keeps the focus there, so the suggestion button can be activated with it
    * @param {KeyboardEvent} event The keyboard event
    */
   onKeydown(event: KeyboardEvent) {
+    if (event.key === ' ' && this.isSuggestion(event.target)) {
+      return;
+    }
     if (event.key !== 'Enter' && event.key !== 'Tab') {
       this.queryInput.nativeElement.focus();
     }
+  }
+
+  /**
+   * Whether the given event target is one of the suggestion elements
+   * @param target The event target
+   */
+  private isSuggestion(target: EventTarget): boolean {
+    return hasValue(this.resultViews) && this.resultViews.some((view: ElementRef) => view.nativeElement === target);
   }
 
   /**
