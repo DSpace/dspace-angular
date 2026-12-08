@@ -100,4 +100,62 @@ describe('AuditTableComponent', () => {
       expect(el.textContent).toContain(audits.page[0].subjectType);
     });
   });
+
+  describe('rows with details', () => {
+    let detailedAudit: Audit;
+
+    beforeEach(() => {
+      detailedAudit = Object.assign(new Audit(), AuditMock, {
+        hasDetails: true,
+        isCollapsed: true,
+        metadataField: 'dc_title',
+      });
+      component.audits = Object.assign(new PaginatedList(), { page: [detailedAudit] }) as PaginatedList<Audit>;
+      fixture.detectChanges();
+    });
+
+    function getToggle(): HTMLElement {
+      const toggle = fixture.debugElement.query(By.css('tbody tr td:nth-child(1) [aria-controls]'));
+      return toggle?.nativeElement;
+    }
+
+    it('should render the details toggle as a native, keyboard-operable button', () => {
+      const toggle = getToggle();
+      expect(toggle).toBeTruthy();
+      expect(toggle.tagName).toBe('BUTTON');
+      expect(toggle.getAttribute('type')).toBe('button');
+      expect(toggle.hasAttribute('role')).toBeFalse();
+      expect(toggle.textContent).toContain(detailedAudit.eventType);
+    });
+
+    it('should point aria-controls at the details row', () => {
+      const toggle = getToggle();
+      expect(toggle.getAttribute('aria-controls')).toBe(detailedAudit.id);
+      const detailsRow = fixture.debugElement.query(By.css('tbody tr.nested-row')).nativeElement;
+      expect(detailsRow.id).toBe(detailedAudit.id);
+    });
+
+    it('should reflect the collapsed state in aria-expanded when toggled', () => {
+      const toggle = getToggle();
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+
+      toggle.click();
+      fixture.detectChanges();
+      expect(detailedAudit.isCollapsed).toBeFalse();
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+      toggle.click();
+      fixture.detectChanges();
+      expect(detailedAudit.isCollapsed).toBeTrue();
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('should not render a toggle for rows without details', () => {
+      detailedAudit.hasDetails = false;
+      component.audits = Object.assign(new PaginatedList(), { page: [detailedAudit] }) as PaginatedList<Audit>;
+      fixture.detectChanges();
+      expect(getToggle()).toBeFalsy();
+      expect(fixture.debugElement.query(By.css('tbody button'))).toBeNull();
+    });
+  });
 });

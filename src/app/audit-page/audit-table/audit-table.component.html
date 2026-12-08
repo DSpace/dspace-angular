@@ -28,18 +28,21 @@
             <tr>
               <td>
                 @if (audit.hasDetails) {
-                  <div role="button" class="d-flex align-items-center" (click)="toggleCollapse(audit)">
-                    <div class="btn btn-link p-1 mr-1">
+                  <button type="button" class="btn btn-link d-flex align-items-center p-0 text-reset text-decoration-none text-start"
+                          (click)="toggleCollapse(audit)"
+                          [attr.aria-expanded]="!audit.isCollapsed"
+                          [attr.aria-controls]="audit.id">
+                    <span class="p-1 mr-1 text-primary" aria-hidden="true">
                       @if (audit.isCollapsed) {
                         <i class="fas fa-caret-right"></i>
                       } @else {
                         <i class="fas fa-caret-down"></i>
                       }
-                    </div>
-                    <div>
+                    </span>
+                    <span>
                       {{ audit.eventType }}
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 } @else {
                   <div class="ml-4">
                     {{ audit.eventType }}
