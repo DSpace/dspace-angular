@@ -1,4 +1,9 @@
-import { Injectable } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import {
+  Inject,
+  Injectable,
+  PLATFORM_ID,
+} from '@angular/core';
 import { UUIDService } from '@dspace/core/shared/uuid.service';
 import {
   BehaviorSubject,
@@ -26,6 +31,7 @@ export class LiveRegionService {
   constructor(
     protected uuidService: UUIDService,
     protected accessibilitySettingsService: AccessibilitySettingsService,
+    @Inject(PLATFORM_ID) protected platformId: any,
   ) {
   }
 
@@ -69,12 +75,18 @@ export class LiveRegionService {
   }
 
   /**
-   * Adds a message to the live-region messages array
+   * Adds a message to the live-region messages array.
+   * During server-side rendering the message is not added: a live region only announces changes made
+   * after the page was loaded, and the timer that removes the message would keep the application from
+   * becoming stable, delaying the response by the full message time-out.
    * @param message
    * @return The uuid of the message
    */
   addMessage(message: string): string {
     const uuid = this.uuidService.generate();
+    if (isPlatformServer(this.platformId)) {
+      return uuid;
+    }
     this.messages.push({ message, uuid });
 
     this.getConfiguredMessageTimeOutMs().pipe(
