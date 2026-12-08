@@ -58,7 +58,7 @@ $navbar-light-toggler-icon-bg: url("data:image/svg+xml;charset=utf8,<svg+viewBox
 
 $min-contrast-ratio: 2 !default;
 
-$link-decoration: none;
+$link-decoration: underline !default;
 $link-hover-decoration: underline;
 
 $pagination-disabled-bg: white;
