@@ -49,6 +49,15 @@ ssr:
     - pattern: "^/access-control/"
     - pattern: "^/health$"
 
+  # Name of a request header with which a reverse proxy or CDN in front of the UI can skip SSR for a request.
+  # A request that has this header with the value "false" gets the client-side rendered (CSR) page, also when a
+  # server-side rendered copy of the page is in the cache. This lets you decide at the proxy which clients get SSR,
+  # e.g. by adding the header for all requests except those from the IP ranges of search engine crawlers you trust.
+  # The header can only switch SSR off, never on: a client that sends it itself only gets the (cheaper) CSR page.
+  # Leave empty to ignore such a header.
+  # [WARNING] Clients that do not run JavaScript cannot read a CSR page. Only add the header for requests that
+  # should not be indexed (see the SEO warning at "excludePathPatterns").
+  disableHeader: X-DSpace-SSR
   # Whether to enable rendering of Search component on SSR.
   # If set to true the component will be included in the HTML returned from the server side rendering.
   # If set to false the component will not be included in the HTML returned from the server side rendering.
