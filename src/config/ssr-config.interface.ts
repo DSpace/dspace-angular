@@ -48,6 +48,12 @@ export interface SSRConfig extends Config {
   excludePathPatterns:  SsrExcludePatterns[];
 
   /**
+   * Patterns to be used as regexes to match the names of a request's query parameters. SSR is disabled for a
+   * request when the name of at least one of its query parameters matches at least one of these patterns.
+   */
+  excludeQueryParamPatterns?: SsrExcludePatterns[];
+
+  /**
    * Whether to enable rendering of search component on SSR
    */
   enableSearchComponent: boolean;
