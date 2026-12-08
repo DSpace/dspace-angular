@@ -14,6 +14,7 @@ import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
 import { AuditMock } from '@dspace/core/testing/audit.mock';
 import { DSONameServiceMock } from '@dspace/core/testing/dso-name.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '@dspace/core/utilities/remote-data.utils';
+import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { PaginationComponent } from 'src/app/shared/pagination/pagination.component';
 
@@ -105,6 +106,8 @@ describe('AuditTableComponent', () => {
     let detailedAudit: Audit;
 
     beforeEach(() => {
+      // collapse without the transition, so the details row is shown or hidden as soon as it is toggled
+      TestBed.inject(NgbConfig).animation = false;
       detailedAudit = Object.assign(new Audit(), AuditMock, {
         hasDetails: true,
         isCollapsed: true,
@@ -148,6 +151,56 @@ describe('AuditTableComponent', () => {
       fixture.detectChanges();
       expect(detailedAudit.isCollapsed).toBeTrue();
       expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('should show and hide the details row when the toggle is activated', () => {
+      const toggle = getToggle();
+      const detailsRow: HTMLElement = fixture.debugElement.query(By.css('tbody tr.nested-row')).nativeElement;
+      expect(detailsRow.classList).not.toContain('show');
+      expect(detailsRow.textContent).toContain('dc.title');
+
+      toggle.click();
+      fixture.detectChanges();
+      expect(detailsRow.classList).toContain('show');
+
+      toggle.click();
+      fixture.detectChanges();
+      expect(detailsRow.classList).not.toContain('show');
+    });
+
+    it('should be reachable with the keyboard', () => {
+      const toggle = getToggle();
+      expect(toggle.tabIndex).toBe(0);
+      toggle.focus();
+      expect(document.activeElement).toBe(toggle);
+    });
+
+    it('should toggle only its own row', () => {
+      const otherAudit = Object.assign(new Audit(), detailedAudit, { id: 'other-audit-id' });
+      component.audits = Object.assign(new PaginatedList(), { page: [detailedAudit, otherAudit] }) as PaginatedList<Audit>;
+      fixture.detectChanges();
+      const toggles = fixture.debugElement.queryAll(By.css('tbody [aria-controls]'));
+      expect(toggles.length).toBe(2);
+
+      toggles[1].nativeElement.click();
+      fixture.detectChanges();
+      expect(detailedAudit.isCollapsed).toBeTrue();
+      expect(otherAudit.isCollapsed).toBeFalse();
+      expect(toggles[0].nativeElement.getAttribute('aria-expanded')).toBe('false');
+      expect(toggles[1].nativeElement.getAttribute('aria-expanded')).toBe('true');
+      expect(toggles[1].nativeElement.getAttribute('aria-controls')).toBe('other-audit-id');
+    });
+
+    it('should render the same toggle on the item audit page', () => {
+      component.isOverviewPage = false;
+      fixture.detectChanges();
+      const toggle = getToggle();
+      expect(toggle.tagName).toBe('BUTTON');
+      expect(fixture.debugElement.query(By.css('tbody tr.nested-row td')).nativeElement.getAttribute('colspan')).toBe('4');
+
+      toggle.click();
+      fixture.detectChanges();
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
     });
 
     it('should not render a toggle for rows without details', () => {
