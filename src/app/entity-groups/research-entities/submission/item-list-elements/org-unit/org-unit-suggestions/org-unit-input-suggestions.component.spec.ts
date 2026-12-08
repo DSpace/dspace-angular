@@ -8,6 +8,7 @@ import {
   waitForAsync,
 } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { OrgUnitInputSuggestionsComponent } from './org-unit-input-suggestions.component';
@@ -67,6 +68,17 @@ describe('OrgUnitInputSuggestionsComponent', () => {
     it('should set the value to parameter of the method', () => {
       component.onClickSuggestion(testValue);
       expect(component.value).toEqual(testValue);
+    });
+  });
+
+  describe('suggestion elements', () => {
+    it('should be buttons that do not submit the form', () => {
+      const items = fixture.debugElement.queryAll(By.css('.dropdown-list .dropdown-item'));
+      expect(items.length).toBe(suggestions.length);
+      items.forEach((item) => {
+        expect(item.nativeElement.tagName).toBe('BUTTON');
+        expect(item.nativeElement.getAttribute('type')).toBe('button');
+      });
     });
   });
 

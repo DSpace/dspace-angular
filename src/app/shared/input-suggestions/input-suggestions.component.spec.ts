@@ -329,32 +329,49 @@ describe('InputSuggestionsComponent', () => {
   });
 
   describe('when a key is pressed', () => {
-    let inputFocusSpy: jasmine.Spy;
+    let inputElement: HTMLInputElement;
     let suggestionElement: HTMLElement;
+
+    function pressKey(target: HTMLElement, key: string) {
+      target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    }
+
     beforeEach(() => {
-      inputFocusSpy = spyOn(comp.queryInput.nativeElement, 'focus');
+      inputElement = comp.queryInput.nativeElement;
       suggestionElement = de.query(By.css('.dropdown-list > div:nth-child(1) button')).nativeElement;
     });
 
     it('should keep the focus on a suggestion when Space is pressed on it', () => {
-      comp.onKeydown({ key: ' ', target: suggestionElement } as any);
-      expect(inputFocusSpy).not.toHaveBeenCalled();
+      suggestionElement.focus();
+      pressKey(suggestionElement, ' ');
+      expect(el.ownerDocument.activeElement).toBe(suggestionElement);
     });
 
-    it('should move the focus to the input when Space is pressed elsewhere', () => {
-      comp.onKeydown({ key: ' ', target: comp.queryInput.nativeElement } as any);
-      expect(inputFocusSpy).toHaveBeenCalled();
+    it('should keep the focus on the input when Space is pressed in it', () => {
+      inputElement.focus();
+      pressKey(inputElement, ' ');
+      expect(el.ownerDocument.activeElement).toBe(inputElement);
+    });
+
+    it('should move the focus to the input when Space is pressed on the submit button', () => {
+      const submitButton = de.query(By.css('button[type="submit"]')).nativeElement;
+      submitButton.focus();
+      pressKey(submitButton, ' ');
+      expect(el.ownerDocument.activeElement).toBe(inputElement);
     });
 
     it('should move the focus to the input when another key is pressed on a suggestion', () => {
-      comp.onKeydown({ key: 'a', target: suggestionElement } as any);
-      expect(inputFocusSpy).toHaveBeenCalled();
+      suggestionElement.focus();
+      pressKey(suggestionElement, 'a');
+      expect(el.ownerDocument.activeElement).toBe(inputElement);
     });
 
     it('should not move the focus when Enter or Tab is pressed on a suggestion', () => {
-      comp.onKeydown({ key: 'Enter', target: suggestionElement } as any);
-      comp.onKeydown({ key: 'Tab', target: suggestionElement } as any);
-      expect(inputFocusSpy).not.toHaveBeenCalled();
+      suggestionElement.focus();
+      pressKey(suggestionElement, 'Enter');
+      pressKey(suggestionElement, 'Tab');
+      expect(el.ownerDocument.activeElement).toBe(suggestionElement);
     });
   });
 });
