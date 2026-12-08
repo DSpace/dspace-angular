@@ -50,7 +50,11 @@ import {
   NgbNavLink,
   NgbNavOutlet,
 } from '@ng-bootstrap/ng-bootstrap';
-import { DYNAMIC_FORM_CONTROL_MAP_FN } from '@ng-dynamic-forms/core';
+import {
+  DYNAMIC_FORM_CONTROL_MAP_FN,
+  DynamicFormService,
+  DynamicSelectModel,
+} from '@ng-dynamic-forms/core';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
@@ -80,6 +84,10 @@ import {
   ResourcePolicyEvent,
   ResourcePolicyFormComponent,
 } from './resource-policy-form.component';
+import {
+  RESOURCE_POLICY_FORM_ACTION_TYPE_CONFIG,
+  RESOURCE_POLICY_FORM_POLICY_TYPE_CONFIG,
+} from './resource-policy-form.model';
 
 export const mockResourcePolicyFormData = {
   name: [
@@ -505,6 +513,52 @@ describe('ResourcePolicyFormComponent test suite', () => {
       expect(depositBtn.nativeElement.classList.contains('disabled')).toBeTrue();
     });
 
+  });
+
+  describe('when no policy type is selected', () => {
+    beforeEach(() => {
+      fixture = TestBed.createComponent(ResourcePolicyFormComponent);
+      comp = fixture.componentInstance;
+      compAsAny = comp;
+    });
+
+    afterEach(() => {
+      comp = null;
+      compAsAny = null;
+      fixture.destroy();
+    });
+
+    it('should still let the form be valid, since many community and collection policies have no type', () => {
+      const formGroup = TestBed.inject(DynamicFormService).createFormGroup([
+        new DynamicSelectModel(RESOURCE_POLICY_FORM_POLICY_TYPE_CONFIG),
+        new DynamicSelectModel(RESOURCE_POLICY_FORM_ACTION_TYPE_CONFIG),
+      ]);
+      formGroup.get('action').setValue(ActionType.READ);
+
+      expect(formGroup.get('policyType').value).toBeNull();
+      expect(formGroup.get('policyType').valid).toBeTrue();
+      expect(formGroup.valid).toBeTrue();
+    });
+
+    it('should still require an action', () => {
+      const formGroup = TestBed.inject(DynamicFormService).createFormGroup([
+        new DynamicSelectModel(RESOURCE_POLICY_FORM_POLICY_TYPE_CONFIG),
+        new DynamicSelectModel(RESOURCE_POLICY_FORM_ACTION_TYPE_CONFIG),
+      ]);
+      formGroup.get('policyType').setValue(PolicyType.TYPE_CUSTOM);
+
+      expect(formGroup.get('action').valid).toBeFalse();
+      expect(formGroup.valid).toBeFalse();
+    });
+
+    it('should create a resource policy with a null policy type', () => {
+      const data = Object.assign({}, mockResourcePolicyFormData, { policyType: undefined });
+
+      const policy = comp.createResourcePolicyByFormData(data);
+
+      expect(policy.policyType).toBeNull();
+      expect(policy.action).toBe(ActionType.WRITE);
+    });
   });
 });
 

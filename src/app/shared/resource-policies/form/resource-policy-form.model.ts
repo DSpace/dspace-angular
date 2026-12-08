@@ -94,13 +94,6 @@ export const RESOURCE_POLICY_FORM_POLICY_TYPE_CONFIG: DynamicSelectModelConfig<a
   id: 'policyType',
   label: 'resource-policies.form.policy-type.label',
   options: policyTypeList,
-  required: true,
-  validators: {
-    required: null,
-  },
-  errorMessages: {
-    required: 'resource-policies.form.policy-type.required',
-  },
 };
 
 export const RESOURCE_POLICY_FORM_ACTION_TYPE_CONFIG: DynamicSelectModelConfig<any> = {
