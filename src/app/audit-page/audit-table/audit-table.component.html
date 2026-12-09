@@ -29,7 +29,7 @@
               <td>
                 @if (audit.hasDetails) {
                   <button type="button"
-                    class="audit-row-toggle d-flex align-items-center border-0 bg-transparent p-0 text-start"
+                    class="audit-row-toggle d-flex align-items-center border-0 bg-transparent p-0 text-start text-reset"
                     (click)="toggleCollapse(audit)"
                     [attr.aria-expanded]="!audit.isCollapsed"
                     [attr.aria-controls]="audit.id">
