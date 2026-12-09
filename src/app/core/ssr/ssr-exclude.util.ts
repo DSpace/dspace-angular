@@ -1,9 +1,9 @@
-import { SsrExcludeStrategy } from '../../../config/ssr-config.interface';
+import { SsrExcludeStrategy } from '@dspace/config/ssr-config.interface';
 
 /**
  * Default strategy used when `ssr.excludePathStrategy` is not configured.
  */
-export const DEFAULT_SSR_EXCLUDE_STRATEGY: SsrExcludeStrategy = 'router';
+export const DEFAULT_SSR_EXCLUDE_STRATEGY: SsrExcludeStrategy = 'server';
 
 /**
  * Resolve the configured SSR exclude strategy, falling back to the default.

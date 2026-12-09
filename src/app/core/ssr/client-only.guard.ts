@@ -14,14 +14,27 @@ import {
 import { BuildConfig } from '@dspace/config/build-config.interface';
 import { SsrExcludePatterns } from '@dspace/config/ssr-config.interface';
 
-import { environment } from '../../../environments/environment';
 import {
   getSsrExcludeStrategy,
   isExcludedFromSsr,
 } from './ssr-exclude.util';
 
 
-const SSR_EXCLUDE_PATTERNS: RegExp[] = environment.ssr.excludePathPatterns.map((p: SsrExcludePatterns) => new RegExp(p.pattern));
+/**
+ * Compiled patterns, cached per configured `excludePathPatterns` array so the regexes are built only once.
+ * The patterns are read from the injected runtime APP_CONFIG (not from the build-time `environment`, which doesn't
+ * yet contain the runtime config when this module is loaded on the server).
+ */
+const COMPILED_PATTERNS = new WeakMap<SsrExcludePatterns[], RegExp[]>();
+
+function getCompiledPatterns(patterns: SsrExcludePatterns[] = []): RegExp[] {
+  let compiled = COMPILED_PATTERNS.get(patterns);
+  if (!compiled) {
+    compiled = patterns.map((p) => new RegExp(p.pattern));
+    COMPILED_PATTERNS.set(patterns, compiled);
+  }
+  return compiled;
+}
 
 /**
  * Placed as `canActivateChild` on the root of the router, prevents routes whose path matches one of the `ssr.excludePathPatterns`
@@ -40,5 +53,5 @@ export const clientOnlyGuard: CanActivateChildFn = (childRoute, state: RouterSta
     return true;
   }
   const path = state.url.split(/[?#]/)[0];
-  return !isExcludedFromSsr(path, SSR_EXCLUDE_PATTERNS);
+  return !isExcludedFromSsr(path, getCompiledPatterns(appConfig.ssr?.excludePathPatterns));
 };

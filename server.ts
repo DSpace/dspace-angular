@@ -60,7 +60,7 @@ import {
   getSsrExcludeStrategy,
   isExcludedFromSsr,
 } from './src/app/core/ssr/ssr-exclude.util';
-import { SsrExcludePatterns } from "@dspace/config/ssr-config.interface";
+import { SsrExcludePatterns } from './src/config/ssr-config.interface';
 
 /*
  * Set path for the browser application's dist folder
@@ -538,6 +538,11 @@ function saveToCache(req, page: any) {
     const key = getCacheKey(req);
     // Avoid caching "/reload/[random]" paths (these are hard refreshes after logout)
     if (key.startsWith('/reload')) { return; }
+    // Do not cache paths excluded from SSR (with the 'router' strategy they are rendered as an empty shell, and
+    // search/facet URLs could otherwise fill the caches and push out item pages).
+    if (req.path !== '/' && isExcludedFromSsr(req.path, SSR_EXCLUDE_PATTERNS)) {
+      return;
+    }
     // Only cache a fully rendered 200 response.
     if (req.res.statusCode !== 200) { return; }
 

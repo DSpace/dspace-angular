@@ -4,15 +4,16 @@ import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
 } from '@angular/router';
+import { APP_CONFIG } from '@dspace/config/app-config.interface';
+import { SsrExcludeStrategy } from '@dspace/config/ssr-config.interface';
 
-import { APP_CONFIG } from '../../../config/app-config.interface';
-import { SsrExcludeStrategy } from '../../../config/ssr-config.interface';
 import { clientOnlyGuard } from './client-only.guard';
 
 describe('clientOnlyGuard', () => {
   const excludePathPatterns = [
     { pattern: '^/search' },
-    { pattern: '^/communities/[a-f0-9-]{36}/(browse|search)(/.*)?$', flag: 'i' },
+    { pattern: '^/communities/[a-fA-F0-9-]{36}/(browse|search)(/.*)?$' },
+    { pattern: '^/info/' },
   ];
 
   function runGuard(
@@ -43,8 +44,12 @@ describe('clientOnlyGuard', () => {
       expect(runGuard('server', '/search?query=test')).toBeFalse();
     });
 
-    it('should apply the pattern flag when matching on the server', () => {
+    it('should match case-insensitively hex uuids from the injected app config on the server', () => {
       expect(runGuard('server', '/communities/123E4567-E89B-12D3-A456-426614174000/browse')).toBeFalse();
+    });
+
+    it('should match patterns that only exist in the injected app config on the server', () => {
+      expect(runGuard('server', '/info/privacy', 'privacy')).toBeFalse();
     });
 
     it('should never block the wildcard route, so unknown paths still give a 404', () => {

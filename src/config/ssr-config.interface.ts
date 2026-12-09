@@ -58,7 +58,11 @@ export interface SSRConfig extends Config {
 
   /**
    * Where the `excludePathPatterns` are enforced, see {@link SsrExcludeStrategy}.
-   * Defaults to 'router'.
+   * Defaults to 'server'.
+   *
+   * NOTE: with 'router', every excluded request still bootstraps Angular on the server (more CPU and a much larger
+   * response than the plain CSR shell), so it is more expensive than 'server'. Excluded paths are not stored in the
+   * SSR bot/anonymous caches.
    */
   excludePathStrategy?: SsrExcludeStrategy;
 
