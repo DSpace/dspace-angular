@@ -8,7 +8,11 @@ import { AuthService } from '@dspace/core/auth/auth.service';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
-import { NgxGalleryOptions } from '@kolkov/ngx-gallery';
+import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
+import {
+  TranslateLoader,
+  TranslateModule,
+} from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { MediaViewerImageComponent } from './media-viewer-image.component';
@@ -24,17 +28,17 @@ describe('MediaViewerImageComponent', () => {
   const mockBitstream: Bitstream = Object.assign(new Bitstream(), {
     sizeBytes: 10201,
     content:
-      'https://dspace7.4science.it/dspace-spring-rest/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713/content',
+      'https://demo.dspace.org/server/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713/content',
     format: of(MockBitstreamFormat1),
     bundleName: 'ORIGINAL',
     _links: {
       self: {
         href:
-          'https://dspace7.4science.it/dspace-spring-rest/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713',
+          'https://demo.dspace.org/server/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713',
       },
       content: {
         href:
-          'https://dspace7.4science.it/dspace-spring-rest/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713/content',
+          'https://demo.dspace.org/server/api/core/bitstreams/cf9b0c8e-a1eb-4b65-afd0-567366448713/content',
       },
     },
     id: 'cf9b0c8e-a1eb-4b65-afd0-567366448713',
@@ -60,7 +64,15 @@ describe('MediaViewerImageComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MediaViewerImageComponent],
+      imports: [
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateLoaderMock,
+          },
+        }),
+        MediaViewerImageComponent,
+      ],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         { provide: AuthService, useValue: authService },
@@ -71,7 +83,6 @@ describe('MediaViewerImageComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(MediaViewerImageComponent);
     component = fixture.componentInstance;
-    component.galleryOptions = [new NgxGalleryOptions({})];
     component.galleryImages = component.convertToGalleryImage(
       mockMediaViewerItems,
     );
@@ -81,8 +92,9 @@ describe('MediaViewerImageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should contain a gallery options', () => {
-    expect(component.galleryOptions.length).toBeGreaterThan(0);
+  it('should contain gallery options', () => {
+    expect(component.galleryOptions).toBeTruthy();
+    expect(component.galleryOptions.loop).toBeFalse();
   });
 
   it('should contain an image array', () => {
