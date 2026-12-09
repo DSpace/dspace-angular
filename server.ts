@@ -481,6 +481,17 @@ async function cacheCheck(req, res, next) {
     if (environment.cache.serverSide.debug) {
       console.debug(`REDIS CACHE ${cached ? 'HIT' : 'MISS'} FOR ${req.url}`);
     }
+    if (!cached && durations?.timeToLive > 0 && redisCache) {
+      // Without Redis, waitForFill returns immediately and the page is rendered without waiting.
+      const fill = await redisCache.waitForFill(key, () => res.destroyed || req.socket?.destroyed);
+      cachedCopy = fill.cached?.value;
+      if (fill.token) {
+        holdFillLock(res, key, fill.token);
+      }
+      if (environment.cache.serverSide.debug && fill.cached) {
+        console.debug(`REDIS CACHE FILLED BY ANOTHER RENDER FOR ${req.url}`);
+      }
+    }
     const refreshTime = durations?.refreshWhenTimeBelow;
     if (cached && refreshTime > 0 && cached.remainingTime < refreshTime) {
       // Snapshot the request before Express restores its mounted URL after next('router').
@@ -522,6 +533,24 @@ async function cacheCheck(req, res, next) {
     // (This should send the request on to the handler that rerenders the page via SSR
     next();
   }
+}
+
+interface FillLock { key: string; token: string }
+
+/** Keep the fill lock until the page is cached, or release it if the response ends without a cache write. */
+function holdFillLock(res, key: string, token: string): void {
+  res.locals.redisFillLock = { key, token } as FillLock;
+  res.once('close', () => releaseFillLock(takeFillLock(res)));
+}
+
+function takeFillLock(res): FillLock | undefined {
+  const lock = res.locals?.redisFillLock as FillLock | undefined;
+  delete res.locals?.redisFillLock;
+  return lock;
+}
+
+function releaseFillLock(lock: FillLock | undefined): Promise<void> {
+  return lock && redisCache ? redisCache.releaseFillLock(lock.key, lock.token) : Promise.resolve();
 }
 
 /** Render using a separate response, since the cached response is already sent to the user. */
@@ -592,6 +621,24 @@ function getCacheKey(req): string {
  * @param page page data to save to cache
  */
 function prepareCacheWrite(req, page: string, response): (() => Promise<void>) | undefined {
+  // Waiting requests poll for the page, so release the fill lock only after the page is stored.
+  const fillLock = takeFillLock(response);
+  const write = prepareCacheEntry(req, page, response);
+  if (!fillLock) { return write; }
+  if (!write) {
+    void releaseFillLock(fillLock);
+    return;
+  }
+  return async () => {
+    try {
+      await write();
+    } finally {
+      await releaseFillLock(fillLock);
+    }
+  };
+}
+
+function prepareCacheEntry(req, page: string, response): (() => Promise<void>) | undefined {
   if (redisCacheInitFailed) { return; }
   // Only cache if no one is currently authenticated. This means ONLY public pages can be cached.
   // NOTE: It's not safe to save page data to the cache when a user is authenticated. In that situation,

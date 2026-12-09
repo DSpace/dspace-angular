@@ -18,6 +18,10 @@ import { createClient } from 'redis';
 import { RedisCacheConfig } from '../src/config/cache-config.interface';
 
 const gzipAsync = promisify(gzip);
+/** Bounds both a fill lock and how long concurrent requests wait for its page. */
+export const FILL_LOCK_TIME_TO_LIVE = 15000;
+const FILL_POLL_INTERVAL = 50;
+const COMPARE_AND_DELETE = 'if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) else return 0 end';
 const gunzipAsync = promisify(gunzip);
 
 export interface CachedPage {
@@ -169,14 +173,70 @@ export class RedisSsrCache {
     } finally {
       // A slow render must not delete a lock subsequently acquired by another worker.
       await this.execute('refresh-unlock', () => this.client.eval(
-        'if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) else return 0 end',
-        { keys: [lockKey], arguments: [token] },
+        COMPARE_AND_DELETE, { keys: [lockKey], arguments: [token] },
       ));
     }
   }
 
+  /**
+   * Take the lock for rendering a missing page.
+   * @returns the lock token, null if another worker holds the lock, or undefined if Redis is unavailable.
+   */
+  async tryAcquireFillLock(key: string): Promise<string | null | undefined> {
+    const token = randomUUID();
+    const acquired = await this.execute('fill-lock', () => this.client.set(this.fillLockKey(key), token, {
+      NX: true,
+      PX: FILL_LOCK_TIME_TO_LIVE,
+    }));
+    return acquired === 'OK' ? token : acquired === null ? null : undefined;
+  }
+
+  /** A slow render must not delete a lock subsequently acquired by another worker. */
+  async releaseFillLock(key: string, token: string): Promise<void> {
+    await this.execute('fill-unlock', () => this.client.eval(
+      COMPARE_AND_DELETE, { keys: [this.fillLockKey(key)], arguments: [token] },
+    ));
+  }
+
+  /**
+   * After a cache miss, let one worker render the page while concurrent requests wait for its entry.
+   * Returns the cached page, or the lock token if this request must render. Returns neither when it
+   * should render without the lock: Redis is unavailable, the wait timed out or the client went away.
+   */
+  async waitForFill(key: string, isCancelled: () => boolean = () => false,
+  ): Promise<{ cached?: { value: CachedPage; remainingTime: number }; token?: string }> {
+    const deadline = Date.now() + FILL_LOCK_TIME_TO_LIVE;
+    let token = await this.tryAcquireFillLock(key);
+    while (token === null && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, FILL_POLL_INTERVAL));
+      if (isCancelled()) {
+        return {};
+      }
+      const cached = await this.get(key);
+      if (cached) {
+        return { cached };
+      }
+      // The owner released or lost its lock without storing a page: one waiter takes over.
+      token = await this.tryAcquireFillLock(key);
+    }
+    if (!token) {
+      return {};
+    }
+    // The previous owner may have stored the page just before releasing its lock.
+    const cached = await this.get(key);
+    if (cached) {
+      await this.releaseFillLock(key, token);
+      return { cached };
+    }
+    return { token };
+  }
+
   private pageKey(key: string): string {
     return `${this.config.keyPrefix}page:${key}`;
+  }
+
+  private fillLockKey(key: string): string {
+    return `${this.config.keyPrefix}fill:${key}`;
   }
 
   private async execute<T>(name: string, operation: () => Promise<T>): Promise<T | undefined> {

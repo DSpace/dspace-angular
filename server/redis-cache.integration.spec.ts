@@ -82,6 +82,32 @@ if (process.env.DSPACE_TEST_REDIS_URL) {
       expect(await redis.get(`${prefix}refresh:page`)).toBe('new-owner');
     });
 
+    it('lets one worker fill a missing page while another waits for it', async () => {
+      const owner = await first.waitForFill('page');
+      expect(owner.token).toEqual(jasmine.any(String));
+      const waiting = second.waitForFill('page');
+      await new Promise(resolve => setTimeout(resolve, 120));
+      await first.set('page', value, 10000);
+      await first.releaseFillLock('page', owner.token);
+      const waiter = await waiting;
+      expect(waiter.cached?.value).toEqual(value);
+      expect(waiter.token).toBeUndefined();
+      expect(await redis.get(`${prefix}fill:page`)).toBeNull();
+    });
+
+    it('hands the fill lock to a waiter when the owner stops without a page', async () => {
+      const owner = await first.waitForFill('page');
+      const waiting = second.waitForFill('page');
+      await new Promise(resolve => setTimeout(resolve, 120));
+      await first.releaseFillLock('page', owner.token);
+      const waiter = await waiting;
+      expect(waiter.cached).toBeUndefined();
+      expect(waiter.token).toEqual(jasmine.any(String));
+      expect(await redis.get(`${prefix}fill:page`)).toBe(waiter.token);
+      await first.releaseFillLock('page', owner.token);
+      expect(await redis.get(`${prefix}fill:page`)).toBe(waiter.token);
+    });
+
     it('allows another worker to refresh after a failed render', async () => {
       spyOn(console, 'warn');
       await first.refresh('page', () => Promise.reject(new Error('SSR failed')));

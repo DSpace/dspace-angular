@@ -12,6 +12,7 @@ import {
   CachedPage,
   canCacheSsrRequest,
   createSsrRefreshContext,
+  FILL_LOCK_TIME_TO_LIVE,
   getRedisCacheKey,
   normalizeSsrCacheLanguage,
   RedisSsrCache,
@@ -300,6 +301,76 @@ describe('Redis SSR cache', () => {
     await cache.refresh('key', render);
     expect(render).not.toHaveBeenCalled();
     expect(client.eval).not.toHaveBeenCalled();
+  });
+
+  describe('fill lock', () => {
+    it('lets the first request render with a token and stores the lock with a bounded TTL', async () => {
+      client.get.and.returnValue(Promise.resolve(null));
+      const { cached, token } = await cache.waitForFill('key');
+      expect(cached).toBeUndefined();
+      expect(token).toEqual(jasmine.any(String));
+      expect(client.set).toHaveBeenCalledOnceWith('test:fill:key', token, { NX: true, PX: FILL_LOCK_TIME_TO_LIVE });
+    });
+
+    it('serves the page stored by the lock owner to waiting requests', async () => {
+      client.set.and.returnValue(Promise.resolve(null));
+      client.get.and.returnValues(Promise.resolve(null), Promise.resolve(JSON.stringify(value)));
+      const { cached, token } = await cache.waitForFill('key');
+      expect(cached?.value).toEqual(value);
+      expect(token).toBeUndefined();
+      expect(client.set).toHaveBeenCalledTimes(2);
+    });
+
+    it('lets one waiter take over when the lock disappears without a page', async () => {
+      client.get.and.returnValue(Promise.resolve(null));
+      client.set.and.returnValues(Promise.resolve(null), Promise.resolve('OK'));
+      const { cached, token } = await cache.waitForFill('key');
+      expect(cached).toBeUndefined();
+      expect(token).toEqual(jasmine.any(String));
+    });
+
+    it('serves and unlocks a page stored just before the previous owner released the lock', async () => {
+      client.set.and.returnValues(Promise.resolve(null), Promise.resolve('OK'));
+      client.get.and.returnValues(Promise.resolve(null), Promise.resolve(JSON.stringify(value)));
+      const { cached, token } = await cache.waitForFill('key');
+      expect(cached?.value).toEqual(value);
+      expect(token).toBeUndefined();
+      expect(client.eval).toHaveBeenCalledOnceWith(jasmine.any(String), { keys: ['test:fill:key'], arguments: [jasmine.any(String)] });
+    });
+
+    it('renders without waiting when Redis is unavailable', async () => {
+      client.isReady = false;
+      expect(await cache.waitForFill('key')).toEqual({});
+      expect(client.set).not.toHaveBeenCalled();
+    });
+
+    it('stops waiting when Redis becomes unavailable or the client disconnects', async () => {
+      client.set.and.returnValue(Promise.resolve(null));
+      client.get.and.callFake(() => {
+        client.isReady = false;
+        return Promise.resolve(null);
+      });
+      expect(await cache.waitForFill('key')).toEqual({});
+
+      client.isReady = true;
+      client.get.calls.reset();
+      expect(await cache.waitForFill('key', () => true)).toEqual({});
+      expect(client.get).not.toHaveBeenCalled();
+    });
+
+    it('stops waiting at the lock TTL', async () => {
+      let now = 0;
+      spyOn(Date, 'now').and.callFake(() => (now += FILL_LOCK_TIME_TO_LIVE * 2 / 3));
+      client.set.and.returnValue(Promise.resolve(null));
+      client.get.and.returnValue(Promise.resolve(null));
+      expect(await cache.waitForFill('key')).toEqual({});
+      expect(client.get).toHaveBeenCalledTimes(1);
+    });
+
+    it('releases only its own lock', async () => {
+      await cache.releaseFillLock('key', 'token');
+      expect(client.eval).toHaveBeenCalledOnceWith(jasmine.stringMatching('ARGV\\[1\\]'), { keys: ['test:fill:key'], arguments: ['token'] });
+    });
   });
 
   it('disconnects the Redis connection at shutdown', async () => {
