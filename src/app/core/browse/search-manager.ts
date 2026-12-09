@@ -1,4 +1,12 @@
-import { Injectable } from '@angular/core';
+import {
+  Inject,
+  Injectable,
+} from '@angular/core';
+import {
+  APP_CONFIG,
+  AppConfig,
+} from '@dspace/config/app-config.interface';
+import { AuthorizationFeaturesConfig } from '@dspace/config/discovery-authorization-features-config.interface';
 import { FollowAuthorityMetadata } from '@dspace/config/search-follow-metadata.interface';
 import {
   hasValue,
@@ -6,16 +14,21 @@ import {
 } from '@dspace/shared/utils/empty.util';
 import isArray from 'lodash/isArray';
 import {
+  combineLatest,
   Observable,
   of,
 } from 'rxjs';
 import {
+  catchError,
   map,
   switchMap,
+  take,
 } from 'rxjs/operators';
 import { SearchService } from 'src/app/shared/search/search.service';
 
 import { environment } from '../../../environments/environment';
+import { AuthorizationDataService } from '../data/feature-authorization/authorization-data.service';
+import { FeatureID } from '../data/feature-authorization/feature-id';
 import { ItemDataService } from '../data/item-data.service';
 import { PaginatedList } from '../data/paginated-list.model';
 import { RemoteData } from '../data/remote-data';
@@ -42,6 +55,8 @@ export class SearchManager {
     protected itemService: ItemDataService,
     protected browseService: BrowseService,
     protected searchService: SearchService,
+    protected authorizationService: AuthorizationDataService,
+    @Inject(APP_CONFIG) protected appConfig: AppConfig,
   ) {
   }
 
@@ -63,7 +78,7 @@ export class SearchManager {
     reRequestOnStale = true,
     ...linksToFollow: FollowLinkConfig<T>[]): Observable<RemoteData<SearchObjects<T>>> {
     return this.searchService.search(searchOptions, responseMsToLive, useCachedVersionIfAvailable, reRequestOnStale, ...linksToFollow)
-      .pipe(this.completeSearchObjectsWithExtraData());
+      .pipe(this.completeSearchObjectsWithExtraData(searchOptions?.configuration));
   }
 
 
@@ -78,17 +93,99 @@ export class SearchManager {
     });
   }
 
-  protected completeSearchObjectsWithExtraData<T extends DSpaceObject>() {
+  /**
+   * Complete successful search results with the referenced items (see {@link fetchExtraData}) and the
+   * authorizations configured for the discovery configuration (see {@link fetchConfiguredAuthorizations}),
+   * before emitting them.
+   *
+   * @param configuration the discovery configuration of the search, 'default' if not provided
+   */
+  protected completeSearchObjectsWithExtraData<T extends DSpaceObject>(configuration?: string) {
     return switchMap((searchObjectsRD: RemoteData<SearchObjects<T>>) => {
       if (searchObjectsRD.isSuccess) {
         const items: Item[] = searchObjectsRD.payload.page
           .map((searchResult) => isNotEmpty(searchResult?._embedded?.indexableObject) ? searchResult._embedded.indexableObject : searchResult.indexableObject) as any;
-        return this.fetchExtraData(items).pipe(map(() => {
-          return searchObjectsRD;
-        }));
+        return this.fetchExtraData(items).pipe(
+          switchMap(() => this.fetchConfiguredAuthorizations(items, configuration ?? 'default')),
+          map(() => searchObjectsRD),
+        );
       }
       return of(searchObjectsRD);
     });
+  }
+
+  /**
+   * Prefetch the authorization features configured in `searchResult.discoveryAuthorizationFeaturesConfig` for the given
+   * discovery configuration, with one batched request per group of objects requiring the same features.
+   * Following checks of those features on these objects need no further request.
+   * A failed prefetch is ignored: the features are then checked individually, as usual.
+   *
+   * @param objects       the search result objects
+   * @param configuration the discovery configuration of the search
+   */
+  protected fetchConfiguredAuthorizations<T extends DSpaceObject>(objects: T[], configuration: string): Observable<unknown> {
+    const featuresByType = this.getConfiguredAuthorizationsMap(objects, configuration);
+    if (featuresByType.size === 0) {
+      return of(null);
+    }
+
+    const uuidListsByFeatures = this.groupItemsUuidsByAuthorizations(objects, featuresByType);
+    const requests = [...uuidListsByFeatures.entries()].map(([features, uuidList]: [string[], string[]]) => {
+      const groupObjects = objects.filter((dso: T) => uuidList.includes(dso.id));
+      const type = groupObjects[0].uniqueType;
+      const hrefs = groupObjects.map((dso: T) => dso.self);
+      return this.authorizationService.getAuthorizationForObjects(uuidList, type, features as FeatureID[], undefined, hrefs).pipe(
+        take(1),
+        catchError(() => of(null)),
+      );
+    });
+
+    return combineLatest(requests).pipe(take(1));
+  }
+
+  /**
+   * Group the IDs of the objects by the list of features configured for their unique type
+   *
+   * @param objects        the search result objects
+   * @param featuresByType the features configured for each unique type
+   */
+  private groupItemsUuidsByAuthorizations<T extends DSpaceObject>(objects: T[], featuresByType: Map<string, string[]>): Map<string[], string[]> {
+    const uuidListsByFeatures = new Map<string[], string[]>();
+
+    objects.forEach((object: T) => {
+      const features = featuresByType.get(object.uniqueType);
+      if (hasValue(features)) {
+        uuidListsByFeatures.set(features, [...(uuidListsByFeatures.get(features) ?? []), object.id]);
+      }
+    });
+
+    return uuidListsByFeatures;
+  }
+
+  /**
+   * The features configured for the unique types of the given objects, for the given discovery configuration
+   * (or the 'default' one if it has none)
+   *
+   * @param objects       the search result objects
+   * @param configuration the discovery configuration of the search
+   */
+  private getConfiguredAuthorizationsMap<T extends DSpaceObject>(objects: T[], configuration: string): Map<string, string[]> {
+    const featuresByType = new Map<string, string[]>();
+    const config = this.appConfig.searchResult?.discoveryAuthorizationFeaturesConfig;
+    const configuredForDiscovery: AuthorizationFeaturesConfig = config?.[configuration] ?? config?.default;
+
+    if (!hasValue(configuredForDiscovery)) {
+      return featuresByType;
+    }
+
+    new Set(objects.map((dso: T) => dso?.uniqueType)).forEach((uniqueType: string) => {
+      const features = configuredForDiscovery[uniqueType];
+      if (isNotEmpty(features)) {
+        featuresByType.set(uniqueType, features);
+      }
+    });
+
+    return featuresByType;
   }
 
   protected fetchExtraData<T extends DSpaceObject>(objects: T[]): Observable<any> {
