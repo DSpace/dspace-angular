@@ -30,5 +30,6 @@ export const environment: Partial<BuildConfig> = {
     ],
     enableSearchComponent: false,
     enableBrowseComponent: false,
+    stripScriptsForBots: false,
   },
 };

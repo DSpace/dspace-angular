@@ -28,6 +28,7 @@ export const environment: BuildConfig = {
     ],
     enableSearchComponent: false,
     enableBrowseComponent: false,
+    stripScriptsForBots: false,
   },
 
   // Angular express server settings.
