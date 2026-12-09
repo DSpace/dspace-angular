@@ -48,6 +48,13 @@ export interface SSRConfig extends Config {
   excludePathPatterns:  SsrExcludePatterns[];
 
   /**
+   * Name of a request header with which a reverse proxy or CDN in front of the UI can skip SSR for a request:
+   * a request that has this header with the value "false" gets the client-side rendered page.
+   * Leave empty to ignore such a header.
+   */
+  disableHeader?: string;
+
+  /**
    * Whether to enable rendering of search component on SSR
    */
   enableSearchComponent: boolean;

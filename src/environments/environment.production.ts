@@ -28,6 +28,9 @@ export const environment: Partial<BuildConfig> = {
       { pattern: '^/access-control/' },
       { pattern: '^/health$' },
     ],
+    // Request header with which a reverse proxy or CDN in front of the UI can skip SSR for a request, by sending it
+    // with the value "false". Such a request gets the client-side rendered page.
+    disableHeader: 'X-DSpace-SSR',
     enableSearchComponent: false,
     enableBrowseComponent: false,
   },
