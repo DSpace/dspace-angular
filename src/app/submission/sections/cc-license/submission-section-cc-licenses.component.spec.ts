@@ -210,6 +210,11 @@ describe('SubmissionSectionCcLicensesComponent', () => {
     fixture.detectChanges();
   });
 
+  it('should start with the questions of the first license type when there is no license picker', () => {
+    expect(component.showPicker).toBeFalse();
+    expect(component.data.ccLicense.id).toEqual('test license id 1');
+  });
+
   it('should display a dropdown with the different cc licenses', () => {
     expect(
       de.query(By.css('.ccLicense-select .scrollable-menu button:nth-child(1)')).nativeElement.innerText,
@@ -217,6 +222,83 @@ describe('SubmissionSectionCcLicensesComponent', () => {
     expect(
       de.query(By.css('.ccLicense-select .scrollable-menu button:nth-child(2)')).nativeElement.innerText,
     ).toContain('test license name 2');
+  });
+
+  describe('when a license picker is available', () => {
+
+    const picker: SubmissionCcLicence = {
+      id: 'picker',
+      type: SUBMISSION_CC_LICENSE,
+      name: 'Select a license',
+      fields: [
+        {
+          id: 'license',
+          label: 'picker label',
+          description: '',
+          enums: [
+            { id: 'by-4.0', label: 'CC BY 4.0', description: '' },
+            { id: 'zero-1.0', label: 'CC0 1.0 Universal', description: '' },
+          ],
+        },
+      ],
+      _links: { self: { href: 'picker link' } },
+    };
+
+    beforeEach(() => {
+      component.submissionCcLicenses = [picker, ...submissionCcLicenses];
+      fixture.detectChanges();
+    });
+
+    it('should show the license picker instead of the license types', () => {
+      expect(component.showPicker).toBeTrue();
+      expect(de.query(By.css('div.license'))).toBeTruthy();
+      expect(de.query(By.css('#cc-license-dropdown'))).toBeNull();
+      expect(de.query(By.css('button.help-me-choose'))).toBeTruthy();
+    });
+
+    it('should select a license with a single option', () => {
+      component.selectOption(picker, picker.fields[0], picker.fields[0].enums[1]);
+      expect(component.data.ccLicense).toEqual({ id: 'picker', fields: { license: picker.fields[0].enums[1] } });
+      expect(component.getSelectedCcLicense()).toEqual(picker);
+    });
+
+    describe('when the user asks for help choosing', () => {
+
+      beforeEach(() => {
+        de.query(By.css('button.help-me-choose')).nativeElement.click();
+        fixture.detectChanges();
+      });
+
+      it('should start with the questions of the first license type', () => {
+        expect(component.showPicker).toBeFalse();
+        expect(de.query(By.css('div.license'))).toBeNull();
+        expect(component.data.ccLicense.id).toEqual('test license id 1');
+        expect(de.query(By.css('div.test-field-id-1a'))).toBeTruthy();
+      });
+
+      it('should still allow choosing another license type, below the questions', () => {
+        const names = de.queryAll(By.css('.ccLicense-select .scrollable-menu button'))
+          .map((button) => button.nativeElement.innerText);
+        expect(names).toEqual(['test license name 1', 'test license name 2']);
+        const field = de.query(By.css('div.test-field-id-1a')).nativeElement as HTMLElement;
+        const licenseTypes = de.query(By.css('.ccLicense-select')).nativeElement as HTMLElement;
+        // eslint-disable-next-line no-bitwise
+        expect(field.compareDocumentPosition(licenseTypes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      });
+
+      it('should replace a license chosen in the picker', () => {
+        de.query(By.css('button.know-my-license')).nativeElement.click();
+        component.selectOption(picker, picker.fields[0], picker.fields[0].enums[0]);
+        component.setHelpMeChoose(true);
+        expect(component.data.ccLicense).toEqual({ id: 'test license id 1', fields: {} });
+      });
+
+      it('should allow going back to the license picker', () => {
+        de.query(By.css('button.know-my-license')).nativeElement.click();
+        fixture.detectChanges();
+        expect(component.showPicker).toBeTrue();
+      });
+    });
   });
 
   describe('when a license is selected', () => {
@@ -371,6 +453,43 @@ describe('SubmissionSectionCcLicensesComponent', () => {
       expect(component.data.ccLicense.id).toEqual('cc0');
     });
 
+    const picker: SubmissionCcLicence = {
+      id: 'picker',
+      type: SUBMISSION_CC_LICENSE,
+      name: 'Select a license',
+      fields: [
+        { id: 'license', label: 'license', description: '', enums: ['by-nc-sa-4.0', 'by-nd-3.0-us', 'zero-1.0'].map(enumOption) },
+      ],
+      _links,
+    };
+
+    const restoreWithPicker = (uri: string) => {
+      component.submissionCcLicenses = [picker, cc30, cc40, cc0, mark, sampling];
+      component.sectionData.data = { uri };
+      (component as any).restoreSelectionFromStoredUri();
+    };
+
+    it('should restore a CC license in the license picker', () => {
+      restoreWithPicker('https://creativecommons.org/licenses/by-nc-sa/4.0/');
+      expect(component.data.ccLicense.id).toEqual('picker');
+      expect(component.data.ccLicense.fields.license.id).toEqual('by-nc-sa-4.0');
+      expect(component.helpMeChoose).toBeFalse();
+    });
+
+    it('should restore a ported CC 3.0 and a public domain license in the license picker', () => {
+      restoreWithPicker('https://creativecommons.org/licenses/by-nd/3.0/us/');
+      expect(component.data.ccLicense.fields.license.id).toEqual('by-nd-3.0-us');
+      component.sectionData.data = {};
+      restoreWithPicker('https://creativecommons.org/publicdomain/zero/1.0/');
+      expect(component.data.ccLicense.fields.license.id).toEqual('zero-1.0');
+    });
+
+    it('should restore a license that is not in the license picker with its questions', () => {
+      restoreWithPicker('https://creativecommons.org/licenses/nc-sampling+/1.0/');
+      expect(component.data.ccLicense.id).toEqual('sampling');
+      expect(component.helpMeChoose).toBeTrue();
+    });
+
     it('should leave an unknown uri untouched', () => {
       restore('https://example.org/my-license');
       expect(component.data.ccLicense).toBeUndefined();
@@ -413,7 +532,8 @@ describe('SubmissionSectionCcLicensesComponent', () => {
       spyOn(sectionService, 'updateSectionData').and.callFake((submissionId, sectionId, data) => updatedData = data);
       component.submissionCcLicenses = submissionCcLicenses;
       component.sectionData.data = { uri };
-      component.selectCcLicense(submissionCcLicenses[0]);
+      // The first license is already selected as the default, so select another one
+      component.selectCcLicense(submissionCcLicenses[1]);
       sectionState$.next({ data: updatedData });
       expect(operationsBuilder.remove).toHaveBeenCalledTimes(1);
     });

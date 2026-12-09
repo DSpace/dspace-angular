@@ -1,4 +1,7 @@
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  NgTemplateOutlet,
+} from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -73,6 +76,7 @@ import { renderSectionFor } from '../sections-decorator';
     FormsModule,
     InfiniteScrollModule,
     NgbDropdownModule,
+    NgTemplateOutlet,
     ThemedLoadingComponent,
     TranslateModule,
     VarDirective,
@@ -108,6 +112,16 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
    * Cache of the available Creative Commons licenses.
    */
   submissionCcLicenses: SubmissionCcLicence[] = [];
+
+  /**
+   * ID of the license picker: a license with a single field listing all licenses that can be selected directly.
+   */
+  readonly pickerLicenseId = 'picker';
+
+  /**
+   * Whether the user asked for help choosing a license, i.e. to answer questions instead of using the license picker.
+   */
+  helpMeChoose = false;
 
   /**
    * Reference to NgbModal
@@ -225,6 +239,52 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
   }
 
   /**
+   * The license picker, when provided by the REST API.
+   */
+  get pickerLicense(): SubmissionCcLicence {
+    return this.submissionCcLicenses.find((ccLicense) => ccLicense.id === this.pickerLicenseId);
+  }
+
+  /**
+   * The licenses to choose from when the user asked for help choosing (all licenses except the picker).
+   */
+  get helpMeChooseLicenses(): SubmissionCcLicence[] {
+    return this.submissionCcLicenses.filter((ccLicense) => ccLicense.id !== this.pickerLicenseId);
+  }
+
+  /**
+   * Whether to show the license picker: when it is available and the user didn't ask for help choosing.
+   */
+  get showPicker(): boolean {
+    return hasValue(this.pickerLicense) && !this.helpMeChoose;
+  }
+
+  /**
+   * Switch between the license picker and the questions that help choosing a license.
+   * Asking for help starts with the questions of the default license type (see {@link selectDefaultLicense}).
+   * Going back to the picker keeps the current selection, so a valid license isn't lost.
+   * @param helpMeChoose  whether to show the questions that help choosing a license.
+   */
+  setHelpMeChoose(helpMeChoose: boolean) {
+    this.helpMeChoose = helpMeChoose;
+    if (helpMeChoose && (!hasValue(this.data.ccLicense) || this.data.ccLicense.id === this.pickerLicenseId)) {
+      this.selectDefaultLicense();
+    }
+  }
+
+  /**
+   * Select the default license type, so the user can start answering its questions right away instead of first
+   * having to choose between license types. The REST API returns the newest Creative Commons version first, so the
+   * first license other than the picker is used. The user can still choose another license type afterwards.
+   */
+  selectDefaultLicense() {
+    const defaultLicense = this.helpMeChooseLicenses[0];
+    if (hasValue(defaultLicense)) {
+      this.selectCcLicense(defaultLicense);
+    }
+  }
+
+  /**
    * Get the selected Creative Commons license.
    */
   getSelectedCcLicense(): SubmissionCcLicence {
@@ -244,10 +304,13 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
     if (this.isSelectedOption(ccLicense, field, option)) {
       return;
     }
+    // Options of another license (e.g. the picker after answering questions) don't apply to this license
+    const fields = this.data.ccLicense?.id === ccLicense.id ? this.data.ccLicense.fields : {};
+    this.selectedCcLicense = ccLicense;
     this.updateSectionData({
       ccLicense: {
         id: ccLicense.id,
-        fields: Object.assign({}, this.data.ccLicense.fields, {
+        fields: Object.assign({}, fields, {
           [field.id]: option,
         }),
       },
@@ -264,6 +327,9 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
   getSelectedOption(ccLicense: SubmissionCcLicence, field: Field): Option {
     if (field.id === 'jurisdiction' && this.defaultJurisdiction !== undefined && this.defaultJurisdiction !== 'none') {
       return field.enums.find(option => option.id === this.defaultJurisdiction);
+    }
+    if (this.data.ccLicense?.id !== ccLicense.id) {
+      return undefined;
     }
     return this.data.ccLicense.fields[field.id];
   }
@@ -424,6 +490,14 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
         (licenses) => {
           this.submissionCcLicenses = [...this.submissionCcLicenses, ...licenses];
           this.isLoading = false;
+          // A license selected by answering questions can only be shown with those questions
+          if (hasValue(this.data?.ccLicense) && this.data.ccLicense.id !== this.pickerLicenseId) {
+            this.helpMeChoose = true;
+          }
+          // Without a picker, start with the questions of the default license type, unless a license was stored
+          if (!this.showPicker && !hasValue(this.data?.ccLicense) && !this.storedCcLicenseLink) {
+            this.selectDefaultLicense();
+          }
           this.restoreSelectionFromStoredUri();
           this.ref.detectChanges();
         },
@@ -445,7 +519,20 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
     if (!parsed) {
       return;
     }
-    const license = this.submissionCcLicenses.find((ccLicense) => parsed.matches(ccLicense.name ?? ''));
+    const pickerField = this.pickerLicense?.fields?.[0];
+    const pickerOption = pickerField?.enums?.find((option) => option.id === parsed.pickerOptionId);
+    if (pickerOption) {
+      this.selectedCcLicense = this.pickerLicense;
+      this.updateSectionData({
+        ccLicense: {
+          id: this.pickerLicenseId,
+          fields: { [pickerField.id]: pickerOption },
+        },
+      });
+      return;
+    }
+
+    const license = this.helpMeChooseLicenses.find((ccLicense) => parsed.matches(ccLicense.name ?? ''));
     if (!license) {
       // The license might be on a page that hasn't been loaded yet
       return;
@@ -475,6 +562,8 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
       }
     });
 
+    // The license can only be shown with its questions
+    this.helpMeChoose = true;
     this.selectedCcLicense = license;
     this.updateSectionData({
       ccLicense: {
@@ -490,25 +579,38 @@ export class SubmissionSectionCcLicensesComponent extends SectionModelComponent 
    * Returns null for uris that don't match a known Creative Commons pattern.
    * @param uri the stored license uri
    */
-  private parseCcLicenseUri(uri: string): { unit: string, jurisdiction?: string, matches: (name: string) => boolean } {
+  private parseCcLicenseUri(uri: string): {
+    unit: string, jurisdiction?: string, pickerOptionId: string, matches: (name: string) => boolean
+  } {
     const standard = /creativecommons\.org\/licenses\/([a-z+-]+)\/(\d+\.\d+)(?:\/([a-z_-]+))?/i.exec(uri);
     if (standard) {
+      const unit = standard[1].toLowerCase();
       const version = standard[2];
+      const jurisdiction = standard[3]?.toLowerCase();
       return {
-        unit: standard[1].toLowerCase(),
-        jurisdiction: standard[3]?.toLowerCase(),
+        unit,
+        jurisdiction,
+        pickerOptionId: this.getPickerOptionId(unit, version, jurisdiction),
         matches: (name) => name.includes(`(${version})`),
       };
     }
-    const publicDomain = /creativecommons\.org\/publicdomain\/(zero|mark|certification)\//i.exec(uri);
+    const publicDomain = /creativecommons\.org\/publicdomain\/(zero|mark|certification)\/(\d+\.\d+)(?:\/([a-z_-]+))?/i.exec(uri);
     if (publicDomain) {
       const unit = publicDomain[1].toLowerCase();
       const namePart = { zero: 'cc0', mark: 'mark', certification: 'certification' }[unit];
       return {
         unit,
+        pickerOptionId: this.getPickerOptionId(unit, publicDomain[2], publicDomain[3]?.toLowerCase()),
         matches: (name) => name.toLowerCase().includes(namePart),
       };
     }
     return null;
+  }
+
+  /**
+   * The ID of a license picker option, as provided by the REST API: unit-version[-jurisdiction], e.g. 'by-nc-4.0'.
+   */
+  private getPickerOptionId(unit: string, version: string, jurisdiction?: string): string {
+    return `${unit}-${version}${jurisdiction ? `-${jurisdiction}` : ''}`;
   }
 }

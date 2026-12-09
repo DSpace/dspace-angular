@@ -1,119 +1,140 @@
-@if (submissionCcLicenses) {
-  <div class="mb-4 ccLicense-select">
-    <div ngbDropdown>
-      <input id="cc-license-dropdown"
-        class="form-control"
-        [(ngModel)]="selectedCcLicense.name"
-        placeholder="{{ !storedCcLicenseLink ? ('submission.sections.ccLicense.select' | translate) : ('submission.sections.ccLicense.change' | translate)}}"
-        [ngModelOptions]="{standalone: true}"
-        ngbDropdownToggle
-        role="combobox"
-        #script="ngModel">
-      <div ngbDropdownMenu aria-labelledby="cc-license-dropdown" class="w-100 scrollable-menu"
-        role="menu"
-        infiniteScroll
-        (scroll)="onScroll($event)"
-        [infiniteScrollDistance]="5"
-        [infiniteScrollThrottle]="300"
-        [infiniteScrollUpDistance]="1.5"
-        [fromRoot]="true"
-        [scrollWindow]="false">
-
-        @if(submissionCcLicenses?.length === 0) {
-          <button class="dropdown-item disabled">
-            {{ 'submission.sections.ccLicense.none' | translate }}
+<ng-template #ccLicenseField let-license="license" let-field="field">
+  <div class="mb-4">
+    <div class="d-flex align-items-center mb-2">
+      <div class="fw-bold {{ field.id }}">
+        {{ field.label | translate }}
+      </div>
+      <button
+        type="button"
+        class="btn btn-link p-0 ms-2 lh-1 cc-license-info"
+        [attr.aria-label]="'submission.sections.ccLicense.info' | translate"
+        [title]="'submission.sections.ccLicense.info' | translate"
+        (click)="openInfoModal(infoModal)">
+        <i class="fas fa-question-circle" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ng-template #infoModal>
+      <div>
+        <div class="modal-header mb-4">
+          <div>
+            <h4>
+              {{ field.label | translate }}
+            </h4>
+            <div [innerHTML]="field.description | translate"></div>
+          </div>
+          <button type="button" class="btn-close"
+            (click)="closeInfoModal()" aria-label="Close">
           </button>
-        } @else {
-          @for(license of submissionCcLicenses; track license.id) {
-            <button class="dropdown-item" (click)="selectCcLicense(license)">
-              {{ license.name }}
-            </button>
+        </div>
+        <div class="modal-body">
+          @for (value of field.enums; track value) {
+            <div class="mb-4">
+              <h5>
+                {{ value.label | translate }}
+              </h5>
+              <div [innerHTML]="value.description | translate" class="fw-light"></div>
+            </div>
           }
-        }
-      </div>
-    </div>
-  </div>
-}
-
-@if (getSelectedCcLicense()) {
-  @for (field of getSelectedCcLicense().fields; track field) {
-    <div class="mb-4">
-      <div class="d-flex flex-row">
-        <div class="fw-bold {{ field.id }}">
-          {{ field.label | translate }}
         </div>
-        <button
-          class="btn btn-outline-info btn-sm ms-2"
-          (click)="openInfoModal(infoModal)">
-          <i class="fas fa-question"></i>
-        </button>
       </div>
-      <ng-template #infoModal>
-        <div>
-          <div class="modal-header mb-4">
-            <div>
-              <h4>
-                {{ field.label | translate }}
-              </h4>
-              <div [innerHTML]="field.description | translate"></div>
-            </div>
-            <button type="button" class="btn-close"
-              (click)="closeInfoModal()" aria-label="Close">
-            </button>
-          </div>
-          <div class="modal-body">
-            @for (value of field.enums; track value) {
-              <div class="mb-4">
-                <h5>
-                  {{ value.label | translate }}
-                </h5>
-                <div [innerHTML]="value.description | translate" class="fw-light"></div>
-              </div>
-            }
-          </div>
-        </div>
-      </ng-template>
-      @if (field.enums?.length > 5) {
-        <ds-select [disabled]="field.id === 'jurisdiction' && defaultJurisdiction !== undefined && defaultJurisdiction !== 'none'">
-          <ng-container class="selection" *ngVar="getSelectedOption(getSelectedCcLicense(), field) as option">
-            @if (option) {
-              <span>
+    </ng-template>
+    @if (field.enums?.length > 5) {
+      <ds-select [disabled]="field.id === 'jurisdiction' && defaultJurisdiction !== undefined && defaultJurisdiction !== 'none'">
+        <ng-container class="selection" *ngVar="getSelectedOption(license, field) as option">
+          @if (option) {
+            <span>
+              {{ option.label | translate }}
+            </span>
+          }
+          @if (!option) {
+            <span>
+              {{ 'submission.sections.ccLicense.option.select' | translate }}
+            </span>
+          }
+        </ng-container>
+        <ng-container class="menu">
+          <div class="options-select-menu overflow-auto">
+            @for (option of field.enums; track option) {
+              <button
+                class="dropdown-item"
+                (click)="selectOption(license, field, option)">
                 {{ option.label | translate }}
-              </span>
+              </button>
             }
-            @if (!option) {
-              <span>
-                {{ 'submission.sections.ccLicense.option.select' | translate }}
-              </span>
-            }
-          </ng-container>
-          <ng-container class="menu">
-            <div class="options-select-menu overflow-auto">
-              @for (option of field.enums; track option) {
-                <button
-                  class="dropdown-item"
-                  (click)="selectOption(getSelectedCcLicense(), field, option)">
-                  {{ option.label | translate }}
-                </button>
-              }
-            </div>
-          </ng-container>
-        </ds-select>
-      }
-      @if (field.enums?.length <= 5) {
-        @for (option of field.enums; track option) {
-          <div class="d-flex flex-row m-1">
-            <div (click)="selectOption(getSelectedCcLicense(), field, option)">
-              <input type="radio"
-                title="{{ option.label | translate }}"
-                class="me-1"
-                [checked]="isSelectedOption(getSelectedCcLicense(), field, option)">
-              <span>{{ option.label | translate }}</span>
-            </div>
           </div>
-        }
+        </ng-container>
+      </ds-select>
+    }
+    @if (field.enums?.length <= 5) {
+      @for (option of field.enums; track option) {
+        <div class="d-flex flex-row m-1">
+          <div (click)="selectOption(license, field, option)">
+            <input type="radio"
+              title="{{ option.label | translate }}"
+              class="me-1"
+              [checked]="isSelectedOption(license, field, option)">
+            <span>{{ option.label | translate }}</span>
+          </div>
+        </div>
       }
+    }
+  </div>
+</ng-template>
+
+@if (showPicker) {
+  @for (field of pickerLicense.fields; track field) {
+    <ng-container *ngTemplateOutlet="ccLicenseField; context: { license: pickerLicense, field: field }"></ng-container>
+  }
+  <button type="button" class="btn btn-link px-0 mb-4 help-me-choose" (click)="setHelpMeChoose(true)">
+    {{ 'submission.sections.ccLicense.help-me-choose' | translate }}
+  </button>
+} @else {
+  @if (getSelectedCcLicense() && getSelectedCcLicense().id !== pickerLicenseId) {
+    @for (field of getSelectedCcLicense().fields; track field) {
+      <ng-container *ngTemplateOutlet="ccLicenseField; context: { license: getSelectedCcLicense(), field: field }"></ng-container>
+    }
+  }
+  @if (submissionCcLicenses) {
+    <div class="mb-4 ccLicense-select">
+      <label for="cc-license-dropdown" class="fw-bold mb-1">{{ 'submission.sections.ccLicense.type' | translate }}</label>
+      <div ngbDropdown>
+        <input id="cc-license-dropdown"
+          class="form-control"
+          [(ngModel)]="selectedCcLicense.name"
+          placeholder="{{ !storedCcLicenseLink ? ('submission.sections.ccLicense.select' | translate) : ('submission.sections.ccLicense.change' | translate)}}"
+          [ngModelOptions]="{standalone: true}"
+          ngbDropdownToggle
+          role="combobox"
+          #script="ngModel">
+        <div ngbDropdownMenu aria-labelledby="cc-license-dropdown" class="w-100 scrollable-menu"
+          role="menu"
+          infiniteScroll
+          (scroll)="onScroll($event)"
+          [infiniteScrollDistance]="5"
+          [infiniteScrollThrottle]="300"
+          [infiniteScrollUpDistance]="1.5"
+          [fromRoot]="true"
+          [scrollWindow]="false">
+
+          @if(helpMeChooseLicenses.length === 0) {
+            <button class="dropdown-item disabled">
+              {{ 'submission.sections.ccLicense.none' | translate }}
+            </button>
+          } @else {
+            @for(license of helpMeChooseLicenses; track license.id) {
+              <button class="dropdown-item" (click)="selectCcLicense(license)">
+                {{ license.name }}
+              </button>
+            }
+          }
+        </div>
+      </div>
     </div>
+  }
+  @if (pickerLicense) {
+    <button type="button" class="btn btn-link px-0 mb-4 know-my-license" (click)="setHelpMeChoose(false)">
+      {{ 'submission.sections.ccLicense.know-my-license' | translate }}
+    </button>
   }
 }
 
