@@ -36,6 +36,7 @@ import { VarDirective } from '../../shared/utils/var.directive';
 @Component({
   selector: 'ds-audit-table',
   templateUrl: './audit-table.component.html',
+  styleUrls: ['./audit-table.component.scss'],
   imports: [
     AsyncPipe,
     DatePipe,
