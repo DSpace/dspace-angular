@@ -50,6 +50,7 @@ import {
 import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { FormComponent } from '../../../shared/form/form.component';
 import { FormService } from '../../../shared/form/form.service';
+import { accessConditionLabel } from '../../../shared/utils/access-condition-name.pipe';
 import { SectionFormOperationsService } from '../form/section-form-operations.service';
 import { SectionModelComponent } from '../models/section.model';
 import { SectionDataObject } from '../models/section-data.model';
@@ -336,7 +337,7 @@ export class SubmissionSectionAccessesComponent extends SectionModelComponent {
     for (const accessCondition of this.availableAccessConditionOptions) {
       accessConditionTypeOptions.push(
         {
-          label: accessCondition.name,
+          label: accessConditionLabel(this.translate, accessCondition.name),
           value: accessCondition.name,
         },
       );

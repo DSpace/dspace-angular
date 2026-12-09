@@ -6797,6 +6797,14 @@
 
   "access-control-option-end-date-note": "Select the date until which the related access condition is applied",
 
+  "access-condition-option.openaccess": "Open access",
+
+  "access-condition-option.embargo": "Embargo (open access from a date)",
+
+  "access-condition-option.lease": "Lease (open access until a date)",
+
+  "access-condition-option.administrator": "Administrators only",
+
   "vocabulary-treeview.search.form.add": "Add",
 
   "admin.notifications.publicationclaim.breadcrumbs": "Publication Claim",
