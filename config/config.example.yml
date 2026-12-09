@@ -108,6 +108,8 @@ cache:
   # Restarting the app clears all page caches.
   # NOTE: To control the cache size, use the "max" setting. Keep in mind, individual cached pages are usually small (<100KB).
   # Enabling *both* caches will mean that a page may be cached twice, once in each cache (but may expire at different times via timeToLive).
+  # Each page is cached once per render language, so all active languages share the same "max". On a site with
+  # several active languages, the same "max" holds fewer distinct pages.
   serverSide:
     # Set to true to see all cache hits/misses/refreshes in your console logs. Useful for debugging SSR caching issues.
     debug: false

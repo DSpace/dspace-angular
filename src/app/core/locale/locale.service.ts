@@ -73,6 +73,9 @@ export class LocaleService implements OnDestroy {
   /**
    * Get the language currently used
    *
+   * NOTE: getSsrCacheKey() in ssr-cache-key.ts mirrors this logic to cache server-side rendered pages per language
+   * and must stay in sync with it, otherwise a page could be cached under the wrong language.
+   *
    * @returns {Observable<string>} The language code
    */
   getCurrentLanguageCode(): Observable<string> {
