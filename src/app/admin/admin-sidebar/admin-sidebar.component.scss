@@ -49,13 +49,6 @@
         margin-right: 0;
       }
 
-      // This class must be applied to the innermost block element containing a section or subsection link
-      // (it can be applied together with `sidebar-collapsible-element-inner-wrapper`)
-      .sidebar-item {
-        padding-top: var(--ds-admin-sidebar-item-padding);
-        padding-bottom: var(--ds-admin-sidebar-item-padding);
-      }
-
       // These classes handle the collapsing behavior
       .sidebar-section-wrapper {
 
@@ -118,6 +111,9 @@
       a {
         color: var(--ds-admin-sidebar-link-color);
         text-decoration: none;
+        padding-top: var(--ds-admin-sidebar-item-padding);
+        padding-bottom: var(--ds-admin-sidebar-item-padding);
+        width: 100%;
 
         &:hover, &:focus {
           color: var(--ds-admin-sidebar-link-hover-color);
