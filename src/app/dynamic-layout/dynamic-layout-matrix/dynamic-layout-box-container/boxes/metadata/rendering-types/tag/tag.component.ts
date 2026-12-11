@@ -1,21 +1,18 @@
-
 import {
   Component,
   Inject,
   OnInit,
 } from '@angular/core';
+import { LayoutField } from '@dspace/core/layout/models/box.model';
+import { Item } from '@dspace/core/shared/item.model';
 import { TranslateService } from '@ngx-translate/core';
 
-import { LayoutField } from '../../../../../../../core/layout/models/box.model';
-import { Item } from '../../../../../../../core/shared/item.model';
-import { ChipsComponent } from '../../../../../../../shared/form/chips/chips.component';
-import { Chips } from '../../../../../../../shared/form/chips/models/chips.model';
 import { FieldRenderingType } from '../field-rendering-type';
 import { metadataBoxFieldRendering } from '../metadata-box.decorator';
 import { RenderingTypeStructuredDirective } from '../rendering-type-structured.directive';
 
 /**
- * This component renders the tag metadata fields
+ * This component renders the tag metadata fields as plain, non-interactive button-like labels
  */
 @metadataBoxFieldRendering(FieldRenderingType.TAG)
 @Component({
@@ -23,16 +20,13 @@ import { RenderingTypeStructuredDirective } from '../rendering-type-structured.d
   selector: 'span[ds-tag]',
   templateUrl: './tag.component.html',
   styleUrls: ['./tag.component.scss'],
-  imports: [
-    ChipsComponent,
-  ],
 })
 export class TagComponent extends RenderingTypeStructuredDirective implements OnInit {
 
   /**
-  * This is the chips component which will be rendered in the template
-  */
-  public chips: Chips;
+   * The values to be rendered as tags
+   */
+  public values: string[] = [];
 
   constructor(
     @Inject('fieldProvider') public fieldProvider: LayoutField,
@@ -45,22 +39,14 @@ export class TagComponent extends RenderingTypeStructuredDirective implements On
   }
 
   /**
-  * Initializes chips only for the rendered index value if indexToBeRendered is set or
-  * it initializes chips for all values.
-  */
+   * Initializes the values only for the rendered index if indexToBeRendered is set,
+   * otherwise for all values.
+   */
   ngOnInit() {
-    if ( this.indexToBeRendered > 0 ) {
-      this.initChips([this.metadataValues[this.indexToBeRendered]]);
+    if (this.indexToBeRendered > 0) {
+      this.values = [this.metadataValues[this.indexToBeRendered]];
     } else {
-      this.initChips(this.metadataValues);
+      this.values = this.metadataValues;
     }
-  }
-
-  /**
-  * Creates the chips component with the required values
-  * @params initChipsValues values to be rendered in chip items
-  */
-  private initChips(initChipsValues: string[]): void {
-    this.chips = new Chips(initChipsValues,'value');
   }
 }

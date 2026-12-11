@@ -21,7 +21,6 @@ import { fadeInOut } from '../../../../../app/shared/animations/fade';
 import { ErrorComponent } from '../../../../../app/shared/error/error.component';
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../../../app/shared/object-collection/shared/listable-object/listable-object-component-loader.component';
-import { VarDirective } from '../../../../../app/shared/utils/var.directive';
 
 @Component({
   selector: 'ds-themed-item-page',
@@ -46,7 +45,6 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     ThemedItemAlertsComponent,
     ThemedLoadingComponent,
     TranslateModule,
-    VarDirective,
   ],
 })
 export class ItemPageComponent extends BaseComponent {

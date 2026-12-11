@@ -93,15 +93,18 @@ describe('OsmapComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should extract coordinates from the first metadata group element', () => {
-    expect(component.coordinates).toEqual(['POINT(12.4924 41.8902)', 'POINT(2.3522 48.8566)']);
+  const allValues = [
+    'POINT(12.4924 41.8902)',
+    'POINT(2.3522 48.8566)',
+    '{westlimit=12.23, southlimit=41.75, eastlimit=12.85, northlimit=42.02}',
+  ];
+
+  it('should hand the values of all group elements to the map, for both points and bounding boxes', () => {
+    expect(component.coordinates).toEqual(allValues);
+    expect(component.bboxes).toEqual(allValues);
   });
 
-  it('should extract bounding boxes from the second metadata group element', () => {
-    expect(component.bboxes).toEqual(['{westlimit=12.23, southlimit=41.75, eastlimit=12.85, northlimit=42.02}']);
-  });
-
-  it('should report hasData as true when coordinates are present', () => {
+  it('should report hasData as true when values are present', () => {
     expect(component.hasData).toBeTrue();
   });
 
@@ -109,6 +112,45 @@ describe('OsmapComponent', () => {
     component.coordinates = [];
     component.bboxes = [];
     expect(component.hasData).toBeFalse();
+  });
+
+  describe('when the element order is reversed', () => {
+    beforeEach(async () => {
+      const reversedField = {
+        ...mockField,
+        metadataGroup: {
+          leading: 'dcterms.spatial.bbox',
+          elements: [...mockField.metadataGroup.elements].reverse(),
+        },
+      };
+
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({
+        imports: [
+          OsmapComponent,
+          TranslateModule.forRoot(),
+        ],
+        providers: [
+          { provide: 'fieldProvider', useValue: reversedField },
+          { provide: 'itemProvider', useValue: testItem },
+          { provide: 'renderingSubTypeProvider', useValue: '' },
+          { provide: 'tabNameProvider', useValue: '' },
+        ],
+      }).overrideComponent(OsmapComponent, {
+        remove: {
+          imports: [GeospatialMapComponent],
+        },
+      }).compileComponents();
+
+      fixture = TestBed.createComponent(OsmapComponent);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+    });
+
+    it('should hand the same values to the map regardless of the order', () => {
+      expect([...component.coordinates].sort()).toEqual([...allValues].sort());
+      expect([...component.bboxes].sort()).toEqual([...allValues].sort());
+    });
   });
 
   describe('when no bounding box element is configured', () => {
@@ -154,12 +196,9 @@ describe('OsmapComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should have empty bboxes when only one element is configured', () => {
-      expect(component.bboxes).toEqual([]);
-    });
-
-    it('should still extract coordinates', () => {
+    it('should only contain the values of the configured element', () => {
       expect(component.coordinates).toEqual(['POINT(12.4924 41.8902)', 'POINT(2.3522 48.8566)']);
+      expect(component.bboxes).toEqual(['POINT(12.4924 41.8902)', 'POINT(2.3522 48.8566)']);
     });
   });
 });

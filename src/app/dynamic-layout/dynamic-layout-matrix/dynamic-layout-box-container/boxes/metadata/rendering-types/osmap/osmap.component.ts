@@ -16,12 +16,10 @@ import { MetadataGroupComponent } from '../metadataGroup/metadata-group.componen
 /**
  * This component renders geospatial metadata fields using an OpenStreetMap view.
  *
- * It expects a metadata group configuration where the elements define:
- * - coordinate metadata fields
- * - bounding box metadata fields
- *
- * The first element in the metadata group is treated as coordinates,
- * the second (if present) as bounding boxes.
+ * It expects a metadata group configuration whose elements contain coordinate
+ * (WKT POINT) and/or bounding box values. All values are handed to the map component,
+ * which recognises points and bounding boxes itself, so the order of the elements
+ * in the group is irrelevant.
  */
 @metadataBoxFieldRendering(FieldRenderingType.OSMAP)
 @Component({
@@ -61,20 +59,19 @@ export class OsmapComponent extends MetadataGroupComponent implements OnInit {
   }
 
   /**
-   * Extract coordinates and bounding boxes from the metadata group elements.
-   * The first element is treated as coordinate metadata,
-   * the second (if present) as bounding box metadata.
+   * Extract the values of all the metadata group elements. As in the item page geospatial field,
+   * the same values are handed to the map for both points and bounding boxes: the map component
+   * parses each value and ignores those that are not valid for the given type, so the order
+   * of the elements in the group is irrelevant.
    */
   private extractGeospatialData(): void {
-    const elements = this.field.metadataGroup?.elements || [];
+    const values: string[] = (this.field.metadataGroup?.elements || [])
+      .map(element => this.item.allMetadataValues(element.metadata))
+      .reduce((acc, val) => acc.concat(val), [])
+      .filter(Boolean);
 
-    if (elements.length > 0) {
-      this.coordinates = this.item.allMetadataValues(elements[0].metadata).filter(Boolean);
-    }
-
-    if (elements.length > 1) {
-      this.bboxes = this.item.allMetadataValues(elements[1].metadata).filter(Boolean);
-    }
+    this.coordinates = values;
+    this.bboxes = values;
   }
 
   /**

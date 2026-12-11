@@ -78,25 +78,28 @@ describe('TagComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should have chips', () => {
-    const chips = fixture.debugElement.query(By.css('ds-chips'));
-    expect(chips).toBeTruthy();
+  it('should not use the chips component', () => {
+    expect(fixture.debugElement.query(By.css('ds-chips'))).toBeNull();
   });
 
-  it('should have the right chip values if it has no indexToBeRendered', () => {
-    const chipLabelsFound = fixture.debugElement.queryAll(By.css('p.chip-label'));
-    expect(chipLabelsFound.length).toBe(2);
-    expect(chipLabelsFound[0].nativeElement.textContent).toContain('HKU');
-    expect(chipLabelsFound[1].nativeElement.textContent).toContain('ASDF');
+  it('should render all values as non-interactive tags if it has no indexToBeRendered', () => {
+    const tags = fixture.debugElement.queryAll(By.css('div[role="listitem"] span.nav-link'));
+    expect(tags.length).toBe(2);
+    expect(tags[0].nativeElement.textContent).toContain('HKU');
+    expect(tags[1].nativeElement.textContent).toContain('ASDF');
+    tags.forEach((tag) => {
+      expect(tag.nativeElement.getAttribute('tabindex')).toBeNull();
+      expect(tag.nativeElement.getAttribute('title')).toBeNull();
+    });
   });
 
-  it('should render single chip item if it has indexToBeRendered', () => {
+  it('should render a single tag if it has indexToBeRendered', () => {
     component.indexToBeRendered = 1;
     component.ngOnInit();
     fixture.detectChanges();
 
-    const chipLabelsFound = fixture.debugElement.queryAll(By.css('p.chip-label'));
-    expect(chipLabelsFound.length).toBe(1);
-    expect(chipLabelsFound[0].nativeElement.textContent).toContain('ASDF');
+    const tags = fixture.debugElement.queryAll(By.css('div[role="listitem"] span.nav-link'));
+    expect(tags.length).toBe(1);
+    expect(tags[0].nativeElement.textContent).toContain('ASDF');
   });
 });
