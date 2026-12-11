@@ -1,0 +1,11 @@
+<div [class]="'d-flex flex-column mt-1 ' + valueStyle">
+  @if (values?.length) {
+    <div role="list" class="nav nav-pills d-flex flex-column flex-sm-row">
+      @for (value of values; track $index) {
+        <div role="listitem" class="nav-item me-2 mb-1">
+          <span class="flex-sm-fill text-sm-center nav-link active bg-info">{{ value }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>
