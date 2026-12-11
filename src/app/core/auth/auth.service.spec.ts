@@ -52,6 +52,8 @@ import {
 import { getMockTranslateService } from '../testing/translate.service.mock';
 import { createSuccessfulRemoteDataObject$ } from '../utilities/remote-data.utils';
 import {
+  CheckAuthenticationTokenAction,
+  RetrieveAuthMethodsSuccessAction,
   SetUserAsIdleAction,
   UnsetUserAsIdleAction,
 } from './auth.actions';
@@ -63,7 +65,10 @@ import {
 import { AuthRequestService } from './auth-request.service';
 import { AuthMethod } from './models/auth.method';
 import { AuthStatus } from './models/auth-status.model';
-import { AuthTokenInfo } from './models/auth-token-info.model';
+import {
+  AuthTokenInfo,
+  TOKENITEM,
+} from './models/auth-token-info.model';
 import {
   getAuthenticationToken,
   isAuthenticated,
@@ -193,6 +198,19 @@ describe('AuthService test', () => {
       authService = TestBed.inject(AuthService);
       mockStore = TestBed.inject(Store) as MockStore<CoreState>;
       mockStore.setState(initialState);
+    });
+
+    it('should become ready after anonymous authentication initialization without a loaded flag', () => {
+      const pending = authReducer(undefined, new CheckAuthenticationTokenAction());
+      mockStore.setState({ core: { auth: pending } } as any);
+      const results: boolean[] = [];
+      const subscription = authService.isAuthenticationReady().subscribe((ready) => results.push(ready));
+      const anonymous = authReducer(pending, new RetrieveAuthMethodsSuccessAction([]));
+      expect(anonymous.loaded).toBeFalse();
+      expect(anonymous.authenticated).toBeFalse();
+      mockStore.setState({ core: { auth: anonymous } } as any);
+      expect(results).toEqual([false, true]);
+      subscription.unsubscribe();
     });
 
     it('should return the authentication status object when user credentials are correct', () => {
@@ -428,6 +446,36 @@ describe('AuthService test', () => {
     it('should save token into storage', () => {
       authService.storeToken(token);
       expect(storage.set).toHaveBeenCalled();
+    });
+
+    describe('the token cookie', () => {
+      afterEach(() => {
+        delete (window as any).nativeWindow;
+      });
+
+      it('should be Secure and SameSite=Lax when the UI is served over https', () => {
+        Object.defineProperty(window, 'nativeWindow', {
+          get: () => ({ location: { protocol: 'https:' } }),
+          configurable: true,
+        });
+        authService.storeToken(token);
+        expect(storage.set).toHaveBeenCalledWith(TOKENITEM, token, jasmine.objectContaining({
+          secure: true,
+          sameSite: 'lax',
+        }));
+      });
+
+      it('should not be Secure when the UI is served over http', () => {
+        Object.defineProperty(window, 'nativeWindow', {
+          get: () => ({ location: { protocol: 'http:' } }),
+          configurable: true,
+        });
+        authService.storeToken(token);
+        expect(storage.set).toHaveBeenCalledWith(TOKENITEM, token, jasmine.objectContaining({
+          secure: false,
+          sameSite: 'lax',
+        }));
+      });
     });
 
     it('should remove token from storage', () => {

@@ -7,15 +7,23 @@ import {
   isNotEmpty,
 } from '@dspace/shared/utils/empty.util';
 import {
+  EMPTY,
   Observable,
   of,
+  throwError,
 } from 'rxjs';
 import {
   catchError,
+  expand,
+  filter,
   map,
+  reduce,
+  shareReplay,
   switchMap,
+  take,
 } from 'rxjs/operators';
 
+import { AuthService } from '../../auth/auth.service';
 import { dataService } from '../../cache/builders/build-decorators';
 import { RemoteDataBuildService } from '../../cache/builders/remote-data-build.service';
 import { RequestParam } from '../../cache/models/request-param.model';
@@ -38,7 +46,11 @@ import { RemoteData } from '../remote-data';
 import { RequestService } from '../request.service';
 import { SiteDataService } from '../site-data.service';
 import { AuthorizationSearchParams } from './authorization-search-params';
-import { oneAuthorizationMatchesFeature } from './authorization-utils';
+import {
+  authorizationFeatureIds,
+  getSucceededPageOrThrow,
+  oneAuthorizationMatchesFeature,
+} from './authorization-utils';
 import { FeatureID } from './feature-id';
 
 /**
@@ -53,12 +65,21 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
 
   private searchData: SearchDataImpl<Authorization>;
 
+  /**
+   * The IDs of the features granted anonymously on an object, keyed by object URL and
+   * re-request setting. A page checks several features on the same object (e.g. two per
+   * bitstream on an item page); each entry lets all of those checks share one search and one
+   * resolution of the embedded features, instead of repeating that work for every feature.
+   */
+  private anonymousFeatureIds = new Map<string, { expiresAt: number; featureIds$: Observable<Set<string>> }>();
+
   constructor(
     protected requestService: RequestService,
     protected rdbService: RemoteDataBuildService,
     protected objectCache: ObjectCacheService,
     protected halService: HALEndpointService,
     protected siteService: SiteDataService,
+    protected authService: AuthService,
   ) {
     super('authorizations', requestService, rdbService, objectCache, halService);
 
@@ -69,6 +90,7 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
    * Set all authorization requests to stale
    */
   invalidateAuthorizationsRequestCache() {
+    this.anonymousFeatureIds.clear();
     this.requestService.setStaleByHrefSubstring(this.linkPath);
   }
 
@@ -85,6 +107,115 @@ export class AuthorizationDataService extends BaseDataService<Authorization> imp
    *                                    requested after the response becomes stale
    */
   isAuthorized(featureId?: FeatureID, objectUrl?: string, ePersonUuid?: string, useCachedVersionIfAvailable = true, reRequestOnStale = true): Observable<boolean> {
+    if (hasValue(featureId) && hasNoValue(ePersonUuid)) {
+      // An unresolved authentication state must never be mistaken for an anonymous visitor.
+      return this.authService.isAuthenticationReady().pipe(
+        filter((ready: boolean) => ready),
+        take(1),
+        switchMap(() => this.authService.isAuthenticated().pipe(take(1))),
+        switchMap((authenticated: boolean) => authenticated
+          ? this.checkAuthorization(featureId, objectUrl, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale)
+          : this.checkAnonymousAuthorization(featureId, objectUrl, useCachedVersionIfAvailable, reRequestOnStale)),
+      );
+    }
+    return this.checkAuthorization(featureId, objectUrl, ePersonUuid, useCachedVersionIfAvailable, reRequestOnStale);
+  }
+
+  /**
+   * Anonymous feature checks for the same object share one unfiltered REST search, and the
+   * feature IDs resolved from it (see {@link getAnonymousFeatureIds}).
+   * A failed batch (including a custom feature throwing on the backend) falls back to the
+   * original individual feature check.
+   */
+  private checkAnonymousAuthorization(featureId: FeatureID, objectUrl: string, useCachedVersionIfAvailable: boolean, reRequestOnStale: boolean): Observable<boolean> {
+    const objectUrl$ = hasValue(objectUrl) ? of(objectUrl) : this.siteService.find().pipe(map((site) => site.self));
+    return objectUrl$.pipe(
+      take(1),
+      // Retrieve the IDs of all features granted on the object, shared with other checks on it
+      switchMap((url: string) => this.getAnonymousFeatureIds(url, useCachedVersionIfAvailable, reRequestOnStale)),
+      // The requested feature is granted if its ID is among them
+      map((featureIds: Set<string>) => featureIds.has(featureId.valueOf())),
+      // Any failure along the way: ask the backend about this single feature instead
+      catchError(() => this.checkAuthorization(featureId, objectUrl, undefined, useCachedVersionIfAvailable, reRequestOnStale)),
+    );
+  }
+
+  /**
+   * Retrieve the IDs of all features granted anonymously on an object.
+   * Concurrent and later calls for the same object reuse the same observable until it expires
+   * with the underlying response, so the search and the feature resolution happen only once.
+   * The request cache still handles the HTTP request itself (deduplication, SSR transfer state).
+   * A failed lookup is removed, so that the next check retries it rather than replaying the error.
+   */
+  private getAnonymousFeatureIds(url: string, useCachedVersionIfAvailable: boolean, reRequestOnStale: boolean): Observable<Set<string>> {
+    const key = `${url}|${reRequestOnStale}`;
+    const now = Date.now();
+    const cached = this.anonymousFeatureIds.get(key);
+    if (useCachedVersionIfAvailable && hasValue(cached) && cached.expiresAt > now) {
+      return cached.featureIds$;
+    }
+    const entry = {
+      // BaseDataService may leave responseMsToLive unset; RequestService then uses 15 minutes too
+      expiresAt: now + (this.responseMsToLive ?? 15 * 60 * 1000),
+      featureIds$: undefined as Observable<Set<string>>,
+    };
+    entry.featureIds$ = this.findAllAuthorizationsForObject(url, useCachedVersionIfAvailable, reRequestOnStale).pipe(
+      // Resolve the embedded feature of each authorization to its ID
+      authorizationFeatureIds,
+      // Forget a failed lookup, unless it has already been replaced
+      catchError((error: unknown) => {
+        if (this.anonymousFeatureIds.get(key) === entry) {
+          this.anonymousFeatureIds.delete(key);
+        }
+        return throwError(() => error);
+      }),
+      // Run the lookup once and replay its result to every check on this object
+      shareReplay({ bufferSize: 1, refCount: false }),
+    );
+    this.removeExpiredAnonymousFeatureIds(now);
+    this.anonymousFeatureIds.set(key, entry);
+    return entry.featureIds$;
+  }
+
+  /**
+   * Remove expired entries, so that browsing many objects does not grow the map indefinitely.
+   */
+  private removeExpiredAnonymousFeatureIds(now: number): void {
+    this.anonymousFeatureIds.forEach((entry, key) => {
+      if (entry.expiresAt <= now) {
+        this.anonymousFeatureIds.delete(key);
+      }
+    });
+  }
+
+  /**
+   * Retrieve all {@link Authorization}s granted on an object, following every page before
+   * completing, so that a feature is never considered absent because it is on a later page.
+   * Errors if any page fails.
+   */
+  private findAllAuthorizationsForObject(url: string, useCachedVersionIfAvailable: boolean, reRequestOnStale: boolean): Observable<Authorization[]> {
+    const firstPage$ = this.searchByObject(undefined, url, undefined, { elementsPerPage: 100 },
+      useCachedVersionIfAvailable, reRequestOnStale, followLink('feature'));
+    return firstPage$.pipe(
+      getSucceededPageOrThrow,
+      // Request the next page for as long as the current one links to it
+      expand((page: PaginatedList<Authorization>) => {
+        if (!page.next) {
+          return EMPTY;
+        }
+        const nextPage$ = this.findListByHref(page.next, {}, useCachedVersionIfAvailable, reRequestOnStale, followLink('feature'));
+        this.addDependency(nextPage$, of(url));
+        return nextPage$.pipe(getSucceededPageOrThrow);
+      }),
+      // Combine the authorizations of all pages into one list
+      reduce((authorizations: Authorization[], page: PaginatedList<Authorization>) => [...authorizations, ...page.page], []),
+    );
+  }
+
+  /**
+   * Perform the actual authorization lookup for a single feature against the REST API.
+   */
+  private checkAuthorization(featureId?: FeatureID, objectUrl?: string, ePersonUuid?: string, useCachedVersionIfAvailable = true, reRequestOnStale = true): Observable<boolean> {
     return this.searchByObject(featureId, objectUrl, ePersonUuid, {}, useCachedVersionIfAvailable, reRequestOnStale, followLink('feature')).pipe(
       getFirstCompletedRemoteData(),
       map((authorizationRD) => {

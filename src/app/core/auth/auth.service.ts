@@ -86,6 +86,7 @@ import {
   getRedirectUrl,
   isAuthenticated,
   isAuthenticatedLoaded,
+  isAuthenticationBlocking,
   isIdle,
   isTokenRefreshing,
 } from './selectors';
@@ -188,6 +189,15 @@ export class AuthService {
    */
   public isAuthenticationLoaded(): Observable<boolean> {
     return this.store.pipe(select(isAuthenticatedLoaded));
+  }
+
+  /**
+   * Whether authentication initialization has finished, including anonymous sessions.
+   * Uses the same readiness condition as application initialization; anonymous sessions
+   * can finish loading their authentication methods without setting the loaded flag.
+   */
+  public isAuthenticationReady(): Observable<boolean> {
+    return this.store.pipe(select(isAuthenticationBlocking), map((blocking) => blocking === false));
   }
 
   /**
@@ -497,7 +507,13 @@ export class AuthService {
 
     // Set the cookie expire date
     const expires = new Date(expireDate);
-    const options: Cookies.CookieAttributes = { expires: expires };
+    // Secure on HTTPS, so the token is never sent over plain HTTP; Lax still allows the top-level GET
+    // navigations used by external authentication redirects
+    const options: Cookies.CookieAttributes = {
+      expires: expires,
+      secure: this._window.nativeWindow?.location?.protocol === 'https:',
+      sameSite: 'lax',
+    };
 
     // Save cookie with the token
     return this.storage.set(TOKENITEM, token, options);
