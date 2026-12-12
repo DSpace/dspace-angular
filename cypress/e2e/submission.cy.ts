@@ -123,7 +123,7 @@ describe('New Submission page', () => {
     cy.get('input#dc_title').type('DSpace logo uploaded via e2e tests');
     cy.get('input#dc_date_issued_year').type('2022');
     cy.get('input[name="dc.type"]').click();
-    cy.get('.dropdown-menu').should('be.visible').contains('button', 'Other').click();
+    cy.get('.dropdown-menu').should('be.visible').contains('button', 'Animation').click();
 
     // Confirm the required license by checking checkbox
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
