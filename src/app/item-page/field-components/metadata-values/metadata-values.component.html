@@ -23,7 +23,8 @@
 <ng-template #searchlink let-value="value">
   <a class="ds-search-link"
      [routerLink]="['/search']"
-     [queryParams]="getSearchQueryParams(value)">{{ value }}</a>
+     [queryParams]="getSearchQueryParams(value)"
+     rel="nofollow">{{ value }}</a>
 </ng-template>
 
 <!-- Render value as markdown -->
