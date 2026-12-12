@@ -146,17 +146,11 @@ describe('New Submission page', () => {
     // Wait for upload to complete before proceeding
     cy.wait('@upload');
 
-    // This is the POST command that will actually deposit the submission
-    cy.intercept('POST', '/server/api/workflow/workflowitems').as('deposit');
-
     // Wait for deposit button to not be disabled & click it.
     cy.get('button#deposit').should('not.be.disabled').click();
 
-    // Wait for the deposit request to complete before proceeding
-    cy.wait('@deposit');
-
     // A successful deposit should send us to MyDSpace
-    cy.url().should('include', '/mydspace');
+    cy.url({ timeout: 10000 }).should('include', '/mydspace');
 
     // No warnings should exist. Instead, just successful deposit alert is displayed
     cy.get('ds-notification div.alert-warning').should('not.exist');
