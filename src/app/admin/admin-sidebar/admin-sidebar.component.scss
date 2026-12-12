@@ -108,6 +108,11 @@
       .ds-menu-item {
       }
 
+      #sidebar-header-container .sidebar-item {
+        padding-top: var(--ds-admin-sidebar-item-padding);
+        padding-bottom: var(--ds-admin-sidebar-item-padding);
+      }
+
       a {
         color: var(--ds-admin-sidebar-link-color);
         text-decoration: none;
