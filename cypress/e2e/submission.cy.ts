@@ -125,9 +125,11 @@ describe('New Submission page', () => {
       cy.loginViaForm(DSPACE_TEST_SUBMIT_USER, DSPACE_TEST_SUBMIT_USER_PASSWORD);
     });
 
-    // Fill out all required fields (Title, Date)
+    // Fill out all required fields (Title, Date, Type)
     cy.get('input#dc_title').type('DSpace logo uploaded via e2e tests');
     cy.get('input#dc_date_issued_year').type('2022');
+    cy.get('input[name="dc.type"]').click();
+    cy.get('.dropdown-menu').should('be.visible').contains('button', 'Other').click();
 
     // Confirm the required license by checking checkbox
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
@@ -150,8 +152,17 @@ describe('New Submission page', () => {
     // Wait for upload to complete before proceeding
     cy.wait('@upload');
 
+    // This is the POST command that will actually deposit the submission
+    cy.intercept('POST', '/server/api/workflow/workflowitems').as('deposit');
+
     // Wait for deposit button to not be disabled & click it.
     cy.get('button#deposit').should('not.be.disabled').click();
+
+    // Wait for the deposit request to complete before proceeding
+    cy.wait('@deposit');
+
+    // A successful deposit should send us to MyDSpace
+    cy.url().should('include', '/mydspace');
 
     // No warnings should exist. Instead, just successful deposit alert is displayed
     cy.get('ds-notification div.alert-warning').should('not.exist');
