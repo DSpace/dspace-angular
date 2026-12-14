@@ -324,16 +324,23 @@ function serverSideRender(req, res, next, sendToUser: boolean = true) {
         // control to solve.
         console.warn('Warning [ERR_HTTP_HEADERS_SENT]: Tried to set headers after they were sent to the client');
       } else {
-        console.warn('Error in server-side rendering (SSR)');
+        // Log the failure once, as a single message that names the request.
+        const fallback = sendToUser ? ' Falling back to serving direct client-side rendering (CSR).' : '';
         if (hasValue(err)) {
-          console.warn('Error details : ', err);
+          console.warn(`Error in server-side rendering (SSR) of ${originalUrl}.${fallback} Error details : `, err);
+        } else {
+          console.warn(`Error in server-side rendering (SSR) of ${originalUrl}.${fallback}`);
         }
         if (sendToUser) {
-          console.warn('Falling back to serving direct client-side rendering (CSR).');
           clientSideRender(req, res);
         }
       }
-      next(err);
+      // Only hand the error to Express when no response has been sent. Once a response is out (CSR
+      // fallback, redirect or cached copy), the default Express error handler can no longer respond:
+      // it would only print the same stack trace a second time and destroy the client's socket.
+      if (hasValue(err) && !res.headersSent) {
+        next(err);
+      }
     });
 }
 
