@@ -187,6 +187,7 @@ export function app() {
     target: `${REST_BASE_URL}/sitemaps`,
     pathRewrite: path => path.replace(environment.ui.nameSpace, '/'),
     changeOrigin: true,
+    logLevel: 'warn',
   }));
 
   /**
@@ -196,6 +197,7 @@ export function app() {
     target: `${REST_BASE_URL}`,
     pathRewrite: path => path.replace(environment.ui.nameSpace, '/'),
     changeOrigin: true,
+    logLevel: 'warn',
   }));
 
   /**
@@ -255,7 +257,9 @@ function ngApp(req, res, next) {
     serverSideRender(req, res, next);
   } else {
     // If preboot is disabled, just serve the client
-    console.log('Universal off, serving for direct client-side rendering (CSR)');
+    if (environment.debug) {
+      console.log('Universal off, serving for direct client-side rendering (CSR)');
+    }
     clientSideRender(req, res);
   }
 }

@@ -75,7 +75,9 @@ export class ServerHardRedirectService extends HardRedirectService {
         status = 302;
       }
 
-      console.info(`Redirecting from ${this.req.url} to ${redirectUrl} with ${status}`);
+      if (this.appConfig.debug) {
+        console.info(`Redirecting from ${this.req.url} to ${redirectUrl} with ${status}`);
+      }
 
       this.res.redirect(status, redirectUrl);
       this.res.end();
