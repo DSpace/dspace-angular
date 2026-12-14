@@ -119,9 +119,11 @@ describe('New Submission page', () => {
     // This page is restricted, so we will be shown the login form. Fill it out & submit.
     cy.loginViaForm(Cypress.env('DSPACE_TEST_SUBMIT_USER'), Cypress.env('DSPACE_TEST_SUBMIT_USER_PASSWORD'));
 
-    // Fill out all required fields (Title, Date)
+    // Fill out all required fields (Title, Date, Type)
     cy.get('input#dc_title').type('DSpace logo uploaded via e2e tests');
     cy.get('input#dc_date_issued_year').type('2022');
+    cy.get('input[name="dc.type"]').click();
+    cy.get('.dropdown-menu').should('be.visible').contains('button', 'Other').click();
 
     // Confirm the required license by checking checkbox
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
@@ -146,6 +148,9 @@ describe('New Submission page', () => {
 
     // Wait for deposit button to not be disabled & click it.
     cy.get('button#deposit').should('not.be.disabled').click();
+
+    // A successful deposit should send us to MyDSpace
+    cy.url({ timeout: 10000 }).should('include', '/mydspace');
 
     // No warnings should exist. Instead, just successful deposit alert is displayed
     cy.get('ds-notification div.alert-warning').should('not.exist');
