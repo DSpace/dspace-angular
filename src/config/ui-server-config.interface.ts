@@ -14,4 +14,21 @@ export class UIServerConfig extends ServerConfig {
 
   // Trust X-FORWARDED-* headers from proxies
   useProxies: boolean;
+
+  // Settings for the HTTP access log written by the Node server (see https://github.com/expressjs/morgan)
+  accessLog?: {
+    // A predefined morgan format name ("dev", "combined", "common", "short", "tiny") or a custom format string
+    format: string;
+    // Which requests to leave out of the access log
+    skip: AccessLogSkip;
+  };
 }
+
+/**
+ * Which requests to leave out of the access log:
+ * - none: log every request
+ * - static: skip successful requests for static files (anything with a file extension) and for the health check
+ * - success: skip every request that completed with a status below 400
+ * - all: disable the access log
+ */
+export type AccessLogSkip = 'none' | 'static' | 'success' | 'all';

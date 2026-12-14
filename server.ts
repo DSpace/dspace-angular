@@ -38,7 +38,11 @@ import { enableProdMode } from '@angular/core';
 import { environment } from './src/environments/environment';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { UIServerConfig } from './src/config/ui-server-config.interface';
+import {
+  AccessLogSkip,
+  UIServerConfig,
+} from './src/config/ui-server-config.interface';
+import { isExcludedFromAccessLog } from './src/config/access-log.util';
 import bootstrap from './src/main.server';
 import { buildAppConfig } from './src/config/config.server';
 import {
@@ -131,10 +135,15 @@ export function app() {
   }
 
   /*
-   * Enable request logging
+   * Enable request logging, unless the access log is disabled ("ui.accessLog.skip" is "all")
    * See [morgan](https://github.com/expressjs/morgan)
    */
-  server.use(morgan('dev'));
+  const accessLog = (environment.ui as UIServerConfig).accessLog ?? { format: 'dev', skip: 'none' as AccessLogSkip };
+  if (accessLog.skip !== 'all') {
+    server.use(morgan(accessLog.format, {
+      skip: (req, res) => isExcludedFromAccessLog(accessLog.skip, req, res),
+    }));
+  }
 
   /*
    * Add cookie parser middleware

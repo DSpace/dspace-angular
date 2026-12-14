@@ -24,6 +24,17 @@ ui:
     ipv6Subnet: 56
   # Trust X-FORWARDED-* headers from proxies (default = true)
   useProxies: true
+  # HTTP access log written by the Node server (see https://github.com/expressjs/morgan)
+  accessLog:
+    # A predefined morgan format name ("dev", "combined", "common", "short", "tiny") or a custom format string,
+    # e.g. ':remote-addr :method :url :status :res[content-length] :response-time ms ":user-agent"'
+    format: dev
+    # Which requests to leave out of the access log:
+    #   none    - log every request (default)
+    #   static  - skip successful requests for static files (anything with a file extension) and for /app/health
+    #   success - skip every request that completed with a status below 400
+    #   all     - disable the access log
+    skip: none
 
 # Angular Server Side Rendering (SSR) settings
 ssr:

@@ -40,6 +40,8 @@ describe('Config Util', () => {
       expect(appConfig.ui.rateLimiter.limit).toEqual(500);
       expect(appConfig.ui.rateLimiter.ipv6Subnet).toEqual(56);
       expect(appConfig.ui.useProxies).toEqual(true);
+      expect(appConfig.ui.accessLog.format).toEqual('dev');
+      expect(appConfig.ui.accessLog.skip).toEqual('none');
 
       expect(appConfig.submission.autosave.metadata).toEqual([]);
       expect(appConfig.submission.duplicateDetection.alwaysShowSection).toEqual(false);
