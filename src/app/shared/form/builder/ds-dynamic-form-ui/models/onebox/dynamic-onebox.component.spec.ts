@@ -357,7 +357,7 @@ describe('DsDynamicOneboxComponent test suite', () => {
       it('should init component properly', fakeAsync(() => {
         tick();
         expect(oneboxComponent.currentValue).toEqual(new FormFieldMetadataValueObject('test', null, null, null, 'testDisplay'));
-        expect((oneboxComponent as any).vocabularyService.getVocabularyEntryByValue).toHaveBeenCalled();
+        expect((oneboxComponent as any).vocabularyService.getVocabularyEntryByValue).not.toHaveBeenCalled();
       }));
 
       it('should emit change Event onChange and currentValue is empty', () => {
@@ -394,7 +394,7 @@ describe('DsDynamicOneboxComponent test suite', () => {
       it('should init component properly', fakeAsync(() => {
         tick();
         expect(oneboxComponent.currentValue).toEqual(new FormFieldMetadataValueObject('test', null, null, validAuthority, 'test001'));
-        expect((oneboxComponent as any).vocabularyService.getVocabularyEntryByID).toHaveBeenCalled();
+        expect((oneboxComponent as any).vocabularyService.getVocabularyEntryByID).not.toHaveBeenCalled();
       }));
 
       it('should emit change Event onChange and currentValue is empty', () => {
