@@ -8,6 +8,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { BreadcrumbsComponent as BaseComponent } from '../../../../app/breadcrumbs/breadcrumbs.component';
+import { MarkdownDirective } from '../../../../app/shared/utils/markdown.directive';
 import { VarDirective } from '../../../../app/shared/utils/var.directive';
 
 @Component({
@@ -18,6 +19,7 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
   styleUrls: ['../../../../app/breadcrumbs/breadcrumbs.component.scss'],
   imports: [
     AsyncPipe,
+    MarkdownDirective,
     NgbTooltip,
     NgTemplateOutlet,
     RouterLink,
