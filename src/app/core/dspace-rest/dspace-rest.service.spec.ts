@@ -85,11 +85,11 @@ describe('DspaceRestService', () => {
       req.error({ error: mockError } as ErrorEvent);
     });
 
-    it('should log an error', () => {
+    it('should log an error as a one-line message', () => {
       spyOn(console, 'error');
 
       dspaceRestService.get(url).subscribe(() => undefined, (err: unknown) => {
-        expect(console.error).toHaveBeenCalled();
+        expect(console.error).toHaveBeenCalledWith('Error: ', jasmine.stringMatching(/^Http failure response for /));
       });
 
       const req = httpMock.expectOne(url);

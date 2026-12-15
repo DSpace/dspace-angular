@@ -65,7 +65,9 @@ export class DspaceRestService {
         statusText: res.statusText,
       })),
       catchError((err: unknown) => observableThrowError(() => {
-        console.error('Error: ', err);
+        // Log an HttpErrorResponse as its one-line message (URL and status), not as the whole object
+        // with its headers and response body.
+        console.error('Error: ', err instanceof HttpErrorResponse ? err.message : err);
         return this.handleHttpError(err);
       })),
     );

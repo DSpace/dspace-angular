@@ -38,7 +38,11 @@ import { enableProdMode } from '@angular/core';
 import { environment } from './src/environments/environment';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import { UIServerConfig } from './src/config/ui-server-config.interface';
+import {
+  AccessLogSkip,
+  UIServerConfig,
+} from './src/config/ui-server-config.interface';
+import { isExcludedFromAccessLog } from './src/config/access-log.util';
 import bootstrap from './src/main.server';
 import { buildAppConfig } from './src/config/config.server';
 import {
@@ -131,10 +135,15 @@ export function app() {
   }
 
   /*
-   * Enable request logging
+   * Enable request logging, unless the access log is disabled ("ui.accessLog.skip" is "all")
    * See [morgan](https://github.com/expressjs/morgan)
    */
-  server.use(morgan('dev'));
+  const accessLog = (environment.ui as UIServerConfig).accessLog ?? { format: 'dev', skip: 'none' as AccessLogSkip };
+  if (accessLog.skip !== 'all') {
+    server.use(morgan(accessLog.format, {
+      skip: (req, res) => isExcludedFromAccessLog(accessLog.skip, req, res),
+    }));
+  }
 
   /*
    * Add cookie parser middleware
@@ -178,6 +187,7 @@ export function app() {
     target: `${REST_BASE_URL}/sitemaps`,
     pathRewrite: path => path.replace(environment.ui.nameSpace, '/'),
     changeOrigin: true,
+    logLevel: 'warn',
   }));
 
   /**
@@ -187,6 +197,7 @@ export function app() {
     target: `${REST_BASE_URL}`,
     pathRewrite: path => path.replace(environment.ui.nameSpace, '/'),
     changeOrigin: true,
+    logLevel: 'warn',
   }));
 
   /**
@@ -246,7 +257,9 @@ function ngApp(req, res, next) {
     serverSideRender(req, res, next);
   } else {
     // If preboot is disabled, just serve the client
-    console.log('Universal off, serving for direct client-side rendering (CSR)');
+    if (environment.debug) {
+      console.log('Universal off, serving for direct client-side rendering (CSR)');
+    }
     clientSideRender(req, res);
   }
 }
@@ -315,16 +328,23 @@ function serverSideRender(req, res, next, sendToUser: boolean = true) {
         // control to solve.
         console.warn('Warning [ERR_HTTP_HEADERS_SENT]: Tried to set headers after they were sent to the client');
       } else {
-        console.warn('Error in server-side rendering (SSR)');
+        // Log the failure once, as a single message that names the request.
+        const fallback = sendToUser ? ' Falling back to serving direct client-side rendering (CSR).' : '';
         if (hasValue(err)) {
-          console.warn('Error details : ', err);
+          console.warn(`Error in server-side rendering (SSR) of ${originalUrl}.${fallback} Error details : `, err);
+        } else {
+          console.warn(`Error in server-side rendering (SSR) of ${originalUrl}.${fallback}`);
         }
         if (sendToUser) {
-          console.warn('Falling back to serving direct client-side rendering (CSR).');
           clientSideRender(req, res);
         }
       }
-      next(err);
+      // Only hand the error to Express when no response has been sent. Once a response is out (CSR
+      // fallback, redirect or cached copy), the default Express error handler can no longer respond:
+      // it would only print the same stack trace a second time and destroy the client's socket.
+      if (hasValue(err) && !res.headersSent) {
+        next(err);
+      }
     });
 }
 

@@ -68,6 +68,12 @@ export class DefaultAppConfig implements AppConfig {
 
     // Trust X-FORWARDED-* headers from proxies
     useProxies: true,
+
+    // HTTP access log settings. By default every request is logged in morgan's "dev" format.
+    accessLog: {
+      format: 'dev',
+      skip: 'none',
+    },
   };
 
   // The REST API server settings
