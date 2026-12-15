@@ -130,7 +130,7 @@ export class WorkspaceitemActionsComponent extends MyDSpaceActionsComponent<Work
           getFirstCompletedRemoteData(),
           getRemoteDataPayload(),
           switchMap((item: Item) => {
-            return this.authorizationService.isAuthorized(FeatureID.CanEditItem, item?._links?.self.href, eperson.uuid);
+            return this.authorizationService.isAuthorized(FeatureID.CanEditItem, this.object.self);
           }),
         ) as Observable<boolean>;
       }));

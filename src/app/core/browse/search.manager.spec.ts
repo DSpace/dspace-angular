@@ -1,15 +1,22 @@
+import { AppConfig } from '@dspace/config/app-config.interface';
 import { getTestScheduler } from 'jasmine-marbles';
-import { of } from 'rxjs';
+import {
+  of,
+  throwError,
+} from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 import { v4 as uuidv4 } from 'uuid';
 
 import { toRemoteData } from '../../browse-by/browse-by-metadata/browse-by-metadata.component.spec';
+import { AuthorizationDataService } from '../data/feature-authorization/authorization-data.service';
+import { FeatureID } from '../data/feature-authorization/feature-id';
 import { FindListOptions } from '../data/find-list-options.model';
 import { FollowLinkConfig } from '../shared/follow-link-config.model';
 import { Item } from '../shared/item.model';
 import { ITEM } from '../shared/item.resource-type';
 import { MetadataValue } from '../shared/metadata.models';
 import { AUTHORITY_REFERENCE } from '../shared/metadata.utils';
+import { PaginatedSearchOptions } from '../shared/search/models/paginated-search-options.model';
 import { createPaginatedList } from '../testing/utils.test';
 import {
   createSuccessfulRemoteDataObject,
@@ -114,8 +121,31 @@ describe('SearchManager', () => {
       of(createSuccessfulRemoteDataObject(createPaginatedList([]))),
   };
 
+  let mockAuthorizationService: jasmine.SpyObj<AuthorizationDataService>;
+
+  const appConfig: Partial<AppConfig> = {
+    searchResult: {
+      authorMetadata: [],
+      followAuthorityMetadata: [],
+      followAuthorityMaxItemLimit: 100,
+      followAuthorityMetadataValuesLimit: 5,
+      discoveryAuthorizationFeaturesConfig: {
+        default: {
+          'core.item': [FeatureID.CanEditItem],
+        },
+        workspace: {
+          'core.item': [FeatureID.CanEditItem, FeatureID.CanDownload],
+          'submission.workspaceitem': [FeatureID.CanEditItem],
+        },
+      },
+    },
+  };
+
   function initTestService() {
-    return new SearchManager(mockItemService, mockBrowseService, mockSearchService);
+    mockAuthorizationService = jasmine.createSpyObj('authorizationService', {
+      getAuthorizationForObjects: of({}),
+    });
+    return new SearchManager(mockItemService, mockBrowseService, mockSearchService, mockAuthorizationService, appConfig as AppConfig);
   }
 
   beforeEach(() => {
@@ -160,6 +190,71 @@ describe('SearchManager', () => {
     it('should limit the number of extracted uuids', () => {
       const uuidList = (service as any).extractUUID([firstPublication, secondPublication, invalidAuthorityPublication], [{ type: 'Publication', metadata: ['dc.contributor.author'] }], 2);
       expect(uuidList.length).toBe(2);
+    });
+  });
+
+  describe('search', () => {
+    const resultObject = (id: string, uniqueType: string) => Object.assign(new Item(), {
+      id,
+      uniqueType,
+      type: ITEM.value,
+      metadata: {},
+      _links: { self: { href: `${id}-href` } },
+    });
+    const item1 = resultObject('item-1', 'core.item');
+    const item2 = resultObject('item-2', 'core.item');
+    const workspaceItem = resultObject('1', 'submission.workspaceitem');
+    const community = resultObject('community-1', 'core.community');
+
+    function searchWith(objects: Item[], configuration?: string) {
+      spyOn(mockSearchService, 'search').and.returnValue(createSuccessfulRemoteDataObject$(
+        createPaginatedList(objects.map((indexableObject) => ({ indexableObject }))),
+      ));
+      const result = jasmine.createSpy('result');
+      service.search(Object.assign(new PaginatedSearchOptions({}), { configuration })).subscribe(result);
+      return result;
+    }
+
+    beforeEach(() => {
+      service = initTestService();
+    });
+
+    it('should prefetch the features configured for the default configuration', () => {
+      const result = searchWith([item1, item2, community]);
+      expect(mockAuthorizationService.getAuthorizationForObjects).toHaveBeenCalledOnceWith(
+        ['item-1', 'item-2'], 'core.item', [FeatureID.CanEditItem], undefined, ['item-1-href', 'item-2-href'],
+      );
+      expect(result).toHaveBeenCalledTimes(1);
+    });
+
+    it('should send one request per unique type for the search configuration', () => {
+      searchWith([item1, workspaceItem], 'workspace');
+      expect(mockAuthorizationService.getAuthorizationForObjects).toHaveBeenCalledTimes(2);
+      expect(mockAuthorizationService.getAuthorizationForObjects).toHaveBeenCalledWith(
+        ['item-1'], 'core.item', [FeatureID.CanEditItem, FeatureID.CanDownload], undefined, ['item-1-href'],
+      );
+      expect(mockAuthorizationService.getAuthorizationForObjects).toHaveBeenCalledWith(
+        ['1'], 'submission.workspaceitem', [FeatureID.CanEditItem], undefined, ['1-href'],
+      );
+    });
+
+    it('should fall back to the default configuration', () => {
+      searchWith([item1], 'unconfigured');
+      expect(mockAuthorizationService.getAuthorizationForObjects).toHaveBeenCalledOnceWith(
+        ['item-1'], 'core.item', [FeatureID.CanEditItem], undefined, ['item-1-href'],
+      );
+    });
+
+    it('should not prefetch anything for objects without configured features', () => {
+      const result = searchWith([community]);
+      expect(mockAuthorizationService.getAuthorizationForObjects).not.toHaveBeenCalled();
+      expect(result).toHaveBeenCalledTimes(1);
+    });
+
+    it('should still emit the results when the prefetch fails', () => {
+      mockAuthorizationService.getAuthorizationForObjects.and.returnValue(throwError(() => new Error('Prefetch failed')));
+      const result = searchWith([item1]);
+      expect(result).toHaveBeenCalledTimes(1);
     });
   });
 
