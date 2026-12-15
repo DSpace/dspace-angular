@@ -376,7 +376,7 @@ describe('Dynamic Lookup component', () => {
         it('should init component properly', fakeAsync(() => {
           tick();
           expect(lookupComp.firstInputValue).toBe('testDisplay');
-          expect((lookupComp as any).vocabularyService.getVocabularyEntryByValue).toHaveBeenCalled();
+          expect((lookupComp as any).vocabularyService.getVocabularyEntryByValue).not.toHaveBeenCalled();
         }));
 
         it('should have search button disabled on edit mode', () => {
@@ -419,7 +419,7 @@ describe('Dynamic Lookup component', () => {
         it('should init component properly', fakeAsync(() => {
           tick();
           expect(lookupComp.firstInputValue).toBe('testDisplay');
-          expect((lookupComp as any).vocabularyService.getVocabularyEntryByID).toHaveBeenCalled();
+          expect((lookupComp as any).vocabularyService.getVocabularyEntryByID).not.toHaveBeenCalled();
         }));
 
         it('should have search button disabled on edit mode', () => {
@@ -552,7 +552,7 @@ describe('Dynamic Lookup component', () => {
           tick();
           expect(lookupComp.firstInputValue).toBe('Name');
           expect(lookupComp.secondInputValue).toBe('Lastname');
-          expect((lookupComp as any).vocabularyService.getVocabularyEntryByValue).toHaveBeenCalled();
+          expect((lookupComp as any).vocabularyService.getVocabularyEntryByValue).not.toHaveBeenCalled();
         }));
 
         it('should have search button disabled on edit mode', () => {
@@ -597,7 +597,7 @@ describe('Dynamic Lookup component', () => {
           tick();
           expect(lookupComp.firstInputValue).toBe('Name');
           expect(lookupComp.secondInputValue).toBe('Lastname');
-          expect((lookupComp as any).vocabularyService.getVocabularyEntryByID).toHaveBeenCalled();
+          expect((lookupComp as any).vocabularyService.getVocabularyEntryByID).not.toHaveBeenCalled();
         }));
 
         it('should have search button disabled on edit mode', () => {

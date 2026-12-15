@@ -121,8 +121,10 @@ export class DsDynamicLookupComponent extends DsDynamicVocabularyComponent imple
    * Initialize the component, setting up the init form value
    */
   ngOnInit() {
+    this.initVocabulary();
+
     if (isNotEmpty(this.model.value)) {
-      this.setCurrentValue(this.model.value, true);
+      this.setCurrentValue(this.model.value, false);
     }
 
     this.subs.push(this.model.valueChanges
