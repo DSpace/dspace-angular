@@ -57,6 +57,7 @@ import {
   RESPONSE,
 } from './src/express.tokens';
 import { SsrExcludePatterns } from './src/config/ssr-config.interface';
+import { isSsrDisabledByHeader } from './src/app/core/ssr/ssr-disable-header';
 
 /*
  * Set path for the browser application's dist folder
@@ -241,7 +242,7 @@ export function app() {
  * The callback function to serve server side angular
  */
 function ngApp(req, res, next) {
-  if (environment.ssr.enabled && req.method === 'GET' && !isUserAuthenticated(req) && (req.path === '/' || !isExcludedFromSsr(req.path))) {
+  if (environment.ssr.enabled && req.method === 'GET' && !isUserAuthenticated(req) && (req.path === '/' || !isExcludedFromSsr(req.path)) && !isSsrDisabledForRequest(req)) {
     // Render the page to user via SSR (server side rendering)
     serverSideRender(req, res, next);
   } else {
@@ -415,6 +416,12 @@ function anonymousCacheEnabled(): boolean {
  * Caching is ONLY done for SSR requests. Pages are cached base on their path (e.g. /home or /search?query=test)
  */
 function cacheCheck(req, res, next) {
+  // If a proxy asked to skip SSR for this request, do not serve (or refresh) a server-side rendered copy either
+  if (isSsrDisabledForRequest(req)) {
+    next();
+    return;
+  }
+
   // Authenticated users are never served via SSR
   if (isUserAuthenticated(req)) {
     next();
@@ -662,6 +669,17 @@ function start() {
   } else {
     run();
   }
+}
+
+/**
+ * Check if a reverse proxy (or CDN) in front of the UI asked to skip SSR for this request, by adding the request
+ * header configured in "ssr.disableHeader" with the value "false".
+ * @param req current request
+ * @returns true if SSR has to be skipped for this request
+ */
+function isSsrDisabledForRequest(req): boolean {
+  const headerName: string = environment.ssr.disableHeader;
+  return isSsrDisabledByHeader(headerName, headerName ? req.headers[headerName.toLowerCase()] : undefined);
 }
 
 /**
