@@ -100,4 +100,24 @@ describe('AuditTableComponent', () => {
       expect(el.textContent).toContain(audits.page[0].subjectType);
     });
   });
+
+  describe('details toggle', () => {
+
+    beforeEach(() => {
+      const audit = Object.assign(new Audit(), AuditMock, { hasDetails: true, isCollapsed: true });
+      component.audits = Object.assign(new PaginatedList(), audits, { page: [audit] }) as PaginatedList<Audit>;
+      fixture.detectChanges();
+    });
+
+    it('should render the toggle as a button that reports its expanded state', () => {
+      const button = fixture.debugElement.query(By.css('tbody tr td:nth-child(1) button')).nativeElement;
+      expect(button.getAttribute('type')).toBe('button');
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+    });
+  });
 });
