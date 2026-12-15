@@ -48,8 +48,17 @@
   // "error-page.description.404": "Page not found",
   "error-page.description.404": "Страница није пронађена",
 
-  // "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have shared your ORCID account email address with DSpace. If the error persists, contact the administrator",
+  // "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have verified your ORCID account email address and shared it with DSpace. If the error persists, contact the administrator.",
+  // TODO Source message changed - Revise the translation
   "error-page.orcid.generic-error": "Дошло је до грешке приликом пријављивања преко ORCID-а. Уверите се да сте поделили имејл адресу свог ORCID налога са DSpace-ом. Ако грешка и даље постоји, контактирајте администратора",
+
+  // "error-page.oidc.generic-error": "An error occurred during login via OpenID.  If the error persists, contact the administrator",
+  // TODO New key - Add a translation
+  "error-page.oidc.generic-error": "An error occurred during login via OpenID.  If the error persists, contact the administrator",
+
+  // "error-page.oidc.email-unverified": "The email address sent to DSpace by your OpenID login provider has not been verified. Please follow the instructions with your authentication provider to verify your email address, and then try to log in again. If you have an existing DSpace account, ensure that the email address you are using with your login provider matches your DSpace user account. If the error persists, contact the administrator",
+  // TODO New key - Add a translation
+  "error-page.oidc.email-unverified": "The email address sent to DSpace by your OpenID login provider has not been verified. Please follow the instructions with your authentication provider to verify your email address, and then try to log in again. If you have an existing DSpace account, ensure that the email address you are using with your login provider matches your DSpace user account. If the error persists, contact the administrator",
 
   // "listelement.badge.access-status": "Access status:",
   // TODO New key - Add a translation
@@ -12120,6 +12129,94 @@
   // "item.preview.organization.alternateName": "Alternative name",
   // TODO New key - Add a translation
   "item.preview.organization.alternateName": "Alternative name",
+
+  // "cc-license.commercial.label": "Allow commercial uses of your work?",
+  // TODO New key - Add a translation
+  "cc-license.commercial.label": "Allow commercial uses of your work?",
+  // "cc-license.commercial.hint": "Choose whether others may use your work for commercial purposes.",
+  // TODO New key - Add a translation
+  "cc-license.commercial.hint": "Choose whether others may use your work for commercial purposes.",
+
+  // "cc-license.commercial.option.yes.label": "Yes",
+  // TODO New key - Add a translation
+  "cc-license.commercial.option.yes.label": "Yes",
+  // "cc-license.commercial.option.yes.hint": "Visitors may copy, distribute, display and perform your Submission for any purpose, including commercial purposes.",
+  // TODO New key - Add a translation
+  "cc-license.commercial.option.yes.hint": "Visitors may copy, distribute, display and perform your Submission for any purpose, including commercial purposes.",
+
+  // "cc-license.commercial.option.no.label": "No",
+  // TODO New key - Add a translation
+  "cc-license.commercial.option.no.label": "No",
+  // "cc-license.commercial.option.no.hint": "Visitors may copy, distribute, display and perform your Submission, but only for non-commercial purposes.",
+  // TODO New key - Add a translation
+  "cc-license.commercial.option.no.hint": "Visitors may copy, distribute, display and perform your Submission, but only for non-commercial purposes.",
+
+  // "cc-license.derivatives.label": "Allow modifications of your work?",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.label": "Allow modifications of your work?",
+  // "cc-license.derivatives.hint": "Choose whether others may create derivative works based on your Submission.",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.hint": "Choose whether others may create derivative works based on your Submission.",
+
+  // "cc-license.derivatives.option.yes.label": "Yes",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.yes.label": "Yes",
+  // "cc-license.derivatives.option.yes.hint": "Visitors may copy, distribute, display, perform and modify your Submission in any way.",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.yes.hint": "Visitors may copy, distribute, display, perform and modify your Submission in any way.",
+
+  // "cc-license.derivatives.option.sharealike.label": "ShareAlike",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.sharealike.label": "ShareAlike",
+  // "cc-license.derivatives.option.sharealike.hint": "Visitors are permitted to copy, display, perform and modify your Submission, as long as they distribute the modified version on similar use terms.",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.sharealike.hint": "Visitors are permitted to copy, display, perform and modify your Submission, as long as they distribute the modified version on similar use terms.",
+
+  // "cc-license.derivatives.option.no.label": "No",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.no.label": "No",
+  // "cc-license.derivatives.option.no.hint": "Visitors are only permitted to copy and distribute unaltered versions of your Submission.",
+  // TODO New key - Add a translation
+  "cc-license.derivatives.option.no.hint": "Visitors are only permitted to copy and distribute unaltered versions of your Submission.",
+
+  // "cc-license.jurisdiction.label": "Jurisdiction",
+  // TODO New key - Add a translation
+  "cc-license.jurisdiction.label": "Jurisdiction",
+  // "cc-license.jurisdiction.hint": "Select the legal jurisdiction for your Creative Commons license, or leave as the default international license.",
+  // TODO New key - Add a translation
+  "cc-license.jurisdiction.hint": "Select the legal jurisdiction for your Creative Commons license, or leave as the default international license.",
+
+  // "cc-license.jurisdiction.option.unported.label": "Generic (Unported)",
+  // TODO New key - Add a translation
+  "cc-license.jurisdiction.option.unported.label": "Generic (Unported)",
+
+  // "cc-license.sampling.label": "Which Sampling license would you like to use?",
+  // TODO New key - Add a translation
+  "cc-license.sampling.label": "Which Sampling license would you like to use?",
+  // "cc-license.sampling.hint": "Choose which kind of sampling, remixing or mash-up of your work you allow.",
+  // TODO New key - Add a translation
+  "cc-license.sampling.hint": "Choose which kind of sampling, remixing or mash-up of your work you allow.",
+
+  // "cc-license.sampling.option.sampling.label": "Sampling",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.sampling.label": "Sampling",
+  // "cc-license.sampling.option.sampling.hint": "Visitors may sample, remix or transform parts of your work for any purpose other than advertising, but may not copy or distribute the entire work.",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.sampling.hint": "Visitors may sample, remix or transform parts of your work for any purpose other than advertising, but may not copy or distribute the entire work.",
+
+  // "cc-license.sampling.option.samplingplus.label": "Sampling Plus",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.samplingplus.label": "Sampling Plus",
+  // "cc-license.sampling.option.samplingplus.hint": "Visitors may sample, remix or transform parts of your work for any purpose other than advertising, and may also copy and distribute the entire work for non-commercial purposes.",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.samplingplus.hint": "Visitors may sample, remix or transform parts of your work for any purpose other than advertising, and may also copy and distribute the entire work for non-commercial purposes.",
+
+  // "cc-license.sampling.option.ncsamplingplus.label": "NonCommercial Sampling Plus",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.ncsamplingplus.label": "NonCommercial Sampling Plus",
+  // "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes.",
+  // TODO New key - Add a translation
+  "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes.",
 
 
 }
