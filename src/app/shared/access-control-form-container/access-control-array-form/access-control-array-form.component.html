@@ -22,7 +22,7 @@
             <option value=""></option>
             @for (option of dropdownOptions; track option) {
               <option [value]="option.name">
-                {{ option.name }}
+                {{ option.name | dsAccessConditionName }}
               </option>
             }
           </select>
