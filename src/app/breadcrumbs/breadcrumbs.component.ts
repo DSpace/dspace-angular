@@ -9,6 +9,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
+import { MarkdownDirective } from '../shared/utils/markdown.directive';
 import { VarDirective } from '../shared/utils/var.directive';
 import { BreadcrumbsService } from './breadcrumbs.service';
 
@@ -21,6 +22,7 @@ import { BreadcrumbsService } from './breadcrumbs.service';
   styleUrls: ['./breadcrumbs.component.scss'],
   imports: [
     AsyncPipe,
+    MarkdownDirective,
     NgbTooltip,
     NgTemplateOutlet,
     RouterLink,

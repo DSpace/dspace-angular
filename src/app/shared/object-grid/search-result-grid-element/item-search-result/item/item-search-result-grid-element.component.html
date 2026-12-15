@@ -25,7 +25,7 @@
     }
     <ds-truncatable [id]="dso.id">
       <ds-truncatable-part [id]="dso.id" [minLines]="3" type="h4">
-        <h4 class="card-title" [dsMetadata]="dsoTitle"></h4>
+        <h4 class="card-title" [dsMetadata]="dsoTitle" dsMetadataMarkdown="inline"></h4>
       </ds-truncatable-part>
       @if (dso.hasMetadata(['dc.contributor.author', 'dc.creator', 'dc.contributor.*'])) {
         <ds-truncatable-part [id]="dso.id" [minLines]="1">
@@ -44,7 +44,7 @@
       @if (dso.hasMetadata('dc.description.abstract')) {
         <ds-truncatable-part [id]="dso.id" [minLines]="3">
           <p class="item-abstract card-text">
-            <span [dsMetadata]="firstMetadata('dc.description.abstract')"></span>
+            <span [dsMetadata]="firstMetadata('dc.description.abstract')" [dsMetadataMarkdown]="true"></span>
           </p>
         </ds-truncatable-part>
       }
