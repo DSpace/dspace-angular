@@ -4,20 +4,25 @@ _Add references/links to any related issues or PRs. These may include:_
 * Requires DSpace/DSpace#pr-number (if a REST API PR is required to test this)
 
 ## Description
+_Must be human-authored (See AI Disclosure below)_
+
 Short summary of changes (1-2 sentences).
 
 ## Instructions for Reviewers
-Please add a more detailed description of the changes made by your PR. At a minimum, providing a bulleted list of changes in your PR is helpful to reviewers.
+_Must be human-authored (See AI Disclosure below)_
+
+**Include guidance for how to test or review your PR.** This may include: steps to reproduce a bug, screenshots or description of a new feature, or reasons behind specific changes. 
+
+## Additional Details
+Please add a more detailed description of the changes made by your PR. This may include any additional context, analysis or reasoning. At a minimum, providing a bulleted list of changes in your PR is helpful to reviewers.
 
 List of changes in this PR:
 * First, ...
 * Second, ...
 
-**Include guidance for how to test or review your PR.** This may include: steps to reproduce a bug, screenshots or description of a new feature, or reasons behind specific changes. 
-
 ## AI Disclosure (REQUIRED)
 
-Per our [AI Contribution Policy](https://wiki.lyrasis.org/display/DSPACE/AI+Contribution+Policy), all contributors to DSpace MUST disclose AI/LLM usage.
+Per our [AI Contribution Policy](https://wiki.lyrasis.org/display/DSPACE/AI+Contribution+Policy), all contributors to DSpace MUST disclose AI/LLM usage. Contributions also MUST have a PR description that is human-authored.
 This information helps reviewers assess provenance, licensing, security, and the level of verification needed.
 
 If AI tools were ONLY used for incidental assistance (such as spelling/grammar correction, variable auto-completion, or translation), then select 'No'.
@@ -28,7 +33,7 @@ If AI tools were ONLY used for incidental assistance (such as spelling/grammar c
 
 **If "Yes", briefly describe what portion of this PR was generated or assisted by AI. Additionally, tell us how you've verified the AI output aligns with DSpace's coding standards and is secure and accurate.**
 
-(Example: "AI assisted me in investigating the bug and generated a suggested patch. I reviewed, modified and tested the code. No AI was used for the PR description.")
+(Example: "AI (Claude Code) assisted me in investigating the bug and generated a suggested patch. I reviewed, modified and tested the code. No AI was used for the PR description.")
 
 ## Checklist
 _This checklist provides a reminder of what we are going to look for when reviewing your PR. You do not need to complete this checklist prior creating your PR (draft PRs are always welcome).

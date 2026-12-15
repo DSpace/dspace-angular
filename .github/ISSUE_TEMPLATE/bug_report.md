@@ -20,3 +20,5 @@ A clear and concise description of what you expected to happen.
 
 ## Related work
 Link to any related tickets or PRs here.
+
+_Reminder: Per the DSpace [AI Contribution Policy](https://wiki.lyrasis.org/display/DSPACE/AI+Contribution+Policy), issues must include a human-authored description (you may use AI tools for translation)._
