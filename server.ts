@@ -57,6 +57,7 @@ import {
   RESPONSE,
 } from './src/express.tokens';
 import { SsrExcludePatterns } from './src/config/ssr-config.interface';
+import { isListVariant } from './src/modules/ssr/robots-header';
 
 /*
  * Set path for the browser application's dist folder
@@ -228,13 +229,31 @@ export function app() {
 
   /**
    * Default sending all incoming requests to ngApp() function, after first checking for a cached
-   * copy of the page (see cacheCheck())
+   * copy of the page (see cacheCheck()). List variants are marked as "noindex" first
+   * (see addRobotsHeader()).
    */
-  router.get('*', cacheCheck, ngApp);
+  router.get('*', addRobotsHeader, cacheCheck, ngApp);
 
   server.use(environment.ui.nameSpace, router);
 
   return server;
+}
+
+/**
+ * Add an "X-Robots-Tag: noindex" header to responses for list variants (URLs with query parameters
+ * for sorting, page size, view mode or discovery filters), so that search engines do not index them.
+ * These URLs only show the same content in a different order or presentation.
+ * This is done before checking the cache, so the header is set for server-side rendered pages
+ * (both fresh and cached) as well as for client-side rendered pages.
+ * @param req current request
+ * @param res current response
+ * @param next the next function
+ */
+function addRobotsHeader(req, res, next) {
+  if (isListVariant(req.originalUrl)) {
+    res.setHeader('X-Robots-Tag', 'noindex');
+  }
+  next();
 }
 
 /*
