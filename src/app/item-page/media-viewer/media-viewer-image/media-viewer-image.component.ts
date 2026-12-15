@@ -1,48 +1,52 @@
 import { AsyncPipe } from '@angular/common';
 import {
   Component,
+  HostListener,
   Input,
   OnChanges,
   OnInit,
+  ViewChild,
 } from '@angular/core';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
-import {
-  NgxGalleryAnimation,
-  NgxGalleryImage,
-  NgxGalleryModule,
-  NgxGalleryOptions,
-} from '@kolkov/ngx-gallery';
+import { TranslatePipe } from '@ngx-translate/core';
+import { EmblaOptionsType } from 'embla-carousel';
+import { EmblaCarouselDirective } from 'embla-carousel-angular';
 import { Observable } from 'rxjs';
 
-/**
- * This component render an image gallery for the image viewer
- */
+import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
+
+interface GalleryImage {
+  thumbnail: string;
+  fullSize: string;
+}
+
 @Component({
   selector: 'ds-base-media-viewer-image',
   templateUrl: './media-viewer-image.component.html',
   styleUrls: ['./media-viewer-image.component.scss'],
   imports: [
     AsyncPipe,
-    NgxGalleryModule,
+    BtnDisabledDirective,
+    EmblaCarouselDirective,
+    TranslatePipe,
   ],
 })
 export class MediaViewerImageComponent implements OnChanges, OnInit {
   @Input() images: MediaViewerItem[];
   @Input() preview?: boolean;
   @Input() image?: string;
+  @ViewChild(EmblaCarouselDirective) carousel?: EmblaCarouselDirective;
 
   thumbnailPlaceholder = './assets/images/replacement_image.svg';
-
-  galleryOptions: NgxGalleryOptions[] = [];
-
-  galleryImages: NgxGalleryImage[] = [];
-
-  /**
-   * Whether or not the current user is authenticated
-   */
+  galleryOptions: EmblaOptionsType = { loop: false, startIndex: 0 };
+  galleryImages: GalleryImage[] = [];
   isAuthenticated$: Observable<boolean>;
+  previewOpen = false;
+  isFullscreen = false;
+  zoom = 1;
+  rotation = 0;
 
   constructor(
     protected authService: AuthService,
@@ -50,58 +54,89 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
   }
 
   ngOnChanges(): void {
-    this.galleryOptions = [
-      {
-        preview: this.preview !== undefined ? this.preview : true,
-        image: true,
-        imageSize: 'contain',
-        thumbnails: false,
-        imageArrows: false,
-        startIndex: 0,
-        imageAnimation: NgxGalleryAnimation.Slide,
-        previewCloseOnEsc: true,
-        previewZoom: true,
-        previewRotate: true,
-        previewFullscreen: true,
-      },
-    ];
-    if (this.image) {
-      this.galleryImages = [
-        {
-          small: this.image,
-          medium: this.image,
-          big: this.image,
-        },
-      ];
-    } else {
-      this.galleryImages = this.convertToGalleryImage(this.images);
-    }
+    this.galleryImages = this.image
+      ? [{ thumbnail: this.image, fullSize: this.image }]
+      : this.convertToGalleryImage(this.images);
   }
 
   ngOnInit(): void {
     this.isAuthenticated$ = this.authService.isAuthenticated();
-    this.ngOnChanges();
   }
 
-  /**
-   * This method convert an array of MediaViewerItem into NgxGalleryImage array
-   * @param medias input NgxGalleryImage array
-   */
-  convertToGalleryImage(medias: MediaViewerItem[]): NgxGalleryImage[] {
-    const mappedImages = [];
-    for (const image of medias) {
-      if (image.format === 'image') {
-        mappedImages.push({
-          small: image.thumbnail
-            ? image.thumbnail
-            : this.thumbnailPlaceholder,
-          medium: image.thumbnail
-            ? image.thumbnail
-            : this.thumbnailPlaceholder,
-          big: image.bitstream._links.content.href + (hasValue(image.accessToken) ? ('?accessToken=' + image.accessToken) : ''),
-        });
-      }
-    }
-    return mappedImages;
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    this.isFullscreen = !!document.fullscreenElement;
   }
+
+  convertToGalleryImage(medias: MediaViewerItem[]): GalleryImage[] {
+    return (medias ?? []).filter(media => media.format === 'image').map(media => ({
+      thumbnail: media.thumbnail || this.thumbnailPlaceholder,
+      fullSize: media.bitstream._links.content.href +
+        (hasValue(media.accessToken) ? '?accessToken=' + media.accessToken : ''),
+    }));
+  }
+
+  openPreview(dialog: HTMLDialogElement): void {
+    if (this.preview === false || !this.galleryImages.length || dialog.open) {
+      return;
+    }
+    this.resetImage();
+    dialog.showModal();
+    this.previewOpen = true;
+  }
+
+  closePreview(dialog: HTMLDialogElement): void {
+    void this.exitFullscreen();
+    dialog.close();
+  }
+
+  onPreviewClosed(): void {
+    void this.exitFullscreen();
+    this.previewOpen = false;
+    this.resetImage();
+  }
+
+  async toggleFullscreen(element: HTMLElement): Promise<void> {
+    if (this.isFullscreen) {
+      await this.exitFullscreen();
+      return;
+    }
+    await element.requestFullscreen();
+  }
+
+  async exitFullscreen(): Promise<void> {
+    if (!document.fullscreenElement) {
+      this.isFullscreen = false;
+      return;
+    }
+    await document.exitFullscreen();
+  }
+
+  zoomIn(): void {
+    this.zoom = Math.min(this.zoom + 0.25, 4);
+  }
+
+  zoomOut(): void {
+    this.zoom = Math.max(this.zoom - 0.25, 1);
+  }
+
+  rotate(): void {
+    this.rotation = (this.rotation + 90) % 360;
+  }
+
+  resetImage(): void {
+    this.zoom = 1;
+    this.rotation = 0;
+  }
+
+  previous(): void {
+    this.resetImage();
+    this.carousel?.emblaApi?.scrollPrev();
+  }
+
+  next(): void {
+    this.resetImage();
+    this.carousel?.emblaApi?.scrollNext();
+  }
+
 }

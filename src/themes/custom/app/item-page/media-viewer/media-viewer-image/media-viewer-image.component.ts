@@ -1,8 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { NgxGalleryModule } from '@kolkov/ngx-gallery';
+import { TranslatePipe } from '@ngx-translate/core';
+import { EmblaCarouselDirective } from 'embla-carousel-angular';
 
 import { MediaViewerImageComponent as BaseComponent } from '../../../../../../app/item-page/media-viewer/media-viewer-image/media-viewer-image.component';
+import { BtnDisabledDirective } from '../../../../../../app/shared/btn-disabled.directive';
 
 @Component({
   selector: 'ds-themed-media-viewer-image',
@@ -12,7 +14,9 @@ import { MediaViewerImageComponent as BaseComponent } from '../../../../../../ap
   styleUrls: ['../../../../../../app/item-page/media-viewer/media-viewer-image/media-viewer-image.component.scss'],
   imports: [
     AsyncPipe,
-    NgxGalleryModule,
+    BtnDisabledDirective,
+    EmblaCarouselDirective,
+    TranslatePipe,
   ],
 })
 export class MediaViewerImageComponent extends BaseComponent {
