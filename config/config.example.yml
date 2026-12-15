@@ -57,6 +57,17 @@ ssr:
   # If set to true the component will be included in the HTML returned from the server side rendering.
   # If set to false the component will not be included in the HTML returned from the server side rendering.
   enableBrowseComponent: false
+  # Whether to remove all Angular <script> tags (except JSON-LD structured data) from server-side rendered pages that
+  # are served to bots/crawlers (as detected by the "isbot" library). Crawlers that execute JavaScript (e.g. Googlebot)
+  # then receive static HTML only and do not bootstrap the Angular application client-side, which avoids additional
+  # REST requests to the backend. Pages that are not server-side rendered (see "excludePathPatterns") are not affected.
+  # NOTE: Content that is only rendered client-side is no longer visible to crawlers. With "enableSearchComponent" and
+  # "enableBrowseComponent" disabled, this includes search and browse result lists (e.g. on collection pages), so make
+  # sure your sitemaps are enabled for item discovery.
+  # NOTE: When enabled, responses carry a "Vary: User-Agent" header, so that shared caches (reverse proxies, CDNs) do not
+  # serve the bot variant to regular users. Make sure any caching layer in front of DSpace respects this header.
+  # Defaults to false.
+  stripScriptsForBots: false
   # Enable state transfer from the server-side application to the client-side application.
   # Defaults to true.
   # Note: When using an external application cache layer, it's recommended not to transfer the state to avoid caching it.

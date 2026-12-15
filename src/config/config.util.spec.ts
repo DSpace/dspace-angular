@@ -29,6 +29,7 @@ describe('Config Util', () => {
       ],
       enableSearchComponent: false,
       enableBrowseComponent: false,
+      stripScriptsForBots: false,
     },
   };
 

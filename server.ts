@@ -57,6 +57,7 @@ import {
   RESPONSE,
 } from './src/express.tokens';
 import { SsrExcludePatterns } from './src/config/ssr-config.interface';
+import { stripScripts } from './src/modules/ssr/strip-scripts';
 
 /*
  * Set path for the browser application's dist folder
@@ -302,9 +303,8 @@ function serverSideRender(req, res, next, sendToUser: boolean = true) {
         // save server side rendered page to cache (if any are enabled)
         saveToCache(req, html);
         if (sendToUser) {
-          res.locals.ssr = true;  // mark response as SSR (enables text compression)
           // send rendered page to user
-          res.send(html);
+          sendSsrHtml(req, res, html);
         }
       }
     })
@@ -326,6 +326,26 @@ function serverSideRender(req, res, next, sendToUser: boolean = true) {
       }
       next(err);
     });
+}
+
+/**
+ * Send server-side rendered HTML (freshly rendered or from cache) to the client.
+ * If "ssr.stripScriptsForBots" is enabled, bots/crawlers receive the page without Angular scripts,
+ * so that they do not bootstrap the application client-side.
+ * @param req current request
+ * @param res current response
+ * @param html the server-side rendered page
+ */
+function sendSsrHtml(req, res, html: string) {
+  res.locals.ssr = true;  // mark response as SSR-generated (enables text compression)
+  if (environment.ssr.stripScriptsForBots) {
+    // The response differs per user agent: prevent shared caches (reverse proxies, CDNs) from mixing up the variants
+    res.vary('User-Agent');
+    if (isbot(req.get('user-agent'))) {
+      html = stripScripts(html);
+    }
+  }
+  res.send(html);
 }
 
 // Read file once at startup
@@ -443,8 +463,7 @@ function cacheCheck(req, res, next) {
         }
       });
     }
-    res.locals.ssr = true;  // mark response as SSR-generated (enables text compression)
-    res.send(cachedCopy.page);
+    sendSsrHtml(req, res, cachedCopy.page);
 
     // Tell Express to skip all other handlers for this path
     // This ensures we don't try to re-render the page since we've already returned the cached copy
