@@ -27,6 +27,11 @@ describe('Config Util', () => {
         { pattern: '^/access-control/' },
         { pattern: '^/health$' },
       ],
+      excludeQueryParamPatterns: [
+        { pattern: '^f\\.' },
+        { pattern: '^spc\\.' },
+        { pattern: '^view$' },
+      ],
       enableSearchComponent: false,
       enableBrowseComponent: false,
     },

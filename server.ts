@@ -57,6 +57,7 @@ import {
   RESPONSE,
 } from './src/express.tokens';
 import { SsrExcludePatterns } from './src/config/ssr-config.interface';
+import { hasQueryParamExcludedFromSsr } from './src/app/core/ssr/ssr-exclude-query-params';
 
 /*
  * Set path for the browser application's dist folder
@@ -90,6 +91,8 @@ const REST_BASE_URL = environment.rest.ssrBaseUrl || environment.rest.baseUrl;
 // Compile SSR exclude patterns only once at startup, as they do not change at runtime
 // Please note, that regex flags (like "i") are no longer supported.
 const SSR_EXCLUDE_PATTERNS: RegExp[] = environment.ssr.excludePathPatterns.map((p: SsrExcludePatterns) => new RegExp(p.pattern));
+// Same for the patterns matched against the names of the query parameters of a request
+const SSR_EXCLUDE_QUERY_PARAM_PATTERNS: RegExp[] = (environment.ssr.excludeQueryParamPatterns ?? []).map((p: SsrExcludePatterns) => new RegExp(p.pattern));
 
 // Create CommonEngine only once at startup instead of per request.
 // Its config is derived from environment.*, which is already final at this point and never changes at runtime.
@@ -241,7 +244,7 @@ export function app() {
  * The callback function to serve server side angular
  */
 function ngApp(req, res, next) {
-  if (environment.ssr.enabled && req.method === 'GET' && !isUserAuthenticated(req) && (req.path === '/' || !isExcludedFromSsr(req.path))) {
+  if (environment.ssr.enabled && req.method === 'GET' && !isUserAuthenticated(req) && (req.path === '/' || !isExcludedFromSsr(req.path)) && !hasQueryParamExcludedFromSsr(req.query, SSR_EXCLUDE_QUERY_PARAM_PATTERNS)) {
     // Render the page to user via SSR (server side rendering)
     serverSideRender(req, res, next);
   } else {
