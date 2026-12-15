@@ -126,4 +126,38 @@ describe('LogInExternalProviderComponent', () => {
 
   });
 
+  it('should remember the redirect url before leaving for the external provider', () => {
+    const authService = TestBed.inject(AuthService);
+    authService.setRedirectUrl('/collections/12345');
+    spyOn(authService, 'setRedirectUrl').and.callThrough();
+
+    fixture.detectChanges();
+    component.redirectToExternalProvider();
+
+    expect(authService.setRedirectUrl).toHaveBeenCalledWith('/collections/12345');
+    expect(hardRedirectService.redirect).toHaveBeenCalled();
+  });
+
+  it('should remember the home page when there is no redirect url on the standalone page', () => {
+    const authService = TestBed.inject(AuthService);
+    spyOn(authService, 'setRedirectUrl').and.callThrough();
+
+    fixture.detectChanges();
+    component.redirectToExternalProvider();
+
+    expect(authService.setRedirectUrl).toHaveBeenCalledWith('/');
+  });
+
+  it('should remember the current route when not on the standalone page', () => {
+    const authService = TestBed.inject(AuthService);
+    spyOn(authService, 'setRedirectUrl').and.callThrough();
+    component.isStandalonePage = false;
+    (hardRedirectService.getCurrentRoute as jasmine.Spy).and.returnValue('/items/abc?tab=files');
+
+    fixture.detectChanges();
+    component.redirectToExternalProvider();
+
+    expect(authService.setRedirectUrl).toHaveBeenCalledWith('/items/abc?tab=files');
+  });
+
 });

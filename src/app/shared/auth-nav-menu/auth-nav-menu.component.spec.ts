@@ -56,6 +56,7 @@ describe('AuthNavMenuComponent', () => {
     authService = jasmine.createSpyObj('authService', {
       getAuthenticatedUserFromStore: of(EPersonMock),
       setRedirectUrl: {},
+      getRouteToReturnTo: '/items/123',
     });
   }
 
@@ -341,6 +342,21 @@ describe('AuthNavMenuComponent', () => {
       it('should render login link', () => {
         const loginDropdownMenu = deNavMenu.query(By.css('.loginLink'));
         expect(loginDropdownMenu.nativeElement).toBeDefined();
+      });
+
+      it('should remember the current route when the login link is used', () => {
+        const loginLink = deNavMenu.query(By.css('.loginLink'));
+        expect(loginLink.listeners.some((listener) => listener.name === 'click')).toBeTrue();
+
+        component.rememberRouteForLogin();
+        expect(authService.setRedirectUrl).toHaveBeenCalledWith('/items/123');
+      });
+
+      it('should not remember a route when there is none to return to', () => {
+        (authService.getRouteToReturnTo as jasmine.Spy).and.returnValue(undefined);
+
+        component.rememberRouteForLogin();
+        expect(authService.setRedirectUrl).not.toHaveBeenCalled();
       });
     });
 

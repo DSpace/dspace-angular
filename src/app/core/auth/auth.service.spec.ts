@@ -623,10 +623,57 @@ describe('AuthService test', () => {
     });
 
     describe('refreshAfterLogout', () => {
-      it('should call navigateToRedirectUrl with no url', () => {
+      beforeEach(() => {
         spyOn(authService as any, 'navigateToRedirectUrl').and.stub();
+        hardRedirectService.getCurrentRoute = jasmine.createSpy('getCurrentRoute').and.returnValue('/items/123?tab=files');
+      });
+
+      it('should call navigateToRedirectUrl with no url', () => {
         authService.refreshAfterLogout();
-        expect((authService as any).navigateToRedirectUrl).toHaveBeenCalled();
+        expect((authService as any).navigateToRedirectUrl).toHaveBeenCalledWith(undefined);
+      });
+
+      it('should call navigateToRedirectUrl with the current route when asked to stay on it', () => {
+        authService.refreshAfterLogout(true);
+        expect((authService as any).navigateToRedirectUrl).toHaveBeenCalledWith('/items/123?tab=files');
+      });
+    });
+
+    describe('getRouteToReturnTo', () => {
+      let routeService: RouteService;
+
+      beforeEach(() => {
+        routeService = TestBed.inject(RouteService);
+        hardRedirectService.getCurrentRoute = jasmine.createSpy('getCurrentRoute');
+      });
+
+      it('should return the current route', () => {
+        hardRedirectService.getCurrentRoute.and.returnValue('/search?query=test');
+        expect(authService.getRouteToReturnTo()).toEqual('/search?query=test');
+      });
+
+      it('should return the previous route when on the logout page', () => {
+        hardRedirectService.getCurrentRoute.and.returnValue('/logout');
+        spyOn(routeService, 'getPreviousUrl').and.returnValue(of('/collection/123'));
+        expect(authService.getRouteToReturnTo()).toEqual('/collection/123');
+      });
+
+      it('should return the previous route when on the login page', () => {
+        hardRedirectService.getCurrentRoute.and.returnValue('/login');
+        spyOn(routeService, 'getPreviousUrl').and.returnValue(of('/collection/123'));
+        expect(authService.getRouteToReturnTo()).toEqual('/collection/123');
+      });
+
+      it('should return undefined when on the logout page without a previous route', () => {
+        hardRedirectService.getCurrentRoute.and.returnValue('/logout');
+        spyOn(routeService, 'getPreviousUrl').and.returnValue(of(''));
+        expect(authService.getRouteToReturnTo()).toBeUndefined();
+      });
+
+      it('should return undefined when the previous route is also a login or logout page', () => {
+        hardRedirectService.getCurrentRoute.and.returnValue('/logout');
+        spyOn(routeService, 'getPreviousUrl').and.returnValue(of('/login'));
+        expect(authService.getRouteToReturnTo()).toBeUndefined();
       });
     });
 
