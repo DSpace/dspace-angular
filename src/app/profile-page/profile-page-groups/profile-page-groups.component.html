@@ -1,0 +1,95 @@
+<section class="mt-4" data-test="groups" [attr.aria-labelledby]="id + '-head'">
+  <h2 [id]="id + '-head'">{{ 'profile.groups.head' | translate }}</h2>
+
+  @if (loading()) {
+    <ds-loading [showMessage]="false"></ds-loading>
+  } @else {
+    @if (failed()) {
+      <ds-error message="{{ 'error.profile-groups' | translate }}"></ds-error>
+    }
+    @if (rows().length === 0) {
+      @if (!failed()) {
+        <p>{{ 'profile.groups.none' | translate }}</p>
+      }
+    } @else {
+      <p class="text-muted">{{ 'profile.groups.intro' | translate }}</p>
+
+      @if (showFilter()) {
+        <form class="profile-page-groups__filter row g-2 align-items-end mb-3" role="search"
+              [attr.aria-label]="'profile.groups.filter' | translate"
+              (submit)="$event.preventDefault()">
+          <div class="col-12 col-md">
+            <label class="form-label" [for]="id + '-text'">{{ 'profile.groups.filter.text' | translate }}</label>
+            <input type="search" class="form-control" [id]="id + '-text'"
+                   [value]="filter().text" (input)="setText($any($event.target).value)"
+                   [placeholder]="'profile.groups.filter.text.placeholder' | translate">
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label" [for]="id + '-scope'">{{ 'profile.groups.col.where' | translate }}</label>
+            <select class="form-select" [id]="id + '-scope'" (change)="setScope($any($event.target).value)">
+              <option value="" [selected]="!filter().scope">{{ 'profile.groups.filter.all' | translate }}</option>
+              @for (scope of scopes(); track scope) {
+                <option [value]="scope" [selected]="filter().scope === scope">{{ scopeLabel(scope) }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label" [for]="id + '-role'">{{ 'profile.groups.col.role' | translate }}</label>
+            <select class="form-select" [id]="id + '-role'" (change)="setRole($any($event.target).value)">
+              <option value="" [selected]="!filter().role">{{ 'profile.groups.filter.all' | translate }}</option>
+              @for (role of roles(); track role) {
+                <option [value]="role" [selected]="filter().role === role">{{ roleLabel(role) }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="button" class="btn btn-outline-secondary w-100 text-nowrap" [dsBtnDisabled]="!filtered()" (click)="reset()">
+              {{ 'profile.groups.filter.reset' | translate }}
+            </button>
+          </div>
+        </form>
+        <p class="text-muted small mb-2" aria-live="polite">
+          {{ 'profile.groups.filter.count' | translate: { shown: visible().length, total: rows().length } }}
+        </p>
+      }
+
+      @if (visible().length === 0) {
+        <p>{{ 'profile.groups.filter.empty' | translate }}</p>
+      } @else {
+        <div class="table-responsive">
+          <table class="table profile-page-groups__table">
+            <caption class="visually-hidden">{{ 'profile.groups.head' | translate }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'profile.groups.col.where' | translate }}</th>
+                <th scope="col">{{ 'profile.groups.col.role' | translate }}</th>
+                <th scope="col">{{ 'profile.groups.col.allows' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of visible(); track row.groupName + row.role) {
+                <tr>
+                  <td>
+                    @if (row.scope === 'group') {
+                      <span class="text-muted">{{ 'profile.groups.where.group' | translate }}</span>
+                    } @else {
+                      <span class="d-block small text-muted">{{ scopeLabel(row.scope) }}</span>
+                      @if (path(row); as link) {
+                        <a [routerLink]="link">{{ whereText(row) }}</a>
+                      } @else {
+                        <span>{{ whereText(row) }}</span>
+                      }
+                    }
+                  </td>
+                  <th scope="row" [attr.title]="row.groupName">{{ roleName(row) }}</th>
+                  <td>{{ ('group-role.role.' + row.role + '.description') | translate }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <p class="text-muted small">{{ 'profile.groups.direct' | translate }}</p>
+    }
+  }
+</section>

@@ -1,20 +1,15 @@
-import {
-  AsyncPipe,
-  NgTemplateOutlet,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { SuggestionsNotificationComponent } from '../../../../app/notifications/suggestions/notification/suggestions-notification.component';
 import { ProfilePageComponent as BaseComponent } from '../../../../app/profile-page/profile-page.component';
+import { ProfilePageGroupsComponent } from '../../../../app/profile-page/profile-page-groups/profile-page-groups.component';
 import { ThemedProfilePageMetadataFormComponent } from '../../../../app/profile-page/profile-page-metadata-form/themed-profile-page-metadata-form.component';
 import { ProfilePageResearcherFormComponent } from '../../../../app/profile-page/profile-page-researcher-form/profile-page-researcher-form.component';
 import { ProfilePageSecurityFormComponent } from '../../../../app/profile-page/profile-page-security-form/profile-page-security-form.component';
 import { AlertComponent } from '../../../../app/shared/alert/alert.component';
-import { ErrorComponent } from '../../../../app/shared/error/error.component';
-import { ThemedLoadingComponent } from '../../../../app/shared/loading/themed-loading.component';
-import { PaginationComponent } from '../../../../app/shared/pagination/pagination.component';
 import { VarDirective } from '../../../../app/shared/utils/var.directive';
 
 @Component({
@@ -26,14 +21,11 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
   imports: [
     AlertComponent,
     AsyncPipe,
-    ErrorComponent,
-    NgTemplateOutlet,
-    PaginationComponent,
+    ProfilePageGroupsComponent,
     ProfilePageResearcherFormComponent,
     ProfilePageSecurityFormComponent,
     RouterModule,
     SuggestionsNotificationComponent,
-    ThemedLoadingComponent,
     ThemedProfilePageMetadataFormComponent,
     TranslateModule,
     VarDirective,
