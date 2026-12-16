@@ -4427,6 +4427,18 @@
 
   "profile.groups.filter.empty": "No role matches the filter.",
 
+  "copy-text.button": "Copy {{ text }}",
+
+  "copy-text.button.title": "Copy",
+
+  "copy-text.copied": "Copied",
+
+  "copy-text.failed": "Could not copy",
+
+  "group-role.name-in": "{{ role }} — {{ where }}",
+
+  "group-role.where.missing": "(not available or deleted)",
+
   "group-role.scope.repository": "Whole repository",
 
   "group-role.scope.community": "Community",

@@ -112,6 +112,15 @@ export function parseGroupRole(name: string | undefined | null, special = false)
   return { scope: 'group', role: 'group' };
 }
 
+/**
+ * Whether a group's name is one DSpace gives a role group (collection or
+ * community roles, Administrator, Anonymous, ReviewManagers), so a readable
+ * role can be shown in place of the name.
+ */
+export function isRoleGroup(name: string | undefined | null): boolean {
+  return parseGroupRole(name).role !== 'group';
+}
+
 /** One row of the table. */
 export interface GroupRoleRow extends GroupRole {
   /** the group's own name, shown for plain groups and as a hint */

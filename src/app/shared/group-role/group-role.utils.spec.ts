@@ -4,6 +4,7 @@ import {
   fold,
   GroupRoleRow,
   GroupRoleTexts,
+  isRoleGroup,
   matches,
   parseGroupRole,
   presentRoles,
@@ -18,6 +19,18 @@ const row = (name: string, where?: string): GroupRoleRow => ({ ...parseGroupRole
 const texts = (r: GroupRoleRow, role: string, description = ''): GroupRoleTexts => ({ where: r.where ?? '', role, description });
 
 describe('group-role.utils', () => {
+
+  describe('isRoleGroup', () => {
+    it('should tell role groups from other groups', () => {
+      expect(isRoleGroup('COLLECTION_282164f5-d325-4740-8dd1-fa4d6d3e7200_ADMIN')).toBeTrue();
+      expect(isRoleGroup('COMMUNITY_282164f5-d325-4740-8dd1-fa4d6d3e7200_ADMIN')).toBeTrue();
+      expect(isRoleGroup('Administrator')).toBeTrue();
+      expect(isRoleGroup('Anonymous')).toBeTrue();
+      expect(isRoleGroup('Librarians')).toBeFalse();
+      expect(isRoleGroup('COLLECTION_282164f5-d325-4740-8dd1-fa4d6d3e7200_SOMETHING')).toBeFalse();
+      expect(isRoleGroup(undefined)).toBeFalse();
+    });
+  });
 
   describe('parseGroupRole', () => {
     it('should recognise collection and community administrators', () => {

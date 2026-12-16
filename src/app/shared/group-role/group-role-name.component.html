@@ -1,0 +1,13 @@
+@if (role) {
+  @let where = where$ | async;
+  @if (role.uuid && where !== undefined) {
+    {{ 'group-role.name-in' | translate: {
+      role: ('group-role.role.' + role.role + '.name' | translate: { role: role.workflowRole ?? '' }),
+      where: where ?? ('group-role.where.missing' | translate)
+    } }}
+  } @else {
+    {{ 'group-role.role.' + role.role + '.name' | translate: { role: role.workflowRole ?? '' } }}
+  }
+} @else {
+  {{ name }}
+}
