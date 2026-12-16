@@ -23,6 +23,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { SEARCH_CONFIG_SERVICE } from '../../my-dspace-page/my-dspace-configuration.service';
 import { SearchService } from '../search/search.service';
+import { SearchConfigurationService } from '../search/search-configuration.service';
 import { SearchFilterService } from '../search/search-filters/search-filter.service';
 import { SearchFormComponent } from './search-form.component';
 
@@ -107,6 +108,40 @@ describe('SearchFormComponent', () => {
 
     expect(scopeSelect.textContent).toContain('Sample Community');
   }));
+
+  it('should use the provided SEARCH_CONFIG_SERVICE', () => {
+    expect((comp as any).searchConfig).toBe(searchConfigService);
+  });
+
+  describe('when SEARCH_CONFIG_SERVICE is not provided', () => {
+    const rootSearchConfigService = {
+      searchInstanceId: 'root-id',
+      getCurrentSearchInstanceParam: (param: string) => `root-id.${param}`,
+    };
+
+    beforeEach(() => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [FormsModule, RouterTestingModule, TranslateModule.forRoot(), SearchFormComponent],
+        providers: [
+          { provide: Router, useValue: router },
+          { provide: SearchService, useValue: searchService },
+          { provide: SearchFilterService, useValue: searchFilterService },
+          { provide: PaginationService, useValue: paginationService },
+          { provide: SearchConfigurationService, useValue: rootSearchConfigService },
+          { provide: DSpaceObjectDataService, useValue: dspaceObjectService },
+        ],
+      });
+      fixture = TestBed.createComponent(SearchFormComponent);
+      comp = fixture.componentInstance;
+      fixture.detectChanges();
+    });
+
+    it('should render the form using the root SearchConfigurationService', () => {
+      expect(fixture.debugElement.query(By.css('form'))).not.toBeNull();
+      expect((comp as any).searchConfig).toBe(rootSearchConfigService);
+    });
+  });
 
   describe('updateSearch', () => {
     const query = 'THOR';
