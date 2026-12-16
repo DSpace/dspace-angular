@@ -3,7 +3,9 @@ import {
   Component,
   EventEmitter,
   Inject,
+  inject,
   Input,
+  Optional,
   Output,
 } from '@angular/core';
 import {
@@ -152,9 +154,11 @@ export class SearchResultsComponent {
   @Output() selectObject: EventEmitter<ListableObject> = new EventEmitter<ListableObject>();
 
   constructor(
-    @Inject(SEARCH_CONFIG_SERVICE) protected searchConfigService: SearchConfigurationService,
+    @Optional() @Inject(SEARCH_CONFIG_SERVICE) protected searchConfigService: SearchConfigurationService,
     protected searchService: SearchService,
   ) {
+    // The results are also used outside of search pages (e.g. in import modals), where SEARCH_CONFIG_SERVICE isn't provided
+    this.searchConfigService = this.searchConfigService ?? inject(SearchConfigurationService);
     this.activeFilters$ = this.searchConfigService.getCurrentFilters();
     this.appliedFilters$ = this.searchService.appliedFilters$;
   }

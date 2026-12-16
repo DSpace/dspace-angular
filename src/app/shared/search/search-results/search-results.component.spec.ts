@@ -14,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { Community } from '../../../core/shared/community.model';
 import { SearchService } from '../../../core/shared/search/search.service';
+import { SearchConfigurationService } from '../../../core/shared/search/search-configuration.service';
 import { SEARCH_CONFIG_SERVICE } from '../../../my-dspace-page/my-dspace-configuration.service';
 import { ErrorComponent } from '../../error/error.component';
 import { getMockThemeService } from '../../mocks/theme-service.mock';
@@ -131,6 +132,26 @@ describe('SearchResultsComponent', () => {
 
     expect(routerLinkQuery.length).toBe(1, 'should have 1 router link with query params');
     expect(routerLinkQuery[0].queryParams['test-id.query']).toBe('"foobar"', 'query params should be "foobar"');
+  });
+
+  it('should use the root SearchConfigurationService when SEARCH_CONFIG_SERVICE is not provided', () => {
+    const rootSearchConfigService = new SearchConfigurationServiceStub();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        { provide: ThemeService, useValue: getMockThemeService() },
+        { provide: SearchService, useValue: new SearchServiceStub() },
+        { provide: SearchConfigurationService, useValue: rootSearchConfigService },
+      ],
+      imports: [
+        TranslateModule.forRoot(),
+        NoopAnimationsModule,
+        SearchResultsComponent,
+      ],
+    });
+    comp = TestBed.createComponent(SearchResultsComponent).componentInstance;
+    expect((comp as any).searchConfigService).toBe(rootSearchConfigService);
   });
 
   it('should add quotes around the given string', () => {

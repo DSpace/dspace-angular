@@ -3,8 +3,10 @@ import {
   Component,
   EventEmitter,
   Inject,
+  inject,
   Input,
   OnChanges,
+  Optional,
   Output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -108,11 +110,13 @@ export class SearchFormComponent implements OnChanges {
     protected searchService: SearchService,
     protected searchFilterService: SearchFilterService,
     protected paginationService: PaginationService,
-    @Inject(SEARCH_CONFIG_SERVICE) protected searchConfig: SearchConfigurationService,
+    @Optional() @Inject(SEARCH_CONFIG_SERVICE) protected searchConfig: SearchConfigurationService,
     protected modalService: NgbModal,
     protected dsoService: DSpaceObjectDataService,
     public dsoNameService: DSONameService,
   ) {
+    // The form is also used outside of search pages (e.g. the homepage), where SEARCH_CONFIG_SERVICE isn't provided
+    this.searchConfig = this.searchConfig ?? inject(SearchConfigurationService);
   }
 
   /**
