@@ -388,6 +388,12 @@
 
   "admin.access-control.groups.search.head": "Search groups",
 
+  "admin.access-control.groups.view": "Show the groups",
+
+  "admin.access-control.groups.view.tree": "By community and collection",
+
+  "admin.access-control.groups.view.list": "List",
+
   "admin.access-control.groups.button.see-all": "Browse all",
 
   "admin.access-control.groups.search.button": "Search",
@@ -4438,6 +4444,58 @@
   "group-role.name-in": "{{ role }} — {{ where }}",
 
   "group-role.where.missing": "(not available or deleted)",
+
+  "groups-tree.loading": "Loading all groups…",
+
+  "groups-tree.failed": "The groups could not be loaded.",
+
+  "groups-tree.count": "{{ total }} groups in {{ places }} communities and collections",
+
+  "groups-tree.count.filtered": "{{ shown }} of {{ total }} groups match",
+
+  "groups-tree.expand-all": "Expand all",
+
+  "groups-tree.collapse-all": "Collapse all",
+
+  "groups-tree.caption": "Groups by community and collection",
+
+  "groups-tree.caption.list": "Groups",
+
+  "groups-tree.col.id": "ID",
+
+  "groups-tree.col.name": "Name",
+
+  "groups-tree.col.place": "Community or collection",
+
+  "groups-tree.col.members": "Members",
+
+  "groups-tree.col.edit": "Edit",
+
+  "groups-tree.filter.id": "UUID or part of the group name",
+
+  "groups-tree.filter.name": "Role, community, collection…",
+
+  "groups-tree.filter.reset": "Clear",
+
+  "groups-tree.filter.role": "Role",
+
+  "groups-tree.filter.remove": "Remove the filter: {{ name }}",
+
+  "groups-tree.filter.empty": "No group matches the filter.",
+
+  "groups-tree.expand": "Expand {{ name }}",
+
+  "groups-tree.collapse": "Collapse {{ name }}",
+
+  "groups-tree.node.repository": "Whole repository",
+
+  "groups-tree.node.other": "Other groups",
+
+  "groups-tree.node.count": "groups: {{ count }}",
+
+  "groups-tree.edit": "Edit group: {{ name }}",
+
+  "groups-tree.more": "Show more groups",
 
   "group-role.scope.repository": "Whole repository",
 
