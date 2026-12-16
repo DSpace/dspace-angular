@@ -24,6 +24,7 @@ import { ObjectCollectionComponent } from '../../object-collection/object-collec
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
 import { ThemeService } from '../../theme-support/theme.service';
 import { SearchService } from '../search.service';
+import { SearchConfigurationService } from '../search-configuration.service';
 import { SearchExportCsvComponent } from '../search-export-csv/search-export-csv.component';
 import { SearchResultsComponent } from './search-results.component';
 import { SearchResultsSkeletonComponent } from './search-results-skeleton/search-results-skeleton.component';
@@ -131,6 +132,26 @@ describe('SearchResultsComponent', () => {
 
     expect(routerLinkQuery.length).toBe(1, 'should have 1 router link with query params');
     expect(routerLinkQuery[0].queryParams['test-id.query']).toBe('"foobar"', 'query params should be "foobar"');
+  });
+
+  it('should use the root SearchConfigurationService when SEARCH_CONFIG_SERVICE is not provided', () => {
+    const rootSearchConfigService = new SearchConfigurationServiceStub();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        { provide: ThemeService, useValue: getMockThemeService() },
+        { provide: SearchService, useValue: new SearchServiceStub() },
+        { provide: SearchConfigurationService, useValue: rootSearchConfigService },
+      ],
+      imports: [
+        TranslateModule.forRoot(),
+        NoopAnimationsModule,
+        SearchResultsComponent,
+      ],
+    });
+    comp = TestBed.createComponent(SearchResultsComponent).componentInstance;
+    expect((comp as any).searchConfigService).toBe(rootSearchConfigService);
   });
 
   it('should add quotes around the given string', () => {
