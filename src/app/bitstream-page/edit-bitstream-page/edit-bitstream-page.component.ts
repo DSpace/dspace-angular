@@ -34,6 +34,10 @@ import {
   getFirstCompletedRemoteData,
   getFirstSucceededRemoteDataPayload,
 } from '@dspace/core/shared/operators';
+import { PageInfo } from '@dspace/core/shared/page-info.model';
+import { VocabularyEntry } from '@dspace/core/submission/vocabularies/models/vocabulary-entry.model';
+import { VocabularyOptions } from '@dspace/core/submission/vocabularies/models/vocabulary-options.model';
+import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabulary.service';
 import {
   hasValue,
   hasValueOperator,
@@ -91,6 +95,7 @@ export interface DataObjects {
   bundle: Bundle,
   primaryBitstream: Bitstream,
   item: Item,
+  hide: VocabularyEntry[]
 }
 
 /**
@@ -341,7 +346,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     },
   });
 
-
+  hideModel: DynamicSelectModel<string>;
   /**
    * The Dynamic Select Model for the media type
    */
@@ -510,6 +515,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         host: 'col-12 d-inline-block',
       },
     },
+    hide: {
+      grid: {
+        host: 'col-12 d-inline-block',
+      },
+    },
     embargo: {
       grid: {
         host: 'col-12 d-inline-block',
@@ -601,6 +611,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
    */
   private selectedFormat: BitstreamFormat;
 
+  /**
+   * Options for the vocabulary service
+   */
+  readonly vocabularyOptions = new VocabularyOptions('truefalse', 'bitstream.hide');
+
   constructor(private route: ActivatedRoute,
               private router: Router,
               private changeDetectorRef: ChangeDetectorRef,
@@ -612,6 +627,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
               private bitstreamFormatService: BitstreamFormatDataService,
               private primaryBitstreamService: PrimaryBitstreamService,
               private authorizationService: AuthorizationDataService,
+              private vocabularyService: VocabularyService,
   ) {
   }
 
@@ -681,12 +697,18 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       getFirstSucceededRemoteDataPayload(),
     );
 
+    const hide$: Observable<VocabularyEntry[]> = this.vocabularyService.getVocabularyEntries(this.vocabularyOptions, new PageInfo()).pipe(
+      getFirstCompletedRemoteData(),
+      map((rq)=> rq.hasSucceeded ? rq.payload.page : []),
+    );
+
     return {
       bitstream: bitstream$,
       bitstreamFormat: bitstreamFormat$,
       bundle: bundle$,
       primaryBitstream: primaryBitstream$,
       item: item$,
+      hide: hide$,
     };
   }
 
@@ -703,8 +725,33 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     // be a success response, but empty
     this.primaryBitstreamUUID = hasValue(dataObjects.primaryBitstream) ? dataObjects.primaryBitstream.uuid : null;
     this.item = dataObjects.item;
+    this.handleHideBitstream(dataObjects.hide);
 
     this.isIIIF = this.getIiifStatus();
+  }
+
+
+  /**
+   * Handle form models based on hide metadata
+   * @param entries
+   */
+  handleHideBitstream(entries: VocabularyEntry[]) {
+    if (isEmpty(entries)) {
+      return;
+    }
+
+    this.hideModel = new DynamicSelectModel({
+      id: 'hide',
+      name: 'hide',
+      options: entries.map((entry) => ({ label: entry.display, value: entry.value })),
+    });
+    this.inputModels.push(this.hideModel);
+    this.formModel.push(new DynamicFormGroupModel({
+      id: 'hideContainer',
+      group: [
+        this.hideModel,
+      ],
+    }));
   }
 
   /**
@@ -754,6 +801,9 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         fileType: bitstream.firstMetadataValue('dc.type') ?? 'neither',
         audioTranscript: bitstream.firstMetadataValue('dspace.bitstream.transcript'),
         videoDescription: bitstream.firstMetadataValue('dspace.bitstream.textalternative'),
+      },
+      hideContainer: {
+        hide: bitstream.firstMetadataValue('bitstream.hide'),
       },
       formatContainer: {
         selectedFormat: this.selectedFormat.shortDescription,
@@ -948,6 +998,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       delete newMetadata['dspace.bitstream.textalternative'];
     } else {
       Metadata.setFirstValue(newMetadata, 'dspace.bitstream.textalternative', rawForm.mediaInfoContainer.videoDescription);
+    }
+    if (isEmpty(rawForm.hideContainer.hide)) {
+      delete newMetadata['bitstream.hide'];
+    } else {
+      Metadata.setFirstValue(newMetadata, 'bitstream.hide', rawForm.hideContainer.hide);
     }
     if (this.isIIIF) {
       // It's helpful to remove these metadata elements entirely when the form value is empty.

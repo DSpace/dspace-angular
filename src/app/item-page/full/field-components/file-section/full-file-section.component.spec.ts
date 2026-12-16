@@ -8,10 +8,12 @@ import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_CONFIG } from '@dspace/config/app-config.interface';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
+import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
 import { LocaleService } from '@dspace/core/locale/locale.service';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { PaginationService } from '@dspace/core/pagination/pagination.service';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
+import { Item } from '@dspace/core/shared/item.model';
 import { MockBitstreamFormat1 } from '@dspace/core/testing/item.mock';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { PaginationServiceStub } from '@dspace/core/testing/pagination-service.stub';
@@ -73,7 +75,11 @@ describe('FullFileSectionComponent', () => {
     });
 
   const bitstreamDataService = jasmine.createSpyObj('bitstreamDataService', {
-    findAllByItemAndBundleName: createSuccessfulRemoteDataObject$(createPaginatedList([mockBitstream, mockBitstream, mockBitstream])),
+    showableByItem: createSuccessfulRemoteDataObject$(createPaginatedList([mockBitstream, mockBitstream, mockBitstream])),
+  });
+
+  const authorizedDataService = jasmine.createSpyObj('authorizedDataService',{
+    isAuthorized: of(false),
   });
 
   const paginationService = new PaginationServiceStub();
@@ -102,6 +108,7 @@ describe('FullFileSectionComponent', () => {
         { provide: PaginationService, useValue: paginationService },
         { provide: LocaleService, useValue: mockLocaleService },
         { provide: APP_CONFIG, useValue: environment },
+        { provide: AuthorizationDataService, useValue: authorizedDataService },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     })
@@ -116,6 +123,7 @@ describe('FullFileSectionComponent', () => {
     localeService.getCurrentLanguageCode.and.returnValue(of('en'));
     fixture = TestBed.createComponent(FullFileSectionComponent);
     comp = fixture.componentInstance;
+    comp.item = new Item();
     fixture.detectChanges();
   }));
 
@@ -124,5 +132,20 @@ describe('FullFileSectionComponent', () => {
       const fileSection = fixture.debugElement.queryAll(By.css('.file-section'));
       expect(fileSection.length).toEqual(6);
     });
+
+    it('and the title should be wrapped', () => {
+      const fileNameElement = fixture.debugElement.query(By.css('[data-test="file-name"]')).nativeElement;
+      expect(fileNameElement.classList).toContain('text-break');
+    });
+
+    it('canDownload should return an observable with false value, if user is not authorized to download bitstream', waitForAsync(() => {
+      authorizedDataService.isAuthorized.and.returnValue(of(false));
+      comp.canDownload(mockBitstream).subscribe(canDownload => expect(canDownload).toBeFalse());
+    }));
+
+    it('canDownload should return an observable with true value, if user is authorized to download bitstream', waitForAsync(() => {
+      authorizedDataService.isAuthorized.and.returnValue(of(true));
+      comp.canDownload(mockBitstream).subscribe(canDownload => expect(canDownload).toBeTrue());
+    }));
   });
 });

@@ -1518,7 +1518,7 @@
   "bitstream.edit.form.iiifHeight.hint": "La altura del marco normalmente debería coincidir con la altura de la imagen",
 
   // "bitstream.edit.form.fileType.label": "Audio or video media type",
-  "bitstream.edit.form.fileType.label":  "Tipo de contenido de audio o vídeo",
+  "bitstream.edit.form.fileType.label": "Tipo de contenido de audio o vídeo",
 
   // "bitstream.edit.form.fileType.hint": "Choose how this bitstream should be interpreted.",
   "bitstream.edit.form.fileType.hint": "Elija cómo debe interpretarse este archivo.",

@@ -7,6 +7,7 @@ import { ThemedFileDownloadLinkComponent } from '../../../../../../../app/shared
 import { MetadataDirective } from '../../../../../../../app/shared/metadata.directive';
 import { MetadataFieldWrapperComponent } from '../../../../../../../app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { PaginationComponent } from '../../../../../../../app/shared/pagination/pagination.component';
+import { CanDownloadFilePipe } from '../../../../../../../app/shared/utils/can-download-file.pipe';
 import { FileSizePipe } from '../../../../../../../app/shared/utils/file-size-pipe';
 import { VarDirective } from '../../../../../../../app/shared/utils/var.directive';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
@@ -20,6 +21,7 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
   templateUrl: '../../../../../../../app/item-page/full/field-components/file-section/full-file-section.component.html',
   imports: [
     AsyncPipe,
+    CanDownloadFilePipe,
     FileSizePipe,
     MetadataDirective,
     MetadataFieldWrapperComponent,
