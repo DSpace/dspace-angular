@@ -68,6 +68,8 @@ import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { ConfirmationModalComponent } from '../../../shared/confirmation-modal/confirmation-modal.component';
 import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { FormComponent } from '../../../shared/form/form.component';
+import { GroupIdsComponent } from '../../../shared/group-role/group-ids.component';
+import { GroupRoleNameComponent } from '../../../shared/group-role/group-role-name.component';
 import { ThemedLoadingComponent } from '../../../shared/loading/themed-loading.component';
 import { PaginationComponent } from '../../../shared/pagination/pagination.component';
 import { HasNoValuePipe } from '../../../shared/utils/has-no-value.pipe';
@@ -86,6 +88,8 @@ import { ValidateEmailNotTaken } from './validators/email-taken.validator';
     AsyncPipe,
     BtnDisabledDirective,
     FormComponent,
+    GroupIdsComponent,
+    GroupRoleNameComponent,
     HasNoValuePipe,
     PaginationComponent,
     RouterLink,

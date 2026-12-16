@@ -1,0 +1,12 @@
+<span class="text-break">{{ text }}</span>
+<button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline ds-copy-text__button"
+  [attr.aria-label]="'copy-text.button' | translate: { text: text }"
+  [title]="'copy-text.button.title' | translate"
+  (click)="copy()">
+  <i class="fas" [class.fa-copy]="state() === 'idle'" [class.fa-check]="state() === 'copied'"
+    [class.fa-times]="state() === 'failed'" aria-hidden="true"></i>
+</button>
+<span class="visually-hidden" aria-live="polite">
+  @if (state() === 'copied') { {{ 'copy-text.copied' | translate }} }
+  @if (state() === 'failed') { {{ 'copy-text.failed' | translate }} }
+</span>

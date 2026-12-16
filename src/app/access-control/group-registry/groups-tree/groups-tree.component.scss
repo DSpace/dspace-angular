@@ -1,0 +1,21 @@
+.groups-tree__table td,
+.groups-tree__table th {
+  vertical-align: top;
+}
+
+.groups-tree__table tbody td:first-child {
+  min-width: 18rem;
+}
+
+.groups-tree__node td {
+  font-weight: 600;
+}
+
+.groups-tree__node .small {
+  font-weight: normal;
+}
+
+.groups-tree__toggle {
+  line-height: 1;
+  vertical-align: baseline;
+}

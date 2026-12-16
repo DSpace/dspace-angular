@@ -75,6 +75,8 @@ import { ConfirmationModalComponent } from '../../../shared/confirmation-modal/c
 import { ContextHelpDirective } from '../../../shared/context-help.directive';
 import { FormBuilderService } from '../../../shared/form/builder/form-builder.service';
 import { FormComponent } from '../../../shared/form/form.component';
+import { isRoleGroup } from '../../../shared/group-role/group-role.utils';
+import { GroupRoleNameComponent } from '../../../shared/group-role/group-role-name.component';
 import {
   getGroupEditRoute,
   getGroupsRoute,
@@ -92,6 +94,7 @@ import { ValidateGroupExists } from './validators/group-exists.validator';
     AsyncPipe,
     ContextHelpDirective,
     FormComponent,
+    GroupRoleNameComponent,
     MembersListComponent,
     SubgroupsListComponent,
     TranslateModule,
@@ -181,6 +184,9 @@ export class GroupFormComponent implements OnInit, OnDestroy {
    * The AlertType enumeration
    */
   public readonly AlertType = AlertType;
+
+  /** a role group gets its role shown below the heading */
+  public readonly isRoleGroup = isRoleGroup;
 
   /**
    * Subscription to email field value change

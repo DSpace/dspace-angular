@@ -15,6 +15,11 @@
             {{messagePrefix + '.head.edit' | translate}}
           </span>
         </h1>
+        @if (isRoleGroup((activeGroup$ | async)?.name)) {
+          <p class="lead" data-test="group-role">
+            <ds-group-role-name [group]="activeGroup$ | async"></ds-group-role-name>
+          </p>
+        }
       } @else {
         <h1 class="border-bottom pb-2">{{messagePrefix + '.head.create' | translate}}</h1>
       }

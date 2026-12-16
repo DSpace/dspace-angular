@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   ComponentFixture,
@@ -18,10 +17,6 @@ import { EPersonDataService } from '@dspace/core/eperson/eperson-data.service';
 import { EPerson } from '@dspace/core/eperson/models/eperson.model';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
 import { ConfigurationProperty } from '@dspace/core/shared/configuration-property.model';
-import {
-  EmptySpecialGroupDataMock$,
-  SpecialGroupDataMock$,
-} from '@dspace/core/testing/special-group.mock';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import {
   createFailedRemoteDataObject$,
@@ -41,11 +36,9 @@ import {
 
 import { storeModuleConfig } from '../app.reducer';
 import { SuggestionsNotificationComponent } from '../notifications/suggestions/notification/suggestions-notification.component';
-import { ErrorComponent } from '../shared/error/error.component';
-import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
-import { PaginationComponent } from '../shared/pagination/pagination.component';
 import { VarDirective } from '../shared/utils/var.directive';
 import { ProfilePageComponent } from './profile-page.component';
+import { ProfilePageGroupsComponent } from './profile-page-groups/profile-page-groups.component';
 import { ThemedProfilePageMetadataFormComponent } from './profile-page-metadata-form/themed-profile-page-metadata-form.component';
 import { ProfilePageResearcherFormComponent } from './profile-page-researcher-form/profile-page-researcher-form.component';
 import { ProfilePageSecurityFormComponent } from './profile-page-security-form/profile-page-security-form.component';
@@ -96,7 +89,6 @@ describe('ProfilePageComponent', () => {
     authorizationService = jasmine.createSpyObj('authorizationService', { isAuthorized: canChangePassword });
     authService = jasmine.createSpyObj('authService', {
       getAuthenticatedUserFromStore: of(user),
-      getSpecialGroupsFromAuthStatus: SpecialGroupDataMock$,
     });
     epersonService = jasmine.createSpyObj('epersonService', {
       findById: createSuccessfulRemoteDataObject$(user),
@@ -140,10 +132,7 @@ describe('ProfilePageComponent', () => {
             ProfilePageSecurityFormComponent,
             ProfilePageResearcherFormComponent,
             SuggestionsNotificationComponent,
-            NgTemplateOutlet,
-            PaginationComponent,
-            ThemedLoadingComponent,
-            ErrorComponent,
+            ProfilePageGroupsComponent,
           ],
         },
       })
@@ -347,25 +336,8 @@ describe('ProfilePageComponent', () => {
       });
     });
 
-    describe('check for specialGroups', () => {
-      it('should contains specialGroups list', () => {
-        const specialGroupsEle = fixture.debugElement.query(By.css('[data-test="specialGroups"]'));
-        expect(specialGroupsEle).toBeTruthy();
-      });
-
-      it('should not contains specialGroups list', () => {
-        component.specialGroupsRD$ = null;
-        fixture.detectChanges();
-        const specialGroupsEle = fixture.debugElement.query(By.css('[data-test="specialGroups"]'));
-        expect(specialGroupsEle).toBeFalsy();
-      });
-
-      it('should not contains specialGroups list', () => {
-        component.specialGroupsRD$ = EmptySpecialGroupDataMock$;
-        fixture.detectChanges();
-        const specialGroupsEle = fixture.debugElement.query(By.css('[data-test="specialGroups"]'));
-        expect(specialGroupsEle).toBeFalsy();
-      });
+    it('should show the groups of the user', () => {
+      expect(fixture.debugElement.query(By.css('ds-profile-page-groups'))).toBeTruthy();
     });
   });
 
