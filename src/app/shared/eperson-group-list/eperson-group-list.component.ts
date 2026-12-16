@@ -40,6 +40,9 @@ import {
 import { switchMap } from 'rxjs/operators';
 
 import { fadeInOut } from '../animations/fade';
+import { CopyTextComponent } from '../copy-text/copy-text.component';
+import { GroupIdsComponent } from '../group-role/group-ids.component';
+import { GroupRoleNameComponent } from '../group-role/group-role-name.component';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { SearchEvent } from './eperson-group-list-event-type';
 import { EpersonSearchBoxComponent } from './eperson-search-box/eperson-search-box.component';
@@ -55,7 +58,10 @@ import { GroupSearchBoxComponent } from './group-search-box/group-search-box.com
   ],
   imports: [
     AsyncPipe,
+    CopyTextComponent,
     EpersonSearchBoxComponent,
+    GroupIdsComponent,
+    GroupRoleNameComponent,
     GroupSearchBoxComponent,
     PaginationComponent,
     TranslateModule,

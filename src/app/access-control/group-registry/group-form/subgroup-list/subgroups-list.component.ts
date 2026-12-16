@@ -44,6 +44,8 @@ import {
 } from 'rxjs/operators';
 
 import { ContextHelpDirective } from '../../../../shared/context-help.directive';
+import { GroupIdsComponent } from '../../../../shared/group-role/group-ids.component';
+import { GroupRoleNameComponent } from '../../../../shared/group-role/group-role-name.component';
 import { PaginationComponent } from '../../../../shared/pagination/pagination.component';
 import { getGroupEditPageRouterLink } from '../../../access-control-routing-paths';
 import { GroupRegistryService } from '../../group-registry.service';
@@ -63,6 +65,8 @@ enum SubKey {
   imports: [
     AsyncPipe,
     ContextHelpDirective,
+    GroupIdsComponent,
+    GroupRoleNameComponent,
     PaginationComponent,
     ReactiveFormsModule,
     RouterLink,

@@ -66,6 +66,8 @@ import {
 
 import { BtnDisabledDirective } from '../../shared/btn-disabled.directive';
 import { ConfirmationModalComponent } from '../../shared/confirmation-modal/confirmation-modal.component';
+import { GroupIdsComponent } from '../../shared/group-role/group-ids.component';
+import { GroupRoleNameComponent } from '../../shared/group-role/group-role-name.component';
 import { ThemedLoadingComponent } from '../../shared/loading/themed-loading.component';
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { getGroupEditPageRouterLink } from '../access-control-routing-paths';
@@ -76,6 +78,8 @@ import { getGroupEditPageRouterLink } from '../access-control-routing-paths';
   imports: [
     AsyncPipe,
     BtnDisabledDirective,
+    GroupIdsComponent,
+    GroupRoleNameComponent,
     NgbTooltip,
     PaginationComponent,
     ReactiveFormsModule,
