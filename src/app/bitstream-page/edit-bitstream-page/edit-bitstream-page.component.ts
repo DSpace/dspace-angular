@@ -355,8 +355,8 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     name: 'fileType',
     options: [
       {
-        label: this.translate.instant('bitstream.edit.form.fileType.option.neither'),
-        value: 'neither',
+        label: this.translate.instant('bitstream.edit.form.fileType.option.unspecified'),
+        value: 'unspecified',
       },
       {
         label: this.translate.instant('bitstream.edit.form.fileType.option.audio'),
@@ -383,7 +383,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         value: 'personal picture',
       },
     ],
-    value: 'neither',
+    value: 'unspecified',
   });
 
   /**
@@ -798,7 +798,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         description: bitstream.firstMetadataValue('dc.description'),
       },
       mediaInfoContainer: {
-        fileType: bitstream.firstMetadataValue('dc.type') ?? 'neither',
+        fileType: bitstream.firstMetadataValue('dc.type') ?? 'unspecified',
         audioTranscript: bitstream.firstMetadataValue('dspace.bitstream.transcript'),
         videoDescription: bitstream.firstMetadataValue('dspace.bitstream.textalternative'),
       },
@@ -984,7 +984,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       Metadata.setFirstValue(newMetadata, 'dc.description', rawForm.descriptionContainer.description);
     }
     const fileType = rawForm.mediaInfoContainer?.fileType;
-    if (isEmpty(fileType) || fileType === 'neither') {
+    if (isEmpty(fileType) || fileType === 'unspecified') {
       delete newMetadata['dc.type'];
     } else {
       Metadata.setFirstValue(newMetadata, 'dc.type', fileType);

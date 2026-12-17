@@ -1026,6 +1026,8 @@
 
   "bitstream.edit.form.fileType.option.neither": "Neither",
 
+  "bitstream.edit.form.fileType.option.unspecified": "Unspecified",
+
   "bitstream.edit.form.fileType.option.audio": "Audio",
 
   "bitstream.edit.form.fileType.option.video": "Video",
