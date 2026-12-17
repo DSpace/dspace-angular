@@ -1912,168 +1912,127 @@
   "auth.messages.token-refresh-failed": "Refreshing your session token failed. Please log in again.",
 
   // "bitstream.download.page": "Now downloading {{bitstream}}...",
-  // TODO New key - Add a translation
-  "bitstream.download.page": "Now downloading {{bitstream}}...",
+  "bitstream.download.page": "{{bitstream}} をダウンロード中です...",
 
   // "bitstream.download.page.back": "Back",
-  // TODO New key - Add a translation
-  "bitstream.download.page.back": "Back",
+  "bitstream.download.page.back": "戻る",
 
   // "bitstream.edit.authorizations.link": "Edit bitstream's Policies",
-  // TODO New key - Add a translation
-  "bitstream.edit.authorizations.link": "Edit bitstream's Policies",
+  "bitstream.edit.authorizations.link": "ビットストリームのポリシーを編集",
 
   // "bitstream.edit.authorizations.title": "Edit bitstream's Policies",
-  // TODO New key - Add a translation
-  "bitstream.edit.authorizations.title": "Edit bitstream's Policies",
+  "bitstream.edit.authorizations.title": "ビットストリームのポリシーを編集",
 
   // "bitstream.edit.return": "Back",
-  // TODO New key - Add a translation
-  "bitstream.edit.return": "Back",
+  "bitstream.edit.return": "戻る",
 
   // "bitstream.edit.bitstream": "Bitstream: ",
-  // TODO New key - Add a translation
-  "bitstream.edit.bitstream": "Bitstream: ",
+  "bitstream.edit.bitstream": "ビットストリーム: ",
 
   // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
+  "bitstream.edit.form.description.hint": "任意で、ファイルの簡単な説明を入力してください（例: \"<i>Main article</i>\" や \"<i>Experiment data readings</i>\"）。",
 
   // "bitstream.edit.form.description.label": "Description",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.description.label": "Description",
+  "bitstream.edit.form.description.label": "説明",
 
   // "bitstream.edit.form.embargo.hint": "The first day from which access is allowed. <b>This date cannot be modified on this form.</b> To set an embargo date for a bitstream, go to the <i>Item Status</i> tab, click <i>Authorizations...</i>, create or edit the bitstream's <i>READ</i> policy, and set the <i>Start Date</i> as desired.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.embargo.hint": "The first day from which access is allowed. <b>This date cannot be modified on this form.</b> To set an embargo date for a bitstream, go to the <i>Item Status</i> tab, click <i>Authorizations...</i>, create or edit the bitstream's <i>READ</i> policy, and set the <i>Start Date</i> as desired.",
+  "bitstream.edit.form.embargo.hint": "アクセスが許可される最初の日です。<b>この日付はこのフォームでは変更できません。</b> ビットストリームにエンバーゴ日を設定するには、<i>Item Status</i> タブに移動し、<i>Authorizations...</i> をクリックして、ビットストリームの <i>READ</i> ポリシーを作成または編集し、<i>Start Date</i> を希望どおりに設定してください。",
 
   // "bitstream.edit.form.embargo.label": "Embargo until specific date",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.embargo.label": "Embargo until specific date",
+  "bitstream.edit.form.embargo.label": "指定日までエンバーゴ",
 
   // "bitstream.edit.form.fileName.hint": "Change the filename for the bitstream. Note that this will change the display bitstream URL, but old links will still resolve as long as the sequence ID does not change.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.fileName.hint": "Change the filename for the bitstream. Note that this will change the display bitstream URL, but old links will still resolve as long as the sequence ID does not change.",
+  "bitstream.edit.form.fileName.hint": "ビットストリームのファイル名を変更します。これにより表示されるビットストリームの URL が変わりますが、シーケンス ID が変わらない限り、古いリンクも引き続き解決されます。",
 
   // "bitstream.edit.form.fileName.label": "Filename",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.fileName.label": "Filename",
+  "bitstream.edit.form.fileName.label": "ファイル名",
 
   // "bitstream.edit.form.newFormat.label": "Describe new format",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.newFormat.label": "Describe new format",
+  "bitstream.edit.form.newFormat.label": "新しいフォーマットの説明",
 
   // "bitstream.edit.form.newFormat.hint": "The application you used to create the file, and the version number (for example, \"<i>ACMESoft SuperApp version 1.5</i>\").",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.newFormat.hint": "The application you used to create the file, and the version number (for example, \"<i>ACMESoft SuperApp version 1.5</i>\").",
+  "bitstream.edit.form.newFormat.hint": "ファイルの作成に使用したアプリケーションとバージョン番号（例: \"<i>ACMESoft SuperApp version 1.5</i>\"）。",
 
   // "bitstream.edit.form.primaryBitstream.label": "Primary File",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.primaryBitstream.label": "Primary File",
+  "bitstream.edit.form.primaryBitstream.label": "プライマリファイル",
 
   // "bitstream.edit.form.selectedFormat.hint": "If the format is not in the above list, <b>select \"format not in list\" above</b> and describe it under \"Describe new format\".",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.selectedFormat.hint": "If the format is not in the above list, <b>select \"format not in list\" above</b> and describe it under \"Describe new format\".",
+  "bitstream.edit.form.selectedFormat.hint": "フォーマットが上の一覧にない場合は、<b>上で「リストにないフォーマット」を選択</b>し、「新しいフォーマットの説明」に記入してください。",
 
   // "bitstream.edit.form.selectedFormat.label": "Selected Format",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.selectedFormat.label": "Selected Format",
+  "bitstream.edit.form.selectedFormat.label": "選択されたフォーマット",
 
   // "bitstream.edit.form.selectedFormat.unknown": "Format not in list",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.selectedFormat.unknown": "Format not in list",
+  "bitstream.edit.form.selectedFormat.unknown": "リストにないフォーマット",
 
   // "bitstream.edit.notifications.error.format.title": "An error occurred saving the bitstream's format",
-  // TODO New key - Add a translation
-  "bitstream.edit.notifications.error.format.title": "An error occurred saving the bitstream's format",
+  "bitstream.edit.notifications.error.format.title": "ビットストリームのフォーマットの保存中にエラーが発生しました",
 
   // "bitstream.edit.notifications.error.primaryBitstream.title": "An error occurred saving the primary bitstream",
-  // TODO New key - Add a translation
-  "bitstream.edit.notifications.error.primaryBitstream.title": "An error occurred saving the primary bitstream",
+  "bitstream.edit.notifications.error.primaryBitstream.title": "プライマリビットストリームの保存中にエラーが発生しました",
 
   // "bitstream.edit.form.iiifLabel.label": "IIIF Label",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifLabel.label": "IIIF Label",
+  "bitstream.edit.form.iiifLabel.label": "IIIF ラベル",
 
   // "bitstream.edit.form.iiifLabel.hint": "Canvas label for this image. If not provided default label will be used.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifLabel.hint": "Canvas label for this image. If not provided default label will be used.",
+  "bitstream.edit.form.iiifLabel.hint": "この画像のキャンバスラベルです。入力しない場合はデフォルトのラベルが使用されます。",
 
   // "bitstream.edit.form.iiifToc.label": "IIIF Table of Contents",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifToc.label": "IIIF Table of Contents",
+  "bitstream.edit.form.iiifToc.label": "IIIF 目次",
 
   // "bitstream.edit.form.iiifToc.hint": "Adding text here makes this the start of a new table of contents range.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifToc.hint": "Adding text here makes this the start of a new table of contents range.",
+  "bitstream.edit.form.iiifToc.hint": "ここにテキストを追加すると、新しい目次範囲の開始位置になります。",
 
   // "bitstream.edit.form.iiifWidth.label": "IIIF Canvas Width",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifWidth.label": "IIIF Canvas Width",
+  "bitstream.edit.form.iiifWidth.label": "IIIF キャンバスの幅",
 
   // "bitstream.edit.form.iiifWidth.hint": "The canvas width should usually match the image width.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifWidth.hint": "The canvas width should usually match the image width.",
+  "bitstream.edit.form.iiifWidth.hint": "キャンバスの幅は通常、画像の幅と一致させる必要があります。",
 
   // "bitstream.edit.form.iiifHeight.label": "IIIF Canvas Height",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifHeight.label": "IIIF Canvas Height",
+  "bitstream.edit.form.iiifHeight.label": "IIIF キャンバスの高さ",
 
   // "bitstream.edit.form.iiifHeight.hint": "The canvas height should usually match the image height.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.iiifHeight.hint": "The canvas height should usually match the image height.",
+  "bitstream.edit.form.iiifHeight.hint": "キャンバスの高さは通常、画像の高さと一致させる必要があります。",
 
   // "bitstream.edit.form.mediaType.label": "Audio or video media type",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.label": "Audio or video media type",
+  "bitstream.edit.form.mediaType.label": "音声または動画のメディアタイプ",
 
   // "bitstream.edit.form.mediaType.hint": "Choose how this bitstream should be interpreted.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.hint": "Choose how this bitstream should be interpreted.",
+  "bitstream.edit.form.mediaType.hint": "このビットストリームをどのように解釈するかを選択してください。",
 
   // "bitstream.edit.form.mediaType.option.neither": "Neither",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.option.neither": "Neither",
+  "bitstream.edit.form.mediaType.option.neither": "どちらでもない",
 
   // "bitstream.edit.form.mediaType.option.audio": "Audio",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.option.audio": "Audio",
+  "bitstream.edit.form.mediaType.option.audio": "音声",
 
   // "bitstream.edit.form.mediaType.option.video": "Video",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.option.video": "Video",
+  "bitstream.edit.form.mediaType.option.video": "動画",
 
   // "bitstream.edit.form.mediaType.option.audio-video": "Audio and video",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.mediaType.option.audio-video": "Audio and video",
+  "bitstream.edit.form.mediaType.option.audio-video": "音声と動画",
 
   // "bitstream.edit.form.audioTranscript.label": "Audio transcript",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.audioTranscript.label": "Audio transcript",
+  "bitstream.edit.form.audioTranscript.label": "音声の文字起こし",
 
   // "bitstream.edit.form.audioTranscript.hint": "Provide a transcript for audio content.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.audioTranscript.hint": "Provide a transcript for audio content.",
+  "bitstream.edit.form.audioTranscript.hint": "音声コンテンツの文字起こしを入力してください。",
 
   // "bitstream.edit.form.videoDescription.label": "Video description",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.videoDescription.label": "Video description",
+  "bitstream.edit.form.videoDescription.label": "動画の説明",
 
   // "bitstream.edit.form.videoDescription.hint": "Provide a description for video content.",
-  // TODO New key - Add a translation
-  "bitstream.edit.form.videoDescription.hint": "Provide a description for video content.",
+  "bitstream.edit.form.videoDescription.hint": "動画コンテンツの説明を入力してください。",
 
   // "bitstream.edit.notifications.saved.content": "Your changes to this bitstream were saved.",
-  // TODO New key - Add a translation
-  "bitstream.edit.notifications.saved.content": "Your changes to this bitstream were saved.",
+  "bitstream.edit.notifications.saved.content": "このビットストリームへの変更を保存しました。",
 
   // "bitstream.edit.notifications.saved.title": "Bitstream saved",
-  // TODO New key - Add a translation
-  "bitstream.edit.notifications.saved.title": "Bitstream saved",
+  "bitstream.edit.notifications.saved.title": "ビットストリームを保存しました",
 
   // "bitstream.edit.title": "Edit bitstream",
-  // TODO New key - Add a translation
-  "bitstream.edit.title": "Edit bitstream",
+  "bitstream.edit.title": "ビットストリームを編集",
 
   // "bitstream-request-a-copy.alert.canDownload1": "You already have access to this file. If you want to download the file, click ",
   // TODO New key - Add a translation
@@ -4028,240 +3987,181 @@
   "forgot-password.form.submit": "Submit password",
 
   // "form.add": "Add more",
-  // TODO New key - Add a translation
-  "form.add": "Add more",
+  "form.add": "さらに追加",
 
   // "form.add-help": "Click here to add the current entry and to add another one",
-  // TODO New key - Add a translation
-  "form.add-help": "Click here to add the current entry and to add another one",
+  "form.add-help": "現在の入力を追加し、もう1件追加するにはここをクリック",
 
   // "form.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "form.cancel": "Cancel",
+  "form.cancel": "キャンセル",
 
   // "form.clear": "Clear",
-  // TODO New key - Add a translation
-  "form.clear": "Clear",
+  "form.clear": "クリア",
 
   // "form.clear-help": "Click here to remove the selected value",
-  // TODO New key - Add a translation
-  "form.clear-help": "Click here to remove the selected value",
+  "form.clear-help": "選択した値を削除するにはここをクリック",
 
   // "form.copy": "Duplicate",
-  // TODO New key - Add a translation
-  "form.copy": "Duplicate",
+  "form.copy": "複製",
 
   // "form.discard": "Discard",
-  // TODO New key - Add a translation
-  "form.discard": "Discard",
+  "form.discard": "破棄",
 
   // "form.drag": "Drag",
-  // TODO New key - Add a translation
-  "form.drag": "Drag",
+  "form.drag": "ドラッグ",
 
   // "form.edit": "Edit",
-  // TODO New key - Add a translation
-  "form.edit": "Edit",
+  "form.edit": "編集",
 
   // "form.edit-help": "Click here to edit the selected value",
-  // TODO New key - Add a translation
-  "form.edit-help": "Click here to edit the selected value",
+  "form.edit-help": "選択した値を編集するにはここをクリック",
 
   // "form.first-name": "First name",
-  // TODO New key - Add a translation
-  "form.first-name": "First name",
+  "form.first-name": "名",
 
   // "form.group.add": "Add",
-  // TODO New key - Add a translation
-  "form.group.add": "Add",
+  "form.group.add": "追加",
 
   // "form.group.close": "Close",
-  // TODO New key - Add a translation
-  "form.group.close": "Close",
+  "form.group.close": "閉じる",
 
   // "form.group.set": "Set",
-  // TODO New key - Add a translation
-  "form.group.set": "Set",
+  "form.group.set": "設定",
 
   // "form.group-collapse": "Collapse",
-  // TODO New key - Add a translation
-  "form.group-collapse": "Collapse",
+  "form.group-collapse": "折りたたむ",
 
   // "form.group-collapse-help": "Click here to collapse",
-  // TODO New key - Add a translation
-  "form.group-collapse-help": "Click here to collapse",
+  "form.group-collapse-help": "折りたたむにはここをクリック",
 
   // "form.group-expand": "Expand",
-  // TODO New key - Add a translation
-  "form.group-expand": "Expand",
+  "form.group-expand": "展開",
 
   // "form.group-expand-help": "Click here to expand and add more elements",
-  // TODO New key - Add a translation
-  "form.group-expand-help": "Click here to expand and add more elements",
+  "form.group-expand-help": "展開して要素を追加するにはここをクリック",
 
   // "form.last-name": "Last name",
-  // TODO New key - Add a translation
-  "form.last-name": "Last name",
+  "form.last-name": "姓",
 
   // "form.loading": "Loading...",
-  // TODO New key - Add a translation
-  "form.loading": "Loading...",
+  "form.loading": "読み込み中...",
 
   // "form.lookup": "Lookup",
-  // TODO New key - Add a translation
-  "form.lookup": "Lookup",
+  "form.lookup": "検索",
 
   // "form.lookup-help": "Click here to look up an existing relation",
-  // TODO New key - Add a translation
-  "form.lookup-help": "Click here to look up an existing relation",
+  "form.lookup-help": "既存のリレーションを検索するにはここをクリック",
 
   // "form.no-results": "No results found",
-  // TODO New key - Add a translation
-  "form.no-results": "No results found",
+  "form.no-results": "結果が見つかりません",
 
   // "form.no-value": "No value entered",
-  // TODO New key - Add a translation
-  "form.no-value": "No value entered",
+  "form.no-value": "値が入力されていません",
 
   // "form.other-information.email": "Email",
-  // TODO New key - Add a translation
-  "form.other-information.email": "Email",
+  "form.other-information.email": "メールアドレス",
 
   // "form.other-information.first-name": "First Name",
-  // TODO New key - Add a translation
-  "form.other-information.first-name": "First Name",
+  "form.other-information.first-name": "名",
 
   // "form.other-information.insolr": "In Solr Index",
-  // TODO New key - Add a translation
-  "form.other-information.insolr": "In Solr Index",
+  "form.other-information.insolr": "Solr インデックス内",
 
   // "form.other-information.institution": "Institution",
-  // TODO New key - Add a translation
-  "form.other-information.institution": "Institution",
+  "form.other-information.institution": "機関",
 
   // "form.other-information.last-name": "Last Name",
-  // TODO New key - Add a translation
-  "form.other-information.last-name": "Last Name",
+  "form.other-information.last-name": "姓",
 
   // "form.other-information.orcid": "ORCID",
-  // TODO New key - Add a translation
   "form.other-information.orcid": "ORCID",
 
   // "form.other-information.oairecerif_author_affiliation": "Affiliation",
-  // TODO New key - Add a translation
-  "form.other-information.oairecerif_author_affiliation": "Affiliation",
+  "form.other-information.oairecerif_author_affiliation": "所属",
 
   // "form.other-information.oairecerif_editor_affiliation": "Affiliation",
-  // TODO New key - Add a translation
-  "form.other-information.oairecerif_editor_affiliation": "Affiliation",
+  "form.other-information.oairecerif_editor_affiliation": "所属",
 
   // "form.other-information.person_identifier_orcid": "ORCID iD",
-  // TODO New key - Add a translation
   "form.other-information.person_identifier_orcid": "ORCID iD",
 
   // "form.other-information.institution-affiliation-name": "Affiliation(s)",
-  // TODO New key - Add a translation
-  "form.other-information.institution-affiliation-name": "Affiliation(s)",
+  "form.other-information.institution-affiliation-name": "所属",
 
   // "form.other-information.dc_relation_grantno": "Grant Number",
-  // TODO New key - Add a translation
-  "form.other-information.dc_relation_grantno": "Grant Number",
+  "form.other-information.dc_relation_grantno": "助成金番号",
 
   // "form.other-information.not-available": "Not available",
-  // TODO New key - Add a translation
-  "form.other-information.not-available": "Not available",
+  "form.other-information.not-available": "利用不可",
 
   // "form.other-information.ror_orgunit_id": "ROR ID",
-  // TODO New key - Add a translation
   "form.other-information.ror_orgunit_id": "ROR ID",
 
   // "form.other-information.ror_orgunit_type": "ROR type",
-  // TODO New key - Add a translation
-  "form.other-information.ror_orgunit_type": "ROR type",
+  "form.other-information.ror_orgunit_type": "ROR タイプ",
 
   // "form.other-information.ror_orgunit_acronym": "ROR acronym",
-  // TODO New key - Add a translation
-  "form.other-information.ror_orgunit_acronym": "ROR acronym",
+  "form.other-information.ror_orgunit_acronym": "ROR 略称",
 
   // "form.other-information.ror_orgunit_countryName": "ROR country",
-  // TODO New key - Add a translation
-  "form.other-information.ror_orgunit_countryName": "ROR country",
+  "form.other-information.ror_orgunit_countryName": "ROR 国",
 
   // "form.entry.source.local": "",
-  // TODO New key - Add a translation
   "form.entry.source.local": "",
 
   // "form.entry.source.orcid": "",
-  // TODO New key - Add a translation
   "form.entry.source.orcid": "",
 
   // "form.entry.source.ror": "",
-  // TODO New key - Add a translation
   "form.entry.source.ror": "",
 
   // "form.entry.source.openaire": "",
-  // TODO New key - Add a translation
   "form.entry.source.openaire": "",
 
   // "form.entry.source.zdb": "",
-  // TODO New key - Add a translation
   "form.entry.source.zdb": "",
 
   // "form.entry.source.jisc": "- Jisc Open policy finder",
-  // TODO New key - Add a translation
   "form.entry.source.jisc": "- Jisc Open policy finder",
 
   // "form.remove": "Remove",
-  // TODO New key - Add a translation
-  "form.remove": "Remove",
+  "form.remove": "削除",
 
   // "form.save": "Save",
-  // TODO New key - Add a translation
-  "form.save": "Save",
+  "form.save": "保存",
 
   // "form.save-help": "Save changes",
-  // TODO New key - Add a translation
-  "form.save-help": "Save changes",
+  "form.save-help": "変更を保存",
 
   // "form.search": "Search",
-  // TODO New key - Add a translation
-  "form.search": "Search",
+  "form.search": "検索",
 
   // "form.search-help": "Click here to look for an existing correspondence",
-  // TODO New key - Add a translation
-  "form.search-help": "Click here to look for an existing correspondence",
+  "form.search-help": "既存の対応関係を探すにはここをクリック",
 
   // "form.submit": "Save",
-  // TODO New key - Add a translation
-  "form.submit": "Save",
+  "form.submit": "保存",
 
   // "form.create": "Create",
-  // TODO New key - Add a translation
-  "form.create": "Create",
+  "form.create": "作成",
 
   // "form.number-picker.decrement": "Decrement {{field}}",
-  // TODO New key - Add a translation
-  "form.number-picker.decrement": "Decrement {{field}}",
+  "form.number-picker.decrement": "{{field}} を減らす",
 
   // "form.number-picker.increment": "Increment {{field}}",
-  // TODO New key - Add a translation
-  "form.number-picker.increment": "Increment {{field}}",
+  "form.number-picker.increment": "{{field}} を増やす",
 
   // "form.number-picker.label.Year": "Year",
-  // TODO New key - Add a translation
-  "form.number-picker.label.Year": "Year",
+  "form.number-picker.label.Year": "年",
 
   // "form.number-picker.label.Month": "Month",
-  // TODO New key - Add a translation
-  "form.number-picker.label.Month": "Month",
+  "form.number-picker.label.Month": "月",
 
   // "form.number-picker.label.Day": "Day",
-  // TODO New key - Add a translation
-  "form.number-picker.label.Day": "Day",
+  "form.number-picker.label.Day": "日",
 
   // "form.repeatable.sort.tip": "Drop the item in the new position",
-  // TODO New key - Add a translation
-  "form.repeatable.sort.tip": "Drop the item in the new position",
+  "form.repeatable.sort.tip": "アイテムを新しい位置にドロップ",
 
   // "grant-deny-request-copy.deny": "Deny access request",
   // TODO New key - Add a translation
@@ -8766,252 +8666,190 @@
   "repository.title.prefix": "DSpace Repository :: ",
 
   // "resource-policies.add.button": "Add",
-  // TODO New key - Add a translation
-  "resource-policies.add.button": "Add",
+  "resource-policies.add.button": "追加",
 
   // "resource-policies.add.for.": "Add a new policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.": "Add a new policy",
+  "resource-policies.add.for.": "新しいポリシーを追加",
 
   // "resource-policies.add.for.bitstream": "Add a new Bitstream policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.bitstream": "Add a new Bitstream policy",
+  "resource-policies.add.for.bitstream": "新しいビットストリームポリシーを追加",
 
   // "resource-policies.add.for.bundle": "Add a new Bundle policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.bundle": "Add a new Bundle policy",
+  "resource-policies.add.for.bundle": "新しいバンドルポリシーを追加",
 
   // "resource-policies.add.for.item": "Add a new Item policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.item": "Add a new Item policy",
+  "resource-policies.add.for.item": "新しいアイテムポリシーを追加",
 
   // "resource-policies.add.for.community": "Add a new Community policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.community": "Add a new Community policy",
+  "resource-policies.add.for.community": "新しいコミュニティポリシーを追加",
 
   // "resource-policies.add.for.collection": "Add a new Collection policy",
-  // TODO New key - Add a translation
-  "resource-policies.add.for.collection": "Add a new Collection policy",
+  "resource-policies.add.for.collection": "新しいコレクションポリシーを追加",
 
   // "resource-policies.create.page.heading": "Create new resource policy for ",
-  // TODO New key - Add a translation
-  "resource-policies.create.page.heading": "Create new resource policy for ",
+  "resource-policies.create.page.heading": "新しいリソースポリシーを作成: ",
 
   // "resource-policies.create.page.failure.content": "An error occurred while creating the resource policy.",
-  // TODO New key - Add a translation
-  "resource-policies.create.page.failure.content": "An error occurred while creating the resource policy.",
+  "resource-policies.create.page.failure.content": "リソースポリシーの作成中にエラーが発生しました。",
 
   // "resource-policies.create.page.success.content": "Operation successful",
-  // TODO New key - Add a translation
-  "resource-policies.create.page.success.content": "Operation successful",
+  "resource-policies.create.page.success.content": "操作が完了しました",
 
   // "resource-policies.create.page.title": "Create new resource policy",
-  // TODO New key - Add a translation
-  "resource-policies.create.page.title": "Create new resource policy",
+  "resource-policies.create.page.title": "新しいリソースポリシーを作成",
 
   // "resource-policies.delete.btn": "Delete selected",
-  // TODO New key - Add a translation
-  "resource-policies.delete.btn": "Delete selected",
+  "resource-policies.delete.btn": "選択したものを削除",
 
   // "resource-policies.delete.btn.title": "Delete selected resource policies",
-  // TODO New key - Add a translation
-  "resource-policies.delete.btn.title": "Delete selected resource policies",
+  "resource-policies.delete.btn.title": "選択したリソースポリシーを削除",
 
   // "resource-policies.delete.failure.content": "An error occurred while deleting selected resource policies.",
-  // TODO New key - Add a translation
-  "resource-policies.delete.failure.content": "An error occurred while deleting selected resource policies.",
+  "resource-policies.delete.failure.content": "選択したリソースポリシーの削除中にエラーが発生しました。",
 
   // "resource-policies.delete.success.content": "Operation successful",
-  // TODO New key - Add a translation
-  "resource-policies.delete.success.content": "Operation successful",
+  "resource-policies.delete.success.content": "操作が完了しました",
 
   // "resource-policies.edit.page.heading": "Edit resource policy ",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.heading": "Edit resource policy ",
+  "resource-policies.edit.page.heading": "リソースポリシーを編集: ",
 
   // "resource-policies.edit.page.failure.content": "An error occurred while editing the resource policy.",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.failure.content": "An error occurred while editing the resource policy.",
+  "resource-policies.edit.page.failure.content": "リソースポリシーの編集中にエラーが発生しました。",
 
   // "resource-policies.edit.page.target-failure.content": "An error occurred while editing the target (ePerson or group) of the resource policy.",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.target-failure.content": "An error occurred while editing the target (ePerson or group) of the resource policy.",
+  "resource-policies.edit.page.target-failure.content": "リソースポリシーの対象（EPerson またはグループ）の編集中にエラーが発生しました。",
 
   // "resource-policies.edit.page.other-failure.content": "An error occurred while editing the resource policy. The target (ePerson or group) has been successfully updated.",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.other-failure.content": "An error occurred while editing the resource policy. The target (ePerson or group) has been successfully updated.",
+  "resource-policies.edit.page.other-failure.content": "リソースポリシーの編集中にエラーが発生しました。対象（EPerson またはグループ）は正常に更新されました。",
 
   // "resource-policies.edit.page.success.content": "Operation successful",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.success.content": "Operation successful",
+  "resource-policies.edit.page.success.content": "操作が完了しました",
 
   // "resource-policies.edit.page.title": "Edit resource policy",
-  // TODO New key - Add a translation
-  "resource-policies.edit.page.title": "Edit resource policy",
+  "resource-policies.edit.page.title": "リソースポリシーを編集",
 
   // "resource-policies.form.action-type.label": "Select the action type",
-  // TODO New key - Add a translation
-  "resource-policies.form.action-type.label": "Select the action type",
+  "resource-policies.form.action-type.label": "アクションタイプを選択",
 
   // "resource-policies.form.action-type.required": "You must select the resource policy action.",
-  // TODO New key - Add a translation
-  "resource-policies.form.action-type.required": "You must select the resource policy action.",
+  "resource-policies.form.action-type.required": "リソースポリシーのアクションを選択する必要があります。",
 
   // "resource-policies.form.eperson-group-list.label": "The eperson or group that will be granted the permission",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.label": "The eperson or group that will be granted the permission",
+  "resource-policies.form.eperson-group-list.label": "権限が付与される EPerson またはグループ",
 
   // "resource-policies.form.eperson-group-list.select.btn": "Select",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.select.btn": "Select",
+  "resource-policies.form.eperson-group-list.select.btn": "選択",
 
   // "resource-policies.form.eperson-group-list.tab.eperson": "Search for an ePerson",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.tab.eperson": "Search for an ePerson",
+  "resource-policies.form.eperson-group-list.tab.eperson": "EPerson を検索",
 
   // "resource-policies.form.eperson-group-list.tab.group": "Search for a group",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.tab.group": "Search for a group",
+  "resource-policies.form.eperson-group-list.tab.group": "グループを検索",
 
   // "resource-policies.form.eperson-group-list.table.headers.action": "Action",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.table.headers.action": "Action",
+  "resource-policies.form.eperson-group-list.table.headers.action": "アクション",
 
   // "resource-policies.form.eperson-group-list.table.headers.id": "ID",
-  // TODO New key - Add a translation
   "resource-policies.form.eperson-group-list.table.headers.id": "ID",
 
   // "resource-policies.form.eperson-group-list.table.headers.name": "Name",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.table.headers.name": "Name",
+  "resource-policies.form.eperson-group-list.table.headers.name": "名前",
 
   // "resource-policies.form.eperson-group-list.modal.header": "Cannot change type",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.modal.header": "Cannot change type",
+  "resource-policies.form.eperson-group-list.modal.header": "タイプを変更できません",
 
   // "resource-policies.form.eperson-group-list.modal.text1.toGroup": "It is not possible to replace an ePerson with a group.",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.modal.text1.toGroup": "It is not possible to replace an ePerson with a group.",
+  "resource-policies.form.eperson-group-list.modal.text1.toGroup": "EPerson をグループに置き換えることはできません。",
 
   // "resource-policies.form.eperson-group-list.modal.text1.toEPerson": "It is not possible to replace a group with an ePerson.",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.modal.text1.toEPerson": "It is not possible to replace a group with an ePerson.",
+  "resource-policies.form.eperson-group-list.modal.text1.toEPerson": "グループを EPerson に置き換えることはできません。",
 
   // "resource-policies.form.eperson-group-list.modal.text2": "Delete the current resource policy and create a new one with the desired type.",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.modal.text2": "Delete the current resource policy and create a new one with the desired type.",
+  "resource-policies.form.eperson-group-list.modal.text2": "現在のリソースポリシーを削除し、希望するタイプで新しいポリシーを作成してください。",
 
   // "resource-policies.form.eperson-group-list.modal.close": "Ok",
-  // TODO New key - Add a translation
-  "resource-policies.form.eperson-group-list.modal.close": "Ok",
+  "resource-policies.form.eperson-group-list.modal.close": "OK",
 
   // "resource-policies.form.date.end.label": "End Date",
-  // TODO New key - Add a translation
-  "resource-policies.form.date.end.label": "End Date",
+  "resource-policies.form.date.end.label": "終了日",
 
   // "resource-policies.form.date.start.label": "Start Date",
-  // TODO New key - Add a translation
-  "resource-policies.form.date.start.label": "Start Date",
+  "resource-policies.form.date.start.label": "開始日",
 
   // "resource-policies.form.description.label": "Description",
-  // TODO New key - Add a translation
-  "resource-policies.form.description.label": "Description",
+  "resource-policies.form.description.label": "説明",
 
   // "resource-policies.form.name.label": "Name",
-  // TODO New key - Add a translation
-  "resource-policies.form.name.label": "Name",
+  "resource-policies.form.name.label": "名前",
 
   // "resource-policies.form.name.hint": "Max 30 characters",
-  // TODO New key - Add a translation
-  "resource-policies.form.name.hint": "Max 30 characters",
+  "resource-policies.form.name.hint": "最大30文字",
 
   // "resource-policies.form.policy-type.label": "Select the policy type",
-  // TODO New key - Add a translation
-  "resource-policies.form.policy-type.label": "Select the policy type",
+  "resource-policies.form.policy-type.label": "ポリシータイプを選択",
 
   // "resource-policies.form.policy-type.required": "You must select the resource policy type.",
-  // TODO New key - Add a translation
-  "resource-policies.form.policy-type.required": "You must select the resource policy type.",
+  "resource-policies.form.policy-type.required": "リソースポリシーのタイプを選択する必要があります。",
 
   // "resource-policies.table.headers.action": "Action",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.action": "Action",
+  "resource-policies.table.headers.action": "アクション",
 
   // "resource-policies.table.headers.date.end": "End Date",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.date.end": "End Date",
+  "resource-policies.table.headers.date.end": "終了日",
 
   // "resource-policies.table.headers.date.start": "Start Date",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.date.start": "Start Date",
+  "resource-policies.table.headers.date.start": "開始日",
 
   // "resource-policies.table.headers.edit": "Edit",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.edit": "Edit",
+  "resource-policies.table.headers.edit": "編集",
 
   // "resource-policies.table.headers.edit.group": "Edit group",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.edit.group": "Edit group",
+  "resource-policies.table.headers.edit.group": "グループを編集",
 
   // "resource-policies.table.headers.edit.policy": "Edit policy",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.edit.policy": "Edit policy",
+  "resource-policies.table.headers.edit.policy": "ポリシーを編集",
 
   // "resource-policies.table.headers.eperson": "EPerson",
-  // TODO New key - Add a translation
   "resource-policies.table.headers.eperson": "EPerson",
 
   // "resource-policies.table.headers.group": "Group",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.group": "Group",
+  "resource-policies.table.headers.group": "グループ",
 
   // "resource-policies.table.headers.select-all": "Select all",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.select-all": "Select all",
+  "resource-policies.table.headers.select-all": "すべて選択",
 
   // "resource-policies.table.headers.deselect-all": "Deselect all",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.deselect-all": "Deselect all",
+  "resource-policies.table.headers.deselect-all": "すべて選択解除",
 
   // "resource-policies.table.headers.select": "Select",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.select": "Select",
+  "resource-policies.table.headers.select": "選択",
 
   // "resource-policies.table.headers.deselect": "Deselect",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.deselect": "Deselect",
+  "resource-policies.table.headers.deselect": "選択解除",
 
   // "resource-policies.table.headers.id": "ID",
-  // TODO New key - Add a translation
   "resource-policies.table.headers.id": "ID",
 
   // "resource-policies.table.headers.name": "Name",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.name": "Name",
+  "resource-policies.table.headers.name": "名前",
 
   // "resource-policies.table.headers.policyType": "type",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.policyType": "type",
+  "resource-policies.table.headers.policyType": "タイプ",
 
   // "resource-policies.table.headers.title.for.bitstream": "Policies for Bitstream",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.title.for.bitstream": "Policies for Bitstream",
+  "resource-policies.table.headers.title.for.bitstream": "ビットストリームのポリシー",
 
   // "resource-policies.table.headers.title.for.bundle": "Policies for Bundle",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.title.for.bundle": "Policies for Bundle",
+  "resource-policies.table.headers.title.for.bundle": "バンドルのポリシー",
 
   // "resource-policies.table.headers.title.for.item": "Policies for Item",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.title.for.item": "Policies for Item",
+  "resource-policies.table.headers.title.for.item": "アイテムのポリシー",
 
   // "resource-policies.table.headers.title.for.community": "Policies for Community",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.title.for.community": "Policies for Community",
+  "resource-policies.table.headers.title.for.community": "コミュニティのポリシー",
 
   // "resource-policies.table.headers.title.for.collection": "Policies for Collection",
-  // TODO New key - Add a translation
-  "resource-policies.table.headers.title.for.collection": "Policies for Collection",
+  "resource-policies.table.headers.title.for.collection": "コレクションのポリシー",
 
   // "RELATION.Person.researchoutputs.search.results.head": "Research Output",
   // TODO New key - Add a translation
@@ -13619,16 +13457,13 @@
   "search.filters.filter.notifyEndorsement.label": "承認通知を検索",
 
   // "form.date-picker.placeholder.year": "Year",
-  // TODO New key - Add a translation
-  "form.date-picker.placeholder.year": "Year",
+  "form.date-picker.placeholder.year": "年",
 
   // "form.date-picker.placeholder.month": "Month",
-  // TODO New key - Add a translation
-  "form.date-picker.placeholder.month": "Month",
+  "form.date-picker.placeholder.month": "月",
 
   // "form.date-picker.placeholder.day": "Day",
-  // TODO New key - Add a translation
-  "form.date-picker.placeholder.day": "Day",
+  "form.date-picker.placeholder.day": "日",
 
   // "item.page.license.title": "Rights and licensing",
   // TODO New key - Add a translation
@@ -14228,79 +14063,61 @@
   "admin.edit-user-agreement.title": "Edit User Agreement",
 
   // "bitstream.replace.page.title": "Replace File",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.title": "Replace File",
+  "bitstream.replace.page.title": "ファイルの置き換え",
 
   // "bitstream.replace.page.header": "Replace {{fileName}} ({{fileSize}})",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.header": "Replace {{fileName}} ({{fileSize}})",
+  "bitstream.replace.page.header": "{{fileName}}（{{fileSize}}）を置き換え",
 
   // "bitstream.replace.page.content": "Select a file to replace {{fileName}}. Note that this transfer can take a while to process, and may not start immediately.",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.content": "Select a file to replace {{fileName}}. Note that this transfer can take a while to process, and may not start immediately.",
+  "bitstream.replace.page.content": "{{fileName}} を置き換えるファイルを選択してください。この転送は処理に時間がかかる場合があり、すぐに開始されないことがあります。",
 
   // "bitstream.replace.page.button.return": "Back",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.button.return": "Back",
+  "bitstream.replace.page.button.return": "戻る",
 
   // "bitstream.replace.page.disclaimer": "The original file will be deleted. This operation can't be undone.",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.disclaimer": "The original file will be deleted. This operation can't be undone.",
+  "bitstream.replace.page.disclaimer": "元のファイルは削除されます。この操作は取り消せません。",
 
   // "bitstream.replace.page.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.button.cancel": "Cancel",
+  "bitstream.replace.page.button.cancel": "キャンセル",
 
   // "bitstream.replace.page.button.save": "Replace file",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.button.save": "Replace file",
+  "bitstream.replace.page.button.save": "ファイルを置き換え",
 
   // "bitstream.replace.page.upload.failed": "Bitstream upload failed",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.upload.failed": "Bitstream upload failed",
+  "bitstream.replace.page.upload.failed": "ビットストリームのアップロードに失敗しました",
 
   // "bitstream.replace.page.breadcrumbs": "Replace File",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.breadcrumbs": "Replace File",
+  "bitstream.replace.page.breadcrumbs": "ファイルの置き換え",
 
   // "item.edit.bitstreams.edit.buttons.replace": "Replace",
   "item.edit.bitstreams.edit.buttons.replace": "置き換え",
 
   // "bitstream.replace.page.upload.success": "Bitstream successfully replaced",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.upload.success": "Bitstream successfully replaced",
+  "bitstream.replace.page.upload.success": "ビットストリームを置き換えました",
 
   // "bitstream.edit.replace.link": "Replace file",
-  // TODO New key - Add a translation
-  "bitstream.edit.replace.link": "Replace file",
+  "bitstream.edit.replace.link": "ファイルを置き換え",
 
   // "bitstream.replace.page.replace-name": "Use new filename",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.replace-name": "Use new filename",
+  "bitstream.replace.page.replace-name": "新しいファイル名を使用",
 
   // "bitstream.replace.page.replace-name-hint": "The new file extension will be retained in order to match the content of the replacement file.",
-  // TODO New key - Add a translation
-  "bitstream.replace.page.replace-name-hint": "The new file extension will be retained in order to match the content of the replacement file.",
+  "bitstream.replace.page.replace-name-hint": "置き換えファイルの内容に合わせるため、新しいファイルの拡張子が保持されます。",
 
   // "bitstream.related.isCopyOf": "Is copy of",
-  // TODO New key - Add a translation
-  "bitstream.related.isCopyOf": "Is copy of",
+  "bitstream.related.isCopyOf": "コピー元",
 
   // "bitstream.related.hasCopies": "Has copies",
-  // TODO New key - Add a translation
-  "bitstream.related.hasCopies": "Has copies",
+  "bitstream.related.hasCopies": "コピーあり",
 
   // "bitstream.related.isReplacementOf": "Is replacement of",
-  // TODO New key - Add a translation
-  "bitstream.related.isReplacementOf": "Is replacement of",
+  "bitstream.related.isReplacementOf": "置き換え元",
 
   // "bitstream.related.isReplacedBy": "Is replaced by",
-  // TODO New key - Add a translation
-  "bitstream.related.isReplacedBy": "Is replaced by",
+  "bitstream.related.isReplacedBy": "置き換え先",
 
   // "bitstream.related.deleted": "deleted",
-  // TODO New key - Add a translation
-  "bitstream.related.deleted": "deleted",
+  "bitstream.related.deleted": "削除済み",
 
 
 }
