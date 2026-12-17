@@ -34,6 +34,10 @@ import {
   getFirstCompletedRemoteData,
   getFirstSucceededRemoteDataPayload,
 } from '@dspace/core/shared/operators';
+import { PageInfo } from '@dspace/core/shared/page-info.model';
+import { VocabularyEntry } from '@dspace/core/submission/vocabularies/models/vocabulary-entry.model';
+import { VocabularyOptions } from '@dspace/core/submission/vocabularies/models/vocabulary-options.model';
+import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabulary.service';
 import {
   hasValue,
   hasValueOperator,
@@ -91,6 +95,7 @@ export interface DataObjects {
   bundle: Bundle,
   primaryBitstream: Bitstream,
   item: Item,
+  hide: VocabularyEntry[]
 }
 
 /**
@@ -341,32 +346,44 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     },
   });
 
-
+  hideModel: DynamicSelectModel<string>;
   /**
    * The Dynamic Select Model for the media type
    */
-  mediaTypeModel = new DynamicSelectModel({
-    id: 'mediaType',
-    name: 'mediaType',
+  fileTypeModel = new DynamicSelectModel({
+    id: 'fileType',
+    name: 'fileType',
     options: [
       {
-        label: this.translate.instant('bitstream.edit.form.mediaType.option.neither'),
-        value: 'neither',
+        label: this.translate.instant('bitstream.edit.form.fileType.option.unspecified'),
+        value: 'unspecified',
       },
       {
-        label: this.translate.instant('bitstream.edit.form.mediaType.option.audio'),
+        label: this.translate.instant('bitstream.edit.form.fileType.option.audio'),
         value: 'audio',
       },
       {
-        label: this.translate.instant('bitstream.edit.form.mediaType.option.video'),
+        label: this.translate.instant('bitstream.edit.form.fileType.option.video'),
         value: 'video',
       },
       {
-        label: this.translate.instant('bitstream.edit.form.mediaType.option.audio-video'),
+        label: this.translate.instant('bitstream.edit.form.fileType.option.audio-video'),
         value: 'audio+video',
       },
+      {
+        label: this.translate.instant('bitstream.edit.form.fileType.option.logo'),
+        value: 'logo',
+      },
+      {
+        label: this.translate.instant('bitstream.edit.form.fileType.option.main-article'),
+        value: 'main article',
+      },
+      {
+        label: this.translate.instant('bitstream.edit.form.fileType.option.personal-picture'),
+        value: 'personal picture',
+      },
     ],
-    value: 'neither',
+    value: 'unspecified',
   });
 
   /**
@@ -383,11 +400,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         operator: OR_OPERATOR,
         when: [
           {
-            id: 'mediaType',
+            id: 'fileType',
             value: 'audio',
           },
           {
-            id: 'mediaType',
+            id: 'fileType',
             value: 'audio+video',
           },
         ],
@@ -409,11 +426,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         operator: OR_OPERATOR,
         when: [
           {
-            id: 'mediaType',
+            id: 'fileType',
             value: 'video',
           },
           {
-            id: 'mediaType',
+            id: 'fileType',
             value: 'audio+video',
           },
         ],
@@ -425,7 +442,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
   /**
    * All input models in a simple array for easier iterations
    */
-  inputModels = [this.primaryBitstreamModel, this.fileNameModel, this.descriptionModel, this.mediaTypeModel,
+  inputModels = [this.primaryBitstreamModel, this.fileNameModel, this.descriptionModel, this.fileTypeModel,
     this.audioTranscriptModel, this.videoDescriptionModel, this.selectedFormatModel, this.newFormatModel];
 
   /**
@@ -453,7 +470,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     new DynamicFormGroupModel({
       id: 'mediaInfoContainer',
       group: [
-        this.mediaTypeModel,
+        this.fileTypeModel,
         this.audioTranscriptModel,
         this.videoDescriptionModel,
       ],
@@ -498,6 +515,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         host: 'col-12 d-inline-block',
       },
     },
+    hide: {
+      grid: {
+        host: 'col-12 d-inline-block',
+      },
+    },
     embargo: {
       grid: {
         host: 'col-12 d-inline-block',
@@ -513,7 +535,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         host: this.newFormatBaseLayout + ' invisible',
       },
     },
-    mediaType: {
+    fileType: {
       grid: {
         host: 'col-12 d-inline-block',
       },
@@ -589,6 +611,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
    */
   private selectedFormat: BitstreamFormat;
 
+  /**
+   * Options for the vocabulary service
+   */
+  readonly vocabularyOptions = new VocabularyOptions('truefalse', 'bitstream.hide');
+
   constructor(private route: ActivatedRoute,
               private router: Router,
               private changeDetectorRef: ChangeDetectorRef,
@@ -600,6 +627,7 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
               private bitstreamFormatService: BitstreamFormatDataService,
               private primaryBitstreamService: PrimaryBitstreamService,
               private authorizationService: AuthorizationDataService,
+              private vocabularyService: VocabularyService,
   ) {
   }
 
@@ -669,12 +697,18 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       getFirstSucceededRemoteDataPayload(),
     );
 
+    const hide$: Observable<VocabularyEntry[]> = this.vocabularyService.getVocabularyEntries(this.vocabularyOptions, new PageInfo()).pipe(
+      getFirstCompletedRemoteData(),
+      map((rq)=> rq.hasSucceeded ? rq.payload.page : []),
+    );
+
     return {
       bitstream: bitstream$,
       bitstreamFormat: bitstreamFormat$,
       bundle: bundle$,
       primaryBitstream: primaryBitstream$,
       item: item$,
+      hide: hide$,
     };
   }
 
@@ -691,8 +725,33 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     // be a success response, but empty
     this.primaryBitstreamUUID = hasValue(dataObjects.primaryBitstream) ? dataObjects.primaryBitstream.uuid : null;
     this.item = dataObjects.item;
+    this.handleHideBitstream(dataObjects.hide);
 
     this.isIIIF = this.getIiifStatus();
+  }
+
+
+  /**
+   * Handle form models based on hide metadata
+   * @param entries
+   */
+  handleHideBitstream(entries: VocabularyEntry[]) {
+    if (isEmpty(entries)) {
+      return;
+    }
+
+    this.hideModel = new DynamicSelectModel({
+      id: 'hide',
+      name: 'hide',
+      options: entries.map((entry) => ({ label: entry.display, value: entry.value })),
+    });
+    this.inputModels.push(this.hideModel);
+    this.formModel.push(new DynamicFormGroupModel({
+      id: 'hideContainer',
+      group: [
+        this.hideModel,
+      ],
+    }));
   }
 
   /**
@@ -739,9 +798,12 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         description: bitstream.firstMetadataValue('dc.description'),
       },
       mediaInfoContainer: {
-        mediaType: bitstream.firstMetadataValue('dc.type') ?? 'neither',
+        fileType: bitstream.firstMetadataValue('dc.type') ?? 'unspecified',
         audioTranscript: bitstream.firstMetadataValue('dspace.bitstream.transcript'),
         videoDescription: bitstream.firstMetadataValue('dspace.bitstream.textalternative'),
+      },
+      hideContainer: {
+        hide: bitstream.firstMetadataValue('bitstream.hide'),
       },
       formatContainer: {
         selectedFormat: this.selectedFormat.shortDescription,
@@ -921,11 +983,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
     } else {
       Metadata.setFirstValue(newMetadata, 'dc.description', rawForm.descriptionContainer.description);
     }
-    const mediaType = rawForm.mediaInfoContainer?.mediaType;
-    if (isEmpty(mediaType) || mediaType === 'neither') {
+    const fileType = rawForm.mediaInfoContainer?.fileType;
+    if (isEmpty(fileType) || fileType === 'unspecified') {
       delete newMetadata['dc.type'];
     } else {
-      Metadata.setFirstValue(newMetadata, 'dc.type', mediaType);
+      Metadata.setFirstValue(newMetadata, 'dc.type', fileType);
     }
     if (isEmpty(rawForm.mediaInfoContainer?.audioTranscript)) {
       delete newMetadata['dspace.bitstream.transcript'];
@@ -936,6 +998,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       delete newMetadata['dspace.bitstream.textalternative'];
     } else {
       Metadata.setFirstValue(newMetadata, 'dspace.bitstream.textalternative', rawForm.mediaInfoContainer.videoDescription);
+    }
+    if (isEmpty(rawForm.hideContainer.hide)) {
+      delete newMetadata['bitstream.hide'];
+    } else {
+      Metadata.setFirstValue(newMetadata, 'bitstream.hide', rawForm.hideContainer.hide);
     }
     if (this.isIIIF) {
       // It's helpful to remove these metadata elements entirely when the form value is empty.

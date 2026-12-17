@@ -1,0 +1,38 @@
+@let hasSidebar = hasSidebar$ | async;
+@let isSidebarHidden = isSideBarHidden$ | async;
+
+<div class="wrapper d-flex align-items-stretch" [ngClass]="{'wrapper-close': !isSidebarHidden, 'container': hasSidebar}">
+  @if (hasSidebar && !isSidebarHidden && showNav) {
+    <nav id="sidebar" [ngClass]="{'active': !isSidebarHidden}">
+      <div>
+        <ul class="list-unstyled components mb-5">
+          @if (!!(activeTab$ |async)) {
+            @for (tab of tabs; track tab) {
+              <ds-dynamic-layout-sidebar-item [itemBaseUrl]="itemBaseUrl" [tab]="tab" [layout]="'vertical'"
+                                           [activeTab]="(activeTab$ |async)" (tabSelectedChange)="setActiveTab($event)"></ds-dynamic-layout-sidebar-item>
+            }
+          }
+        </ul>
+      </div>
+    </nav>
+  }
+  <div id="content" class="position-relative w-100 pe-0 pt-3 pb-3" [ngClass]="{
+	    'p-0': !hasSidebar,
+	    'ps-3': !isSidebarHidden,
+	    'ps-0': isSidebarHidden
+	    }">
+
+    @if (hasSidebar) {
+      <div>
+        <button type="button" class="btn btn-link menu-toggle" (click)="toggleSidebar()">
+          <i class="fa fa-chevron-circle-{{isSidebarHidden ? 'right' : 'left'}} fa-2x" aria-hidden="true"></i>
+        </button>
+      </div>
+    }
+    <div class="d-flex flex-column" [ngClass]="{'ps-4': hasSidebar}">
+      <ng-content></ng-content>
+    </div>
+
+  </div>
+
+</div>

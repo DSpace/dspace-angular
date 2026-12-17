@@ -12,6 +12,8 @@ import {
 } from '@dspace/config/app-config.interface';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
+import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '@dspace/core/data/feature-authorization/feature-id';
 import { PaginatedList } from '@dspace/core/data/paginated-list.model';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { NotificationsService } from '@dspace/core/notification-system/notifications.service';
@@ -38,6 +40,7 @@ import { ThemedFileDownloadLinkComponent } from '../../../../shared/file-downloa
 import { MetadataDirective } from '../../../../shared/metadata.directive';
 import { MetadataFieldWrapperComponent } from '../../../../shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { PaginationComponent } from '../../../../shared/pagination/pagination.component';
+import { CanDownloadFilePipe } from '../../../../shared/utils/can-download-file.pipe';
 import { FileSizePipe } from '../../../../shared/utils/file-size-pipe';
 import { VarDirective } from '../../../../shared/utils/var.directive';
 import { ThemedThumbnailComponent } from '../../../../thumbnail/themed-thumbnail.component';
@@ -54,6 +57,7 @@ import { FileSectionComponent } from '../../../simple/field-components/file-sect
   templateUrl: './full-file-section.component.html',
   imports: [
     AsyncPipe,
+    CanDownloadFilePipe,
     FileSizePipe,
     MetadataDirective,
     MetadataFieldWrapperComponent,
@@ -74,13 +78,13 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
   licenses$: Observable<RemoteData<PaginatedList<Bitstream>>>;
 
   originalOptions = Object.assign(new PaginationComponentOptions(), {
-    id: 'obo',
+    id: 'obo' + this.item?.id,
     currentPage: 1,
     pageSize: this.appConfig.item.bitstream.pageSize,
   });
 
   licenseOptions = Object.assign(new PaginationComponentOptions(), {
-    id: 'lbo',
+    id: 'lbo' + this.item?.id,
     currentPage: 1,
     pageSize: this.appConfig.item.bitstream.pageSize,
   });
@@ -91,6 +95,7 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
     protected translateService: TranslateService,
     protected paginationService: PaginationService,
     public dsoNameService: DSONameService,
+    public authorizationService: AuthorizationDataService,
     @Inject(APP_CONFIG) protected appConfig: AppConfig,
   ) {
     super(bitstreamDataService, notificationsService, translateService, dsoNameService, appConfig);
@@ -102,9 +107,10 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
 
   initialize(): void {
     this.originals$ = this.paginationService.getCurrentPagination(this.originalOptions.id, this.originalOptions).pipe(
-      switchMap((options: PaginationComponentOptions) => this.bitstreamDataService.findAllByItemAndBundleName(
-        this.item,
+      switchMap((options: PaginationComponentOptions) => this.bitstreamDataService.showableByItem(
+        this.item.uuid,
         'ORIGINAL',
+        [],
         { elementsPerPage: options.pageSize, currentPage: options.currentPage },
         true,
         true,
@@ -121,9 +127,10 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
     );
 
     this.licenses$ = this.paginationService.getCurrentPagination(this.licenseOptions.id, this.licenseOptions).pipe(
-      switchMap((options: PaginationComponentOptions) => this.bitstreamDataService.findAllByItemAndBundleName(
-        this.item,
+      switchMap((options: PaginationComponentOptions) => this.bitstreamDataService.showableByItem(
+        this.item.uuid,
         'LICENSE',
+        [],
         { elementsPerPage: options.pageSize, currentPage: options.currentPage },
         true,
         true,
@@ -143,6 +150,14 @@ export class FullFileSectionComponent extends FileSectionComponent implements On
 
   hasValuesInBundle(bundle: PaginatedList<Bitstream>) {
     return hasValue(bundle) && !isEmpty(bundle.page);
+  }
+
+  hasNoDownload(bitstream: Bitstream) {
+    return bitstream?.allMetadataValues('bitstream.viewer.provider').includes('nodownload');
+  }
+
+  canDownload(file: Bitstream): Observable<boolean> {
+    return this.authorizationService.isAuthorized(FeatureID.CanDownload, file.self);
   }
 
   ngOnDestroy(): void {
