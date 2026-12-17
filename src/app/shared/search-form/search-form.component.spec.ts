@@ -19,6 +19,7 @@ import { DSpaceObject } from '../../core/shared/dspace-object.model';
 import { SearchService } from '../../core/shared/search/search.service';
 import { SearchConfigurationService } from '../../core/shared/search/search-configuration.service';
 import { SearchFilterService } from '../../core/shared/search/search-filter.service';
+import { SEARCH_CONFIG_SERVICE } from '../../my-dspace-page/my-dspace-configuration.service';
 import { createSuccessfulRemoteDataObject$ } from '../remote-data.utils';
 import { PaginationServiceStub } from '../testing/pagination-service.stub';
 import { RouterStub } from '../testing/router.stub';
@@ -35,8 +36,10 @@ describe('SearchFormComponent', () => {
   const searchService = new SearchServiceStub();
   let searchFilterService: SearchFilterServiceStub;
   const paginationService = new PaginationServiceStub();
-  const searchConfigService = { paginationID: 'test-id' };
-  const firstPage = { 'spc.page': 1 };
+  const searchConfigService = {
+    searchInstanceId: 'test-id',
+    getCurrentSearchInstanceParam: (param: string) => `test-id.${param}`,
+  };
   const dspaceObjectService = {
     findById: () => createSuccessfulRemoteDataObject$(undefined),
   };
@@ -51,7 +54,7 @@ describe('SearchFormComponent', () => {
         { provide: SearchService, useValue: searchService },
         { provide: SearchFilterService, useValue: searchFilterService },
         { provide: PaginationService, useValue: paginationService },
-        { provide: SearchConfigurationService, useValue: searchConfigService },
+        { provide: SEARCH_CONFIG_SERVICE, useValue: searchConfigService },
         { provide: DSpaceObjectDataService, useValue: dspaceObjectService },
       ],
     }).compileComponents();
@@ -106,16 +109,56 @@ describe('SearchFormComponent', () => {
     expect(scopeSelect.textContent).toContain('Sample Community');
   }));
 
+  it('should use the provided SEARCH_CONFIG_SERVICE', () => {
+    expect((comp as any).searchConfig).toBe(searchConfigService);
+  });
+
+  describe('when SEARCH_CONFIG_SERVICE is not provided', () => {
+    const rootSearchConfigService = {
+      searchInstanceId: 'root-id',
+      getCurrentSearchInstanceParam: (param: string) => `root-id.${param}`,
+    };
+
+    beforeEach(() => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [FormsModule, RouterTestingModule, TranslateModule.forRoot(), SearchFormComponent],
+        providers: [
+          { provide: Router, useValue: router },
+          { provide: SearchService, useValue: searchService },
+          { provide: SearchFilterService, useValue: searchFilterService },
+          { provide: PaginationService, useValue: paginationService },
+          { provide: SearchConfigurationService, useValue: rootSearchConfigService },
+          { provide: DSpaceObjectDataService, useValue: dspaceObjectService },
+        ],
+      });
+      fixture = TestBed.createComponent(SearchFormComponent);
+      comp = fixture.componentInstance;
+      fixture.detectChanges();
+    });
+
+    it('should render the form using the root SearchConfigurationService', () => {
+      expect(fixture.debugElement.query(By.css('form'))).not.toBeNull();
+      expect((comp as any).searchConfig).toBe(rootSearchConfigService);
+    });
+  });
+
   describe('updateSearch', () => {
     const query = 'THOR';
     const scope = 'MCU';
     let searchQuery = {};
 
-    it('should navigate to the search first page even when no parameters are provided', () => {
+    beforeEach(() => {
+      searchQuery = {};
+      router.navigate.calls.reset();
+    });
+
+    it('should navigate to the search page even when no parameters are provided', () => {
+      const expectedQueryParams = { 'test-id.page': 1 };
       comp.updateSearch(searchQuery);
 
       expect(router.navigate).toHaveBeenCalledWith(comp.getSearchLinkParts(), {
-        queryParams: { ...searchQuery, ...firstPage },
+        queryParams: expectedQueryParams,
         queryParamsHandling: 'merge',
       });
     });
@@ -124,11 +167,15 @@ describe('SearchFormComponent', () => {
       searchQuery = {
         query: query,
       };
+      const expectedQueryParams = {
+        'test-id.page': 1,
+        'test-id.query': query,
+      };
 
       comp.updateSearch(searchQuery);
 
       expect(router.navigate).toHaveBeenCalledWith(comp.getSearchLinkParts(), {
-        queryParams: { ...searchQuery, ...firstPage },
+        queryParams: expectedQueryParams,
         queryParamsHandling: 'merge',
       });
     });
@@ -137,11 +184,15 @@ describe('SearchFormComponent', () => {
       searchQuery = {
         scope: scope,
       };
+      const expectedQueryParams = {
+        'test-id.page': 1,
+        'test-id.scope': scope,
+      };
 
       comp.updateSearch(searchQuery);
 
       expect(router.navigate).toHaveBeenCalledWith(comp.getSearchLinkParts(), {
-        queryParams: { ...searchQuery, ...firstPage },
+        queryParams: expectedQueryParams,
         queryParamsHandling: 'merge',
       });
     });
