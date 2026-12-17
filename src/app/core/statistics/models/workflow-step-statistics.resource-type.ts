@@ -6,4 +6,4 @@ import { ResourceType } from '../../shared/resource-type';
  * Needs to be in a separate file to prevent circular
  * dependencies in webpack.
  */
-export const WORKFLOW_STEP_STATISTICS = new ResourceType('workflowStep');
+export const WORKFLOW_STEP_STATISTICS = new ResourceType('workflowstepstatistic');

@@ -21,7 +21,7 @@ import { WORKFLOW_OWNER_STATISTICS } from './models/workflow-owner-statistics.re
 @dataService(WORKFLOW_OWNER_STATISTICS)
 export class WorkflowOwnerStatisticsDataService extends IdentifiableDataService<WorkflowOwnerStatistics> {
 
-  protected linkPath = 'workflowOwners';
+  protected linkPath = 'workflowowners';
 
   private searchData: SearchDataImpl<WorkflowOwnerStatistics>;
 
@@ -31,7 +31,7 @@ export class WorkflowOwnerStatisticsDataService extends IdentifiableDataService<
     protected objectCache: ObjectCacheService,
     protected halService: HALEndpointService,
   ) {
-    super('workflowOwners', requestService, rdbService, objectCache, halService);
+    super('workflowowners', requestService, rdbService, objectCache, halService);
 
     this.searchData = new SearchDataImpl(this.linkPath, requestService, rdbService, objectCache, halService, this.responseMsToLive);
   }
