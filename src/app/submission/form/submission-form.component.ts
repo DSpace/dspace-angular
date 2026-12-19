@@ -194,8 +194,15 @@ export class SubmissionFormComponent implements OnChanges, OnDestroy {
    * Initialize all instance variables and retrieve form configuration
    */
   ngOnChanges(changes: SimpleChanges) {
-    if ((changes.collectionId && this.collectionId) && (changes.submissionId && this.submissionId)) {
+    if ((changes.collectionId || changes.submissionId) && this.collectionId && this.submissionId) {
       this.isActive = true;
+
+      // When the submission changes (e.g. navigating between workspace items),
+      // drop previous subscriptions so the form is re-initialized only once
+      this.subs
+        .filter((subscription) => hasValue(subscription))
+        .forEach((subscription) => subscription.unsubscribe());
+      this.subs = [];
 
       // retrieve submission's section list
       this.submissionSections = this.submissionService.getSubmissionObject(this.submissionId).pipe(

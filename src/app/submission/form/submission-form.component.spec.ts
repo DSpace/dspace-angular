@@ -205,6 +205,47 @@ describe('SubmissionFormComponent', () => {
       done();
     });
 
+    it('should re-init properly when only submissionId changes (same collection)', (done) => {
+      const newSubmissionId = '12345';
+      comp.collectionId = collectionId;
+      comp.submissionId = submissionId;
+      comp.submissionDefinition = submissionDefinition;
+      comp.selfUrl = selfUrl;
+      comp.sections = sectionsData;
+      comp.submissionErrors = null;
+      comp.item = new Item();
+      comp.entityType = 'publication';
+      submissionServiceStub.getSubmissionObject.and.returnValue(of(submissionState));
+      submissionServiceStub.getSubmissionSections.and.returnValue(of(sectionsList));
+      spyOn(authServiceStub, 'buildAuthHeader').and.returnValue('token');
+
+      scheduler.schedule(() => {
+        comp.ngOnChanges({
+          collectionId: new SimpleChange(null, collectionId, true),
+          submissionId: new SimpleChange(null, submissionId, true),
+        });
+        comp.submissionId = newSubmissionId;
+        comp.ngOnChanges({
+          submissionId: new SimpleChange(submissionId, newSubmissionId, false),
+        });
+        fixture.detectChanges();
+      });
+      scheduler.flush();
+
+      expect(submissionServiceStub.dispatchInit).toHaveBeenCalledTimes(2);
+      expect(submissionServiceStub.dispatchInit).toHaveBeenCalledWith(
+        collectionId,
+        newSubmissionId,
+        selfUrl,
+        submissionDefinition,
+        sectionsData,
+        comp.item,
+        null,
+        undefined);
+      expect(submissionServiceStub.startAutoSave).toHaveBeenCalledTimes(2);
+      done();
+    });
+
     it('should return the visibility object of the collection section', () => {
       comp.submissionDefinition = submissionDefinition;
       fixture.detectChanges();
