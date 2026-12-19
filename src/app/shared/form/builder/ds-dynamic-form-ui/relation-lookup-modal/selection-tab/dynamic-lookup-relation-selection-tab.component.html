@@ -4,7 +4,7 @@
     <ds-page-size-selector></ds-page-size-selector>
   </div>
   <div class="col-8">
-    @if ((selectionRD$ | async)?.payload.page < 1) {
+    @if ((selectionRD$ | async)?.payload.page.length < 1) {
       <div>
         {{'submission.sections.describe.relationship-lookup.selection-tab.no-selection' | translate}}
       </div>
@@ -18,8 +18,8 @@
           [config]="(currentPagination$ |async)"
           [hideGear]="true"
           [context]="context"
-          (deselectObject)="deselectObject.emit($event)"
-          (selectObject)="selectObject.emit($event)"
+          (deselectObject)="deselectObject.emit($any($event))"
+          (selectObject)="selectObject.emit($any($event))"
         ></ds-viewable-collection>
       </div>
     }

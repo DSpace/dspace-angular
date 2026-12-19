@@ -14,7 +14,10 @@ import {
   TranslateService,
 } from '@ngx-translate/core';
 
-import { VocabularyTreeviewComponent } from '../vocabulary-treeview/vocabulary-treeview.component';
+import {
+  VocabularyTreeItemType,
+  VocabularyTreeviewComponent,
+} from '../vocabulary-treeview/vocabulary-treeview.component';
 
 @Component({
   selector: 'ds-vocabulary-treeview-modal',
@@ -85,8 +88,8 @@ export class VocabularyTreeviewModalComponent implements OnInit {
   /**
    * Method called on entry select
    */
-  onSelect(item: VocabularyEntryDetail) {
-    this.select.emit(item);
+  onSelect(item: VocabularyTreeItemType) {
+    this.select.emit(item as VocabularyEntryDetail);
     this.activeModal.close(item);
   }
 

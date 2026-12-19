@@ -13,8 +13,8 @@
     [showViewModes]="false"
     [query]="query"
     (resultFound)="onResultFound($event)"
-    (deselectObject)="deselectObject.emit($event)"
-    (selectObject)="selectObject.emit($event)">
+    (deselectObject)="deselectObject.emit($any($event))"
+    (selectObject)="selectObject.emit($any($event))">
     @if (repeatable) {
       <div additionalSearchOptions class="position-absolute">
         <div class="input-group mb-3">

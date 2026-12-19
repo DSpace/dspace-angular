@@ -31,7 +31,7 @@
           <strong>
             @if (titleIsTemplate) {
               <div class="notification-title ps-1">
-                <ng-container *ngTemplateOutlet="title"></ng-container>
+                <ng-container *ngTemplateOutlet="$any(title)"></ng-container>
               </div>
             } @else {
               <div class="notification-title ps-1">{{(title | async)}}</div>
@@ -44,7 +44,7 @@
         <div class="p-2 me-3" >
           @if (contentIsTemplate) {
             <div class="notification-content ps-1">
-              <ng-container *ngTemplateOutlet="content"></ng-container>
+              <ng-container *ngTemplateOutlet="$any(content)"></ng-container>
             </div>
           } @else {
             <div class="notification-content ps-1">{{(content | async)}}</div>
@@ -56,7 +56,7 @@
         <div class="p-2 me-3">
           @if (contentIsTemplate) {
             <div class="notification-html ps-1">
-              <ng-container *ngTemplateOutlet="content"></ng-container>
+              <ng-container *ngTemplateOutlet="$any(content)"></ng-container>
             </div>
           } @else {
             <div class="notification-html ps-1" [innerHTML]="content"></div>

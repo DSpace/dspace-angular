@@ -6,16 +6,15 @@
     </textarea>
   }
   @if ((isScrollableVocabulary$ | async) && !enabledFreeTextEditing) {
-    <ds-dynamic-scrollable-dropdown [bindId]="mdField"
-                                    [group]="group"
-                                    [model]="getModel()"
+    <ds-dynamic-scrollable-dropdown [group]="group"
+                                    [model]="$any(getModel())"
                                     (change)="onChangeAuthorityField($event)">
     </ds-dynamic-scrollable-dropdown>
   }
   @if (((isHierarchicalVocabulary$ | async) && !enabledFreeTextEditing) || (isSuggesterVocabulary$ | async)) {
     <ds-dynamic-onebox
       [group]="group"
-      [model]="getModel()"
+      [model]="$any(getModel())"
       (change)="onChangeAuthorityField($event)">
     </ds-dynamic-onebox>
   }

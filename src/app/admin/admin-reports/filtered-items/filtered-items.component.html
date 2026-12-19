@@ -46,7 +46,7 @@
               <div id="queries">
                 @for (pred of queryPredicatesArray().controls; track pred; let i = $index) {
                   <div class="metadata">
-                    <div [formGroup]="pred" class="mb-3">
+                    <div [formGroup]="$any(pred)" class="mb-3">
                       <div class="row">
                         <div class="col-4">
                           <select class="query-tool" formControlName="field" class="form-select">

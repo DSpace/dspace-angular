@@ -133,7 +133,7 @@ export class DsDynamicFormArrayComponent extends DynamicFormArrayComponent {
    * @param index
    * @param length
    */
-  toggleKeyboardDragAndDrop(event: KeyboardEvent, sortableElement: HTMLDivElement, index: number, length: number) {
+  toggleKeyboardDragAndDrop(event: Event, sortableElement: HTMLDivElement, index: number, length: number) {
     event.preventDefault();
     if (this.elementBeingSorted) {
       this.stopKeyboardDragAndDrop(sortableElement, index, length);
@@ -178,7 +178,7 @@ export class DsDynamicFormArrayComponent extends DynamicFormArrayComponent {
    * @param idx
    * @param direction
    */
-  handleArrowPress(event: KeyboardEvent, dropList: HTMLDivElement, length: number, idx: number, direction: 'up' | 'down') {
+  handleArrowPress(event: Event, dropList: HTMLDivElement, length: number, idx: number, direction: 'up' | 'down') {
     let newIndex = direction === 'up' ? idx - 1 : idx + 1;
     if (newIndex < 0) {
       newIndex = length - 1;

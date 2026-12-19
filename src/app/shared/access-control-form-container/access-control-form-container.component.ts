@@ -12,7 +12,6 @@ import { BulkAccessConfigDataService } from '@dspace/core/config/bulk-access-con
 import { BulkAccessConditionOptions } from '@dspace/core/config/models/bulk-access-condition-options.model';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { DSpaceObject } from '@dspace/core/shared/dspace-object.model';
-import { Item } from '@dspace/core/shared/item.model';
 import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -169,7 +168,7 @@ export class AccessControlFormContainerComponent<T extends DSpaceObject> impleme
    * This will open the modal and pass the currently selected bitstreams
    * @param item The item for which to change the access control
    */
-  openSelectBitstreamsModal(item: Item) {
+  openSelectBitstreamsModal(item: T) {
     const ref = this.modalService.open(ItemAccessControlSelectBitstreamsModalComponent);
     ref.componentInstance.selectedBitstreams = this.state.bitstream.selectedBitstreams;
     ref.componentInstance.item = item;

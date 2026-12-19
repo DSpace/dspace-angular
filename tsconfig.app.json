@@ -28,6 +28,5 @@
         "optionalChainNotNullable": "suppress"
       }
     },
-    "strictTemplates": false
   },
 }

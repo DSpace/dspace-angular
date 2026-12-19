@@ -3,7 +3,7 @@
     <h4 class="alert-heading mb-0">{{ 'claimed-approved-search-result-list-element.title' | translate }}</h4>
     @if (workflowitem) {
       <ds-item-list-preview
-        [item]="$safeNavigationMigration(($safeNavigationMigration(workflowitem?.item) | async)?.payload)"
+        [item]="$safeNavigationMigration($any($safeNavigationMigration(workflowitem?.item) | async)?.payload)"
         [object]="object"
         [badgeContext]="badgeContext"
       [showSubmitter]="showSubmitter"></ds-item-list-preview>

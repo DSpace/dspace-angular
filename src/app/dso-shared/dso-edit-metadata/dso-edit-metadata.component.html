@@ -1,7 +1,7 @@
 @if (isFormInitialized$ | async) {
   <div class="item-metadata">
     <div class="button-row top d-flex my-2 space-children-mr ms-gap">
-      <button class="me-auto btn btn-success" id="dso-add-btn" [dsBtnDisabled]="form.newValue || (saving$ | async)"
+      <button class="me-auto btn btn-success" id="dso-add-btn" [dsBtnDisabled]="form.newValue !== undefined || (saving$ | async)"
               [attr.aria-label]="dsoType + '.edit.metadata.add-button' | translate"
               [title]="dsoType + '.edit.metadata.add-button' | translate"
               (click)="add()"><i class="fas fa-plus" aria-hidden="true"></i>

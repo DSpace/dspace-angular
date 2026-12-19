@@ -2,7 +2,10 @@ import {
   CdkTreeModule,
   FlatTreeControl,
 } from '@angular/cdk/tree';
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  NgClass,
+} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -42,6 +45,7 @@ import { FlatNode } from '../flat-node.model';
   imports: [
     AsyncPipe,
     CdkTreeModule,
+    NgClass,
     RouterLink,
     ThemedLoadingComponent,
     TranslatePipe,

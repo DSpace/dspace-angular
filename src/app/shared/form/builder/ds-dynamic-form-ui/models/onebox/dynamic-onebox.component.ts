@@ -177,7 +177,7 @@ export class DsDynamicOneboxComponent extends DsDynamicVocabularyComponent imple
       map((list: PaginatedList<VocabularyEntry>) => list.page),
       tap(() => this.changeSearchingStatus(false)),
       merge(this.hideSearchingWhenUnsubscribed$),
-    );
+    ) as Observable<any[]>;
   };
 
   /**

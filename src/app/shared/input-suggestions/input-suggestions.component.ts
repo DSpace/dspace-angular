@@ -153,7 +153,7 @@ export class InputSuggestionsComponent implements ControlValueAccessor, OnChange
    * Move the focus on one of the suggestions up to the previous suggestion
    * When no suggestion is currently in focus OR the first suggestion is in focus: shift to the last suggestion
    */
-  shiftFocusUp(event: KeyboardEvent) {
+  shiftFocusUp(event: Event) {
     event.preventDefault();
     if (this.selectedIndex > 0) {
       this.selectedIndex--;
@@ -168,7 +168,7 @@ export class InputSuggestionsComponent implements ControlValueAccessor, OnChange
    * Move the focus on one of the suggestions up to the next suggestion
    * When no suggestion is currently in focus OR the last suggestion is in focus: shift to the first suggestion
    */
-  shiftFocusDown(event: KeyboardEvent) {
+  shiftFocusDown(event: Event) {
     event.preventDefault();
     if (this.selectedIndex >= 0) {
       this.selectedIndex++;

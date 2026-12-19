@@ -27,8 +27,8 @@
               <tr>
                 <td class="col-3">{{ ldnService.name }}</td>
                 <td>
-                  <ds-truncatable [id]="ldnService.id">
-                    <ds-truncatable-part [id]="ldnService.id" [minLines]="2">
+                  <ds-truncatable [id]="ldnService.id + ''">
+                    <ds-truncatable-part [id]="ldnService.id + ''" [minLines]="2">
                       <div>
                         {{ ldnService.description }}
                       </div>

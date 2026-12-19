@@ -30,6 +30,7 @@ import uniqueId from 'lodash/uniqueId';
 import {
   FileDropDirective,
   FileItem,
+  FileSelectDirective,
   FileUploader,
 } from 'ng2-file-upload';
 import { of } from 'rxjs';
@@ -49,6 +50,7 @@ import { UploaderProperties } from './uploader-properties.model';
     BtnDisabledDirective,
     CommonModule,
     FileDropDirective,
+    FileSelectDirective,
     TranslatePipe,
   ],
 })

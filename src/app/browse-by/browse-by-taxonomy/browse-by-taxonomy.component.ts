@@ -29,7 +29,10 @@ import {
 } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { VocabularyTreeviewComponent } from '../../shared/form/vocabulary-treeview/vocabulary-treeview.component';
+import {
+  VocabularyTreeItemType,
+  VocabularyTreeviewComponent,
+} from '../../shared/form/vocabulary-treeview/vocabulary-treeview.component';
 import { rendersBrowseBy } from '../browse-by-switcher/browse-by-decorator';
 
 @Component({
@@ -79,7 +82,7 @@ export class BrowseByTaxonomyComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * The selected vocabulary entries
    */
-  selectedItems: VocabularyEntryDetail[] = [];
+  selectedItems: VocabularyTreeItemType[] = [];
 
   /**
    * The query parameters, contain the selected entries
@@ -150,7 +153,7 @@ export class BrowseByTaxonomyComponent implements OnInit, OnChanges, OnDestroy {
    *
    * @param detail VocabularyEntryDetail to be added
    */
-  onSelect(detail: VocabularyEntryDetail): void {
+  onSelect(detail: VocabularyTreeItemType): void {
     this.selectedItems.push(detail);
     this.filterValues = this.selectedItems
       .map((item: VocabularyEntryDetail) => `${item.value},equals`);
@@ -162,9 +165,9 @@ export class BrowseByTaxonomyComponent implements OnInit, OnChanges, OnDestroy {
    *
    * @param detail VocabularyEntryDetail to be removed
    */
-  onDeselect(detail: VocabularyEntryDetail): void {
+  onDeselect(detail: VocabularyTreeItemType): void {
     this.selectedItems = this.selectedItems.filter((entry: VocabularyEntryDetail) => {
-      return entry.id !== detail.id;
+      return entry.id !== (detail as VocabularyEntryDetail).id;
     });
     this.filterValues = this.filterValues.filter((value: string) => {
       return value !== `${detail.value},equals`;

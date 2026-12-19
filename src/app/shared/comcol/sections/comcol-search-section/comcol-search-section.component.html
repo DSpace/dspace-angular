@@ -1,5 +1,5 @@
 <ds-search
-  [configuration]="$safeNavigationMigration((comcol$ | async)?.type)"
+  [configuration]="$safeNavigationMigration((comcol$ | async)?.type) + ''"
   [showSidebar]="showSidebar$ | async"
   [showScopeSelector]="false"
   [hideScopeInUrl]="true"

@@ -505,7 +505,7 @@ export class ItemEditBitstreamBundleComponent implements OnInit, OnDestroy {
    * @param event The event that triggered the select action
    * @param bitstream The bitstream that is the target of the select action
    */
-  select(event: UIEvent, bitstream: BitstreamTableEntry) {
+  select(event: Event, bitstream: BitstreamTableEntry) {
     event.preventDefault();
 
     if (event instanceof KeyboardEvent && event.repeat) {

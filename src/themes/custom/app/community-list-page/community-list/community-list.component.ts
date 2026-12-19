@@ -1,5 +1,8 @@
 import { CdkTreeModule } from '@angular/cdk/tree';
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  NgClass,
+} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,6 +24,7 @@ import { TruncatablePartComponent } from '../../../../../app/shared/truncatable/
   imports: [
     AsyncPipe,
     CdkTreeModule,
+    NgClass,
     RouterLink,
     ThemedLoadingComponent,
     TranslatePipe,

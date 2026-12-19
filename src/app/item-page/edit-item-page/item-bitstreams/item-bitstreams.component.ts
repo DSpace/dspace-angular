@@ -170,7 +170,7 @@ export class ItemBitstreamsComponent extends AbstractItemUpdateComponent impleme
    * Handles keyboard events that should move the currently selected bitstream up
    */
   @HostListener('document:keydown.arrowUp', ['$event'])
-  moveUp(event: KeyboardEvent) {
+  moveUp(event: Event) {
     if (this.itemBitstreamsService.hasSelectedBitstream()) {
       event.preventDefault();
       this.itemBitstreamsService.moveSelectedBitstreamUp();
@@ -181,7 +181,7 @@ export class ItemBitstreamsComponent extends AbstractItemUpdateComponent impleme
    * Handles keyboard events that should move the currently selected bitstream down
    */
   @HostListener('document:keydown.arrowDown', ['$event'])
-  moveDown(event: KeyboardEvent) {
+  moveDown(event: Event) {
     if (this.itemBitstreamsService.hasSelectedBitstream()) {
       event.preventDefault();
       this.itemBitstreamsService.moveSelectedBitstreamDown();
@@ -194,7 +194,7 @@ export class ItemBitstreamsComponent extends AbstractItemUpdateComponent impleme
    * @param event
    */
   @HostListener('document:keyup.escape', ['$event'])
-  cancelSelection(event: KeyboardEvent) {
+  cancelSelection(event: Event) {
     if (this.itemBitstreamsService.hasSelectedBitstream()) {
       event.preventDefault();
       this.itemBitstreamsService.cancelSelection();
@@ -207,7 +207,7 @@ export class ItemBitstreamsComponent extends AbstractItemUpdateComponent impleme
    */
   @HostListener('document:keydown.enter', ['$event'])
   @HostListener('document:keydown.space', ['$event'])
-  clearSelection(event: KeyboardEvent) {
+  clearSelection(event: Event) {
     // Only when no specific element is in focus do we want to clear the currently selected bitstream
     // Otherwise we might clear the selection when a different action was intended, e.g. clicking a button or selecting
     // a different bitstream.

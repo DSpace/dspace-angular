@@ -198,7 +198,7 @@ export class DsDatePickerComponent extends DynamicFormControlComponent implement
    * Get the active element and blur it, in order to focus the next input field.
    */
   @HostListener('keydown.tab', ['$event'])
-  onTabKeydown(event: KeyboardEvent) {
+  onTabKeydown(event: Event) {
     event.preventDefault();
     const activeElement: Element = this._document.activeElement;
     (activeElement as any).blur();
@@ -213,7 +213,7 @@ export class DsDatePickerComponent extends DynamicFormControlComponent implement
   }
 
   @HostListener('keydown.shift.tab', ['$event'])
-  onShiftTabKeyDown(event: KeyboardEvent) {
+  onShiftTabKeyDown(event: Event) {
     event.preventDefault();
     const activeElement: Element = this._document.activeElement;
     (activeElement as any).blur();

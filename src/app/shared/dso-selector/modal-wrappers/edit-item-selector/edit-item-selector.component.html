@@ -9,7 +9,6 @@
     }
     <ds-authorized-item-selector [currentDSOId]="$safeNavigationMigration(dsoRD?.payload.uuid)"
                                        [types]="selectorTypes"
-                                       [action]="rpActionType"
                                        (onSelect)="selectObject($event)"></ds-authorized-item-selector>
   </div>
 </div>

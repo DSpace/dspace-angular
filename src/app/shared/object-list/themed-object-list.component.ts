@@ -83,7 +83,7 @@ export class ThemedObjectListComponent extends ThemedComponent<ObjectListCompone
   /**
    * Config used for the import button
    */
-  @Input() importConfig: { importLabel: string };
+  @Input() importConfig: { buttonLabel: string };
 
   /**
    * Whether or not the pagination should be rendered as simple previous and next buttons instead of the normal pagination

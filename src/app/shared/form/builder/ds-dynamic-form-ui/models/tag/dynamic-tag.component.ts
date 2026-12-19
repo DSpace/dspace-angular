@@ -150,7 +150,7 @@ export class DsDynamicTagComponent extends DsDynamicVocabularyComponent implemen
         return list;
       }),
       tap(() => this.changeSearchingStatus(false)),
-      merge(this.hideSearchingWhenUnsubscribed));
+      merge(this.hideSearchingWhenUnsubscribed)) as Observable<any[]>;
 
   /**
    * Initialize the component, setting up the init form value
