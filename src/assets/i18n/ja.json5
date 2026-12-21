@@ -990,7 +990,7 @@
   "admin.access-control.groups.form.subgroups-list.search.head": "サブグループを追加",
 
   // "admin.access-control.groups.form.subgroups-list.button.see-all": "Browse All",
-  "admin.access-control.groups.form.subgroups-list.button.see-all": "すべて参照",
+  "admin.access-control.groups.form.subgroups-list.button.see-all": "すべて表示",
 
   // "admin.access-control.groups.form.subgroups-list.headSubgroups": "Current Subgroups",
   "admin.access-control.groups.form.subgroups-list.headSubgroups": "現在のサブグループ",
@@ -1062,10 +1062,10 @@
   "admin.access-control.groups.form.tooltip.editGroupPage": "このページでは、グループのプロパティとメンバーを変更できます。上部のセクションでは、グループ名と説明を編集できます。ただし、コレクションまたはコミュニティの管理グループの場合は、グループ名と説明は自動生成され、編集できません。後続のセクションでは、グループのメンバーシップを編集できます。詳細は [the wiki](https://wiki.lyrasis.org/display/DSDOC7x/Create+or+manage+a+user+group) を参照してください。",
 
   // "admin.access-control.groups.form.tooltip.editGroup.addEpeople": "To add or remove an EPerson to/from this group, either click the 'Browse All' button or use the search bar below to search for users (use the dropdown to the left of the search bar to choose whether to search by metadata or by email). Then click the plus icon for each user you wish to add in the list below, or the trash can icon for each user you wish to remove. The list below may have several pages: use the page controls below the list to navigate to the next pages.",
-  "admin.access-control.groups.form.tooltip.editGroup.addEpeople": "このグループに EPerson を追加または削除するには、「すべて参照」ボタンをクリックするか、下の検索バーでユーザーを検索します（検索バーの左のドロップダウンで、メタデータで検索するかメールアドレスで検索するかを選択します）。次に、下の一覧で追加したいユーザーのプラスアイコン、削除したいユーザーのゴミ箱アイコンをクリックします。下の一覧には複数ページがある場合があります。一覧の下のページコントロールで次ページへ移動してください。",
+  "admin.access-control.groups.form.tooltip.editGroup.addEpeople": "このグループに EPerson を追加または削除するには、「すべて表示」ボタンをクリックするか、下の検索バーでユーザーを検索します（検索バーの左のドロップダウンで、メタデータで検索するかメールアドレスで検索するかを選択します）。次に、下の一覧で追加したいユーザーのプラスアイコン、削除したいユーザーのゴミ箱アイコンをクリックします。下の一覧には複数ページがある場合があります。一覧の下のページコントロールで次ページへ移動してください。",
 
   // "admin.access-control.groups.form.tooltip.editGroup.addSubgroups": "To add or remove a Subgroup to/from this group, either click the 'Browse All' button or use the search bar below to search for groups. Then click the plus icon for each group you wish to add in the list below, or the trash can icon for each group you wish to remove. The list below may have several pages: use the page controls below the list to navigate to the next pages.",
-  "admin.access-control.groups.form.tooltip.editGroup.addSubgroups": "このグループにサブグループを追加または削除するには、「すべて参照」ボタンをクリックするか、下の検索バーでグループを検索します。次に、下の一覧で追加したいグループのプラスアイコン、削除したいグループのゴミ箱アイコンをクリックします。下の一覧には複数ページがある場合があります。一覧の下のページコントロールで次ページへ移動してください。",
+  "admin.access-control.groups.form.tooltip.editGroup.addSubgroups": "このグループにサブグループを追加または削除するには、「すべて表示」ボタンをクリックするか、下の検索バーでグループを検索します。次に、下の一覧で追加したいグループのプラスアイコン、削除したいグループのゴミ箱アイコンをクリックします。下の一覧には複数ページがある場合があります。一覧の下のページコントロールで次ページへ移動してください。",
 
   // "admin.reports.collections.title": "Collection Filter Report",
   "admin.reports.collections.title": "コレクションフィルターレポート",
