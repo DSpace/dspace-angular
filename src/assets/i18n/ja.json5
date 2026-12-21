@@ -12642,7 +12642,7 @@
   "quality-assurance.events.description": "以下は、選択したトピック <b>{{topic}}</b>（<b>{{source}}</b> に関連）に対するすべての提案の一覧です。",
 
   // "quality-assurance.events.description-with-topic-and-target": "Below the list of all the suggestions for the selected topic <b>{{topic}}</b>, related to <b>{{source}}</b> and ",
-  "quality-assurance.events.description-with-topic-and-target": "以下は、選択したトピック <b>{{topic}}</b> に対するすべての提案の一覧です（<b>{{source}}</b> および ",
+  "quality-assurance.events.description-with-topic-and-target": "以下は、選択したトピック <b>{{topic}}</b> に対するすべての提案の一覧です。関連: <b>{{source}}</b> および ",
 
   // "quality-assurance.event.table.event.message.serviceUrl": "Actor:",
   "quality-assurance.event.table.event.message.serviceUrl": "送信者:",
