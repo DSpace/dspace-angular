@@ -4456,16 +4456,13 @@
   "info.coar-notify-support.breadcrumbs": "COAR Notify Support",
 
   // "item.alerts.private": "This item is non-discoverable",
-  // TODO New key - Add a translation
-  "item.alerts.private": "This item is non-discoverable",
+  "item.alerts.private": "このアイテムは検索対象外です",
 
   // "item.alerts.withdrawn": "This item has been withdrawn",
-  // TODO New key - Add a translation
-  "item.alerts.withdrawn": "This item has been withdrawn",
+  "item.alerts.withdrawn": "このアイテムは取り下げられています",
 
   // "item.alerts.reinstate-request": "Request reinstate",
-  // TODO New key - Add a translation
-  "item.alerts.reinstate-request": "Request reinstate",
+  "item.alerts.reinstate-request": "復帰をリクエスト",
 
   // "quality-assurance.event.table.person-who-requested": "Requested by",
   // TODO New key - Add a translation
@@ -4478,60 +4475,46 @@
   "item.edit.authorizations.title": "アイテムのポリシーを編集",
 
   // "item.badge.status": "Item status:",
-  // TODO New key - Add a translation
-  "item.badge.status": "Item status:",
+  "item.badge.status": "アイテムのステータス:",
 
   // "item.badge.private": "Non-discoverable",
-  // TODO New key - Add a translation
-  "item.badge.private": "Non-discoverable",
+  "item.badge.private": "検索対象外",
 
   // "item.badge.withdrawn": "Withdrawn",
-  // TODO New key - Add a translation
-  "item.badge.withdrawn": "Withdrawn",
+  "item.badge.withdrawn": "取り下げ済み",
 
   // "item.bitstreams.upload.bundle": "Bundle",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.bundle": "Bundle",
+  "item.bitstreams.upload.bundle": "バンドル",
 
   // "item.bitstreams.upload.bundle.placeholder": "Select a bundle or input new bundle name",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.bundle.placeholder": "Select a bundle or input new bundle name",
+  "item.bitstreams.upload.bundle.placeholder": "バンドルを選択するか、新しいバンドル名を入力してください",
 
   // "item.bitstreams.upload.bundle.new": "Create bundle",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.bundle.new": "Create bundle",
+  "item.bitstreams.upload.bundle.new": "バンドルを作成",
 
   // "item.bitstreams.upload.bundles.empty": "This item doesn't contain any bundles to upload a bitstream to.",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.bundles.empty": "This item doesn't contain any bundles to upload a bitstream to.",
+  "item.bitstreams.upload.bundles.empty": "このアイテムには、ビットストリームのアップロード先となるバンドルが含まれていません。",
 
   // "item.bitstreams.upload.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.cancel": "Cancel",
+  "item.bitstreams.upload.cancel": "キャンセル",
 
   // "item.bitstreams.upload.drop-message": "Drop a file to upload",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.drop-message": "Drop a file to upload",
+  "item.bitstreams.upload.drop-message": "ファイルをドロップしてアップロード",
 
   // "item.bitstreams.upload.item": "Item: ",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.item": "Item: ",
+  "item.bitstreams.upload.item": "アイテム: ",
 
   // "item.bitstreams.upload.notifications.bundle.created.content": "Successfully created new bundle.",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.notifications.bundle.created.content": "Successfully created new bundle.",
+  "item.bitstreams.upload.notifications.bundle.created.content": "新しいバンドルを作成しました。",
 
   // "item.bitstreams.upload.notifications.bundle.created.title": "Created bundle",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.notifications.bundle.created.title": "Created bundle",
+  "item.bitstreams.upload.notifications.bundle.created.title": "バンドルを作成しました",
 
   // "item.bitstreams.upload.notifications.upload.failed": "Upload failed. Please verify the content before retrying.",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.notifications.upload.failed": "Upload failed. Please verify the content before retrying.",
+  "item.bitstreams.upload.notifications.upload.failed": "アップロードに失敗しました。内容を確認してから再試行してください。",
 
   // "item.bitstreams.upload.title": "Upload bitstream",
-  // TODO New key - Add a translation
-  "item.bitstreams.upload.title": "Upload bitstream",
+  "item.bitstreams.upload.title": "ビットストリームをアップロード",
 
   // "item.edit.bitstreams.bundle.edit.buttons.upload": "Upload",
   "item.edit.bitstreams.bundle.edit.buttons.upload": "アップロード",
@@ -5233,128 +5216,97 @@
   "item.edit.withdraw.success": "アイテムが取り下げられました",
 
   // "item.orcid.return": "Back",
-  // TODO New key - Add a translation
-  "item.orcid.return": "Back",
+  "item.orcid.return": "戻る",
 
   // "item.listelement.badge": "Item",
-  // TODO New key - Add a translation
-  "item.listelement.badge": "Item",
+  "item.listelement.badge": "アイテム",
 
   // "item.page.description": "Description",
-  // TODO New key - Add a translation
-  "item.page.description": "Description",
+  "item.page.description": "説明",
 
   // "item.page.org-unit": "Organizational Unit",
-  // TODO New key - Add a translation
-  "item.page.org-unit": "Organizational Unit",
+  "item.page.org-unit": "組織",
 
   // "item.page.org-units": "Organizational Units",
-  // TODO New key - Add a translation
-  "item.page.org-units": "Organizational Units",
+  "item.page.org-units": "組織",
 
   // "item.page.project": "Research Project",
-  // TODO New key - Add a translation
-  "item.page.project": "Research Project",
+  "item.page.project": "研究プロジェクト",
 
   // "item.page.projects": "Research Projects",
-  // TODO New key - Add a translation
-  "item.page.projects": "Research Projects",
+  "item.page.projects": "研究プロジェクト",
 
   // "item.page.publication": "Publications",
-  // TODO New key - Add a translation
-  "item.page.publication": "Publications",
+  "item.page.publication": "刊行物",
 
   // "item.page.publications": "Publications",
-  // TODO New key - Add a translation
-  "item.page.publications": "Publications",
+  "item.page.publications": "刊行物",
 
   // "item.page.article": "Article",
-  // TODO New key - Add a translation
-  "item.page.article": "Article",
+  "item.page.article": "論文",
 
   // "item.page.articles": "Articles",
-  // TODO New key - Add a translation
-  "item.page.articles": "Articles",
+  "item.page.articles": "論文",
 
   // "item.page.journal": "Journal",
-  // TODO New key - Add a translation
-  "item.page.journal": "Journal",
+  "item.page.journal": "ジャーナル",
 
   // "item.page.journals": "Journals",
-  // TODO New key - Add a translation
-  "item.page.journals": "Journals",
+  "item.page.journals": "ジャーナル",
 
   // "item.page.journal-issue": "Journal Issue",
-  // TODO New key - Add a translation
-  "item.page.journal-issue": "Journal Issue",
+  "item.page.journal-issue": "ジャーナルの号",
 
   // "item.page.journal-issues": "Journal Issues",
-  // TODO New key - Add a translation
-  "item.page.journal-issues": "Journal Issues",
+  "item.page.journal-issues": "ジャーナルの号",
 
   // "item.page.journal-volume": "Journal Volume",
-  // TODO New key - Add a translation
-  "item.page.journal-volume": "Journal Volume",
+  "item.page.journal-volume": "ジャーナルの巻",
 
   // "item.page.journal-volumes": "Journal Volumes",
-  // TODO New key - Add a translation
-  "item.page.journal-volumes": "Journal Volumes",
+  "item.page.journal-volumes": "ジャーナルの巻",
 
   // "item.page.journal-issn": "Journal ISSN",
-  // TODO New key - Add a translation
-  "item.page.journal-issn": "Journal ISSN",
+  "item.page.journal-issn": "ジャーナル ISSN",
 
   // "item.page.journal-title": "Journal Title",
-  // TODO New key - Add a translation
-  "item.page.journal-title": "Journal Title",
+  "item.page.journal-title": "ジャーナル名",
 
   // "item.page.publisher": "Publisher",
-  // TODO New key - Add a translation
-  "item.page.publisher": "Publisher",
+  "item.page.publisher": "出版者",
 
   // "item.page.titleprefix": "Item: ",
-  // TODO New key - Add a translation
-  "item.page.titleprefix": "Item: ",
+  "item.page.titleprefix": "アイテム: ",
 
   // "item.page.volume-title": "Volume Title",
-  // TODO New key - Add a translation
-  "item.page.volume-title": "Volume Title",
+  "item.page.volume-title": "巻のタイトル",
 
   // "item.page.dcterms.spatial": "Geospatial point",
-  // TODO New key - Add a translation
-  "item.page.dcterms.spatial": "Geospatial point",
+  "item.page.dcterms.spatial": "地理空間上の点",
 
   // "item.page.doi": "DOI",
-  // TODO New key - Add a translation
   "item.page.doi": "DOI",
 
   // "item.search.results.head": "Item Search Results",
-  // TODO New key - Add a translation
-  "item.search.results.head": "Item Search Results",
+  "item.search.results.head": "アイテム検索結果",
 
   // "item.search.title": "Item Search",
-  // TODO New key - Add a translation
-  "item.search.title": "Item Search",
+  "item.search.title": "アイテム検索",
 
   // "item.truncatable-part.show-more": "Show more",
-  // TODO New key - Add a translation
-  "item.truncatable-part.show-more": "Show more",
+  "item.truncatable-part.show-more": "もっと表示",
 
   // "item.truncatable-part.show-less": "Collapse",
-  // TODO New key - Add a translation
-  "item.truncatable-part.show-less": "Collapse",
+  "item.truncatable-part.show-less": "折りたたむ",
 
   // "item.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
-  // TODO New key - Add a translation
-  "item.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
+  "item.qa-event-notification.check.notification-info.singular": "アカウントに関連する保留中の提案が {{num}} 件あります",
 
   // "item.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
-  // TODO New key - Add a translation
-  "item.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
+  "item.qa-event-notification.check.notification-info.plural": "アカウントに関連する保留中の提案が {{num}} 件あります",
 
   // "item.qa-event-notification-info.check.button": "View",
-  // TODO New key - Add a translation
-  "item.qa-event-notification-info.check.button": "View",
+  "item.qa-event-notification-info.check.button": "表示",
 
   // "mydspace.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
   // TODO New key - Add a translation
@@ -5437,197 +5389,149 @@
   "confidence.indicator.help-text.unknown": "Unknown confidence value",
 
   // "item.page.abstract": "Abstract",
-  // TODO New key - Add a translation
-  "item.page.abstract": "Abstract",
+  "item.page.abstract": "抄録",
 
   // "item.page.author": "Author",
-  // TODO New key - Add a translation
-  "item.page.author": "Author",
+  "item.page.author": "著者",
 
   // "item.page.authors": "Authors",
-  // TODO New key - Add a translation
-  "item.page.authors": "Authors",
+  "item.page.authors": "著者",
 
   // "item.page.citation": "Citation",
-  // TODO New key - Add a translation
-  "item.page.citation": "Citation",
+  "item.page.citation": "引用",
 
   // "item.page.collections": "Collections",
-  // TODO New key - Add a translation
-  "item.page.collections": "Collections",
+  "item.page.collections": "コレクション",
 
   // "item.page.collections.loading": "Loading...",
-  // TODO New key - Add a translation
-  "item.page.collections.loading": "Loading...",
+  "item.page.collections.loading": "読み込み中...",
 
   // "item.page.collections.load-more": "Load more",
-  // TODO New key - Add a translation
-  "item.page.collections.load-more": "Load more",
+  "item.page.collections.load-more": "さらに読み込む",
 
   // "item.page.date": "Date",
-  // TODO New key - Add a translation
-  "item.page.date": "Date",
+  "item.page.date": "日付",
 
   // "item.page.edit": "Administer",
-  // TODO New key - Add a translation
-  "item.page.edit": "Administer",
+  "item.page.edit": "管理",
 
   // "item.page.files": "Files",
-  // TODO New key - Add a translation
-  "item.page.files": "Files",
+  "item.page.files": "ファイル",
 
   // "item.page.filesection.description": "Description:",
-  // TODO New key - Add a translation
-  "item.page.filesection.description": "Description:",
+  "item.page.filesection.description": "説明:",
 
   // "item.page.filesection.download": "Download",
-  // TODO New key - Add a translation
-  "item.page.filesection.download": "Download",
+  "item.page.filesection.download": "ダウンロード",
 
   // "item.page.filesection.format": "Format:",
-  // TODO New key - Add a translation
-  "item.page.filesection.format": "Format:",
+  "item.page.filesection.format": "フォーマット:",
 
   // "item.page.filesection.name": "Name:",
-  // TODO New key - Add a translation
-  "item.page.filesection.name": "Name:",
+  "item.page.filesection.name": "名前:",
 
   // "item.page.filesection.size": "Size:",
-  // TODO New key - Add a translation
-  "item.page.filesection.size": "Size:",
+  "item.page.filesection.size": "サイズ:",
 
   // "item.page.journal.search.title": "Articles in this journal",
-  // TODO New key - Add a translation
-  "item.page.journal.search.title": "Articles in this journal",
+  "item.page.journal.search.title": "このジャーナルの論文",
 
   // "item.page.link.full": "Full item page",
-  // TODO New key - Add a translation
-  "item.page.link.full": "Full item page",
+  "item.page.link.full": "アイテムの詳細ページ",
 
   // "item.page.link.simple": "Simple item page",
-  // TODO New key - Add a translation
-  "item.page.link.simple": "Simple item page",
+  "item.page.link.simple": "アイテムの簡易ページ",
 
   // "item.page.options": "Options",
-  // TODO New key - Add a translation
-  "item.page.options": "Options",
+  "item.page.options": "オプション",
 
   // "item.page.orcid.title": "ORCID",
-  // TODO New key - Add a translation
   "item.page.orcid.title": "ORCID",
 
   // "item.page.orcid.tooltip": "Open ORCID setting page",
-  // TODO New key - Add a translation
-  "item.page.orcid.tooltip": "Open ORCID setting page",
+  "item.page.orcid.tooltip": "ORCID 設定ページを開く",
 
   // "item.page.orcid-ico": "ORCID icon",
-  // TODO New key - Add a translation
-  "item.page.orcid-ico": "ORCID icon",
+  "item.page.orcid-ico": "ORCID アイコン",
 
   // "item.page.orcid-profile": "ORCID Profile",
-  // TODO New key - Add a translation
-  "item.page.orcid-profile": "ORCID Profile",
+  "item.page.orcid-profile": "ORCID プロフィール",
 
   // "item.page.person.search.title": "Articles by this author",
-  // TODO New key - Add a translation
-  "item.page.person.search.title": "Articles by this author",
+  "item.page.person.search.title": "この著者の論文",
 
   // "item.page.related-items.view-more": "Show {{ amount }} more",
-  // TODO New key - Add a translation
-  "item.page.related-items.view-more": "Show {{ amount }} more",
+  "item.page.related-items.view-more": "あと {{ amount }} 件表示",
 
   // "item.page.related-items.view-less": "Hide last {{ amount }}",
-  // TODO New key - Add a translation
-  "item.page.related-items.view-less": "Hide last {{ amount }}",
+  "item.page.related-items.view-less": "最後の {{ amount }} 件を隠す",
 
   // "item.page.relationships.isAuthorOfPublication": "Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.isAuthorOfPublication": "Publications",
+  "item.page.relationships.isAuthorOfPublication": "刊行物",
 
   // "item.page.relationships.isJournalOfPublication": "Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.isJournalOfPublication": "Publications",
+  "item.page.relationships.isJournalOfPublication": "刊行物",
 
   // "item.page.relationships.isOrgUnitOfPerson": "Authors",
-  // TODO New key - Add a translation
-  "item.page.relationships.isOrgUnitOfPerson": "Authors",
+  "item.page.relationships.isOrgUnitOfPerson": "著者",
 
   // "item.page.relationships.isOrgUnitOfProject": "Research Projects",
-  // TODO New key - Add a translation
-  "item.page.relationships.isOrgUnitOfProject": "Research Projects",
+  "item.page.relationships.isOrgUnitOfProject": "研究プロジェクト",
 
   // "item.page.relationships.RELATION.Person.researchoutputs": "Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.Person.researchoutputs": "Publications",
+  "item.page.relationships.RELATION.Person.researchoutputs": "刊行物",
 
   // "item.page.relationships.RELATION.Person.projects": "Projects",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.Person.projects": "Projects",
+  "item.page.relationships.RELATION.Person.projects": "プロジェクト",
 
   // "item.page.relationships.RELATION.OrgUnit.rpprojects": "Researchers Projects",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.rpprojects": "Researchers Projects",
+  "item.page.relationships.RELATION.OrgUnit.rpprojects": "研究者のプロジェクト",
 
   // "item.page.relationships.RELATION.OrgUnit.publications": "Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.publications": "Publications",
+  "item.page.relationships.RELATION.OrgUnit.publications": "刊行物",
 
   // "item.page.relationships.RELATION.OrgUnit.rppublications": "Researchers Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.rppublications": "Researchers Publications",
+  "item.page.relationships.RELATION.OrgUnit.rppublications": "研究者の刊行物",
 
   // "item.page.relationships.RELATION.OrgUnit.people": "People",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.people": "People",
+  "item.page.relationships.RELATION.OrgUnit.people": "人物",
 
   // "item.page.relationships.RELATION.OrgUnit.projects": "Projects",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.projects": "Projects",
+  "item.page.relationships.RELATION.OrgUnit.projects": "プロジェクト",
 
   // "item.page.relationships.RELATION.OrgUnit.organizations": "Organizations",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.OrgUnit.organizations": "Organizations",
+  "item.page.relationships.RELATION.OrgUnit.organizations": "組織",
 
   // "item.page.relationships.RELATION.Project.projects": "Projects",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.Project.projects": "Projects",
+  "item.page.relationships.RELATION.Project.projects": "プロジェクト",
 
   // "item.page.relationships.RELATION.Project.fundings": "Fundings",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.Project.fundings": "Fundings",
+  "item.page.relationships.RELATION.Project.fundings": "資金提供",
 
   // "item.page.relationships.RELATION.Project.researchoutputs": "Publications",
-  // TODO New key - Add a translation
-  "item.page.relationships.RELATION.Project.researchoutputs": "Publications",
+  "item.page.relationships.RELATION.Project.researchoutputs": "刊行物",
 
 
   // "item.page.subject": "Keywords",
-  // TODO New key - Add a translation
-  "item.page.subject": "Keywords",
+  "item.page.subject": "キーワード",
 
   // "item.page.uri": "URI",
-  // TODO New key - Add a translation
   "item.page.uri": "URI",
 
   // "item.page.bitstreams.view-more": "Show more",
-  // TODO New key - Add a translation
-  "item.page.bitstreams.view-more": "Show more",
+  "item.page.bitstreams.view-more": "もっと表示",
 
   // "item.page.bitstreams.collapse": "Collapse",
-  // TODO New key - Add a translation
-  "item.page.bitstreams.collapse": "Collapse",
+  "item.page.bitstreams.collapse": "折りたたむ",
 
   // "item.page.bitstreams.primary": "Primary",
-  // TODO New key - Add a translation
-  "item.page.bitstreams.primary": "Primary",
+  "item.page.bitstreams.primary": "プライマリ",
 
   // "item.page.filesection.original.bundle": "Original bundle",
-  // TODO New key - Add a translation
-  "item.page.filesection.original.bundle": "Original bundle",
+  "item.page.filesection.original.bundle": "オリジナルバンドル",
 
   // "item.page.filesection.license.bundle": "License bundle",
-  // TODO New key - Add a translation
-  "item.page.filesection.license.bundle": "License bundle",
+  "item.page.filesection.license.bundle": "ライセンスバンドル",
 
   // "item-page.resolver.invalid-custom-url.title": "Invalid custom URL",
   // TODO New key - Add a translation
@@ -5638,380 +5542,286 @@
   "item-page.resolver.invalid-custom-url.message": "The custom URL of this item contains unsupported characters. The item is being displayed using its UUID.",
 
   // "item.page.return": "Back",
-  // TODO New key - Add a translation
-  "item.page.return": "Back",
+  "item.page.return": "戻る",
 
   // "item.page.version.create": "Create new version",
-  // TODO New key - Add a translation
-  "item.page.version.create": "Create new version",
+  "item.page.version.create": "新しいバージョンを作成",
 
   // "item.page.withdrawn": "Request a withdrawal for this item",
-  // TODO New key - Add a translation
-  "item.page.withdrawn": "Request a withdrawal for this item",
+  "item.page.withdrawn": "このアイテムの取り下げをリクエストする",
 
   // "item.page.reinstate": "Request reinstatement",
-  // TODO New key - Add a translation
-  "item.page.reinstate": "Request reinstatement",
+  "item.page.reinstate": "復帰をリクエストする",
 
   // "item.page.version.hasDraft": "A new version cannot be created because there is an in-progress submission in the version history",
-  // TODO New key - Add a translation
-  "item.page.version.hasDraft": "A new version cannot be created because there is an in-progress submission in the version history",
+  "item.page.version.hasDraft": "バージョン履歴に進行中の提出があるため、新しいバージョンを作成できません",
 
   // "item.page.claim.button": "Claim",
-  // TODO New key - Add a translation
-  "item.page.claim.button": "Claim",
+  "item.page.claim.button": "所有を申請",
 
   // "item.page.claim.tooltip": "Claim this item as profile",
-  // TODO New key - Add a translation
-  "item.page.claim.tooltip": "Claim this item as profile",
+  "item.page.claim.tooltip": "このアイテムを自分のプロフィールとして申請",
 
   // "item.page.image.alt.ROR": "ROR logo",
-  // TODO New key - Add a translation
-  "item.page.image.alt.ROR": "ROR logo",
+  "item.page.image.alt.ROR": "ROR ロゴ",
 
   // "item.preview.dc.identifier.uri": "Identifier:",
-  // TODO New key - Add a translation
-  "item.preview.dc.identifier.uri": "Identifier:",
+  "item.preview.dc.identifier.uri": "識別子:",
 
   // "item.preview.dc.contributor.author": "Authors:",
-  // TODO New key - Add a translation
-  "item.preview.dc.contributor.author": "Authors:",
+  "item.preview.dc.contributor.author": "著者:",
 
   // "item.preview.dc.date.issued": "Published date:",
-  // TODO New key - Add a translation
-  "item.preview.dc.date.issued": "Published date:",
+  "item.preview.dc.date.issued": "発行日:",
 
   // "item.preview.dc.description": "Description:",
-  // TODO New key - Add a translation
-  "item.preview.dc.description": "Description:",
+  "item.preview.dc.description": "説明:",
 
   // "item.preview.dc.description.abstract": "Abstract:",
-  // TODO New key - Add a translation
-  "item.preview.dc.description.abstract": "Abstract:",
+  "item.preview.dc.description.abstract": "抄録:",
 
   // "item.preview.dc.identifier.other": "Other identifier:",
-  // TODO New key - Add a translation
-  "item.preview.dc.identifier.other": "Other identifier:",
+  "item.preview.dc.identifier.other": "その他の識別子:",
 
   // "item.preview.dc.language.iso": "Language:",
-  // TODO New key - Add a translation
-  "item.preview.dc.language.iso": "Language:",
+  "item.preview.dc.language.iso": "言語:",
 
   // "item.preview.dc.subject": "Subjects:",
-  // TODO New key - Add a translation
-  "item.preview.dc.subject": "Subjects:",
+  "item.preview.dc.subject": "件名:",
 
   // "item.preview.dc.title": "Title:",
-  // TODO New key - Add a translation
-  "item.preview.dc.title": "Title:",
+  "item.preview.dc.title": "タイトル:",
 
   // "item.preview.dc.type": "Type:",
-  // TODO New key - Add a translation
-  "item.preview.dc.type": "Type:",
+  "item.preview.dc.type": "タイプ:",
 
   // "item.preview.oaire.version": "Version",
-  // TODO New key - Add a translation
-  "item.preview.oaire.version": "Version",
+  "item.preview.oaire.version": "バージョン",
 
   // "item.preview.oaire.citation.issue": "Issue",
-  // TODO New key - Add a translation
-  "item.preview.oaire.citation.issue": "Issue",
+  "item.preview.oaire.citation.issue": "号",
 
   // "item.preview.oaire.citation.volume": "Volume",
-  // TODO New key - Add a translation
-  "item.preview.oaire.citation.volume": "Volume",
+  "item.preview.oaire.citation.volume": "巻",
 
   // "item.preview.oaire.citation.title": "Citation container",
-  // TODO New key - Add a translation
-  "item.preview.oaire.citation.title": "Citation container",
+  "item.preview.oaire.citation.title": "引用元コンテナ",
 
   // "item.preview.oaire.citation.startPage": "Citation start page",
-  // TODO New key - Add a translation
-  "item.preview.oaire.citation.startPage": "Citation start page",
+  "item.preview.oaire.citation.startPage": "引用開始ページ",
 
   // "item.preview.oaire.citation.endPage": "Citation end page",
-  // TODO New key - Add a translation
-  "item.preview.oaire.citation.endPage": "Citation end page",
+  "item.preview.oaire.citation.endPage": "引用終了ページ",
 
   // "item.preview.dc.relation.hasversion": "Has version",
-  // TODO New key - Add a translation
-  "item.preview.dc.relation.hasversion": "Has version",
+  "item.preview.dc.relation.hasversion": "バージョンあり",
 
   // "item.preview.dc.relation.ispartofseries": "Is part of series",
-  // TODO New key - Add a translation
-  "item.preview.dc.relation.ispartofseries": "Is part of series",
+  "item.preview.dc.relation.ispartofseries": "シリーズの一部",
 
   // "item.preview.dc.rights": "Rights",
-  // TODO New key - Add a translation
-  "item.preview.dc.rights": "Rights",
+  "item.preview.dc.rights": "権利",
 
   // "item.preview.dc.relation.issn": "ISSN",
-  // TODO New key - Add a translation
   "item.preview.dc.relation.issn": "ISSN",
 
   // "item.preview.dc.identifier.isbn": "ISBN",
-  // TODO New key - Add a translation
   "item.preview.dc.identifier.isbn": "ISBN",
 
   // "item.preview.dc.identifier": "Identifier:",
-  // TODO New key - Add a translation
-  "item.preview.dc.identifier": "Identifier:",
+  "item.preview.dc.identifier": "識別子:",
 
   // "item.preview.dc.relation.ispartof": "Journal or Series",
-  // TODO New key - Add a translation
-  "item.preview.dc.relation.ispartof": "Journal or Series",
+  "item.preview.dc.relation.ispartof": "ジャーナルまたはシリーズ",
 
   // "item.preview.dc.identifier.doi": "DOI",
-  // TODO New key - Add a translation
   "item.preview.dc.identifier.doi": "DOI",
 
   // "item.preview.dc.publisher": "Publisher:",
-  // TODO New key - Add a translation
-  "item.preview.dc.publisher": "Publisher:",
+  "item.preview.dc.publisher": "出版者:",
 
   // "item.preview.person.familyName": "Surname:",
-  // TODO New key - Add a translation
-  "item.preview.person.familyName": "Surname:",
+  "item.preview.person.familyName": "姓:",
 
   // "item.preview.person.givenName": "Name:",
-  // TODO New key - Add a translation
-  "item.preview.person.givenName": "Name:",
+  "item.preview.person.givenName": "名:",
 
   // "item.preview.person.identifier.orcid": "ORCID:",
-  // TODO New key - Add a translation
   "item.preview.person.identifier.orcid": "ORCID:",
 
   // "item.preview.person.affiliation.name": "Affiliations:",
-  // TODO New key - Add a translation
-  "item.preview.person.affiliation.name": "Affiliations:",
+  "item.preview.person.affiliation.name": "所属:",
 
   // "item.preview.project.funder.name": "Funder:",
-  // TODO New key - Add a translation
-  "item.preview.project.funder.name": "Funder:",
+  "item.preview.project.funder.name": "資金提供者:",
 
   // "item.preview.project.funder.identifier": "Funder Identifier:",
-  // TODO New key - Add a translation
-  "item.preview.project.funder.identifier": "Funder Identifier:",
+  "item.preview.project.funder.identifier": "資金提供者の識別子:",
 
   // "item.preview.project.investigator": "Project Investigator",
-  // TODO New key - Add a translation
-  "item.preview.project.investigator": "Project Investigator",
+  "item.preview.project.investigator": "研究代表者",
 
   // "item.preview.oaire.awardNumber": "Funding ID:",
-  // TODO New key - Add a translation
-  "item.preview.oaire.awardNumber": "Funding ID:",
+  "item.preview.oaire.awardNumber": "資金提供 ID:",
 
   // "item.preview.dc.title.alternative": "Acronym:",
-  // TODO New key - Add a translation
-  "item.preview.dc.title.alternative": "Acronym:",
+  "item.preview.dc.title.alternative": "略称:",
 
   // "item.preview.dc.coverage.spatial": "Jurisdiction:",
-  // TODO New key - Add a translation
-  "item.preview.dc.coverage.spatial": "Jurisdiction:",
+  "item.preview.dc.coverage.spatial": "管轄:",
 
   // "item.preview.oaire.fundingStream": "Funding Stream:",
-  // TODO New key - Add a translation
-  "item.preview.oaire.fundingStream": "Funding Stream:",
+  "item.preview.oaire.fundingStream": "資金提供ストリーム:",
 
   // "item.preview.oairecerif.identifier.url": "URL",
-  // TODO New key - Add a translation
   "item.preview.oairecerif.identifier.url": "URL",
 
   // "item.preview.organization.address.addressCountry": "Country",
-  // TODO New key - Add a translation
-  "item.preview.organization.address.addressCountry": "Country",
+  "item.preview.organization.address.addressCountry": "国",
 
   // "item.preview.organization.foundingDate": "Founding Date",
-  // TODO New key - Add a translation
-  "item.preview.organization.foundingDate": "Founding Date",
+  "item.preview.organization.foundingDate": "設立日",
 
   // "item.preview.organization.identifier.crossrefid": "Crossref ID",
-  // TODO New key - Add a translation
   "item.preview.organization.identifier.crossrefid": "Crossref ID",
 
   // "item.preview.organization.identifier.isni": "ISNI",
-  // TODO New key - Add a translation
   "item.preview.organization.identifier.isni": "ISNI",
 
   // "item.preview.organization.identifier.ror": "ROR ID",
-  // TODO New key - Add a translation
   "item.preview.organization.identifier.ror": "ROR ID",
 
   // "item.preview.organization.legalName": "Legal Name",
-  // TODO New key - Add a translation
-  "item.preview.organization.legalName": "Legal Name",
+  "item.preview.organization.legalName": "法人名",
 
   // "item.preview.dspace.entity.type": "Entity Type:",
-  // TODO New key - Add a translation
-  "item.preview.dspace.entity.type": "Entity Type:",
+  "item.preview.dspace.entity.type": "エンティティタイプ:",
 
   // "item.preview.creativework.publisher": "Publisher",
-  // TODO New key - Add a translation
-  "item.preview.creativework.publisher": "Publisher",
+  "item.preview.creativework.publisher": "出版者",
 
   // "item.preview.creativeworkseries.issn": "ISSN",
-  // TODO New key - Add a translation
   "item.preview.creativeworkseries.issn": "ISSN",
 
   // "item.preview.dc.identifier.issn": "ISSN",
-  // TODO New key - Add a translation
   "item.preview.dc.identifier.issn": "ISSN",
 
   // "item.preview.dc.identifier.openalex": "OpenAlex Identifier",
-  // TODO New key - Add a translation
-  "item.preview.dc.identifier.openalex": "OpenAlex Identifier",
+  "item.preview.dc.identifier.openalex": "OpenAlex 識別子",
 
   // "item.select.confirm": "Confirm selected",
-  // TODO New key - Add a translation
-  "item.select.confirm": "Confirm selected",
+  "item.select.confirm": "選択を確定",
 
   // "item.select.empty": "No items to show",
-  // TODO New key - Add a translation
-  "item.select.empty": "No items to show",
+  "item.select.empty": "表示するアイテムはありません",
 
   // "item.select.table.selected": "Selected items",
-  // TODO New key - Add a translation
-  "item.select.table.selected": "Selected items",
+  "item.select.table.selected": "選択したアイテム",
 
   // "item.select.table.select": "Select item",
-  // TODO New key - Add a translation
-  "item.select.table.select": "Select item",
+  "item.select.table.select": "アイテムを選択",
 
   // "item.select.table.deselect": "Deselect item",
-  // TODO New key - Add a translation
-  "item.select.table.deselect": "Deselect item",
+  "item.select.table.deselect": "アイテムの選択を解除",
 
   // "item.select.table.author": "Author",
-  // TODO New key - Add a translation
-  "item.select.table.author": "Author",
+  "item.select.table.author": "著者",
 
   // "item.select.table.collection": "Collection",
-  // TODO New key - Add a translation
-  "item.select.table.collection": "Collection",
+  "item.select.table.collection": "コレクション",
 
   // "item.select.table.title": "Title",
-  // TODO New key - Add a translation
-  "item.select.table.title": "Title",
+  "item.select.table.title": "タイトル",
 
   // "item.version.history.empty": "There are no other versions for this item yet.",
-  // TODO New key - Add a translation
-  "item.version.history.empty": "There are no other versions for this item yet.",
+  "item.version.history.empty": "このアイテムにはまだ他のバージョンがありません。",
 
   // "item.version.history.head": "Version History",
-  // TODO New key - Add a translation
-  "item.version.history.head": "Version History",
+  "item.version.history.head": "バージョン履歴",
 
   // "item.version.history.return": "Back",
-  // TODO New key - Add a translation
-  "item.version.history.return": "Back",
+  "item.version.history.return": "戻る",
 
   // "item.version.history.selected": "Selected version",
-  // TODO New key - Add a translation
-  "item.version.history.selected": "Selected version",
+  "item.version.history.selected": "選択したバージョン",
 
   // "item.version.history.selected.alert": "You are currently viewing version {{version}} of the item.",
-  // TODO New key - Add a translation
-  "item.version.history.selected.alert": "You are currently viewing version {{version}} of the item.",
+  "item.version.history.selected.alert": "現在、アイテムのバージョン {{version}} を表示しています。",
 
   // "item.version.history.table.version": "Version",
-  // TODO New key - Add a translation
-  "item.version.history.table.version": "Version",
+  "item.version.history.table.version": "バージョン",
 
   // "item.version.history.table.item": "Item",
-  // TODO New key - Add a translation
-  "item.version.history.table.item": "Item",
+  "item.version.history.table.item": "アイテム",
 
   // "item.version.history.table.editor": "Editor",
-  // TODO New key - Add a translation
-  "item.version.history.table.editor": "Editor",
+  "item.version.history.table.editor": "編集者",
 
   // "item.version.history.table.date": "Date",
-  // TODO New key - Add a translation
-  "item.version.history.table.date": "Date",
+  "item.version.history.table.date": "日付",
 
   // "item.version.history.table.summary": "Summary",
-  // TODO New key - Add a translation
-  "item.version.history.table.summary": "Summary",
+  "item.version.history.table.summary": "概要",
 
   // "item.version.history.table.workspaceItem": "Workspace item",
-  // TODO New key - Add a translation
-  "item.version.history.table.workspaceItem": "Workspace item",
+  "item.version.history.table.workspaceItem": "ワークスペースアイテム",
 
   // "item.version.history.table.workflowItem": "Workflow item",
-  // TODO New key - Add a translation
-  "item.version.history.table.workflowItem": "Workflow item",
+  "item.version.history.table.workflowItem": "ワークフローアイテム",
 
   // "item.version.history.table.actions": "Action",
-  // TODO New key - Add a translation
-  "item.version.history.table.actions": "Action",
+  "item.version.history.table.actions": "操作",
 
   // "item.version.history.table.action.editWorkspaceItem": "Edit workspace item",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.editWorkspaceItem": "Edit workspace item",
+  "item.version.history.table.action.editWorkspaceItem": "ワークスペースアイテムを編集",
 
   // "item.version.history.table.action.editSummary": "Edit summary",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.editSummary": "Edit summary",
+  "item.version.history.table.action.editSummary": "概要を編集",
 
   // "item.version.history.table.action.saveSummary": "Save summary edits",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.saveSummary": "Save summary edits",
+  "item.version.history.table.action.saveSummary": "概要の編集を保存",
 
   // "item.version.history.table.action.discardSummary": "Discard summary edits",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.discardSummary": "Discard summary edits",
+  "item.version.history.table.action.discardSummary": "概要の編集を破棄",
 
   // "item.version.history.table.action.newVersion": "Create new version from this one",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.newVersion": "Create new version from this one",
+  "item.version.history.table.action.newVersion": "このバージョンから新しいバージョンを作成",
 
   // "item.version.history.table.action.deleteVersion": "Delete version",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.deleteVersion": "Delete version",
+  "item.version.history.table.action.deleteVersion": "バージョンを削除",
 
   // "item.version.history.table.action.hasDraft": "A new version cannot be created because there is an in-progress submission in the version history",
-  // TODO New key - Add a translation
-  "item.version.history.table.action.hasDraft": "A new version cannot be created because there is an in-progress submission in the version history",
+  "item.version.history.table.action.hasDraft": "バージョン履歴に進行中の提出があるため、新しいバージョンを作成できません",
 
   // "item.version.notice": "This is not the latest version of this item. The latest version can be found <a href='{{destination}}'>here</a>.",
-  // TODO New key - Add a translation
-  "item.version.notice": "This is not the latest version of this item. The latest version can be found <a href='{{destination}}'>here</a>.",
+  "item.version.notice": "これはこのアイテムの最新バージョンではありません。最新バージョンは <a href='{{destination}}'>こちら</a> で確認できます。",
 
   // "item.version.create.modal.header": "New version",
-  // TODO New key - Add a translation
-  "item.version.create.modal.header": "New version",
+  "item.version.create.modal.header": "新しいバージョン",
 
   // "item.qa.withdrawn.modal.header": "Request withdrawal",
-  // TODO New key - Add a translation
-  "item.qa.withdrawn.modal.header": "Request withdrawal",
+  "item.qa.withdrawn.modal.header": "取り下げをリクエスト",
 
   // "item.qa.reinstate.modal.header": "Request reinstate",
-  // TODO New key - Add a translation
-  "item.qa.reinstate.modal.header": "Request reinstate",
+  "item.qa.reinstate.modal.header": "復帰をリクエスト",
 
   // "item.qa.reinstate.create.modal.header": "New version",
-  // TODO New key - Add a translation
-  "item.qa.reinstate.create.modal.header": "New version",
+  "item.qa.reinstate.create.modal.header": "新しいバージョン",
 
   // "item.version.create.modal.text": "Create a new version for this item",
-  // TODO New key - Add a translation
-  "item.version.create.modal.text": "Create a new version for this item",
+  "item.version.create.modal.text": "このアイテムの新しいバージョンを作成",
 
   // "item.version.create.modal.text.startingFrom": "starting from version {{version}}",
-  // TODO New key - Add a translation
-  "item.version.create.modal.text.startingFrom": "starting from version {{version}}",
+  "item.version.create.modal.text.startingFrom": "バージョン {{version}} から開始",
 
   // "item.version.create.modal.button.confirm": "Create",
-  // TODO New key - Add a translation
-  "item.version.create.modal.button.confirm": "Create",
+  "item.version.create.modal.button.confirm": "作成",
 
   // "item.version.create.modal.button.confirm.tooltip": "Create new version",
-  // TODO New key - Add a translation
-  "item.version.create.modal.button.confirm.tooltip": "Create new version",
+  "item.version.create.modal.button.confirm.tooltip": "新しいバージョンを作成",
 
   // "item.qa.withdrawn-reinstate.modal.button.confirm.tooltip": "Send request",
-  // TODO New key - Add a translation
-  "item.qa.withdrawn-reinstate.modal.button.confirm.tooltip": "Send request",
+  "item.qa.withdrawn-reinstate.modal.button.confirm.tooltip": "リクエストを送信",
 
   // "qa-withdrown.create.modal.button.confirm": "Withdraw",
   // TODO New key - Add a translation
@@ -6022,24 +5832,19 @@
   "qa-reinstate.create.modal.button.confirm": "Reinstate",
 
   // "item.version.create.modal.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "item.version.create.modal.button.cancel": "Cancel",
+  "item.version.create.modal.button.cancel": "キャンセル",
 
   // "item.qa.withdrawn-reinstate.create.modal.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "item.qa.withdrawn-reinstate.create.modal.button.cancel": "Cancel",
+  "item.qa.withdrawn-reinstate.create.modal.button.cancel": "キャンセル",
 
   // "item.version.create.modal.button.cancel.tooltip": "Do not create new version",
-  // TODO New key - Add a translation
-  "item.version.create.modal.button.cancel.tooltip": "Do not create new version",
+  "item.version.create.modal.button.cancel.tooltip": "新しいバージョンを作成しない",
 
   // "item.qa.withdrawn-reinstate.create.modal.button.cancel.tooltip": "Do not send request",
-  // TODO New key - Add a translation
-  "item.qa.withdrawn-reinstate.create.modal.button.cancel.tooltip": "Do not send request",
+  "item.qa.withdrawn-reinstate.create.modal.button.cancel.tooltip": "リクエストを送信しない",
 
   // "item.version.create.modal.form.summary.label": "Summary",
-  // TODO New key - Add a translation
-  "item.version.create.modal.form.summary.label": "Summary",
+  "item.version.create.modal.form.summary.label": "概要",
 
   // "qa-withdrawn.create.modal.form.summary.label": "You are requesting to withdraw this item",
   // TODO New key - Add a translation
@@ -6058,8 +5863,7 @@
   "qa-reinstate.create.modal.form.summary2.label": "Please enter the reason for the reinstatment",
 
   // "item.version.create.modal.form.summary.placeholder": "Insert the summary for the new version",
-  // TODO New key - Add a translation
-  "item.version.create.modal.form.summary.placeholder": "Insert the summary for the new version",
+  "item.version.create.modal.form.summary.placeholder": "新しいバージョンの概要を入力してください",
 
   // "qa-withdrown.modal.form.summary.placeholder": "Enter the reason for the withdrawal",
   // TODO New key - Add a translation
@@ -6070,12 +5874,10 @@
   "qa-reinstate.modal.form.summary.placeholder": "Enter the reason for the reinstatement",
 
   // "item.version.create.modal.submitted.header": "Creating new version...",
-  // TODO New key - Add a translation
-  "item.version.create.modal.submitted.header": "Creating new version...",
+  "item.version.create.modal.submitted.header": "新しいバージョンを作成しています...",
 
   // "item.qa.withdrawn.modal.submitted.header": "Sending withdrawn request...",
-  // TODO New key - Add a translation
-  "item.qa.withdrawn.modal.submitted.header": "Sending withdrawn request...",
+  "item.qa.withdrawn.modal.submitted.header": "取り下げリクエストを送信しています...",
 
   // "correction-type.manage-relation.action.notification.reinstate": "Reinstate request sent.",
   // TODO New key - Add a translation
@@ -6086,60 +5888,46 @@
   "correction-type.manage-relation.action.notification.withdrawn": "Withdraw request sent.",
 
   // "item.version.create.modal.submitted.text": "The new version is being created. This may take some time if the item has a lot of relationships.",
-  // TODO New key - Add a translation
-  "item.version.create.modal.submitted.text": "The new version is being created. This may take some time if the item has a lot of relationships.",
+  "item.version.create.modal.submitted.text": "新しいバージョンを作成しています。このアイテムに関係が多い場合、時間がかかることがあります。",
 
   // "item.version.create.notification.success": "New version has been created with version number {{version}}",
-  // TODO New key - Add a translation
-  "item.version.create.notification.success": "New version has been created with version number {{version}}",
+  "item.version.create.notification.success": "バージョン番号 {{version}} の新しいバージョンを作成しました",
 
   // "item.version.create.notification.failure": "New version has not been created",
-  // TODO New key - Add a translation
-  "item.version.create.notification.failure": "New version has not been created",
+  "item.version.create.notification.failure": "新しいバージョンを作成できませんでした",
 
   // "item.version.create.notification.inProgress": "A new version cannot be created because there is an in-progress submission in the version history",
-  // TODO New key - Add a translation
-  "item.version.create.notification.inProgress": "A new version cannot be created because there is an in-progress submission in the version history",
+  "item.version.create.notification.inProgress": "バージョン履歴に進行中の提出があるため、新しいバージョンを作成できません",
 
   // "item.version.delete.modal.header": "Delete version",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.header": "Delete version",
+  "item.version.delete.modal.header": "バージョンを削除",
 
   // "item.version.delete.modal.text": "Do you want to delete version {{version}}?",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.text": "Do you want to delete version {{version}}?",
+  "item.version.delete.modal.text": "バージョン {{version}} を削除しますか？",
 
   // "item.version.delete.modal.button.confirm": "Delete",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.button.confirm": "Delete",
+  "item.version.delete.modal.button.confirm": "削除",
 
   // "item.version.delete.modal.button.confirm.tooltip": "Delete this version",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.button.confirm.tooltip": "Delete this version",
+  "item.version.delete.modal.button.confirm.tooltip": "このバージョンを削除",
 
   // "item.version.delete.modal.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.button.cancel": "Cancel",
+  "item.version.delete.modal.button.cancel": "キャンセル",
 
   // "item.version.delete.modal.button.cancel.tooltip": "Do not delete this version",
-  // TODO New key - Add a translation
-  "item.version.delete.modal.button.cancel.tooltip": "Do not delete this version",
+  "item.version.delete.modal.button.cancel.tooltip": "このバージョンを削除しない",
 
   // "item.version.delete.notification.success": "Version number {{version}} has been deleted",
-  // TODO New key - Add a translation
-  "item.version.delete.notification.success": "Version number {{version}} has been deleted",
+  "item.version.delete.notification.success": "バージョン番号 {{version}} を削除しました",
 
   // "item.version.delete.notification.failure": "Version number {{version}} has not been deleted",
-  // TODO New key - Add a translation
-  "item.version.delete.notification.failure": "Version number {{version}} has not been deleted",
+  "item.version.delete.notification.failure": "バージョン番号 {{version}} を削除できませんでした",
 
   // "item.version.edit.notification.success": "The summary of version number {{version}} has been changed",
-  // TODO New key - Add a translation
-  "item.version.edit.notification.success": "The summary of version number {{version}} has been changed",
+  "item.version.edit.notification.success": "バージョン番号 {{version}} の概要を変更しました",
 
   // "item.version.edit.notification.failure": "The summary of version number {{version}} has not been changed",
-  // TODO New key - Add a translation
-  "item.version.edit.notification.failure": "The summary of version number {{version}} has not been changed",
+  "item.version.edit.notification.failure": "バージョン番号 {{version}} の概要を変更できませんでした",
 
   // "itemtemplate.edit.metadata.add-button": "Add",
   // TODO New key - Add a translation
@@ -12539,24 +12327,19 @@
   "submission.sections.notify.info": "選択したサービスは、アイテムの現在のステータスによれば互換性があります。{{ service.name }}: {{ service.description }}",
 
   // "item.page.endorsement": "Endorsement",
-  // TODO New key - Add a translation
-  "item.page.endorsement": "Endorsement",
+  "item.page.endorsement": "推薦",
 
   // "item.page.places": "Related places",
-  // TODO New key - Add a translation
-  "item.page.places": "Related places",
+  "item.page.places": "関連する場所",
 
   // "item.page.review": "Review",
-  // TODO New key - Add a translation
-  "item.page.review": "Review",
+  "item.page.review": "レビュー",
 
   // "item.page.referenced": "Referenced By",
-  // TODO New key - Add a translation
-  "item.page.referenced": "Referenced By",
+  "item.page.referenced": "参照元",
 
   // "item.page.supplemented": "Supplemented By",
-  // TODO New key - Add a translation
-  "item.page.supplemented": "Supplemented By",
+  "item.page.supplemented": "補足元",
 
   // "menu.section.icon.ldn_services": "LDN Services overview",
   "menu.section.icon.ldn_services": "LDN サービスの概要",
@@ -13415,16 +13198,13 @@
   "form.date-picker.placeholder.day": "Day",
 
   // "item.page.license.title": "Rights and licensing",
-  // TODO New key - Add a translation
-  "item.page.license.title": "Rights and licensing",
+  "item.page.license.title": "権利とライセンス",
 
   // "item.page.cc.license.title": "Creative Commons license",
-  // TODO New key - Add a translation
-  "item.page.cc.license.title": "Creative Commons license",
+  "item.page.cc.license.title": "クリエイティブ・コモンズ・ライセンス",
 
   // "item.page.cc.license.disclaimer": "Except where otherwise noted, this item's license is described as",
-  // TODO New key - Add a translation
-  "item.page.cc.license.disclaimer": "Except where otherwise noted, this item's license is described as",
+  "item.page.cc.license.disclaimer": "別段の記載がない限り、このアイテムのライセンスは以下のとおりです",
 
   // "file-download-link.download": "Download ",
   // TODO New key - Add a translation
@@ -13706,16 +13486,13 @@
   "file-download-link.video-description.aria": "Open video description",
 
   // "item.preview.organization.url": "URL",
-  // TODO New key - Add a translation
   "item.preview.organization.url": "URL",
 
   // "item.preview.organization.address.addressLocality": "City",
-  // TODO New key - Add a translation
-  "item.preview.organization.address.addressLocality": "City",
+  "item.preview.organization.address.addressLocality": "市",
 
   // "item.preview.organization.alternateName": "Alternative name",
-  // TODO New key - Add a translation
-  "item.preview.organization.alternateName": "Alternative name",
+  "item.preview.organization.alternateName": "別名",
 
   // "metadata-link-view.orcid.logo": "ORCID logo",
   // TODO New key - Add a translation
@@ -13762,8 +13539,7 @@
   "metadata-link-view.popover.label.more-info": "More info",
 
   // "item.page.extended-file-section": "Bitstreams",
-  // TODO New key - Add a translation
-  "item.page.extended-file-section": "Bitstreams",
+  "item.page.extended-file-section": "ビットストリーム",
 
   // "file.section.name": "Document",
   // TODO New key - Add a translation
