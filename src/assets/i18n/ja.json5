@@ -4185,8 +4185,7 @@
   "item.alerts.reinstate-request": "復帰をリクエスト",
 
   // "quality-assurance.event.table.person-who-requested": "Requested by",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.person-who-requested": "Requested by",
+  "quality-assurance.event.table.person-who-requested": "申請者",
 
   // "item.edit.authorizations.heading": "With this editor you can view and alter the policies of an item, plus alter policies of individual item components: bundles and bitstreams. Briefly, an item is a container of bundles, and bundles are containers of bitstreams. Containers usually have ADD/REMOVE/READ/WRITE policies, while bitstreams only have READ/WRITE policies.",
   "item.edit.authorizations.heading": "このエディタでは、アイテムのポリシーの表示と変更に加えて、アイテムの個別コンポーネント（バンドルとビットストリーム）のポリシーを変更できます。簡単に言うと、アイテムはバンドルのコンテナであり、バンドルはビットストリームのコンテナです。コンテナには通常 ADD/REMOVE/READ/WRITE ポリシーがあり、ビットストリームには READ/WRITE ポリシーのみがあります。",
@@ -6666,284 +6665,215 @@
   "publication-claim.source.description": "Below you can see all the sources.",
 
   // "quality-assurance.title": "Quality Assurance",
-  // TODO New key - Add a translation
-  "quality-assurance.title": "Quality Assurance",
+  "quality-assurance.title": "品質保証",
 
   // "quality-assurance.topics.description": "Below you can see all the topics received from the subscriptions to {{source}}.",
-  // TODO New key - Add a translation
-  "quality-assurance.topics.description": "Below you can see all the topics received from the subscriptions to {{source}}.",
+  "quality-assurance.topics.description": "以下に、{{source}} へのサブスクリプションから受け取ったすべてのトピックを表示します。",
 
   // "quality-assurance.source.description": "Below you can see all the notification's sources.",
-  // TODO New key - Add a translation
-  "quality-assurance.source.description": "Below you can see all the notification's sources.",
+  "quality-assurance.source.description": "以下に、すべての通知ソースを表示します。",
 
   // "quality-assurance.topics": "Current Topics",
-  // TODO New key - Add a translation
-  "quality-assurance.topics": "Current Topics",
+  "quality-assurance.topics": "現在のトピック",
 
   // "quality-assurance.source": "Current Sources",
-  // TODO New key - Add a translation
-  "quality-assurance.source": "Current Sources",
+  "quality-assurance.source": "現在のソース",
 
   // "quality-assurance.table.topic": "Topic",
-  // TODO New key - Add a translation
-  "quality-assurance.table.topic": "Topic",
+  "quality-assurance.table.topic": "トピック",
 
   // "quality-assurance.table.source": "Source",
-  // TODO New key - Add a translation
-  "quality-assurance.table.source": "Source",
+  "quality-assurance.table.source": "ソース",
 
   // "quality-assurance.table.last-event": "Last Event",
-  // TODO New key - Add a translation
-  "quality-assurance.table.last-event": "Last Event",
+  "quality-assurance.table.last-event": "最終イベント",
 
   // "quality-assurance.table.actions": "Actions",
-  // TODO New key - Add a translation
-  "quality-assurance.table.actions": "Actions",
+  "quality-assurance.table.actions": "アクション",
 
   // "quality-assurance.source-list.button.detail": "Show topics for {{param}}",
-  // TODO New key - Add a translation
-  "quality-assurance.source-list.button.detail": "Show topics for {{param}}",
+  "quality-assurance.source-list.button.detail": "{{param}} のトピックを表示",
 
   // "quality-assurance.topics-list.button.detail": "Show suggestions for {{param}}",
-  // TODO New key - Add a translation
-  "quality-assurance.topics-list.button.detail": "Show suggestions for {{param}}",
+  "quality-assurance.topics-list.button.detail": "{{param}} の提案を表示",
 
   // "quality-assurance.noTopics": "No topics found.",
-  // TODO New key - Add a translation
-  "quality-assurance.noTopics": "No topics found.",
+  "quality-assurance.noTopics": "トピックが見つかりません。",
 
   // "quality-assurance.noSource": "No sources found.",
-  // TODO New key - Add a translation
-  "quality-assurance.noSource": "No sources found.",
+  "quality-assurance.noSource": "ソースが見つかりません。",
 
   // "notifications.events.title": "Quality Assurance Suggestions",
   // TODO New key - Add a translation
   "notifications.events.title": "Quality Assurance Suggestions",
 
   // "quality-assurance.topic.error.service.retrieve": "An error occurred while loading the Quality Assurance topics",
-  // TODO New key - Add a translation
-  "quality-assurance.topic.error.service.retrieve": "An error occurred while loading the Quality Assurance topics",
+  "quality-assurance.topic.error.service.retrieve": "品質保証トピックの読み込み中にエラーが発生しました",
 
   // "quality-assurance.source.error.service.retrieve": "An error occurred while loading the Quality Assurance source",
-  // TODO New key - Add a translation
-  "quality-assurance.source.error.service.retrieve": "An error occurred while loading the Quality Assurance source",
+  "quality-assurance.source.error.service.retrieve": "品質保証ソースの読み込み中にエラーが発生しました",
 
   // "quality-assurance.loading": "Loading ...",
-  // TODO New key - Add a translation
-  "quality-assurance.loading": "Loading ...",
+  "quality-assurance.loading": "読み込み中 ...",
 
   // "quality-assurance.events.topic": "Topic:",
-  // TODO New key - Add a translation
-  "quality-assurance.events.topic": "Topic:",
+  "quality-assurance.events.topic": "トピック:",
 
   // "quality-assurance.noEvents": "No suggestions found.",
-  // TODO New key - Add a translation
-  "quality-assurance.noEvents": "No suggestions found.",
+  "quality-assurance.noEvents": "提案が見つかりません。",
 
   // "quality-assurance.event.table.trust": "Trust",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.trust": "Trust",
+  "quality-assurance.event.table.trust": "信頼度",
 
   // "quality-assurance.event.table.publication": "Publication",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.publication": "Publication",
+  "quality-assurance.event.table.publication": "出版物",
 
   // "quality-assurance.event.table.details": "Details",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.details": "Details",
+  "quality-assurance.event.table.details": "詳細",
 
   // "quality-assurance.event.table.project-details": "Project details",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.project-details": "Project details",
+  "quality-assurance.event.table.project-details": "プロジェクトの詳細",
 
   // "quality-assurance.event.table.reasons": "Reasons",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.reasons": "Reasons",
+  "quality-assurance.event.table.reasons": "理由",
 
   // "quality-assurance.event.table.actions": "Actions",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.actions": "Actions",
+  "quality-assurance.event.table.actions": "アクション",
 
   // "quality-assurance.event.action.accept": "Accept suggestion",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.accept": "Accept suggestion",
+  "quality-assurance.event.action.accept": "提案を受け入れる",
 
   // "quality-assurance.event.action.ignore": "Ignore suggestion",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.ignore": "Ignore suggestion",
+  "quality-assurance.event.action.ignore": "提案を無視する",
 
   // "quality-assurance.event.action.undo": "Delete",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.undo": "Delete",
+  "quality-assurance.event.action.undo": "削除",
 
   // "quality-assurance.event.action.reject": "Reject suggestion",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.reject": "Reject suggestion",
+  "quality-assurance.event.action.reject": "提案を却下する",
 
   // "quality-assurance.event.action.import": "Import project and accept suggestion",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.import": "Import project and accept suggestion",
+  "quality-assurance.event.action.import": "プロジェクトをインポートして提案を受け入れる",
 
   // "quality-assurance.event.table.pidtype": "PID Type:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.pidtype": "PID Type:",
+  "quality-assurance.event.table.pidtype": "PID タイプ:",
 
   // "quality-assurance.event.table.pidvalue": "PID Value:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.pidvalue": "PID Value:",
+  "quality-assurance.event.table.pidvalue": "PID 値:",
 
   // "quality-assurance.event.table.subjectValue": "Subject Value:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.subjectValue": "Subject Value:",
+  "quality-assurance.event.table.subjectValue": "件名の値:",
 
   // "quality-assurance.event.table.abstract": "Abstract:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.abstract": "Abstract:",
+  "quality-assurance.event.table.abstract": "抄録:",
 
   // "quality-assurance.event.table.suggestedProject": "OpenAIRE Suggested Project data",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.suggestedProject": "OpenAIRE Suggested Project data",
+  "quality-assurance.event.table.suggestedProject": "OpenAIRE が提案するプロジェクトデータ",
 
   // "quality-assurance.event.table.project": "Project title:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.project": "Project title:",
+  "quality-assurance.event.table.project": "プロジェクト名:",
 
   // "quality-assurance.event.table.acronym": "Acronym:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.acronym": "Acronym:",
+  "quality-assurance.event.table.acronym": "略称:",
 
   // "quality-assurance.event.table.code": "Code:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.code": "Code:",
+  "quality-assurance.event.table.code": "コード:",
 
   // "quality-assurance.event.table.funder": "Funder:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.funder": "Funder:",
+  "quality-assurance.event.table.funder": "助成機関:",
 
   // "quality-assurance.event.table.fundingProgram": "Funding program:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.fundingProgram": "Funding program:",
+  "quality-assurance.event.table.fundingProgram": "助成プログラム:",
 
   // "quality-assurance.event.table.jurisdiction": "Jurisdiction:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.jurisdiction": "Jurisdiction:",
+  "quality-assurance.event.table.jurisdiction": "管轄:",
 
   // "quality-assurance.events.back": "Back to topics",
-  // TODO New key - Add a translation
-  "quality-assurance.events.back": "Back to topics",
+  "quality-assurance.events.back": "トピックに戻る",
 
   // "quality-assurance.events.back-to-sources": "Back to sources",
-  // TODO New key - Add a translation
-  "quality-assurance.events.back-to-sources": "Back to sources",
+  "quality-assurance.events.back-to-sources": "ソースに戻る",
 
   // "quality-assurance.event.table.less": "Show less",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.less": "Show less",
+  "quality-assurance.event.table.less": "表示を減らす",
 
   // "quality-assurance.event.table.more": "Show more",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.more": "Show more",
+  "quality-assurance.event.table.more": "もっと表示",
 
   // "quality-assurance.event.project.found": "Bound to the local record:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.project.found": "Bound to the local record:",
+  "quality-assurance.event.project.found": "ローカルのレコードにリンクされています:",
 
   // "quality-assurance.event.project.notFound": "No local record found",
-  // TODO New key - Add a translation
-  "quality-assurance.event.project.notFound": "No local record found",
+  "quality-assurance.event.project.notFound": "ローカルのレコードが見つかりません",
 
   // "quality-assurance.event.sure": "Are you sure?",
-  // TODO New key - Add a translation
-  "quality-assurance.event.sure": "Are you sure?",
+  "quality-assurance.event.sure": "よろしいですか？",
 
   // "quality-assurance.event.ignore.description": "This operation can't be undone. Ignore this suggestion?",
-  // TODO New key - Add a translation
-  "quality-assurance.event.ignore.description": "This operation can't be undone. Ignore this suggestion?",
+  "quality-assurance.event.ignore.description": "この操作は取り消せません。この提案を無視しますか？",
 
   // "quality-assurance.event.undo.description": "This operation can't be undone!",
-  // TODO New key - Add a translation
-  "quality-assurance.event.undo.description": "This operation can't be undone!",
+  "quality-assurance.event.undo.description": "この操作は取り消せません！",
 
   // "quality-assurance.event.reject.description": "This operation can't be undone. Reject this suggestion?",
-  // TODO New key - Add a translation
-  "quality-assurance.event.reject.description": "This operation can't be undone. Reject this suggestion?",
+  "quality-assurance.event.reject.description": "この操作は取り消せません。この提案を却下しますか？",
 
   // "quality-assurance.event.accept.description": "No DSpace project selected. A new project will be created based on the suggestion data.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.accept.description": "No DSpace project selected. A new project will be created based on the suggestion data.",
+  "quality-assurance.event.accept.description": "DSpace プロジェクトが選択されていません。提案データに基づいて新しいプロジェクトが作成されます。",
 
   // "quality-assurance.event.action.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.cancel": "Cancel",
+  "quality-assurance.event.action.cancel": "キャンセル",
 
   // "quality-assurance.event.action.saved": "Your decision has been saved successfully.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.saved": "Your decision has been saved successfully.",
+  "quality-assurance.event.action.saved": "決定を保存しました。",
 
   // "quality-assurance.event.action.error": "An error has occurred. Your decision has not been saved.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.action.error": "An error has occurred. Your decision has not been saved.",
+  "quality-assurance.event.action.error": "エラーが発生しました。決定は保存されませんでした。",
 
   // "quality-assurance.event.modal.project.title": "Choose a project to bound",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.title": "Choose a project to bound",
+  "quality-assurance.event.modal.project.title": "リンクするプロジェクトを選択",
 
   // "quality-assurance.event.modal.project.publication": "Publication:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.publication": "Publication:",
+  "quality-assurance.event.modal.project.publication": "出版物:",
 
   // "quality-assurance.event.modal.project.bountToLocal": "Bound to the local record:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.bountToLocal": "Bound to the local record:",
+  "quality-assurance.event.modal.project.bountToLocal": "ローカルのレコードにリンクされています:",
 
   // "quality-assurance.event.modal.project.select": "Project search",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.select": "Project search",
+  "quality-assurance.event.modal.project.select": "プロジェクト検索",
 
   // "quality-assurance.event.modal.project.search": "Search",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.search": "Search",
+  "quality-assurance.event.modal.project.search": "検索",
 
   // "quality-assurance.event.modal.project.clear": "Clear",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.clear": "Clear",
+  "quality-assurance.event.modal.project.clear": "クリア",
 
   // "quality-assurance.event.modal.project.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.cancel": "Cancel",
+  "quality-assurance.event.modal.project.cancel": "キャンセル",
 
   // "quality-assurance.event.modal.project.bound": "Bound project",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.bound": "Bound project",
+  "quality-assurance.event.modal.project.bound": "リンク済みプロジェクト",
 
   // "quality-assurance.event.modal.project.remove": "Remove",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.remove": "Remove",
+  "quality-assurance.event.modal.project.remove": "解除",
 
   // "quality-assurance.event.modal.project.placeholder": "Enter a project name",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.placeholder": "Enter a project name",
+  "quality-assurance.event.modal.project.placeholder": "プロジェクト名を入力",
 
   // "quality-assurance.event.modal.project.notFound": "No project found.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.modal.project.notFound": "No project found.",
+  "quality-assurance.event.modal.project.notFound": "プロジェクトが見つかりません。",
 
   // "quality-assurance.event.project.bounded": "The project has been linked successfully.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.project.bounded": "The project has been linked successfully.",
+  "quality-assurance.event.project.bounded": "プロジェクトをリンクしました。",
 
   // "quality-assurance.event.project.removed": "The project has been successfully unlinked.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.project.removed": "The project has been successfully unlinked.",
+  "quality-assurance.event.project.removed": "プロジェクトのリンクを解除しました。",
 
   // "quality-assurance.event.project.error": "An error has occurred. No operation performed.",
-  // TODO New key - Add a translation
-  "quality-assurance.event.project.error": "An error has occurred. No operation performed.",
+  "quality-assurance.event.project.error": "エラーが発生しました。操作は実行されませんでした。",
 
   // "quality-assurance.event.reason": "Reason",
-  // TODO New key - Add a translation
-  "quality-assurance.event.reason": "Reason",
+  "quality-assurance.event.reason": "理由",
 
   // "orcid.badge.tooltip": "Connected to ORCID",
   // TODO New key - Add a translation
@@ -7070,316 +7000,238 @@
   "person.search.title": "人物検索",
 
   // "process.new.select-parameters": "Parameters",
-  // TODO New key - Add a translation
-  "process.new.select-parameters": "Parameters",
+  "process.new.select-parameters": "パラメータ",
 
   // "process.new.select-parameter": "Select parameter",
-  // TODO New key - Add a translation
-  "process.new.select-parameter": "Select parameter",
+  "process.new.select-parameter": "パラメータを選択",
 
   // "process.new.add-parameter": "Add a parameter...",
-  // TODO New key - Add a translation
-  "process.new.add-parameter": "Add a parameter...",
+  "process.new.add-parameter": "パラメータを追加...",
 
   // "process.new.delete-parameter": "Delete parameter",
-  // TODO New key - Add a translation
-  "process.new.delete-parameter": "Delete parameter",
+  "process.new.delete-parameter": "パラメータを削除",
 
   // "process.new.parameter.label": "Parameter value",
-  // TODO New key - Add a translation
-  "process.new.parameter.label": "Parameter value",
+  "process.new.parameter.label": "パラメータの値",
 
   // "process.new.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "process.new.cancel": "Cancel",
+  "process.new.cancel": "キャンセル",
 
   // "process.new.submit": "Save",
-  // TODO New key - Add a translation
-  "process.new.submit": "Save",
+  "process.new.submit": "保存",
 
   // "process.new.select-script": "Script",
-  // TODO New key - Add a translation
-  "process.new.select-script": "Script",
+  "process.new.select-script": "スクリプト",
 
   // "process.new.select-script.placeholder": "Choose a script...",
-  // TODO New key - Add a translation
-  "process.new.select-script.placeholder": "Choose a script...",
+  "process.new.select-script.placeholder": "スクリプトを選択...",
 
   // "process.new.select-script.required": "Script is required",
-  // TODO New key - Add a translation
-  "process.new.select-script.required": "Script is required",
+  "process.new.select-script.required": "スクリプトは必須です",
 
   // "process.new.parameter.file.upload-button": "Select file...",
-  // TODO New key - Add a translation
-  "process.new.parameter.file.upload-button": "Select file...",
+  "process.new.parameter.file.upload-button": "ファイルを選択...",
 
   // "process.new.parameter.file.required": "Please select a file",
-  // TODO New key - Add a translation
-  "process.new.parameter.file.required": "Please select a file",
+  "process.new.parameter.file.required": "ファイルを選択してください",
 
   // "process.new.parameter.integer.required": "Parameter value is required",
-  // TODO New key - Add a translation
-  "process.new.parameter.integer.required": "Parameter value is required",
+  "process.new.parameter.integer.required": "パラメータの値は必須です",
 
   // "process.new.parameter.string.required": "Parameter value is required",
-  // TODO New key - Add a translation
-  "process.new.parameter.string.required": "Parameter value is required",
+  "process.new.parameter.string.required": "パラメータの値は必須です",
 
   // "process.new.parameter.type.value": "value",
-  // TODO New key - Add a translation
-  "process.new.parameter.type.value": "value",
+  "process.new.parameter.type.value": "値",
 
   // "process.new.parameter.type.file": "file",
-  // TODO New key - Add a translation
-  "process.new.parameter.type.file": "file",
+  "process.new.parameter.type.file": "ファイル",
 
   // "process.new.parameter.required.missing": "The following parameters are required but still missing:",
-  // TODO New key - Add a translation
-  "process.new.parameter.required.missing": "The following parameters are required but still missing:",
+  "process.new.parameter.required.missing": "以下のパラメータは必須ですが、まだ入力されていません:",
 
   // "process.new.notification.success.title": "Success",
-  // TODO New key - Add a translation
-  "process.new.notification.success.title": "Success",
+  "process.new.notification.success.title": "成功",
 
   // "process.new.notification.success.content": "The process was successfully created",
-  // TODO New key - Add a translation
-  "process.new.notification.success.content": "The process was successfully created",
+  "process.new.notification.success.content": "プロセスを作成しました",
 
   // "process.new.notification.error.title": "Error",
-  // TODO New key - Add a translation
-  "process.new.notification.error.title": "Error",
+  "process.new.notification.error.title": "エラー",
 
   // "process.new.notification.error.content": "An error occurred while creating this process",
-  // TODO New key - Add a translation
-  "process.new.notification.error.content": "An error occurred while creating this process",
+  "process.new.notification.error.content": "このプロセスの作成中にエラーが発生しました",
 
   // "process.new.notification.error.max-upload.content": "The file exceeds the maximum upload size",
-  // TODO New key - Add a translation
-  "process.new.notification.error.max-upload.content": "The file exceeds the maximum upload size",
+  "process.new.notification.error.max-upload.content": "ファイルが最大アップロードサイズを超えています",
 
   // "process.new.header": "Create a new process",
-  // TODO New key - Add a translation
-  "process.new.header": "Create a new process",
+  "process.new.header": "新しいプロセスを作成",
 
   // "process.new.title": "Create a new process",
-  // TODO New key - Add a translation
-  "process.new.title": "Create a new process",
+  "process.new.title": "新しいプロセスを作成",
 
   // "process.new.breadcrumbs": "Create a new process",
-  // TODO New key - Add a translation
-  "process.new.breadcrumbs": "Create a new process",
+  "process.new.breadcrumbs": "新しいプロセスを作成",
 
   // "process.detail.arguments": "Arguments",
-  // TODO New key - Add a translation
-  "process.detail.arguments": "Arguments",
+  "process.detail.arguments": "引数",
 
   // "process.detail.arguments.empty": "This process doesn't contain any arguments",
-  // TODO New key - Add a translation
-  "process.detail.arguments.empty": "This process doesn't contain any arguments",
+  "process.detail.arguments.empty": "このプロセスには引数が含まれていません",
 
   // "process.detail.back": "Back",
-  // TODO New key - Add a translation
-  "process.detail.back": "Back",
+  "process.detail.back": "戻る",
 
   // "process.detail.output": "Process Output",
-  // TODO New key - Add a translation
-  "process.detail.output": "Process Output",
+  "process.detail.output": "プロセス出力",
 
   // "process.detail.logs.button": "Retrieve process output",
-  // TODO New key - Add a translation
-  "process.detail.logs.button": "Retrieve process output",
+  "process.detail.logs.button": "プロセス出力を取得",
 
   // "process.detail.logs.loading": "Retrieving",
-  // TODO New key - Add a translation
-  "process.detail.logs.loading": "Retrieving",
+  "process.detail.logs.loading": "取得中",
 
   // "process.detail.logs.none": "This process has no output",
-  // TODO New key - Add a translation
-  "process.detail.logs.none": "This process has no output",
+  "process.detail.logs.none": "このプロセスには出力がありません",
 
   // "process.detail.output-files": "Output Files",
-  // TODO New key - Add a translation
-  "process.detail.output-files": "Output Files",
+  "process.detail.output-files": "出力ファイル",
 
   // "process.detail.output-files.empty": "This process doesn't contain any output files",
-  // TODO New key - Add a translation
-  "process.detail.output-files.empty": "This process doesn't contain any output files",
+  "process.detail.output-files.empty": "このプロセスには出力ファイルが含まれていません",
 
   // "process.detail.script": "Script",
-  // TODO New key - Add a translation
-  "process.detail.script": "Script",
+  "process.detail.script": "スクリプト",
 
   // "process.detail.title": "Process: {{ id }} - {{ name }}",
-  // TODO New key - Add a translation
-  "process.detail.title": "Process: {{ id }} - {{ name }}",
+  "process.detail.title": "プロセス: {{ id }} - {{ name }}",
 
   // "process.detail.start-time": "Start time",
-  // TODO New key - Add a translation
-  "process.detail.start-time": "Start time",
+  "process.detail.start-time": "開始時刻",
 
   // "process.detail.end-time": "Finish time",
-  // TODO New key - Add a translation
-  "process.detail.end-time": "Finish time",
+  "process.detail.end-time": "終了時刻",
 
   // "process.detail.status": "Status",
-  // TODO New key - Add a translation
-  "process.detail.status": "Status",
+  "process.detail.status": "ステータス",
 
   // "process.detail.create": "Create similar process",
-  // TODO New key - Add a translation
-  "process.detail.create": "Create similar process",
+  "process.detail.create": "類似のプロセスを作成",
 
   // "process.detail.actions": "Actions",
-  // TODO New key - Add a translation
-  "process.detail.actions": "Actions",
+  "process.detail.actions": "アクション",
 
   // "process.detail.delete.button": "Delete process",
-  // TODO New key - Add a translation
-  "process.detail.delete.button": "Delete process",
+  "process.detail.delete.button": "プロセスを削除",
 
   // "process.detail.delete.header": "Delete process",
-  // TODO New key - Add a translation
-  "process.detail.delete.header": "Delete process",
+  "process.detail.delete.header": "プロセスを削除",
 
   // "process.detail.delete.body": "Are you sure you want to delete the current process?",
-  // TODO New key - Add a translation
-  "process.detail.delete.body": "Are you sure you want to delete the current process?",
+  "process.detail.delete.body": "現在のプロセスを削除してもよろしいですか？",
 
   // "process.detail.delete.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "process.detail.delete.cancel": "Cancel",
+  "process.detail.delete.cancel": "キャンセル",
 
   // "process.detail.delete.confirm": "Delete process",
-  // TODO New key - Add a translation
-  "process.detail.delete.confirm": "Delete process",
+  "process.detail.delete.confirm": "プロセスを削除",
 
   // "process.detail.delete.success": "The process was successfully deleted.",
-  // TODO New key - Add a translation
-  "process.detail.delete.success": "The process was successfully deleted.",
+  "process.detail.delete.success": "プロセスを削除しました。",
 
   // "process.detail.delete.error": "Something went wrong when deleting the process",
-  // TODO New key - Add a translation
-  "process.detail.delete.error": "Something went wrong when deleting the process",
+  "process.detail.delete.error": "プロセスの削除中に問題が発生しました",
 
   // "process.detail.refreshing": "Auto-refreshing…",
-  // TODO New key - Add a translation
-  "process.detail.refreshing": "Auto-refreshing…",
+  "process.detail.refreshing": "自動更新中…",
 
   // "process.overview.table.completed.info": "Finish time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.completed.info": "Finish time (UTC)",
+  "process.overview.table.completed.info": "終了時刻（UTC）",
 
   // "process.overview.table.completed.title": "Succeeded processes",
-  // TODO New key - Add a translation
-  "process.overview.table.completed.title": "Succeeded processes",
+  "process.overview.table.completed.title": "成功したプロセス",
 
   // "process.overview.table.empty": "No matching processes found.",
-  // TODO New key - Add a translation
-  "process.overview.table.empty": "No matching processes found.",
+  "process.overview.table.empty": "一致するプロセスが見つかりません。",
 
   // "process.overview.table.failed.info": "Finish time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.failed.info": "Finish time (UTC)",
+  "process.overview.table.failed.info": "終了時刻（UTC）",
 
   // "process.overview.table.failed.title": "Failed processes",
-  // TODO New key - Add a translation
-  "process.overview.table.failed.title": "Failed processes",
+  "process.overview.table.failed.title": "失敗したプロセス",
 
   // "process.overview.table.finish": "Finish time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.finish": "Finish time (UTC)",
+  "process.overview.table.finish": "終了時刻（UTC）",
 
   // "process.overview.table.id": "Process ID",
-  // TODO New key - Add a translation
-  "process.overview.table.id": "Process ID",
+  "process.overview.table.id": "プロセス ID",
 
   // "process.overview.table.name": "Name",
-  // TODO New key - Add a translation
-  "process.overview.table.name": "Name",
+  "process.overview.table.name": "名前",
 
   // "process.overview.table.running.info": "Start time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.running.info": "Start time (UTC)",
+  "process.overview.table.running.info": "開始時刻（UTC）",
 
   // "process.overview.table.running.title": "Running processes",
-  // TODO New key - Add a translation
-  "process.overview.table.running.title": "Running processes",
+  "process.overview.table.running.title": "実行中のプロセス",
 
   // "process.overview.table.scheduled.info": "Creation time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.scheduled.info": "Creation time (UTC)",
+  "process.overview.table.scheduled.info": "作成時刻（UTC）",
 
   // "process.overview.table.scheduled.title": "Scheduled processes",
-  // TODO New key - Add a translation
-  "process.overview.table.scheduled.title": "Scheduled processes",
+  "process.overview.table.scheduled.title": "スケジュール済みのプロセス",
 
   // "process.overview.table.start": "Start time (UTC)",
-  // TODO New key - Add a translation
-  "process.overview.table.start": "Start time (UTC)",
+  "process.overview.table.start": "開始時刻（UTC）",
 
   // "process.overview.table.status": "Status",
-  // TODO New key - Add a translation
-  "process.overview.table.status": "Status",
+  "process.overview.table.status": "ステータス",
 
   // "process.overview.table.user": "User",
-  // TODO New key - Add a translation
-  "process.overview.table.user": "User",
+  "process.overview.table.user": "ユーザー",
 
   // "process.overview.title": "Processes Overview",
-  // TODO New key - Add a translation
-  "process.overview.title": "Processes Overview",
+  "process.overview.title": "プロセス一覧",
 
   // "process.overview.breadcrumbs": "Processes Overview",
-  // TODO New key - Add a translation
-  "process.overview.breadcrumbs": "Processes Overview",
+  "process.overview.breadcrumbs": "プロセス一覧",
 
   // "process.overview.new": "New",
-  // TODO New key - Add a translation
-  "process.overview.new": "New",
+  "process.overview.new": "新規",
 
   // "process.overview.table.actions": "Actions",
-  // TODO New key - Add a translation
-  "process.overview.table.actions": "Actions",
+  "process.overview.table.actions": "アクション",
 
   // "process.overview.delete": "Delete {{count}} processes",
-  // TODO New key - Add a translation
-  "process.overview.delete": "Delete {{count}} processes",
+  "process.overview.delete": "{{count}} 件のプロセスを削除",
 
   // "process.overview.delete-process": "Delete process",
-  // TODO New key - Add a translation
-  "process.overview.delete-process": "Delete process",
+  "process.overview.delete-process": "プロセスを削除",
 
   // "process.overview.delete.clear": "Clear delete selection",
-  // TODO New key - Add a translation
-  "process.overview.delete.clear": "Clear delete selection",
+  "process.overview.delete.clear": "削除の選択をクリア",
 
   // "process.overview.delete.processing": "{{count}} process(es) are being deleted. Please wait for the deletion to fully complete. Note that this can take a while.",
-  // TODO New key - Add a translation
-  "process.overview.delete.processing": "{{count}} process(es) are being deleted. Please wait for the deletion to fully complete. Note that this can take a while.",
+  "process.overview.delete.processing": "{{count}} 件のプロセスを削除しています。削除が完全に終わるまでお待ちください。時間がかかる場合があります。",
 
   // "process.overview.delete.body": "Are you sure you want to delete {{count}} process(es)?",
-  // TODO New key - Add a translation
-  "process.overview.delete.body": "Are you sure you want to delete {{count}} process(es)?",
+  "process.overview.delete.body": "{{count}} 件のプロセスを削除してもよろしいですか？",
 
   // "process.overview.delete.header": "Delete processes",
-  // TODO New key - Add a translation
-  "process.overview.delete.header": "Delete processes",
+  "process.overview.delete.header": "プロセスを削除",
 
   // "process.overview.unknown.user": "Unknown",
-  // TODO New key - Add a translation
-  "process.overview.unknown.user": "Unknown",
+  "process.overview.unknown.user": "不明",
 
   // "process.bulk.delete.error.head": "Error on deleting process",
-  // TODO New key - Add a translation
-  "process.bulk.delete.error.head": "Error on deleting process",
+  "process.bulk.delete.error.head": "プロセスの削除エラー",
 
   // "process.bulk.delete.error.body": "The process with ID {{processId}} could not be deleted. The remaining processes will continue being deleted.",
-  // TODO New key - Add a translation
-  "process.bulk.delete.error.body": "The process with ID {{processId}} could not be deleted. The remaining processes will continue being deleted.",
+  "process.bulk.delete.error.body": "ID {{processId}} のプロセスを削除できませんでした。残りのプロセスの削除は続行されます。",
 
   // "process.bulk.delete.success": "{{count}} process(es) have been successfully deleted",
-  // TODO New key - Add a translation
-  "process.bulk.delete.success": "{{count}} process(es) have been successfully deleted",
+  "process.bulk.delete.success": "{{count}} 件のプロセスを削除しました",
 
   // "profile.breadcrumbs": "Update Profile",
   // TODO New key - Add a translation
@@ -12001,24 +11853,19 @@
   "menu.section.services_new": "LDN サービス",
 
   // "quality-assurance.topics.description-with-target": "Below you can see all the topics received from the subscriptions to {{source}} in regards to the",
-  // TODO New key - Add a translation
-  "quality-assurance.topics.description-with-target": "Below you can see all the topics received from the subscriptions to {{source}} in regards to the",
+  "quality-assurance.topics.description-with-target": "以下に、{{source}} へのサブスクリプションから受け取った、対象に関するすべてのトピックを表示します",
 
   // "quality-assurance.events.description": "Below the list of all the suggestions for the selected topic <b>{{topic}}</b>, related to <b>{{source}}</b>.",
-  // TODO New key - Add a translation
-  "quality-assurance.events.description": "Below the list of all the suggestions for the selected topic <b>{{topic}}</b>, related to <b>{{source}}</b>.",
+  "quality-assurance.events.description": "以下は、選択したトピック <b>{{topic}}</b>（<b>{{source}}</b> に関連）に対するすべての提案の一覧です。",
 
   // "quality-assurance.events.description-with-topic-and-target": "Below the list of all the suggestions for the selected topic <b>{{topic}}</b>, related to <b>{{source}}</b> and ",
-  // TODO New key - Add a translation
-  "quality-assurance.events.description-with-topic-and-target": "Below the list of all the suggestions for the selected topic <b>{{topic}}</b>, related to <b>{{source}}</b> and ",
+  "quality-assurance.events.description-with-topic-and-target": "以下は、選択したトピック <b>{{topic}}</b> に対するすべての提案の一覧です。関連: <b>{{source}}</b> および ",
 
   // "quality-assurance.event.table.event.message.serviceUrl": "Actor:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.event.message.serviceUrl": "Actor:",
+  "quality-assurance.event.table.event.message.serviceUrl": "送信者:",
 
   // "quality-assurance.event.table.event.message.link": "Link:",
-  // TODO New key - Add a translation
-  "quality-assurance.event.table.event.message.link": "Link:",
+  "quality-assurance.event.table.event.message.link": "リンク:",
 
   // "service.detail.delete.cancel": "Cancel",
   // TODO New key - Add a translation
