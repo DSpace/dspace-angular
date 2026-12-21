@@ -1936,7 +1936,7 @@
   "bitstream.edit.form.description.label": "説明",
 
   // "bitstream.edit.form.embargo.hint": "The first day from which access is allowed. <b>This date cannot be modified on this form.</b> To set an embargo date for a bitstream, go to the <i>Item Status</i> tab, click <i>Authorizations...</i>, create or edit the bitstream's <i>READ</i> policy, and set the <i>Start Date</i> as desired.",
-  "bitstream.edit.form.embargo.hint": "アクセスが許可される最初の日です。<b>この日付はこのフォームでは変更できません。</b> ビットストリームにエンバーゴ日を設定するには、<i>Item Status</i> タブに移動し、<i>Authorizations...</i> をクリックして、ビットストリームの <i>READ</i> ポリシーを作成または編集し、<i>Start Date</i> を希望どおりに設定してください。",
+  "bitstream.edit.form.embargo.hint": "アクセスが許可される最初の日です。<b>この日付はこのフォームでは変更できません。</b> ビットストリームにエンバーゴ日を設定するには、<i>ステータス</i> タブに移動し、<i>承認ポリシー...</i> をクリックして、ビットストリームの <i>READ</i> ポリシーを作成または編集し、<i>開始日</i> を希望どおりに設定してください。",
 
   // "bitstream.edit.form.embargo.label": "Embargo until specific date",
   "bitstream.edit.form.embargo.label": "指定日までエンバーゴ",
