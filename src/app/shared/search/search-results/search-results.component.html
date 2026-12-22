@@ -55,7 +55,10 @@
     {{ 'search.results.no-results' | translate }}
     <a [routerLink]="['/search']"
       [queryParams]="{ query: surroundStringWithQuotes(searchConfig?.query) }"
-      queryParamsHandling="merge" role="link" tabindex="0">
+      queryParamsHandling="merge"
+      role="link"
+      tabindex="0"
+      rel="nofollow">
       {{"search.results.no-results-link" | translate}}
     </a>
   </div>
