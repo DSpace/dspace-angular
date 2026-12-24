@@ -11,7 +11,10 @@ import { AuthService } from '@dspace/core/auth/auth.service';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { hasValue } from '@dspace/shared/utils/empty.util';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EmblaOptionsType } from 'embla-carousel';
+import {
+  EmblaEventType,
+  EmblaOptionsType,
+} from 'embla-carousel';
 import { EmblaCarouselDirective } from 'embla-carousel-angular';
 import { Observable } from 'rxjs';
 
@@ -40,13 +43,28 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
   @ViewChild(EmblaCarouselDirective) carousel?: EmblaCarouselDirective;
 
   thumbnailPlaceholder = './assets/images/replacement_image.svg';
-  galleryOptions: EmblaOptionsType = { loop: false, startIndex: 0 };
+  galleryOptions: EmblaOptionsType = {
+    loop: false,
+    startIndex: 0,
+    watchDrag: () => this.canSwipe(),
+  };
   galleryImages: GalleryImage[] = [];
   isAuthenticated$: Observable<boolean>;
   previewOpen = false;
   isFullscreen = false;
   zoom = 1;
   rotation = 0;
+  panX = 0;
+  panY = 0;
+  isPanning = false;
+  currentSlideIndex = 0;
+  loadedSlideIndexes = new Set<number>();
+  carouselEvents: EmblaEventType[] = ['select'];
+
+  private panStartX = 0;
+  private panStartY = 0;
+  private panOriginX = 0;
+  private panOriginY = 0;
 
   constructor(
     protected authService: AuthService,
@@ -61,6 +79,13 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
 
   ngOnInit(): void {
     this.isAuthenticated$ = this.authService.isAuthenticated();
+  }
+
+  /**
+   * CSS transform applied to the current preview image
+   */
+  get imageTransform(): string {
+    return `translate(${this.panX}px, ${this.panY}px) scale(${this.zoom}) rotate(${this.rotation}deg)`;
   }
 
   @HostListener('document:fullscreenchange')
@@ -80,6 +105,9 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
     if (this.preview === false || !this.galleryImages.length || dialog.open) {
       return;
     }
+    this.currentSlideIndex = 0;
+    this.loadedSlideIndexes = new Set<number>();
+    this.loadSlidesAround(0);
     this.resetImage();
     dialog.showModal();
     this.previewOpen = true;
@@ -93,6 +121,21 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
   onPreviewClosed(): void {
     void this.exitFullscreen();
     this.previewOpen = false;
+    this.loadedSlideIndexes = new Set<number>();
+    this.resetImage();
+  }
+
+  /**
+   * Reset zoom and load neighbouring slides after the carousel selection changes
+   * @param event the Embla event name
+   */
+  onCarouselChange(event: EmblaEventType): void {
+    if (event !== 'select') {
+      return;
+    }
+    const selectedIndex = this.carousel?.emblaApi?.selectedScrollSnap() ?? this.currentSlideIndex;
+    this.currentSlideIndex = selectedIndex;
+    this.loadSlidesAround(selectedIndex);
     this.resetImage();
   }
 
@@ -114,29 +157,101 @@ export class MediaViewerImageComponent implements OnChanges, OnInit {
 
   zoomIn(): void {
     this.zoom = Math.min(this.zoom + 0.25, 4);
+    this.resetPan();
   }
 
   zoomOut(): void {
-    this.zoom = Math.max(this.zoom - 0.25, 1);
+    this.zoom = Math.max(this.zoom - 0.25, 0.5);
+    this.resetPan();
   }
 
   rotate(): void {
     this.rotation = (this.rotation + 90) % 360;
+    this.resetPan();
   }
 
   resetImage(): void {
     this.zoom = 1;
     this.rotation = 0;
+    this.resetPan();
+    this.isPanning = false;
   }
 
   previous(): void {
-    this.resetImage();
     this.carousel?.emblaApi?.scrollPrev();
   }
 
   next(): void {
-    this.resetImage();
     this.carousel?.emblaApi?.scrollNext();
+  }
+
+  /**
+   * Whether a full-size slide should be requested
+   * @param index slide index
+   */
+  isSlideLoaded(index: number): boolean {
+    return this.loadedSlideIndexes.has(index);
+  }
+
+  /**
+   * Whether the current image can be dragged to inspect overflowed areas
+   */
+  canPan(): boolean {
+    return this.zoom > 1 || this.rotation % 180 !== 0;
+  }
+
+  /**
+   * Start panning the current image when it is zoomed or rotated
+   * @param event pointer event
+   * @param slideIndex index of the slide that received the event
+   */
+  onPointerDown(event: PointerEvent, slideIndex: number): void {
+    if (slideIndex !== this.currentSlideIndex || !this.canPan()) {
+      return;
+    }
+    this.isPanning = true;
+    this.panStartX = event.clientX;
+    this.panStartY = event.clientY;
+    this.panOriginX = this.panX;
+    this.panOriginY = this.panY;
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  }
+
+  /**
+   * Update pan offsets while dragging a zoomed or rotated image
+   * @param event pointer event
+   */
+  onPointerMove(event: PointerEvent): void {
+    if (!this.isPanning) {
+      return;
+    }
+    this.panX = this.panOriginX + (event.clientX - this.panStartX);
+    this.panY = this.panOriginY + (event.clientY - this.panStartY);
+  }
+
+  /**
+   * Stop panning the preview image
+   */
+  onPointerUp(): void {
+    this.isPanning = false;
+  }
+
+  private canSwipe(): boolean {
+    return this.zoom === 1 && this.rotation === 0 && !this.isPanning;
+  }
+
+  private loadSlidesAround(index: number): void {
+    const nextLoaded = new Set(this.loadedSlideIndexes);
+    [index - 1, index, index + 1]
+      .filter(slideIndex => slideIndex >= 0 && slideIndex < this.galleryImages.length)
+      .forEach(slideIndex => nextLoaded.add(slideIndex));
+    this.loadedSlideIndexes = nextLoaded;
+  }
+
+  private resetPan(): void {
+    this.panX = 0;
+    this.panY = 0;
   }
 
 }

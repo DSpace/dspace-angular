@@ -94,6 +94,16 @@
     object-fit: contain;
     transition: transform 0.2s ease;
     user-select: none;
+
+    &.pannable {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    &.panning {
+      cursor: grabbing;
+      transition: none;
+    }
   }
 }
 

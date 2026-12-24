@@ -30,11 +30,17 @@
         </button>
       </div>
       @if (previewOpen) {
-        <div [options]="galleryOptions" class="embla" emblaCarousel>
+        <div (emblaChange)="onCarouselChange($event)" [eventsThrottleTime]="0" [options]="galleryOptions"
+             [subscribeToEvents]="carouselEvents" class="embla" emblaCarousel>
           <div class="embla__container">
             @for (galleryImage of galleryImages; track $index) {
               <div class="embla__slide">
-                <img [src]="galleryImage.fullSize" [style.transform]="'scale(' + zoom + ') rotate(' + rotation + 'deg)'"
+                <img (pointercancel)="onPointerUp()" (pointerdown)="onPointerDown($event, $index)"
+                     (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp()"
+                     [attr.src]="isSlideLoaded($index) ? galleryImage.fullSize : null"
+                     [class.pannable]="canPan() && $index === currentSlideIndex"
+                     [class.panning]="isPanning && $index === currentSlideIndex"
+                     [style.transform]="$index === currentSlideIndex ? imageTransform : null"
                      alt="Full-size image" draggable="false">
               </div>
             }
