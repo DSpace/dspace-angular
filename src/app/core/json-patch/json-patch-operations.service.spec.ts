@@ -1,15 +1,29 @@
-import { Store } from '@ngrx/store';
+import {
+  fakeAsync,
+  TestBed,
+  tick,
+} from '@angular/core/testing';
+import { EffectsModule } from '@ngrx/effects';
+import {
+  combineReducers,
+  Store,
+  StoreModule,
+} from '@ngrx/store';
 import { deepClone } from 'fast-json-patch';
 import {
   getTestScheduler,
   hot,
 } from 'jasmine-marbles';
-import { of } from 'rxjs';
+import {
+  of,
+  Subject,
+} from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { TestScheduler } from 'rxjs/testing';
 
 import { RemoteDataBuildService } from '../cache/builders/remote-data-build.service';
 import { CoreState } from '../core-state.model';
+import { RemoteData } from '../data/remote-data';
 import { SubmissionPatchRequest } from '../data/request.models';
 import { RequestService } from '../data/request.service';
 import { RequestEntry } from '../data/request-entry.model';
@@ -25,11 +39,14 @@ import {
 import {
   CommitPatchOperationsAction,
   DeletePendingJsonPatchOperationsAction,
+  NewPatchAddOperationAction,
   RollbacktPatchOperationsAction,
   StartTransactionPatchOperationsAction,
 } from './json-patch-operations.actions';
+import { JsonPatchOperationsEffects } from './json-patch-operations.effects';
 import {
   JsonPatchOperationsEntry,
+  jsonPatchOperationsReducer,
   JsonPatchOperationsResourceEntry,
 } from './json-patch-operations.reducer';
 import { JsonPatchOperationsService } from './json-patch-operations.service';
@@ -313,4 +330,131 @@ describe('JsonPatchOperationsService test suite', () => {
     });
   });
 
+});
+
+describe('JsonPatchOperationsService with a commit already running', () => {
+  const resourceType = 'sections';
+  let service: TestService;
+  let store: Store<any>;
+  let requestService: jasmine.SpyObj<RequestService>;
+  let responses: Subject<RemoteData<any>>[];
+
+  const addOperation = (field: string) => store.dispatch(
+    new NewPatchAddOperationAction(resourceType, 'form', `/sections/form/${field}`, field),
+  );
+  const patch = () => service.jsonPatchByResourceType('workspaceitems', '1', resourceType);
+  const sentPaths = () => requestService.send.calls.allArgs()
+    .map(([request]) => request.body.map((operation) => operation.path));
+  const succeed = (index: number) => {
+    responses[index].next(Object.assign(createSuccessfulRemoteDataObject({ dataDefinition: [`response ${index}`] }), { timeCompleted: Date.now() }));
+    tick();
+  };
+  const fail = (index: number) => {
+    responses[index].next(Object.assign(createFailedRemoteDataObject('Error', 500), { timeCompleted: Date.now() }));
+    tick();
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        StoreModule.forRoot({ core: combineReducers({ 'json/patch': jsonPatchOperationsReducer }) } as any),
+        EffectsModule.forRoot([JsonPatchOperationsEffects]),
+      ],
+    });
+    store = TestBed.inject(Store);
+    responses = [];
+    requestService = jasmine.createSpyObj('requestService', ['generateRequestId', 'send']);
+    let requestCount = 0;
+    requestService.generateRequestId.and.callFake(() => `request-${requestCount++}`);
+    const responsesById: { [id: string]: Subject<RemoteData<any>> } = {};
+    const rdbService: any = {
+      buildFromRequestUUID: (id: string) => {
+        responsesById[id] = new Subject();
+        responses.push(responsesById[id]);
+        return responsesById[id];
+      },
+    };
+    service = new TestService(requestService, store, new HALEndpointServiceStub('https://rest.api') as any, rdbService);
+  });
+
+  it('should send the operations added in the meantime once the running commit has completed', fakeAsync(() => {
+    const emitted = [];
+    addOperation('title');
+    tick(10);
+    patch().subscribe();
+    tick(10);
+    addOperation('date');
+    patch().subscribe((response) => emitted.push(response));
+    tick(10);
+    expect(sentPaths()).toEqual([['/sections/form/title']]);
+
+    succeed(0);
+    expect(sentPaths()).toEqual([['/sections/form/title'], ['/sections/form/date']]);
+    expect(emitted).toEqual([]);
+
+    tick(10);
+    succeed(1);
+    expect(emitted).toEqual([['response 1']]);
+  }));
+
+  it('should emit null without sending a request when the running commit leaves nothing to save', fakeAsync(() => {
+    const emitted = [];
+    addOperation('title');
+    tick(10);
+    patch().subscribe();
+    patch().subscribe((response) => emitted.push(response));
+    tick(10);
+    expect(emitted).toEqual([]);
+
+    succeed(0);
+    expect(emitted).toEqual([null]);
+    expect(requestService.send).toHaveBeenCalledTimes(1);
+  }));
+
+  it('should send the operations again when the running commit fails', fakeAsync(() => {
+    addOperation('title');
+    tick(10);
+    patch().pipe(catchError(() => of(null))).subscribe();
+    patch().subscribe();
+    tick(10);
+
+    fail(0);
+    expect(sentPaths()).toEqual([['/sections/form/title'], ['/sections/form/title']]);
+  }));
+
+  it('should not send the same operations twice when several commits are waiting', fakeAsync(() => {
+    const emitted = [];
+    addOperation('title');
+    tick(10);
+    patch().subscribe();
+    tick(10);
+    addOperation('date');
+    patch().subscribe((response) => emitted.push(response));
+    patch().subscribe((response) => emitted.push(response));
+    tick(10);
+
+    succeed(0);
+    expect(sentPaths()).toEqual([['/sections/form/title'], ['/sections/form/date']]);
+
+    tick(10);
+    succeed(1);
+    expect(requestService.send).toHaveBeenCalledTimes(2);
+    expect(emitted).toEqual([['response 1'], null]);
+  }));
+
+  it('should complete without emitting when the pending operations are deleted while waiting', fakeAsync(() => {
+    const emitted = [];
+    let completed = false;
+    addOperation('title');
+    tick(10);
+    patch().subscribe();
+    patch().subscribe({ next: (response) => emitted.push(response), complete: () => completed = true });
+    tick(10);
+
+    service.deletePendingJsonPatchOperations();
+    tick();
+    expect(completed).toBeTrue();
+    expect(emitted).toEqual([]);
+    expect(requestService.send).toHaveBeenCalledTimes(1);
+  }));
 });

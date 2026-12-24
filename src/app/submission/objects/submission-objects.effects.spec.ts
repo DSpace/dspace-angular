@@ -16,7 +16,10 @@ import { SubmissionJsonPatchOperationsServiceStub } from '@dspace/core/testing/s
 import { mockSubmissionObjectDataService } from '@dspace/core/testing/submission-oject-data-service.mock';
 import { SubmissionServiceStub } from '@dspace/core/testing/submission-service.stub';
 import { TranslateLoaderMock } from '@dspace/core/testing/translate-loader.mock';
-import { createFailedRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
+import {
+  createFailedRemoteDataObject,
+  createSuccessfulRemoteDataObject$,
+} from '@dspace/core/utilities/remote-data.utils';
 import { provideMockActions } from '@ngrx/effects/testing';
 import {
   Store,
@@ -1016,6 +1019,48 @@ describe('SubmissionObjectEffects test suite', () => {
 
       expect(submissionObjectEffects.saveAndDeposit$).toBeObservable(expected);
       expect(notificationsServiceStub.warning).toHaveBeenCalled();
+    });
+
+    describe('when there was nothing left to save', () => {
+      beforeEach(() => {
+        actions = hot('--a-', {
+          a: {
+            type: SubmissionObjectActionTypes.SAVE_AND_DEPOSIT_SUBMISSION,
+            payload: {
+              submissionId: submissionId,
+            },
+          },
+        });
+        submissionJsonPatchOperationsServiceStub.jsonPatchByResourceType.and.returnValue(of(null));
+        submissionObjectDataServiceStub.findById.calls.reset();
+      });
+
+      it('should return a DEPOSIT_SUBMISSION action if the retrieved submission has no errors', () => {
+        const submission = Object.assign({}, mockSubmissionRestResponse[0], { sections: mockSectionsDataTwo });
+        submissionObjectDataServiceStub.findById.and.returnValue(createSuccessfulRemoteDataObject$(submission));
+
+        const expected = cold('--b-', {
+          b: new DepositSubmissionAction(submissionId),
+        });
+
+        expect(submissionObjectEffects.saveAndDeposit$).toBeObservable(expected);
+        expect(submissionObjectDataServiceStub.findById).toHaveBeenCalled();
+      });
+
+      it('should return a SAVE_SUBMISSION_FORM_SUCCESS action if the retrieved submission has errors', () => {
+        const submission = Object.assign({}, mockSubmissionRestResponse[0], {
+          sections: mockSectionsData,
+          errors: mockSectionsErrors,
+        });
+        submissionObjectDataServiceStub.findById.and.returnValue(createSuccessfulRemoteDataObject$(submission));
+
+        const expected = cold('--b-', {
+          b: new SaveSubmissionFormSuccessAction(submissionId, [submission] as any[], false, true),
+        });
+
+        expect(submissionObjectEffects.saveAndDeposit$).toBeObservable(expected);
+        expect(notificationsServiceStub.warning).toHaveBeenCalled();
+      });
     });
 
     it('should catch errors and return a SAVE_SUBMISSION_FORM_ERROR', () => {

@@ -36,6 +36,7 @@ import findKey from 'lodash/findKey';
 import isEqual from 'lodash/isEqual';
 import union from 'lodash/union';
 import {
+  defer,
   from as observableFrom,
   Observable,
   of,
@@ -269,17 +270,22 @@ export class SubmissionObjectEffects {
     ofType(SubmissionObjectActionTypes.SAVE_AND_DEPOSIT_SUBMISSION),
     withLatestFrom(this.submissionService.hasUnsavedModification()),
     concatMap(([action, hasUnsavedModification]: [SaveAndDepositSubmissionAction, boolean]) => {
-      let response$: Observable<SubmissionObject[]>;
-      if (hasUnsavedModification) {
-        response$ = this.operationsService.jsonPatchByResourceType(
-          this.submissionService.getSubmissionObjectLinkName(),
-          action.payload.submissionId,
-          'sections') as Observable<SubmissionObject[]>;
-      } else {
-        response$ = this.submissionObjectService.findById(action.payload.submissionId, false, true, followLink('item'), followLink('collection')).pipe(
+      const savedSubmission$: Observable<SubmissionObject[]> = defer(() =>
+        this.submissionObjectService.findById(action.payload.submissionId, false, true, followLink('item'), followLink('collection')).pipe(
           getFirstSucceededRemoteDataPayload(),
           map((submissionObject: SubmissionObject) => [submissionObject]),
+        ));
+      let response$: Observable<SubmissionObject[]>;
+      if (hasUnsavedModification) {
+        response$ = (this.operationsService.jsonPatchByResourceType(
+          this.submissionService.getSubmissionObjectLinkName(),
+          action.payload.submissionId,
+          'sections') as Observable<SubmissionObject[]>).pipe(
+          // There is no response if a save that was already running has saved everything
+          switchMap((response: SubmissionObject[]) => isEmpty(response) ? savedSubmission$ : of(response)),
         );
+      } else {
+        response$ = savedSubmission$;
       }
       return response$.pipe(
         map((response: SubmissionObject[]) => {
