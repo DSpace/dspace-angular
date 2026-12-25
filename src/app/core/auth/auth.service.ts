@@ -507,7 +507,13 @@ export class AuthService {
 
     // Set the cookie expire date
     const expires = new Date(expireDate);
-    const options: Cookies.CookieAttributes = { expires: expires };
+    // Secure on HTTPS, so the token is never sent over plain HTTP; Lax still allows the top-level GET
+    // navigations used by external authentication redirects
+    const options: Cookies.CookieAttributes = {
+      expires: expires,
+      secure: this._window.nativeWindow?.location?.protocol === 'https:',
+      sameSite: 'lax',
+    };
 
     // Save cookie with the token
     return this.storage.set(TOKENITEM, token, options);
