@@ -101,7 +101,7 @@ describe('SearchHierarchyFilterComponent', () => {
     comp.filterConfig = Object.assign(new SearchFilterConfig(), { name: testSearchFilter });
     comp.refreshFilters = new BehaviorSubject<boolean>(false);
     fixture.detectChanges();
-    showVocabularyTreeLink = fixture.debugElement.query(By.css(`a#show-${testSearchFilter}-tree`));
+    showVocabularyTreeLink = fixture.debugElement.query(By.css(`#show-${testSearchFilter}-tree`));
   }
 
   describe('if the vocabulary doesn\'t exist', () => {
@@ -143,6 +143,10 @@ describe('SearchHierarchyFilterComponent', () => {
 
       it('should open the vocabulary tree modal', () => {
         expect(modalService.open).toHaveBeenCalled();
+      });
+
+      it('should render the vocabulary tree action as a native button', () => {
+        expect(showVocabularyTreeLink.nativeElement.tagName).toBe('BUTTON');
       });
 
       describe('when selecting a value from the vocabulary tree', () => {
