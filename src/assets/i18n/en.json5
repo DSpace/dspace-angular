@@ -4401,6 +4401,118 @@
 
   "profile.groups.head": "Authorization groups you belong to",
 
+  "profile.groups.intro": "The groups you belong to: where they apply and what they let you do.",
+
+  "profile.groups.none": "You do not belong to any group with extra permissions.",
+
+  "profile.groups.direct": "The list shows the groups you were added to directly. If one of them is itself a member of another group, you have that group's permissions too, although they are not in the table.",
+
+  "profile.groups.col.where": "Where",
+
+  "profile.groups.col.role": "Role",
+
+  "profile.groups.col.allows": "What you can do",
+
+  "profile.groups.filter": "Filter roles",
+
+  "profile.groups.filter.text": "Search",
+
+  "profile.groups.filter.text.placeholder": "Collection name, role…",
+
+  "profile.groups.filter.all": "All",
+
+  "profile.groups.filter.reset": "Clear",
+
+  "profile.groups.filter.count": "Showing {{ shown }} of {{ total }}",
+
+  "profile.groups.filter.empty": "No role matches the filter.",
+
+  "copy-text.button": "Copy {{ text }}",
+
+  "copy-text.button.title": "Copy",
+
+  "copy-text.copied": "Copied",
+
+  "copy-text.failed": "Could not copy",
+
+  "group-role.name-in": "{{ role }} — {{ where }}",
+
+  "group-role.where.missing": "(not available or deleted)",
+
+  "group-role.scope.repository": "Whole repository",
+
+  "group-role.scope.community": "Community",
+
+  "group-role.scope.collection": "Collection",
+
+  "group-role.scope.group": "Other groups",
+
+  "profile.groups.where.repository": "Whole repository",
+
+  "profile.groups.where.missing": "(not available or deleted)",
+
+  "profile.groups.where.group": "—",
+
+  "group-role.role.site-admin.name": "Repository administrator",
+
+  "group-role.role.site-admin.description": "Full access: manages all communities, collections, items, users, groups and settings.",
+
+  "group-role.role.community-admin.name": "Community administrator",
+
+  "group-role.role.community-admin.description": "Creates and manages sub-communities and collections in this community, decides who can submit to them, edits item metadata.",
+
+  "group-role.role.collection-admin.name": "Collection administrator",
+
+  "group-role.role.collection-admin.description": "Decides who can submit to the collection, edits item metadata, maps items from other collections into it.",
+
+  "group-role.role.submitter.name": "Submitter",
+
+  "group-role.role.submitter.description": "Can add new items to this collection.",
+
+  "group-role.role.reviewer.name": "Reviewer",
+
+  "group-role.role.reviewer.description": "Accepts or rejects new submissions; cannot change their metadata.",
+
+  "group-role.role.editor.name": "Editor",
+
+  "group-role.role.editor.description": "Corrects the metadata of new submissions, then accepts or rejects them.",
+
+  "group-role.role.finaleditor.name": "Final editor",
+
+  "group-role.role.finaleditor.description": "Corrects the metadata of new submissions before they are published; cannot reject them.",
+
+  "group-role.role.scorereviewers.name": "Score reviewer",
+
+  "group-role.role.scorereviewers.description": "Scores new submissions; the score decides whether a submission is accepted.",
+
+  "group-role.role.reviewmanagers.name": "Review manager",
+
+  "group-role.role.reviewmanagers.description": "Assigns new submissions to reviewers.",
+
+  "group-role.role.workflow.name": "Workflow role: {{ role }}",
+
+  "group-role.role.workflow.description": "Takes part in the review of new submissions to this collection, in this role's step.",
+
+  "group-role.role.item-read.name": "Reads new items",
+
+  "group-role.role.item-read.description": "Sees the items added to this collection, also when they are not public.",
+
+  "group-role.role.bitstream-read.name": "Reads new files",
+
+  "group-role.role.bitstream-read.description": "Can download the files of items added to this collection, also when they are not public.",
+
+  "group-role.role.anonymous.name": "Everyone (Anonymous)",
+
+  "group-role.role.anonymous.description": "What every visitor sees, logged in or not.",
+
+  "group-role.role.special.name": "Group given at login",
+
+  "group-role.role.special.description": "A group given for this session, e.g. by IP address or login method.",
+
+  "group-role.role.group.name": "Group",
+
+  "group-role.role.group.description": "A group set up by the repository administrator; what it lets you do depends on the permissions given to it.",
+
   "profile.special.groups.head": "Authorization special groups you belong to",
 
   "profile.metadata.form.error.firstname.required": "First Name is required",

@@ -1,0 +1,15 @@
+.ds-copy-text__button {
+  line-height: 1;
+  opacity: 0;
+}
+
+:host:hover .ds-copy-text__button,
+.ds-copy-text__button:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .ds-copy-text__button {
+    opacity: 1;
+  }
+}

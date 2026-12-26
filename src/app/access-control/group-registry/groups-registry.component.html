@@ -56,8 +56,8 @@
               <tbody>
                 @for (groupDto of (groupsDto$ | async)?.page; track groupDto) {
                   <tr>
-                    <td>{{groupDto.group.id}}</td>
-                    <td>{{ dsoNameService.getName(groupDto.group) }}</td>
+                    <td><ds-group-ids [group]="groupDto.group"></ds-group-ids></td>
+                    <td><ds-group-role-name [group]="groupDto.group"></ds-group-role-name></td>
                     <td>{{ dsoNameService.getName((groupDto.group.object | async)?.payload) }}</td>
                     <td>{{groupDto.epersons?.totalElements + groupDto.subgroups?.totalElements}}</td>
                     <td>

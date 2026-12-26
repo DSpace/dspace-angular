@@ -25,6 +25,7 @@ import {
 } from '@angular/router';
 import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { RestResponse } from '@dspace/core/cache/response.models';
+import { DSpaceObjectDataService } from '@dspace/core/data/dspace-object-data.service';
 import {
   buildPaginatedList,
   PaginatedList,
@@ -185,6 +186,7 @@ describe('SubgroupsListComponent', () => {
       providers: [
         SubgroupsListComponent,
         { provide: DSONameService, useValue: new DSONameServiceMock() },
+        { provide: DSpaceObjectDataService, useValue: jasmine.createSpyObj('dsoService', { findById: createSuccessfulRemoteDataObject$(undefined) }) },
         { provide: GroupDataService, useValue: groupsDataServiceStub },
         { provide: GroupRegistryService, useValue: groupRegistryServiceStub },
         {

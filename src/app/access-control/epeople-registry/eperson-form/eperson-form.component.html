@@ -79,11 +79,11 @@
                   <tbody>
                     @for (group of (groups$ | async)?.payload?.page; track group) {
                       <tr>
-                        <td class="align-middle">{{group.id}}</td>
+                        <td class="align-middle"><ds-group-ids [group]="group"></ds-group-ids></td>
                         <td class="align-middle">
                           <a (click)="groupRegistryService.startEditingNewGroup(group)"
                             [routerLink]="[getGroupEditPageRouterLink(group)]">
-                            {{ dsoNameService.getName(group) }}
+                            <ds-group-role-name [group]="group"></ds-group-role-name>
                           </a>
                         </td>
                         <td class="align-middle">

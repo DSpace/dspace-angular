@@ -1,0 +1,26 @@
+// Layout only: the colours come from the theme.
+:host {
+  display: block;
+}
+
+.profile-page-groups__table {
+  th,
+  td {
+    vertical-align: top;
+  }
+
+  // where (collection names), role, what it allows: no narrow columns
+  td:first-child {
+    min-width: 12rem;
+  }
+
+  // "Role" is the row header (th): semibold, not bold
+  tbody th {
+    min-width: 10rem;
+    font-weight: 600;
+  }
+
+  td:last-child {
+    min-width: 16rem;
+  }
+}
