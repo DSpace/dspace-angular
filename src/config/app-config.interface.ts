@@ -109,6 +109,7 @@ const toClientConfig = ({
   ui: {
     rateLimiter: _rateLimiter,
     useProxies: _useProxies,
+    accessLog: _accessLog,
     ...ui
   },
   ...config

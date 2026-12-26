@@ -45,6 +45,10 @@ export const environment: BuildConfig = {
       ipv6Subnet: 56,
     },
     useProxies: true,
+    accessLog: {
+      format: 'dev',
+      skip: 'none',
+    },
   },
 
   // The REST API server settings.

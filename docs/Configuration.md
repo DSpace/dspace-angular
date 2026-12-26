@@ -42,6 +42,29 @@ or
   DSPACE_UI_NAMESPACE=/
 ```
 
+### Access log
+The server writes an HTTP access log to its standard output using [morgan](https://github.com/expressjs/morgan). By default every request is logged in morgan's `dev` format. The format and the requests to leave out can be changed with the `ui.accessLog` options:
+
+```yaml
+ui:
+  accessLog:
+    # A predefined morgan format name ("dev", "combined", "common", "short", "tiny") or a custom format string
+    format: dev
+    # none    - log every request (default)
+    # static  - skip successful requests for static files (anything with a file extension) and for /app/health
+    # success - skip every request that completed with a status below 400
+    # all     - disable the access log
+    skip: none
+```
+
+Requests that fail (a status of 400 or higher) are always logged, unless the access log is disabled with `skip: all`.
+
+Alternately you can set the following environment variables:
+```
+  DSPACE_UI_ACCESSLOG_FORMAT=combined
+  DSPACE_UI_ACCESSLOG_SKIP=static
+```
+
 ## DSpace's REST endpoint
 dspace-angular connects to your DSpace installation by using its REST endpoint. To do so, you have to define the ip address, port and if ssl should be enabled. You can do this in a configuration file (see above) by adding the following options:
 
