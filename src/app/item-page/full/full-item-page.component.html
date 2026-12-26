@@ -25,7 +25,7 @@
                       @for (mdValue of mdEntry.value; track mdValue) {
                         <tr>
                           <td>{{mdEntry.key}}</td>
-                          <td>{{mdValue.value}}</td>
+                          <td><span [dsMarkdown]="mdValue.value"></span></td>
                           <td>{{mdValue.language}}</td>
                         </tr>
                       }

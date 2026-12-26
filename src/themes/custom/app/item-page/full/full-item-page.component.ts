@@ -20,6 +20,7 @@ import { fadeInOut } from '../../../../../app/shared/animations/fade';
 import { DsoEditMenuComponent } from '../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
 import { ErrorComponent } from '../../../../../app/shared/error/error.component';
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
+import { MarkdownDirective } from '../../../../../app/shared/utils/markdown.directive';
 import { VarDirective } from '../../../../../app/shared/utils/var.directive';
 
 @Component({
@@ -38,6 +39,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     ItemVersionsComponent,
     ItemVersionsNoticeComponent,
     KeyValuePipe,
+    MarkdownDirective,
     RouterLink,
     ThemedFullFileSectionComponent,
     ThemedItemAlertsComponent,

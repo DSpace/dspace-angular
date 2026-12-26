@@ -5,6 +5,7 @@ import {
 } from '@angular/core/testing';
 import { DomSanitizer } from '@angular/platform-browser';
 
+import { environment } from '../../environments/environment';
 import { MetadataValue } from '../core/shared/metadata.models';
 import { MetadataDirective } from './metadata.directive';
 
@@ -14,6 +15,8 @@ import { MetadataDirective } from './metadata.directive';
   ],
   template: `
     <span [dsMetadata]="mv"></span>
+    <div id="md" [dsMetadata]="mv" [dsMetadataMarkdown]="true"></div>
+    <div id="md-inline" [dsMetadata]="mv" dsMetadataMarkdown="inline"></div>
   `,
 })
 class HostComponent {
@@ -118,5 +121,78 @@ describe('MetadataDirective', () => {
     fixture.detectChanges();
     expect(span.innerHTML).not.toContain('onerror');
     expect(document.body.querySelector('h1')).toBeNull();
+  });
+
+  describe('markdown support', () => {
+    let md: HTMLElement;
+    let mdInline: HTMLElement;
+    let originalEnabled: boolean;
+
+    beforeAll(async () => {
+      await import('markdown-it');
+    });
+
+    beforeEach(() => {
+      originalEnabled = environment.markdown.enabled;
+      md = fixture.nativeElement.querySelector('#md');
+      mdInline = fixture.nativeElement.querySelector('#md-inline');
+    });
+
+    afterEach(() => {
+      environment.markdown.enabled = originalEnabled;
+    });
+
+    it('does not render markdown by default, even when enabled in the configuration', () => {
+      environment.markdown.enabled = true;
+      host.mv = createMetadata('**bold**', 'en');
+      fixture.detectChanges();
+      expect(span.innerHTML).toBe('**bold**');
+    });
+
+    it('renders markdown when requested and enabled in the configuration', async () => {
+      environment.markdown.enabled = true;
+      host.mv = createMetadata('**bold**', 'en');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(md.innerHTML).toContain('<strong>bold</strong>');
+      expect(md.innerHTML).toContain('<p>');
+      expect(md.getAttribute('lang')).toBe('en');
+    });
+
+    it('renders inline markdown without block wrappers', async () => {
+      environment.markdown.enabled = true;
+      host.mv = createMetadata('**bold**', 'en');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(mdInline.innerHTML).toBe('<strong>bold</strong>');
+    });
+
+    it('does not render markdown when disabled in the configuration', async () => {
+      environment.markdown.enabled = false;
+      host.mv = createMetadata('**bold**', 'en');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(md.innerHTML).toBe('**bold**');
+    });
+
+    it('sanitizes the rendered markdown', async () => {
+      environment.markdown.enabled = true;
+      host.mv = createMetadata('**bold**<script>alert(1)</script>', 'en');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(md.innerHTML).toContain('<strong>bold</strong>');
+      expect(md.innerHTML).not.toContain('<script');
+    });
+
+    it('clears the content when the metadata is set to null', async () => {
+      environment.markdown.enabled = true;
+      host.mv = createMetadata('**bold**', 'en');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      host.mv = null;
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(md.innerHTML).toBe('');
+    });
   });
 });
