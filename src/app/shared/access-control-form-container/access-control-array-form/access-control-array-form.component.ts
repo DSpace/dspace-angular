@@ -15,6 +15,7 @@ import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
+import { AccessConditionNamePipe } from '../../utils/access-condition-name.pipe';
 import { ToDatePipe } from './to-date.pipe';
 
 @Component({
@@ -23,6 +24,7 @@ import { ToDatePipe } from './to-date.pipe';
   styleUrls: ['./access-control-array-form.component.scss'],
   exportAs: 'accessControlArrayForm',
   imports: [
+    AccessConditionNamePipe,
     BtnDisabledDirective,
     FormsModule,
     NgbDatepickerModule,
