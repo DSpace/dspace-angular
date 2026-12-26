@@ -43,7 +43,7 @@ import { SearchHierarchyFilterComponent } from './search-hierarchy-filter.compon
 describe('SearchHierarchyFilterComponent', () => {
   let comp: SearchHierarchyFilterComponent;
   let fixture: ComponentFixture<SearchHierarchyFilterComponent>;
-  let showVocabularyTreeLink: DebugElement;
+  let showVocabularyTreeButton: DebugElement;
 
   const testSearchFilter = 'subject';
   const VocabularyTreeViewComponent = {
@@ -101,7 +101,7 @@ describe('SearchHierarchyFilterComponent', () => {
     comp.filterConfig = Object.assign(new SearchFilterConfig(), { name: testSearchFilter });
     comp.refreshFilters = new BehaviorSubject<boolean>(false);
     fixture.detectChanges();
-    showVocabularyTreeLink = fixture.debugElement.query(By.css(`a#show-${testSearchFilter}-tree`));
+    showVocabularyTreeButton = fixture.debugElement.query(By.css(`#show-${testSearchFilter}-tree`));
   }
 
   describe('if the vocabulary doesn\'t exist', () => {
@@ -113,8 +113,8 @@ describe('SearchHierarchyFilterComponent', () => {
       init();
     });
 
-    it('should not show the vocabulary tree link', () => {
-      expect(showVocabularyTreeLink).toBeNull();
+    it('should not show the vocabulary tree button', () => {
+      expect(showVocabularyTreeButton).toBeNull();
     });
   });
 
@@ -127,18 +127,20 @@ describe('SearchHierarchyFilterComponent', () => {
       init();
     });
 
-    it('should show the vocabulary tree link', () => {
-      expect(showVocabularyTreeLink).toBeTruthy();
+    it('should render the vocabulary tree action as a native button', () => {
+      expect(showVocabularyTreeButton).toBeTruthy();
+      expect(showVocabularyTreeButton.nativeElement.tagName).toBe('BUTTON');
+      expect(showVocabularyTreeButton.nativeElement.getAttribute('type')).toBe('button');
     });
 
-    describe('when clicking the vocabulary tree link', () => {
+    describe('when clicking the vocabulary tree button', () => {
       beforeEach(async () => {
         spyOn(searchConfigService, 'selectNewAppliedFilterParams').and.returnValue(of({
           'f.subject': [
             'definedBy_selectNewAppliedFilterParams',
           ],
         }));
-        showVocabularyTreeLink.nativeElement.click();
+        showVocabularyTreeButton.nativeElement.click();
       });
 
       it('should open the vocabulary tree modal', () => {
