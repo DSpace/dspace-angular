@@ -24,8 +24,20 @@
           <tbody>
             @for (entry of list.page; track entry) {
               <tr [class.table-primary]="(entrySelectedId$ | async) === entry.id">
-                <td>{{ entry.id }}</td>
-                <td>{{ dsoNameService.getName(entry) }}</td>
+                <td>
+                  @if (isListOfEPerson) {
+                    <ds-copy-text [text]="entry.id"></ds-copy-text>
+                  } @else {
+                    <ds-group-ids [group]="entry"></ds-group-ids>
+                  }
+                </td>
+                <td>
+                  @if (isListOfEPerson) {
+                    {{ dsoNameService.getName(entry) }}
+                  } @else {
+                    <ds-group-role-name [group]="entry"></ds-group-role-name>
+                  }
+                </td>
                 <td class="text-center">
                   <button class="btn btn-sm btn-outline-primary" (click)="emitSelect(entry)">
                     {{'resource-policies.form.eperson-group-list.select.btn' | translate}}

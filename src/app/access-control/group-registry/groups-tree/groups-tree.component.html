@@ -1,0 +1,160 @@
+<section class="groups-tree" data-test="groups-tree">
+  @if (loading()) {
+    <ds-loading [message]="'groups-tree.loading' | translate"></ds-loading>
+  } @else if (failed()) {
+    <div class="alert alert-danger" role="alert">{{ 'groups-tree.failed' | translate }}</div>
+  } @else {
+    @let list = mode() === 'list';
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <p class="mb-0 me-auto" aria-live="polite" data-test="count">
+        @if (filtering()) {
+          {{ 'groups-tree.count.filtered' | translate: { shown: shown(), total: total() } }}
+        } @else {
+          {{ 'groups-tree.count' | translate: { total: total(), places: placeCount() } }}
+        }
+      </p>
+      @if (!list && !filtering()) {
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="expandAll()" data-test="expand-all">
+          {{ 'groups-tree.expand-all' | translate }}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="collapseAll()" data-test="collapse-all">
+          {{ 'groups-tree.collapse-all' | translate }}
+        </button>
+      }
+    </div>
+    <div class="table-responsive">
+      <table class="table groups-tree__table">
+        <caption class="visually-hidden">{{ (list ? 'groups-tree.caption.list' : 'groups-tree.caption') | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'groups-tree.col.id' | translate }}</th>
+            <th scope="col">{{ 'groups-tree.col.name' | translate }}</th>
+            @if (list) {
+              <th scope="col">{{ 'groups-tree.col.place' | translate }}</th>
+            }
+            <th scope="col">{{ 'groups-tree.col.members' | translate }}</th>
+            <th scope="col">{{ 'groups-tree.col.edit' | translate }}</th>
+          </tr>
+          <tr role="search">
+            <td>
+              <input type="search" class="form-control form-control-sm" data-test="filter-id"
+                [value]="filter().id" (input)="setId($any($event.target).value)"
+                [attr.aria-label]="'groups-tree.filter.id' | translate"
+                [placeholder]="'groups-tree.filter.id' | translate">
+            </td>
+            <td [attr.colspan]="list ? 2 : 1">
+              <input type="search" class="form-control form-control-sm" data-test="filter-name"
+                [value]="filter().name" (input)="setName($any($event.target).value)"
+                [ngbTypeahead]="suggestions" [resultTemplate]="suggestion" [inputFormatter]="noText"
+                (selectItem)="pick($event)" container="body" [focusFirst]="false"
+                [attr.aria-label]="'groups-tree.filter.name' | translate"
+                [placeholder]="'groups-tree.filter.name' | translate">
+              @if (pickedPlace(); as picked) {
+                <button type="button" class="btn btn-sm btn-outline-secondary mt-1 me-1 text-start" data-test="picked-place"
+                  (click)="clearPlace()" [attr.aria-label]="'groups-tree.filter.remove' | translate: { name: nodeLabel(picked.node) }">
+                  {{ 'group-role.scope.' + picked.node.kind | translate }}: {{ nodeLabel(picked.node) }}
+                  @if (picked.path.length) { <span class="small">({{ pathLabel(picked.path) }})</span> }
+                  <i class="fas fa-times ms-1" aria-hidden="true"></i>
+                </button>
+              }
+              @if (filter().role; as role) {
+                <button type="button" class="btn btn-sm btn-outline-secondary mt-1" data-test="picked-role"
+                  (click)="clearRole()" [attr.aria-label]="'groups-tree.filter.remove' | translate: { name: roleLabel(role) }">
+                  {{ 'groups-tree.filter.role' | translate }}: {{ roleLabel(role) }}
+                  <i class="fas fa-times ms-1" aria-hidden="true"></i>
+                </button>
+              }
+            </td>
+            <td colspan="2">
+              @if (filtering()) {
+                <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" (click)="reset()" data-test="filter-reset">
+                  {{ 'groups-tree.filter.reset' | translate }}
+                </button>
+              }
+            </td>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of table().rows; track row.type === 'node' ? 'n:' + row.node.key : 'g:' + row.entry.group.id) {
+            @if (row.type === 'node') {
+              <tr class="groups-tree__node" data-test="node">
+                <td colspan="4" [style.padding-left.rem]="0.5 + row.depth * 1.5">
+                  <button type="button" class="btn btn-link p-0 me-1 groups-tree__toggle"
+                    [attr.aria-expanded]="row.expanded" [dsBtnDisabled]="filtering()"
+                    [attr.aria-label]="(row.expanded ? 'groups-tree.collapse' : 'groups-tree.expand') | translate: { name: nodeLabel(row.node) }"
+                    (click)="toggle(row.node)">
+                    <i class="fas fa-fw" [class.fa-caret-down]="row.expanded" [class.fa-caret-right]="!row.expanded" aria-hidden="true"></i>
+                  </button>
+                  @if (nodePath(row.node); as path) {
+                    <a [routerLink]="path">{{ nodeLabel(row.node) }}</a>
+                  } @else {
+                    <span>{{ nodeLabel(row.node) }}</span>
+                  }
+                  <span class="ms-2 small">
+                    @if (row.node.kind === 'community' || row.node.kind === 'collection') {
+                      {{ 'group-role.scope.' + row.node.kind | translate }} ·
+                    }
+                    @if (row.node.kind === 'missing') {
+                      {{ row.node.uuid }} ·
+                    }
+                    {{ 'groups-tree.node.count' | translate: { count: row.node.total } }}
+                  </span>
+                </td>
+              </tr>
+            } @else {
+              <tr data-test="group">
+                <td [style.padding-left.rem]="0.5 + row.depth * 1.5">
+                  <ds-group-ids [group]="row.entry.group"></ds-group-ids>
+                </td>
+                <td>{{ roleName(row.entry) }}</td>
+                @if (list) {
+                  @let place = row.path[row.path.length - 1];
+                  <td data-test="place">
+                    @if (row.path.length > 1) {
+                      <span class="small d-block">{{ pathLabel(row.path.slice(0, -1)) }}</span>
+                    }
+                    @if (nodePath(place); as path) {
+                      <a [routerLink]="path">{{ nodeLabel(place) }}</a>
+                    } @else {
+                      {{ nodeLabel(place) }}
+                    }
+                  </td>
+                }
+                <td><ds-group-member-count [group]="row.entry.group"></ds-group-member-count></td>
+                <td>
+                  <a class="btn btn-sm btn-outline-primary"
+                    [routerLink]="getGroupEditPageRouterLink(row.entry.group)"
+                    (click)="groupRegistryService.startEditingNewGroup(row.entry.group)"
+                    [title]="'groups-tree.edit' | translate: { name: roleName(row.entry) }"
+                    [attr.aria-label]="'groups-tree.edit' | translate: { name: roleName(row.entry) }">
+                    <i class="fas fa-edit fa-fw" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (filtering() && shown() === 0) {
+      <p data-test="empty">{{ 'groups-tree.filter.empty' | translate }}</p>
+    }
+    @if (table().more) {
+      <button type="button" class="btn btn-outline-secondary" (click)="showMore()" data-test="more">
+        {{ 'groups-tree.more' | translate }}
+      </button>
+    }
+  }
+</section>
+
+<ng-template #suggestion let-item="result">
+  @if (item.kind === 'place') {
+    <span>{{ nodeLabel(item.node) }}</span>
+    <span class="small d-block">
+      {{ 'group-role.scope.' + item.node.kind | translate }}@if (item.path.length) { · {{ pathLabel(item.path) }} }
+    </span>
+  } @else {
+    <span>{{ roleLabel(item.role) }}</span>
+    <span class="small d-block">{{ 'groups-tree.filter.role' | translate }}</span>
+  }
+</ng-template>
