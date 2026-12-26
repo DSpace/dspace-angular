@@ -27,6 +27,7 @@ describe('Config Util', () => {
         { pattern: '^/access-control/' },
         { pattern: '^/health$' },
       ],
+      disableHeader: 'X-DSpace-SSR',
       enableSearchComponent: false,
       enableBrowseComponent: false,
     },
