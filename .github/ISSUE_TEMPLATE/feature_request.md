@@ -18,3 +18,5 @@ A clear and concise description of any alternative solutions or features you've 
 
 ## Additional information
 Add any other information, related tickets or screenshots about the feature request here.
+
+_Reminder: Per the DSpace [AI Contribution Policy](https://wiki.lyrasis.org/display/DSPACE/AI+Contribution+Policy), issues must include a human-authored description (you may use AI tools for translation)._
