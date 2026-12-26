@@ -19,12 +19,17 @@ import { Item } from '@dspace/core/shared/item.model';
 import { NotificationsServiceStub } from '@dspace/core/testing/notifications-service.stub';
 import { RouterStub } from '@dspace/core/testing/router.stub';
 import {
+  createFailedRemoteDataObject,
   createSuccessfulRemoteDataObject,
   createSuccessfulRemoteDataObject$,
 } from '@dspace/core/utilities/remote-data.utils';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import {
+  of,
+  Subject,
+  throwError,
+} from 'rxjs';
 
 import { ItemRegisterDoiComponent } from './item-register-doi.component';
 
@@ -62,6 +67,7 @@ describe('ItemRegisterDoiComponent', () => {
 
     mockItemDataService = jasmine.createSpyObj('mockItemDataService', {
       registerDOI: createSuccessfulRemoteDataObject$(mockItem),
+      findById: createSuccessfulRemoteDataObject$(mockItem),
     });
 
     routeStub = {
@@ -111,6 +117,49 @@ describe('ItemRegisterDoiComponent', () => {
       comp.performAction();
       expect(mockIdentifierDataService.registerIdentifier).toHaveBeenCalledWith(comp.item, 'doi');
       expect(comp.processRestResponse).toHaveBeenCalled();
+    });
+  });
+
+  describe('registerDoi', () => {
+    it('should show a success notification and go back to the edit page after a successful registration', () => {
+      comp.registerDoi();
+      expect(notificationsServiceStub.success).toHaveBeenCalledTimes(1);
+      expect(notificationsServiceStub.error).not.toHaveBeenCalled();
+      expect(routerStub.navigate).toHaveBeenCalled();
+    });
+
+    it('should handle a completed response only once, even if it is emitted again', () => {
+      (mockIdentifierDataService.registerIdentifier as jasmine.Spy).and.returnValue(of(
+        createFailedRemoteDataObject('already queued', 400),
+        createFailedRemoteDataObject('already queued', 400),
+      ));
+      comp.registerDoi();
+      expect(notificationsServiceStub.error).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not send a second registration request while the first one is in progress', () => {
+      const response$ = new Subject<any>();
+      (mockIdentifierDataService.registerIdentifier as jasmine.Spy).and.returnValue(response$);
+      comp.performAction();
+      comp.performAction();
+      fixture.detectChanges();
+      expect(mockIdentifierDataService.registerIdentifier).toHaveBeenCalledTimes(1);
+      const confirmButton = fixture.debugElement.query(By.css('button.perform-action')).nativeElement;
+      expect(confirmButton.getAttribute('aria-disabled')).toBe('true');
+
+      // the page navigates away after the response, so the button must stay disabled until then
+      response$.next(createSuccessfulRemoteDataObject({}));
+      fixture.detectChanges();
+      expect(confirmButton.getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('should enable the button again if the request fails before a response arrives', () => {
+      (mockIdentifierDataService.registerIdentifier as jasmine.Spy).and.returnValue(throwError(() => new Error('no endpoint')));
+      comp.performAction();
+      fixture.detectChanges();
+      const confirmButton = fixture.debugElement.query(By.css('button.perform-action')).nativeElement;
+      expect(comp.processing).toBeFalse();
+      expect(confirmButton.getAttribute('aria-disabled')).toBe('false');
     });
   });
 });
