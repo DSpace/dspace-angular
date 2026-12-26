@@ -7881,6 +7881,16 @@
 
   "admin.edit-user-agreement.title": "Edit User Agreement",
 
+  "statistics.table.header.TotalVisits": "Object",
+
+  "statistics.table.header.TotalVisitsMonth": "Month",
+
+  "statistics.table.header.TotalDownloads": "Downloads",
+
+  "statistics.table.header.TopCities": "Cities",
+
+  "statistics.table.header.topCountries": "Countries",
+
   "bitstream.replace.page.title": "Replace File",
 
   "bitstream.replace.page.header": "Replace {{fileName}} ({{fileSize}})",
@@ -7919,6 +7929,8 @@
 
   "bitstream.related.deleted": "deleted",
 
+  "statistics.table.header.TotalVisitsPerMonth": "Month",
+
   "cc-license.commercial.label": "Allow commercial uses of your work?",
   "cc-license.commercial.hint": "Choose whether others may use your work for commercial purposes.",
 
@@ -7956,4 +7968,5 @@
 
   "cc-license.sampling.option.ncsamplingplus.label": "NonCommercial Sampling Plus",
   "cc-license.sampling.option.ncsamplingplus.hint": "Visitors may sample, remix or transform parts of your work, and copy and distribute the entire work, but only for non-commercial purposes.",
+
 }
