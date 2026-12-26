@@ -20,7 +20,10 @@ import {
   isAuthenticationLoading,
 } from '@dspace/core/auth/selectors';
 import { EPerson } from '@dspace/core/eperson/models/eperson.model';
-import { isNotUndefined } from '@dspace/shared/utils/empty.util';
+import {
+  hasValue,
+  isNotUndefined,
+} from '@dspace/shared/utils/empty.util';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterReducerState } from '@ngrx/router-store';
 import {
@@ -112,5 +115,15 @@ export class AuthNavMenuComponent implements OnInit {
         && !router.state.url.startsWith(LOGOUT_ROUTE)),
       ),
     );
+  }
+
+  /**
+   * Remember the route the user is on, so they are sent back to it after logging in on the standalone login page.
+   */
+  public rememberRouteForLogin(): void {
+    const route = this.authService.getRouteToReturnTo();
+    if (hasValue(route)) {
+      this.authService.setRedirectUrl(route);
+    }
   }
 }

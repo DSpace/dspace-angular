@@ -571,9 +571,25 @@ export class AuthService {
 
   /**
    * Refresh route navigated
+   * @param stayOnCurrentRoute  when true, reload the route the user is on instead of going to the home page
    */
-  public refreshAfterLogout() {
-    this.navigateToRedirectUrl(undefined);
+  public refreshAfterLogout(stayOnCurrentRoute = false) {
+    this.navigateToRedirectUrl(stayOnCurrentRoute ? this.getRouteToReturnTo() : undefined);
+  }
+
+  /**
+   * The route the user was on, ignoring the standalone login and logout pages.
+   * When on one of those pages, fall back to the page visited just before it (if any).
+   */
+  public getRouteToReturnTo(): string {
+    const isAuthRoute = (route: string) => route.startsWith(LOGIN_ROUTE) || route.startsWith(LOGOUT_ROUTE);
+    const currentRoute = this.hardRedirectService.getCurrentRoute();
+    if (isNotEmpty(currentRoute) && !isAuthRoute(currentRoute)) {
+      return currentRoute;
+    }
+    let previousRoute: string;
+    this.routeService.getPreviousUrl().pipe(take(1)).subscribe((url: string) => previousRoute = url);
+    return isNotEmpty(previousRoute) && !isAuthRoute(previousRoute) ? previousRoute : undefined;
   }
 
   /**

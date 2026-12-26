@@ -59,7 +59,7 @@
         <span class="sr-only">(current)</span>
       </a>
     } @else {
-      <a routerLink="/login" routerLinkActive="active" class="loginLink px-0" role="link" tabindex="0">
+      <a routerLink="/login" (click)="rememberRouteForLogin()" routerLinkActive="active" class="loginLink px-0" role="link" tabindex="0">
         {{ 'nav.login' | translate }}<span class="sr-only">(current)</span>
       </a>
     }
