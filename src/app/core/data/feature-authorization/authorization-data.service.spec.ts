@@ -58,6 +58,7 @@ describe('AuthorizationDataService', () => {
     authService = jasmine.createSpyObj('authService', {
       isAuthenticated: of(true),
       isAuthenticationReady: of(true),
+      getAuthenticatedUserIdFromStore: of('test-eperson'),
     });
     objectCache = getMockObjectCacheService();
     service = new AuthorizationDataService(requestService, undefined, objectCache, undefined, siteService, authService);
@@ -435,6 +436,168 @@ describe('AuthorizationDataService', () => {
         expect(search.calls.argsFor(1)[0]).toBe(featureID);
         expect(requestService.setStaleByHrefSubstring).toHaveBeenCalledWith('authorizations');
       });
+    });
+  });
+
+  describe('searchByObjects', () => {
+    it('should call searchBy with the type, every uuid and every feature', () => {
+      service.searchByObjects(['uuid-1', 'uuid-2'], 'core.item', [FeatureID.CanEditItem, FeatureID.CanDownload]).subscribe();
+      expect(service.searchBy).toHaveBeenCalledWith('objects', Object.assign(new FindListOptions(), {
+        searchParams: [
+          new RequestParam('type', 'core.item'),
+          new RequestParam('uuid', 'uuid-1'),
+          new RequestParam('uuid', 'uuid-2'),
+          new RequestParam('feature', FeatureID.CanEditItem),
+          new RequestParam('feature', FeatureID.CanDownload),
+        ],
+      }), true, true);
+    });
+
+    it('should add the eperson and keep the given options', () => {
+      service.searchByObjects(['uuid-1'], 'core.item', [FeatureID.CanEditItem], 'eperson-uuid', { elementsPerPage: 100, currentPage: 2 }, false, false).subscribe();
+      expect(service.searchBy).toHaveBeenCalledWith('objects', Object.assign(new FindListOptions(), {
+        elementsPerPage: 100,
+        currentPage: 2,
+        searchParams: [
+          new RequestParam('type', 'core.item'),
+          new RequestParam('uuid', 'uuid-1'),
+          new RequestParam('feature', FeatureID.CanEditItem),
+          new RequestParam('eperson', 'eperson-uuid'),
+        ],
+      }), false, false);
+    });
+  });
+
+  describe('getAuthorizationForObjects', () => {
+    const features = [FeatureID.CanEditItem, FeatureID.CanDownload];
+    const hrefs = ['item-1-href', 'item-2-href'];
+
+    function grant(objectSelf: string, featureId: FeatureID): Authorization {
+      return Object.assign(new Authorization(), {
+        object: createSuccessfulRemoteDataObject$({ self: objectSelf }),
+        feature: createSuccessfulRemoteDataObject$(Object.assign(new Feature(), { id: featureId })),
+      });
+    }
+
+    let searchByObjects: jasmine.Spy;
+    let searchByObject: jasmine.Spy;
+
+    beforeEach(() => {
+      searchByObjects = spyOn(service, 'searchByObjects').and.returnValue(
+        createSuccessfulRemoteDataObject$(createPaginatedList([grant('item-1-href', FeatureID.CanEditItem)])),
+      );
+      searchByObject = spyOn(service, 'searchByObject').and.returnValue(createSuccessfulRemoteDataObject$(createPaginatedList([])));
+    });
+
+    it('should map the grants of every requested object and feature', () => {
+      const result = jasmine.createSpy('result');
+      service.getAuthorizationForObjects(['uuid-1', 'uuid-2'], 'core.item', features, undefined, hrefs).subscribe(result);
+      expect(result).toHaveBeenCalledOnceWith({
+        'item-1-href': { [FeatureID.CanEditItem]: true, [FeatureID.CanDownload]: false },
+        'item-2-href': { [FeatureID.CanEditItem]: false, [FeatureID.CanDownload]: false },
+      });
+      expect(searchByObjects).toHaveBeenCalledWith(['uuid-1', 'uuid-2'], 'core.item', features, undefined,
+        { elementsPerPage: 100, currentPage: 1 }, true, true, jasmine.anything(), jasmine.anything());
+    });
+
+    it('should follow every page of the search', () => {
+      const first = createPaginatedList([grant('item-1-href', FeatureID.CanEditItem)]);
+      first.pageInfo.totalPages = 2;
+      searchByObjects.and.callFake((uuids, type, featureIds, ePersonUuid, options: FindListOptions) => createSuccessfulRemoteDataObject$(
+        options.currentPage === 1 ? first : createPaginatedList([grant('item-2-href', FeatureID.CanDownload)])));
+      const result = jasmine.createSpy('result');
+      service.getAuthorizationForObjects(['uuid-1', 'uuid-2'], 'core.item', features, undefined, hrefs).subscribe(result);
+      expect(searchByObjects).toHaveBeenCalledTimes(2);
+      expect(result).toHaveBeenCalledOnceWith({
+        'item-1-href': { [FeatureID.CanEditItem]: true, [FeatureID.CanDownload]: false },
+        'item-2-href': { [FeatureID.CanEditItem]: false, [FeatureID.CanDownload]: true },
+      });
+    });
+
+    it('should consider a 401 as no grants', () => {
+      searchByObjects.and.returnValue(createFailedRemoteDataObject$('Unauthorized', 401));
+      const result = jasmine.createSpy('result');
+      service.getAuthorizationForObjects(['uuid-1'], 'core.item', [FeatureID.CanEditItem], undefined, ['item-1-href']).subscribe(result);
+      expect(result).toHaveBeenCalledOnceWith({ 'item-1-href': { [FeatureID.CanEditItem]: false } });
+    });
+
+    it('should error when the search fails, without keeping anything', () => {
+      searchByObjects.and.returnValue(createFailedRemoteDataObject$('Server error', 500));
+      const error = jasmine.createSpy('error');
+      service.getAuthorizationForObjects(['uuid-1'], 'core.item', [FeatureID.CanEditItem], undefined, ['item-1-href']).subscribe({ error });
+      expect(error).toHaveBeenCalled();
+      service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+      expect(searchByObject).toHaveBeenCalled();
+    });
+
+    it('should wait until authentication is ready', () => {
+      const ready$ = new BehaviorSubject(false);
+      authService.isAuthenticationReady.and.returnValue(ready$);
+      service.getAuthorizationForObjects(['uuid-1'], 'core.item', features, undefined, hrefs).subscribe();
+      expect(searchByObjects).not.toHaveBeenCalled();
+      ready$.next(true);
+      expect(searchByObjects).toHaveBeenCalled();
+    });
+
+    describe('following isAuthorized checks', () => {
+      beforeEach(() => {
+        service.getAuthorizationForObjects(['uuid-1', 'uuid-2'], 'core.item', features, undefined, hrefs).subscribe();
+      });
+
+      it('should use the batched grants without any further request', () => {
+        const results = [];
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe((value) => results.push(value));
+        service.isAuthorized(FeatureID.CanDownload, 'item-1-href').subscribe((value) => results.push(value));
+        service.isAuthorized(FeatureID.CanEditItem, 'item-2-href').subscribe((value) => results.push(value));
+        expect(results).toEqual([true, false, false]);
+        expect(searchByObject).not.toHaveBeenCalled();
+      });
+
+      it('should check features that were not batched as usual', () => {
+        service.isAuthorized(FeatureID.CanManageVersions, 'item-1-href').subscribe();
+        expect(searchByObject).toHaveBeenCalledWith(FeatureID.CanManageVersions, 'item-1-href', undefined, {}, true, true, jasmine.anything());
+      });
+
+      it('should not use them when the cached version must not be used', () => {
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href', undefined, false).subscribe();
+        expect(searchByObject).toHaveBeenCalled();
+      });
+
+      it('should not use them for an explicit EPerson', () => {
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href', 'eperson-uuid').subscribe();
+        expect(searchByObject).toHaveBeenCalledWith(FeatureID.CanEditItem, 'item-1-href', 'eperson-uuid', {}, true, true, jasmine.anything());
+      });
+
+      it('should not use them for a different user', () => {
+        authService.getAuthenticatedUserIdFromStore.and.returnValue(of('another-eperson'));
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+        expect(searchByObject).toHaveBeenCalled();
+      });
+
+      it('should not use them for an anonymous visitor', () => {
+        authService.isAuthenticated.and.returnValue(of(false));
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+        expect(searchByObject).toHaveBeenCalled();
+      });
+
+      it('should not use them after the authorizations are invalidated', () => {
+        service.invalidateAuthorizationsRequestCache();
+        service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+        expect(searchByObject).toHaveBeenCalled();
+      });
+    });
+
+    it('should not keep the grants of an explicit EPerson', () => {
+      service.getAuthorizationForObjects(['uuid-1'], 'core.item', features, 'eperson-uuid', hrefs).subscribe();
+      service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+      expect(searchByObject).toHaveBeenCalled();
+    });
+
+    it('should not keep the grants while the authenticated EPerson is unknown', () => {
+      authService.getAuthenticatedUserIdFromStore.and.returnValue(of(undefined));
+      service.getAuthorizationForObjects(['uuid-1'], 'core.item', features, undefined, hrefs).subscribe();
+      service.isAuthorized(FeatureID.CanEditItem, 'item-1-href').subscribe();
+      expect(searchByObject).toHaveBeenCalled();
     });
   });
 });

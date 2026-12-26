@@ -618,6 +618,11 @@ export const environment: BuildConfig = {
         metadata: ['dc.contributor.author'],
       },
     ],
+    discoveryAuthorizationFeaturesConfig: {
+      workspace: {
+        'core.item': ['canEditItem'],
+      },
+    },
   },
 
   addToAnyPlugin: {
