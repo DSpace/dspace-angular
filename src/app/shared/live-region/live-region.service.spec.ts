@@ -21,6 +21,7 @@ describe('liveRegionService', () => {
     service = new LiveRegionService(
       new UUIDService(),
       accessibilitySettingsService,
+      'browser',
     );
   });
 
@@ -36,6 +37,30 @@ describe('liveRegionService', () => {
       expect(service.getMessages().length).toEqual(2);
       expect(service.getMessages()[1]).toEqual('Message Two');
     });
+  });
+
+  describe('addMessage during server-side rendering', () => {
+    beforeEach(() => {
+      service = new LiveRegionService(
+        new UUIDService(),
+        accessibilitySettingsService,
+        'server',
+      );
+    });
+
+    it('should not add the message', () => {
+      const uuid = service.addMessage('Message One');
+
+      expect(uuid).toBeTruthy();
+      expect(service.getMessages().length).toEqual(0);
+    });
+
+    it('should not start the time-out that removes the message', fakeAsync(() => {
+      service.addMessage('Message One');
+
+      // fakeAsync fails the test with "1 timer(s) still in the queue" if a timer was started
+      expect(accessibilitySettingsService.getAsNumber).not.toHaveBeenCalled();
+    }));
   });
 
   describe('clearMessages', () => {
