@@ -18,6 +18,7 @@ import { SearchServiceStub } from '@dspace/core/testing/search-service.stub';
 import { createFailedRemoteDataObject } from '@dspace/core/utilities/remote-data.utils';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { SEARCH_CONFIG_SERVICE } from '../../../my-dspace-page/my-dspace-configuration.service';
 import { ErrorComponent } from '../../error/error.component';
 import { ObjectCollectionComponent } from '../../object-collection/object-collection.component';
 import { getMockThemeService } from '../../theme-support/test/theme-service.mock';
@@ -41,7 +42,7 @@ describe('SearchResultsComponent', () => {
         { provide: ThemeService, useValue: getMockThemeService() },
         { provide: SearchService, useValue: new SearchServiceStub() },
         {
-          provide: SearchConfigurationService,
+          provide: SEARCH_CONFIG_SERVICE,
           useValue: new SearchConfigurationServiceStub(),
         },
       ],
@@ -115,7 +116,7 @@ describe('SearchResultsComponent', () => {
     const routerLinkQuery = linkDes.map((de) => de.injector.get(QueryParamsDirectiveStub));
 
     expect(routerLinkQuery.length).toBe(1, 'should have 1 router link with query params');
-    expect(routerLinkQuery[0].queryParams.query).toBe('"foobar"', 'query params should be "foobar"');
+    expect(routerLinkQuery[0].queryParams['test-id.query']).toBe('"foobar"', 'query params should be "foobar"');
   });
 
   it('should display link with new search where query is quoted if search result is empty', () => {
@@ -130,7 +131,27 @@ describe('SearchResultsComponent', () => {
     const routerLinkQuery = linkDes.map((de) => de.injector.get(QueryParamsDirectiveStub));
 
     expect(routerLinkQuery.length).toBe(1, 'should have 1 router link with query params');
-    expect(routerLinkQuery[0].queryParams.query).toBe('"foobar"', 'query params should be "foobar"');
+    expect(routerLinkQuery[0].queryParams['test-id.query']).toBe('"foobar"', 'query params should be "foobar"');
+  });
+
+  it('should use the root SearchConfigurationService when SEARCH_CONFIG_SERVICE is not provided', () => {
+    const rootSearchConfigService = new SearchConfigurationServiceStub();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
+        { provide: ThemeService, useValue: getMockThemeService() },
+        { provide: SearchService, useValue: new SearchServiceStub() },
+        { provide: SearchConfigurationService, useValue: rootSearchConfigService },
+      ],
+      imports: [
+        TranslateModule.forRoot(),
+        NoopAnimationsModule,
+        SearchResultsComponent,
+      ],
+    });
+    comp = TestBed.createComponent(SearchResultsComponent).componentInstance;
+    expect((comp as any).searchConfigService).toBe(rootSearchConfigService);
   });
 
   it('should add quotes around the given string', () => {
