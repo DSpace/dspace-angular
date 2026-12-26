@@ -3,21 +3,24 @@ import {
   isEmpty,
   isNotEmpty,
   isNotUndefined,
-  isUndefined,
 } from '@dspace/shared/utils/empty.util';
 import { Store } from '@ngrx/store';
 import {
   merge as observableMerge,
   Observable,
+  of,
 } from 'rxjs';
 import {
+  delay,
   distinctUntilChanged,
   filter,
   find,
   map,
   mergeMap,
   partition,
+  switchMap,
   take,
+  takeWhile,
   tap,
 } from 'rxjs/operators';
 
@@ -51,7 +54,9 @@ export abstract class JsonPatchOperationsService<ResponseDefinitionDomain, Patch
   protected abstract patchRequestConstructor: any;
 
   /**
-   * Submit a new JSON Patch request with all operations stored in the state that are ready to be dispatched
+   * Submit a new JSON Patch request with all operations stored in the state that are ready to be dispatched.
+   * If another commit of the same resource type is running, the request is sent once that one has finished. Emits null
+   * if there are no operations to send by then.
    *
    * @param hrefObs
    *    Observable of request href
@@ -67,9 +72,7 @@ export abstract class JsonPatchOperationsService<ResponseDefinitionDomain, Patch
     let startTransactionTime = null;
     const [patchRequest$, emptyRequest$] = partition((request: PatchRequestDefinition) => isNotEmpty(request.body))(hrefObs.pipe(
       mergeMap((endpointURL: string) => {
-        return this.store.select(jsonPatchOperationsByResourceType(resourceType)).pipe(
-          take(1),
-          filter((operationsList: JsonPatchOperationsResourceEntry) => isUndefined(operationsList) || !(operationsList.commitPending)),
+        return this.getOperationsWhenIdle(resourceType).pipe(
           tap(() => startTransactionTime = new Date().getTime()),
           map((operationsList: JsonPatchOperationsResourceEntry) => {
             const body: JsonPatchOperationModel[] = [];
@@ -122,6 +125,44 @@ export abstract class JsonPatchOperationsService<ResponseDefinitionDomain, Patch
           );
         })),
     );
+  }
+
+  /**
+   * Get the operations of the given resource type as soon as no commit is running for them.
+   * Completes without emitting if the operations are deleted while waiting, e.g. because the user left the page.
+   *
+   * @param resourceType
+   *    The resource type value
+   * @param hasWaited
+   *    Whether a running commit was already waited for
+   */
+  private getOperationsWhenIdle(resourceType: string, hasWaited = false): Observable<JsonPatchOperationsResourceEntry> {
+    const operations$ = this.store.select(jsonPatchOperationsByResourceType(resourceType));
+    return operations$.pipe(
+      take(1),
+      filter((operationsList: JsonPatchOperationsResourceEntry) => !hasWaited || hasValue(operationsList)),
+      switchMap((operationsList: JsonPatchOperationsResourceEntry) => {
+        if (!this.isCommitRunning(operationsList)) {
+          return of(operationsList);
+        }
+        return operations$.pipe(
+          takeWhile((entry: JsonPatchOperationsResourceEntry) => hasValue(entry)),
+          filter((entry: JsonPatchOperationsResourceEntry) => !this.isCommitRunning(entry)),
+          take(1),
+          // Everyone waiting is notified at once: check the state again, as another one may have started a commit first
+          delay(0),
+          switchMap(() => this.getOperationsWhenIdle(resourceType, true)),
+        );
+      }),
+    );
+  }
+
+  /**
+   * Whether a commit is running. A successful commit is only finished once its operations have been flushed, which is
+   * when the transactionStartTime is reset.
+   */
+  private isCommitRunning(operationsList: JsonPatchOperationsResourceEntry): boolean {
+    return hasValue(operationsList) && (operationsList.commitPending || hasValue(operationsList.transactionStartTime));
   }
 
   /**
