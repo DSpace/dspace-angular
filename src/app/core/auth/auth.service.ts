@@ -97,6 +97,17 @@ export const REDIRECT_COOKIE = 'dsRedirectUrl';
 export const IMPERSONATING_COOKIE = 'dsImpersonatingEPerson';
 
 /**
+ * How long (in milliseconds) the auth token cookie outlives the JWT's own expiry.
+ * The expired JWT must stay readable so the AuthInterceptor can tell the user that the session has expired.
+ */
+export const TOKEN_COOKIE_EXPIRY_GRACE_PERIOD = 1000 * 60 * 60;
+
+/**
+ * Lifetime (in milliseconds) of the auth token cookie when the JWT has no usable expiry.
+ */
+export const TOKEN_COOKIE_DEFAULT_LIFETIME = 1000 * 60 * 60 * 24;
+
+/**
  * The auth service.
  */
 @Injectable({ providedIn: 'root' })
@@ -496,14 +507,17 @@ export class AuthService {
   }
 
   /**
-   * Save authentication token info
+   * Save authentication token info.
+   * The cookie expires {@link TOKEN_COOKIE_EXPIRY_GRACE_PERIOD} after the expiry of the token (JWT `exp` claim),
+   * or after {@link TOKEN_COOKIE_DEFAULT_LIFETIME} if the token has no usable expiry.
    *
    * @param {AuthTokenInfo} token The token to save
    * @returns {AuthTokenInfo}
    */
   public storeToken(token: AuthTokenInfo) {
-    // Add 1 day to the current date
-    const expireDate = Date.now() + (1000 * 60 * 60 * 24);
+    const expireDate = token?.expires > 0 ?
+      token.expires + TOKEN_COOKIE_EXPIRY_GRACE_PERIOD :
+      Date.now() + TOKEN_COOKIE_DEFAULT_LIFETIME;
 
     // Set the cookie expire date
     const expires = new Date(expireDate);
