@@ -20,6 +20,7 @@ import { DSONameService } from '@dspace/core/breadcrumbs/dso-name.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { BitstreamFormatDataService } from '@dspace/core/data/bitstream-format-data.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
+import { buildPaginatedList } from '@dspace/core/data/paginated-list.model';
 import { PrimaryBitstreamService } from '@dspace/core/data/primary-bitstream.service';
 import {
   INotification,
@@ -32,6 +33,9 @@ import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { BitstreamFormatSupportLevel } from '@dspace/core/shared/bitstream-format-support-level';
 import { Item } from '@dspace/core/shared/item.model';
 import { MetadataValueFilter } from '@dspace/core/shared/metadata.models';
+import { PageInfo } from '@dspace/core/shared/page-info.model';
+import { VocabularyEntry } from '@dspace/core/submission/vocabularies/models/vocabulary-entry.model';
+import { VocabularyService } from '@dspace/core/submission/vocabularies/vocabulary.service';
 import { AuthorizationDataServiceStub } from '@dspace/core/testing/authorization-service.stub';
 import { createPaginatedList } from '@dspace/core/testing/utils.test';
 import {
@@ -45,6 +49,10 @@ import {
 } from '@ng-dynamic-forms/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
+import { ErrorComponent } from 'src/app/shared/error/error.component';
+import { FormComponent } from 'src/app/shared/form/form.component';
+import { ThemedLoadingComponent } from 'src/app/shared/loading/themed-loading.component';
+import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.component';
 
 import { getEntityEditRoute } from '../../item-page/item-page-routing-paths';
 import { FileSizePipe } from '../../shared/utils/file-size-pipe';
@@ -74,7 +82,17 @@ let fixture: ComponentFixture<EditBitstreamPageComponent>;
 
 describe('EditBitstreamPageComponent', () => {
 
+  const entries = [
+    Object.assign(new VocabularyEntry(), { display: 'true', value: 'true' }),
+    Object.assign(new VocabularyEntry(), { display: 'false', value: 'false' }),
+  ];
+
+  const mockVocabularyService = jasmine.createSpyObj('vocabularyService', {
+    getVocabularyEntries: jasmine.createSpy('getVocabularyEntries'),
+  });
+
   beforeEach(() => {
+    mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), entries)));
     bitstreamID = 'current-bitstream-id';
     currentPrimary = bitstreamID;
     differentPrimary = '12345-abcde-54321-edcba';
@@ -167,6 +185,7 @@ describe('EditBitstreamPageComponent', () => {
     const dsoNameServiceReturnValue = 'ORIGINAL';
 
     beforeEach(waitForAsync(() => {
+      mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), entries)));
       bundle = {
         _links: {
           primaryBitstream: {
@@ -250,11 +269,12 @@ describe('EditBitstreamPageComponent', () => {
           { provide: DSONameService, useValue: dsoNameService },
           { provide: BitstreamFormatDataService, useValue: bitstreamFormatService },
           { provide: PrimaryBitstreamService, useValue: primaryBitstreamService },
+          { provide: VocabularyService, useValue: mockVocabularyService },
           ChangeDetectorRef,
           { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
         ],
         schemas: [NO_ERRORS_SCHEMA],
-      }).compileComponents();
+      }).overrideComponent(EditBitstreamPageComponent, { remove: { imports: [FormComponent, ThemedThumbnailComponent, ErrorComponent, ThemedLoadingComponent] } }).compileComponents();
 
     }));
 
@@ -282,7 +302,7 @@ describe('EditBitstreamPageComponent', () => {
       });
 
       it('should fill in the media type', () => {
-        expect(rawForm.mediaInfoContainer.mediaType).toEqual('audio');
+        expect(rawForm.mediaInfoContainer.fileType).toEqual('audio');
       });
 
       it('should fill in the audio transcript', () => {
@@ -559,11 +579,12 @@ describe('EditBitstreamPageComponent', () => {
           { provide: DSONameService, useValue: dsoNameService },
           { provide: BitstreamFormatDataService, useValue: bitstreamFormatService },
           { provide: PrimaryBitstreamService, useValue: primaryBitstreamService },
+          { provide: VocabularyService, useValue: mockVocabularyService },
           ChangeDetectorRef,
           { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
         ],
         schemas: [NO_ERRORS_SCHEMA],
-      }).compileComponents();
+      }).overrideComponent(EditBitstreamPageComponent, { remove: { imports: [FormComponent, ThemedThumbnailComponent, ErrorComponent, ThemedLoadingComponent] } }).compileComponents();
     }));
 
     beforeEach(() => {
@@ -603,6 +624,7 @@ describe('EditBitstreamPageComponent', () => {
     const bundleName = 'OTHERCONTENT';
 
     beforeEach(waitForAsync(() => {
+      mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), entries)));
 
       bitstream = Object.assign(new Bitstream(), {
         metadata: {
@@ -683,11 +705,12 @@ describe('EditBitstreamPageComponent', () => {
           { provide: DSONameService, useValue: dsoNameService },
           { provide: BitstreamFormatDataService, useValue: bitstreamFormatService },
           { provide: PrimaryBitstreamService, useValue: primaryBitstreamService },
-          ChangeDetectorRef,
+          { provide: VocabularyService, useValue: mockVocabularyService },
           { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
+          ChangeDetectorRef,
         ],
         schemas: [NO_ERRORS_SCHEMA],
-      }).compileComponents();
+      }).overrideComponent(EditBitstreamPageComponent, { remove: { imports: [FormComponent, ThemedThumbnailComponent, ErrorComponent, ThemedLoadingComponent] } }).compileComponents();
     }));
 
     beforeEach(() => {
@@ -714,4 +737,270 @@ describe('EditBitstreamPageComponent', () => {
     });
   });
 
+  describe('EditBitstreamPageComponent with metadata hide', () => {
+
+    beforeEach(waitForAsync(() => {
+      bundle = {
+        _links: {
+          primaryBitstream: {
+            href: 'bundle-selflink',
+          },
+        },
+        item: createSuccessfulRemoteDataObject$(Object.assign(new Item(), {
+          uuid: 'some-uuid',
+          firstMetadataValue(keyOrKeys: string | string[], valueFilter?: MetadataValueFilter): string {
+            return undefined;
+          },
+        })),
+      };
+      const bundleName = 'ORIGINAL';
+
+      bitstream = Object.assign(new Bitstream(), {
+        uuid: bitstreamID,
+        id: bitstreamID,
+        metadata: {
+          'dc.description': [
+            {
+              value: 'Bitstream description',
+            },
+          ],
+          'dc.title': [
+            {
+              value: 'Bitstream title',
+            },
+          ],
+          'dc.type': [
+            {
+              value: 'Logo',
+            },
+          ],
+          'bitstream.hide': [
+            {
+              value: 'false',
+            },
+          ],
+        },
+        format: createSuccessfulRemoteDataObject$(selectedFormat),
+        _links: {
+          self: 'bitstream-selflink',
+          format: 'format-link',
+        },
+        bundle: createSuccessfulRemoteDataObject$(bundle),
+      });
+      bitstreamService = jasmine.createSpyObj('bitstreamService', {
+        findById: createSuccessfulRemoteDataObject$(bitstream),
+        findByHref: createSuccessfulRemoteDataObject$(bitstream),
+        update: createSuccessfulRemoteDataObject$(bitstream),
+        updateFormat: createSuccessfulRemoteDataObject$(bitstream),
+        commitUpdates: {},
+        patch: {},
+      });
+      bitstreamFormatService = jasmine.createSpyObj('bitstreamFormatService', {
+        findAll: createSuccessfulRemoteDataObject$(createPaginatedList(allFormats)),
+        findByHref: createSuccessfulRemoteDataObject$(selectedFormat),
+      });
+      dsoNameService = jasmine.createSpyObj('dsoNameService', {
+        getName: bundleName,
+      });
+
+      TestBed.configureTestingModule({
+        imports: [TranslateModule.forRoot(), RouterTestingModule, EditBitstreamPageComponent, FileSizePipe, VarDirective],
+        providers: [
+          { provide: NotificationsService, useValue: notificationsService },
+          { provide: DynamicFormService, useValue: formService },
+          {
+            provide: ActivatedRoute,
+            useValue: {
+              data: of({ bitstream: createSuccessfulRemoteDataObject(bitstream) }),
+              snapshot: { queryParams: {} },
+            },
+          },
+          { provide: BitstreamDataService, useValue: bitstreamService },
+          { provide: DSONameService, useValue: dsoNameService },
+          { provide: BitstreamFormatDataService, useValue: bitstreamFormatService },
+          { provide: PrimaryBitstreamService, useValue: primaryBitstreamService },
+          { provide: VocabularyService, useValue: mockVocabularyService },
+          { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
+          ChangeDetectorRef,
+        ],
+        schemas: [NO_ERRORS_SCHEMA],
+      }).overrideComponent(EditBitstreamPageComponent, { remove: { imports: [FormComponent, ThemedThumbnailComponent, ErrorComponent, ThemedLoadingComponent] } }).compileComponents();
+
+    }));
+    describe('when there are vocabulary entries', () =>{
+      beforeEach(() => {
+        fixture = TestBed.createComponent(EditBitstreamPageComponent);
+        comp = fixture.componentInstance;
+        mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), entries)));
+        fixture.detectChanges();
+        router = TestBed.inject(Router);
+        spyOn(router, 'navigate');
+      });
+      let rawForm;
+      beforeEach(() => {
+        rawForm = comp.formGroup.getRawValue();
+      });
+      it('should have a select with value false', ()=>{
+        expect(rawForm.hideContainer.hide).toEqual(bitstream.firstMetadataValue('bitstream.hide'));
+      });
+      it('should verify that hide model has the correct model with options arriving from entries', ()=>{
+        expect(comp.hideModel).toBeDefined();
+        expect(comp.hideModel.id).toBe('hide');
+        expect(comp.hideModel.name).toBe('hide');
+        expect(comp.hideModel.options.length).toBe(2);
+        expect(comp.hideModel.options[0].label).toBe('true');
+        expect(comp.hideModel.options[0].value).toBe('true');
+        expect(comp.hideModel.options[1].label).toBe('false');
+        expect(comp.hideModel.options[1].value).toBe('false');
+      });
+    });
+    describe('when there no vocabulary entries', () =>{
+      beforeEach(() => {
+        fixture = TestBed.createComponent(EditBitstreamPageComponent);
+        comp = fixture.componentInstance;
+        mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), [])));
+        fixture.detectChanges();
+        router = TestBed.inject(Router);
+        spyOn(router, 'navigate');
+      });
+      let rawForm;
+      beforeEach(() => {
+        rawForm = comp.formGroup.getRawValue();
+      });
+      it('should verify that form model has the correct model with options arriving from entries', ()=>{
+        expect(comp.hideModel).toBeUndefined();
+        expect(rawForm.hideContainer).toBeUndefined();
+      });
+    });
+  });
+
+  describe('EditBitstreamPageComponent without metadata hide', () => {
+
+    beforeEach(waitForAsync(() => {
+      bundle = {
+        _links: {
+          primaryBitstream: {
+            href: 'bundle-selflink',
+          },
+        },
+        item: createSuccessfulRemoteDataObject$(Object.assign(new Item(), {
+          uuid: 'some-uuid',
+          firstMetadataValue(keyOrKeys: string | string[], valueFilter?: MetadataValueFilter): string {
+            return undefined;
+          },
+        })),
+      };
+      const bundleName = 'ORIGINAL';
+
+      bitstream = Object.assign(new Bitstream(), {
+        uuid: bitstreamID,
+        id: bitstreamID,
+        metadata: {
+          'dc.description': [
+            {
+              value: 'Bitstream description',
+            },
+          ],
+          'dc.title': [
+            {
+              value: 'Bitstream title',
+            },
+          ],
+          'dc.type': [
+            {
+              value: 'Logo',
+            },
+          ],
+        },
+        format: createSuccessfulRemoteDataObject$(selectedFormat),
+        _links: {
+          self: 'bitstream-selflink',
+          format: 'format-link',
+        },
+        bundle: createSuccessfulRemoteDataObject$(bundle),
+      });
+      bitstreamService = jasmine.createSpyObj('bitstreamService', {
+        findById: createSuccessfulRemoteDataObject$(bitstream),
+        findByHref: createSuccessfulRemoteDataObject$(bitstream),
+        update: createSuccessfulRemoteDataObject$(bitstream),
+        updateFormat: createSuccessfulRemoteDataObject$(bitstream),
+        commitUpdates: {},
+        patch: {},
+      });
+      bitstreamFormatService = jasmine.createSpyObj('bitstreamFormatService', {
+        findAll: createSuccessfulRemoteDataObject$(createPaginatedList(allFormats)),
+        findByHref: createSuccessfulRemoteDataObject$(selectedFormat),
+      });
+      dsoNameService = jasmine.createSpyObj('dsoNameService', {
+        getName: bundleName,
+      });
+
+      TestBed.configureTestingModule({
+        imports: [TranslateModule.forRoot(), RouterTestingModule, EditBitstreamPageComponent, FileSizePipe, VarDirective],
+        providers: [
+          { provide: NotificationsService, useValue: notificationsService },
+          { provide: DynamicFormService, useValue: formService },
+          {
+            provide: ActivatedRoute,
+            useValue: {
+              data: of({ bitstream: createSuccessfulRemoteDataObject(bitstream) }),
+              snapshot: { queryParams: {} },
+            },
+          },
+          { provide: BitstreamDataService, useValue: bitstreamService },
+          { provide: DSONameService, useValue: dsoNameService },
+          { provide: BitstreamFormatDataService, useValue: bitstreamFormatService },
+          { provide: PrimaryBitstreamService, useValue: primaryBitstreamService },
+          { provide: VocabularyService, useValue: mockVocabularyService },
+          { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
+          ChangeDetectorRef,
+        ],
+        schemas: [NO_ERRORS_SCHEMA],
+      }).overrideComponent(EditBitstreamPageComponent, { remove: { imports: [FormComponent, ThemedThumbnailComponent, ErrorComponent, ThemedLoadingComponent] } }).compileComponents();
+
+    }));
+    describe('when there are no vocabulary entries', () =>{
+      beforeEach(() => {
+        fixture = TestBed.createComponent(EditBitstreamPageComponent);
+        comp = fixture.componentInstance;
+        mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), [])));
+        fixture.detectChanges();
+        router = TestBed.inject(Router);
+        spyOn(router, 'navigate');
+      });
+      let rawForm;
+      beforeEach(() => {
+        rawForm = comp.formGroup.getRawValue();
+      });
+      it('should have a select with 0 elements', ()=>{
+        expect(rawForm.hideContainer).toBeUndefined();
+        expect(comp.hideModel).toBeUndefined();
+      });
+    });
+    describe('when there are vocabulary entries', () =>{
+      beforeEach(() => {
+        fixture = TestBed.createComponent(EditBitstreamPageComponent);
+        comp = fixture.componentInstance;
+        mockVocabularyService.getVocabularyEntries.and.returnValue(createSuccessfulRemoteDataObject$(buildPaginatedList(new PageInfo(), entries)));
+        fixture.detectChanges();
+        router = TestBed.inject(Router);
+        spyOn(router, 'navigate');
+      });
+      let rawForm;
+      beforeEach(() => {
+        rawForm = comp.formGroup.getRawValue();
+      });
+      it('should have a select with 2 elements', ()=>{
+        expect(rawForm.hideContainer).toBeDefined();
+        expect(comp.hideModel).toBeDefined();
+        expect(comp.hideModel.id).toBe('hide');
+        expect(comp.hideModel.name).toBe('hide');
+        expect(comp.hideModel.options.length).toBe(2);
+        expect(comp.hideModel.options[0].label).toBe('true');
+        expect(comp.hideModel.options[0].value).toBe('true');
+        expect(comp.hideModel.options[1].label).toBe('false');
+        expect(comp.hideModel.options[1].value).toBe('false');
+      });
+    });
+  });
 });

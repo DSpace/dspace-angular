@@ -1517,23 +1517,23 @@
   // "bitstream.edit.form.iiifHeight.hint": "The canvas height should usually match the image height.",
   "bitstream.edit.form.iiifHeight.hint": "La altura del marco normalmente debería coincidir con la altura de la imagen",
 
-  // "bitstream.edit.form.mediaType.label": "Audio or video media type",
-  "bitstream.edit.form.mediaType.label": "Tipo de contenido de audio o vídeo",
+  // "bitstream.edit.form.fileType.label": "Audio or video media type",
+  "bitstream.edit.form.fileType.label": "Tipo de contenido de audio o vídeo",
 
-  // "bitstream.edit.form.mediaType.hint": "Choose how this bitstream should be interpreted.",
-  "bitstream.edit.form.mediaType.hint": "Elija cómo debe interpretarse este archivo.",
+  // "bitstream.edit.form.fileType.hint": "Choose how this bitstream should be interpreted.",
+  "bitstream.edit.form.fileType.hint": "Elija cómo debe interpretarse este archivo.",
 
-  // "bitstream.edit.form.mediaType.option.neither": "Neither",
-  "bitstream.edit.form.mediaType.option.neither": "Ninguno",
+  // "bitstream.edit.form.fileType.option.neither": "Neither",
+  "bitstream.edit.form.fileType.option.neither": "Ninguno",
 
-  // "bitstream.edit.form.mediaType.option.audio": "Audio",
-  "bitstream.edit.form.mediaType.option.audio": "Audio",
+  // "bitstream.edit.form.fileType.option.audio": "Audio",
+  "bitstream.edit.form.fileType.option.audio": "Audio",
 
-  // "bitstream.edit.form.mediaType.option.video": "Video",
-  "bitstream.edit.form.mediaType.option.video": "Vídeo",
+  // "bitstream.edit.form.fileType.option.video": "Video",
+  "bitstream.edit.form.fileType.option.video": "Video",
 
-  // "bitstream.edit.form.mediaType.option.audio-video": "Audio and video",
-  "bitstream.edit.form.mediaType.option.audio-video": "Audio y vídeo",
+  // "bitstream.edit.form.fileType.option.audio-video": "Audio and video",
+  "bitstream.edit.form.fileType.option.audio-video": "Audio y video",
 
   // "bitstream.edit.form.audioTranscript.label": "Audio transcript",
   "bitstream.edit.form.audioTranscript.label": "Transcripción del audio",
