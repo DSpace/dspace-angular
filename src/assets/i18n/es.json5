@@ -28,7 +28,7 @@
 
   // "404.help": "We can't find the page you're looking for. The page may have been moved or deleted. You can use the button below to get back to the home page.",
   // TODO Source message changed - Revise the translation
-  "404.help": "No podemos encontrar la página que busca. La página puede haber sido movida o eliminada. Puede utilizar el botón de abajo para volver a la página de inicio. ",
+  "404.help": "No podemos encontrar la página que busca. La página puede haber sido movida o eliminada. Puede utilizar el botón de abajo para volver a la página de inicio.",
 
   // "404.link.home-page": "Take me to the home page",
   "404.link.home-page": "Llévame a la página de inicio",
@@ -50,7 +50,7 @@
 
   // "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have verified your ORCID account email address and shared it with DSpace. If the error persists, contact the administrator.",
   // TODO Source message changed - Revise the translation
-  "error-page.orcid.generic-error": "Hubo un error en el inicio de sesión vía ORCID. Asegúrese que ha compartido el correo electrónico de su cuenta ORCID con Dspace. Si continuase el error, contacte con el administrador",
+  "error-page.orcid.generic-error": "Hubo un error en el inicio de sesión vía ORCID. Asegúrese que ha verificado y compartido el correo electrónico de su cuenta ORCID con DSpace. Si continuase el error, contacte con el administrador",
 
   // "error-page.oidc.generic-error": "An error occurred during login via OpenID.  If the error persists, contact the administrator",
   // TODO New key - Add a translation
@@ -62,7 +62,7 @@
 
   // "listelement.badge.access-status": "Access status:",
   // TODO New key - Add a translation
-  "listelement.badge.access-status": "Access status:",
+  "listelement.badge.access-status": "Estado de acceso:",
 
   // "access-status.embargo.listelement.badge": "Embargo",
   "access-status.embargo.listelement.badge": "Embargo",
@@ -471,19 +471,19 @@
 
   // "admin.access-control.epeople.table.edit.buttons.remove.modal.header": "Delete Group \"{{ dsoName }}\"",
   // TODO New key - Add a translation
-  "admin.access-control.epeople.table.edit.buttons.remove.modal.header": "Delete Group \"{{ dsoName }}\"",
+  "admin.access-control.epeople.table.edit.buttons.remove.modal.header": "Eliminar grupo \"{{ dsoName }}\"",
 
   // "admin.access-control.epeople.table.edit.buttons.remove.modal.info": "Are you sure you want to delete Group \"{{ dsoName }}\" and all its associated policies?",
   // TODO New key - Add a translation
-  "admin.access-control.epeople.table.edit.buttons.remove.modal.info": "Are you sure you want to delete Group \"{{ dsoName }}\" and all its associated policies?",
+  "admin.access-control.epeople.table.edit.buttons.remove.modal.info": "¿Está seguro de que desea eliminar el grupo \"{{ dsoName }}\" y todas sus políticas asociadas?",
 
   // "admin.access-control.epeople.table.edit.buttons.remove.modal.cancel": "Cancel",
   // TODO New key - Add a translation
-  "admin.access-control.epeople.table.edit.buttons.remove.modal.cancel": "Cancel",
+  "admin.access-control.epeople.table.edit.buttons.remove.modal.cancel": "Cancelar",
 
   // "admin.access-control.epeople.table.edit.buttons.remove.modal.confirm": "Delete",
   // TODO New key - Add a translation
-  "admin.access-control.epeople.table.edit.buttons.remove.modal.confirm": "Delete",
+  "admin.access-control.epeople.table.edit.buttons.remove.modal.confirm": "Borrar",
 
   // "admin.access-control.epeople.no-items": "No EPeople to show.",
   "admin.access-control.epeople.no-items": "No hay usuarios para mostrar.",
@@ -679,7 +679,7 @@
 
   // "admin.access-control.groups.form.delete-group.modal.info": "Are you sure you want to delete Group \"{{ dsoName }}\" and all its associated policies?",
   // TODO Source message changed - Revise the translation
-  "admin.access-control.groups.form.delete-group.modal.info": "¿Está seguro de que desea eliminar el grupo \"{{ dsoName }}\"?",
+  "admin.access-control.groups.form.delete-group.modal.info": "¿Está seguro de que desea eliminar el grupo \"{{ dsoName }}\" y todas sus políticas asociadas?",
 
   // "admin.access-control.groups.form.delete-group.modal.cancel": "Cancel",
   "admin.access-control.groups.form.delete-group.modal.cancel": "Cancelar",
@@ -1042,34 +1042,34 @@
   "admin.reports.commons.filters.bitstream": "Filtros Básicos de Ficheros",
 
   // "admin.reports.commons.filters.bitstream.has_multiple_originals": "Item has Multiple Original Bitstreams",
-  "admin.reports.commons.filters.bitstream.has_multiple_originals": "Ítem tiene múltiples ficheros (bloque Original)",
+  "admin.reports.commons.filters.bitstream.has_multiple_originals": "El ítem tiene múltiples ficheros en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream.has_no_originals": "Item has No Original Bitstreams",
-  "admin.reports.commons.filters.bitstream.has_no_originals": "Ítem no tiene ficheros (bloque Original)",
+  "admin.reports.commons.filters.bitstream.has_no_originals": "El ítem no tiene ficheros en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream.has_one_original": "Item has One Original Bitstream",
-  "admin.reports.commons.filters.bitstream.has_one_original": "Ítem tiene un fichero (bloque Original)",
+  "admin.reports.commons.filters.bitstream.has_one_original": "El ítem tiene un fichero en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream_mime": "Bitstream Filters by MIME Type",
   "admin.reports.commons.filters.bitstream_mime": "Filtros de Fichero por tipo MIME",
 
   // "admin.reports.commons.filters.bitstream_mime.has_doc_original": "Item has a Doc Original Bitstream (PDF, Office, Text, HTML, XML, etc)",
-  "admin.reports.commons.filters.bitstream_mime.has_doc_original": "Ítem tiene documento (bloque Original)  PDF, Office, Text, HTML, XML, etc ",
+  "admin.reports.commons.filters.bitstream_mime.has_doc_original": "El ítem tiene un documento en el bloque Original (PDF, Office, Text, HTML, XML, etc)",
 
   // "admin.reports.commons.filters.bitstream_mime.has_image_original": "Item has an Image Original Bitstream",
-  "admin.reports.commons.filters.bitstream_mime.has_image_original": "Ítem tiene una Imagen (bloque Original)",
+  "admin.reports.commons.filters.bitstream_mime.has_image_original": "El ítem tiene una imagen en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream_mime.has_unsupp_type": "Has Other Bitstream Types (not Doc or Image)",
-  "admin.reports.commons.filters.bitstream_mime.has_unsupp_type": "Tiene otros tipos de fichero (ni Doc ni Imagen)",
+  "admin.reports.commons.filters.bitstream_mime.has_unsupp_type": "Tiene otros tipos de fichero (ni documento ni imagen)",
 
   // "admin.reports.commons.filters.bitstream_mime.has_mixed_original": "Item has multiple types of Original Bitstreams (Doc, Image, Other)",
-  "admin.reports.commons.filters.bitstream_mime.has_mixed_original": "Ítem tiene múltiples ficheros (bloque Original) de varios tipos(Doc, Imagen, Otros)",
+  "admin.reports.commons.filters.bitstream_mime.has_mixed_original": "El ítem tiene múltiples ficheros en el bloque Original (documento, imagen, otros)",
 
   // "admin.reports.commons.filters.bitstream_mime.has_pdf_original": "Item has a PDF Original Bitstream",
-  "admin.reports.commons.filters.bitstream_mime.has_pdf_original": "Ítem tiene un fichero PDF (bloque Original) ",
+  "admin.reports.commons.filters.bitstream_mime.has_pdf_original": "El ítem tiene un PDF en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream_mime.has_jpg_original": "Item has JPG Original Bitstream",
-  "admin.reports.commons.filters.bitstream_mime.has_jpg_original": "Ítem tiene un fichero JPG (bloque Original)",
+  "admin.reports.commons.filters.bitstream_mime.has_jpg_original": "El ítem tiene un JPG en el bloque Original",
 
   // "admin.reports.commons.filters.bitstream_mime.has_small_pdf": "Has unusually small PDF",
   "admin.reports.commons.filters.bitstream_mime.has_small_pdf": "Tiene un PDF inusualmente pequeño",
@@ -1105,7 +1105,7 @@
   "admin.reports.commons.filters.bundle.has_small_thumbnail": "Tiene miniatura inusualmente pequeña",
 
   // "admin.reports.commons.filters.bundle.has_original_without_thumbnail": "Has original bitstream without thumbnail",
-  "admin.reports.commons.filters.bundle.has_original_without_thumbnail": "Tiene ficheros (bloque Original) sin miniatura",
+  "admin.reports.commons.filters.bundle.has_original_without_thumbnail": "Tiene ficheros en el bloque Original sin miniatura",
 
   // "admin.reports.commons.filters.bundle.has_invalid_thumbnail_name": "Has invalid thumbnail name (assumes one thumbnail for each original)",
   "admin.reports.commons.filters.bundle.has_invalid_thumbnail_name": "Tiene miniatura con nombre inválido (se supone una miniatura por cada fichero en el bloque Original)",
@@ -1123,22 +1123,22 @@
   "admin.reports.commons.filters.permission": "Filtros de Permisos",
 
   // "admin.reports.commons.filters.permission.has_restricted_original": "Item has Restricted Original Bitstream",
-  "admin.reports.commons.filters.permission.has_restricted_original": "Ítem con ficheros (bloque Original) restringidos",
+  "admin.reports.commons.filters.permission.has_restricted_original": "El ítem tiene ficheros restringidos en el bloque Original",
 
   // "admin.reports.commons.filters.permission.has_restricted_original.tooltip": "Item has at least one original bitstream that is not accessible to Anonymous user",
-  "admin.reports.commons.filters.permission.has_restricted_original.tooltip": "Ítem con al menos un fichero (bloque Original) no accesible por usuarios anónimos",
+  "admin.reports.commons.filters.permission.has_restricted_original.tooltip": "El ítem tiene al menos un fichero no accesible por usuarios anónimos en el bloque original",
 
   // "admin.reports.commons.filters.permission.has_restricted_thumbnail": "Item has Restricted Thumbnail",
-  "admin.reports.commons.filters.permission.has_restricted_thumbnail": "Ítem con miniatura restringida",
+  "admin.reports.commons.filters.permission.has_restricted_thumbnail": "El ítem tiene una miniatura restringida",
 
   // "admin.reports.commons.filters.permission.has_restricted_thumbnail.tooltip": "Item has at least one thumbnail that is not accessible to Anonymous user",
-  "admin.reports.commons.filters.permission.has_restricted_thumbnail.tooltip": "Ítem con al menos una miniatura no accesible por usuarios anónimos",
+  "admin.reports.commons.filters.permission.has_restricted_thumbnail.tooltip": "El ítem tiene al menos una miniatura no accesible por usuarios anónimos",
 
   // "admin.reports.commons.filters.permission.has_restricted_metadata": "Item has Restricted Metadata",
-  "admin.reports.commons.filters.permission.has_restricted_metadata": "Ítem con metadatos restringidos",
+  "admin.reports.commons.filters.permission.has_restricted_metadata": "El ítem tiene metadatos restringidos",
 
   // "admin.reports.commons.filters.permission.has_restricted_metadata.tooltip": "Item has metadata that is not accessible to Anonymous user",
-  "admin.reports.commons.filters.permission.has_restricted_metadata.tooltip": "Item con metadatos no accesibles a usuarios anónimos",
+  "admin.reports.commons.filters.permission.has_restricted_metadata.tooltip": "El ítem tiene metadatos no accesibles a usuarios anónimos",
 
   // "admin.search.breadcrumbs": "Administrative Search",
   "admin.search.breadcrumbs": "Búsqueda administrativa",
@@ -1294,7 +1294,7 @@
   "advanced-workflow-action.select-reviewer.description-single": "Por favor, seleccione un revisor antes de realizar el envío",
 
   // "advanced-workflow-action.select-reviewer.description-multiple": "Please select one or more reviewers below before submitting",
-  "advanced-workflow-action.select-reviewer.description-multiple": "Por favor, seleccione uno o mas revisores antes de realizar el envío",
+  "advanced-workflow-action.select-reviewer.description-multiple": "Por favor, seleccione uno o más revisores antes de realizar el envío",
 
   // "advanced-workflow-action-select-reviewer.groups.form.reviewers-list.head": "EPeople",
   "advanced-workflow-action-select-reviewer.groups.form.reviewers-list.head": "Usuario",
@@ -1709,11 +1709,11 @@
 
   // "browse.taxonomy.show_next_results": "Show next results",
   // TODO New key - Add a translation
-  "browse.taxonomy.show_next_results": "Show next results",
+  "browse.taxonomy.show_next_results": "Mostrar los resultados siguientes",
 
   // "browse.taxonomy.show_previous_results": "Show previous results",
   // TODO New key - Add a translation
-  "browse.taxonomy.show_previous_results": "Show previous results",
+  "browse.taxonomy.show_previous_results": "Mostrar los resultados anteriores",
 
   // "browse.title.page": "Browsing by {{ field }} {{ value }}",
   "browse.title.page": "Examinando por {{ field }} {{ value }}",
@@ -1893,10 +1893,10 @@
   "collection.edit.tabs.authorizations.title": "Edición de colección: autorizaciones",
 
   // "collection.edit.item.authorizations.load-bundle-button": "Load more bundles",
-  "collection.edit.item.authorizations.load-bundle-button": "Cargar mas bloques",
+  "collection.edit.item.authorizations.load-bundle-button": "Cargar más bloques",
 
   // "collection.edit.item.authorizations.load-more-button": "Load more",
-  "collection.edit.item.authorizations.load-more-button": "Cargar mas",
+  "collection.edit.item.authorizations.load-more-button": "Cargar más",
 
   // "collection.edit.item.authorizations.show-bitstreams-button": "Show bitstream policies for bundle",
   "collection.edit.item.authorizations.show-bitstreams-button": "Mostrar las autorizaciones de los ficheros del bloque",
@@ -2323,19 +2323,19 @@
 
   // "comcol-role.edit.delete.modal.header": "Delete Group \"{{ dsoName }}\"",
   // TODO New key - Add a translation
-  "comcol-role.edit.delete.modal.header": "Delete Group \"{{ dsoName }}\"",
+  "comcol-role.edit.delete.modal.header": "Eliminar grupo \"{{ dsoName }}\"",
 
   // "comcol-role.edit.delete.modal.info": "Are you sure you want to delete Group \"{{ dsoName }}\" and all its associated policies?",
   // TODO New key - Add a translation
-  "comcol-role.edit.delete.modal.info": "Are you sure you want to delete Group \"{{ dsoName }}\" and all its associated policies?",
+  "comcol-role.edit.delete.modal.info": "¿Está seguro de que desea eliminar el grupo \"{{ dsoName }}\" y todas sus políticas asociadas?",
 
   // "comcol-role.edit.delete.modal.cancel": "Cancel",
   // TODO New key - Add a translation
-  "comcol-role.edit.delete.modal.cancel": "Cancel",
+  "comcol-role.edit.delete.modal.cancel": "Cancelar",
 
   // "comcol-role.edit.delete.modal.confirm": "Delete",
   // TODO New key - Add a translation
-  "comcol-role.edit.delete.modal.confirm": "Delete",
+  "comcol-role.edit.delete.modal.confirm": "Borrar",
 
   // "comcol-role.edit.community-admin.name": "Administrators",
   "comcol-role.edit.community-admin.name": "Administradores",
@@ -2507,11 +2507,11 @@
 
   // "cookies.consent.app.title.accessibility": "Accessibility Settings",
   // TODO New key - Add a translation
-  "cookies.consent.app.title.accessibility": "Accessibility Settings",
+  "cookies.consent.app.title.accessibility": "Ajustes de accesibilidad",
 
   // "cookies.consent.app.description.accessibility": "Required for saving your accessibility settings locally",
   // TODO New key - Add a translation
-  "cookies.consent.app.description.accessibility": "Required for saving your accessibility settings locally",
+  "cookies.consent.app.description.accessibility": "Necesario para guardar localmente sus ajustes de accesibilidad",
 
   // "cookies.consent.app.title.authentication": "Authentication",
   "cookies.consent.app.title.authentication": "Autenticación",
@@ -2521,11 +2521,11 @@
 
   // "cookies.consent.app.title.correlation-id": "Correlation ID",
   // TODO New key - Add a translation
-  "cookies.consent.app.title.correlation-id": "Correlation ID",
+  "cookies.consent.app.title.correlation-id": "ID de correlación",
 
   // "cookies.consent.app.description.correlation-id": "Allow us to track your session in backend logs for support/debugging purposes",
   // TODO New key - Add a translation
-  "cookies.consent.app.description.correlation-id": "Allow us to track your session in backend logs for support/debugging purposes",
+  "cookies.consent.app.description.correlation-id": "Permítanos realizar un seguimiento de su sesión en los registros del backend con fines de soporte/depuración.",
 
   // "cookies.consent.app.title.preferences": "Preferences",
   "cookies.consent.app.title.preferences": "Preferencias",
@@ -2639,7 +2639,7 @@
   "deny-request-copy.success": "Solicitud de copia de documento denegada",
 
   // "dynamic-list.load-more": "Load more",
-  "dynamic-list.load-more": "Cargar mas",
+  "dynamic-list.load-more": "Cargar más",
 
   // "dropdown.clear": "Clear selection",
   "dropdown.clear": "Borrar selección",
@@ -2841,7 +2841,7 @@
   "confirmation-modal.delete-subscription.header": "Borrar suscripción",
 
   // "confirmation-modal.delete-subscription.info": "Are you sure you want to delete subscription for \"{{ dsoName }}\"",
-  "confirmation-modal.delete-subscription.info": "Esta usted seguro que desea borrar la suscripción a \"{{ dsoName }}\"",
+  "confirmation-modal.delete-subscription.info": "Está usted seguro que desea borrar la suscripción a \"{{ dsoName }}\"",
 
   // "confirmation-modal.delete-subscription.cancel": "Cancel",
   "confirmation-modal.delete-subscription.cancel": "Cancelar",
@@ -2946,22 +2946,22 @@
   "error.validation.metadata.name.invalid-pattern": "Este campo no puede contener puntos, comas o espacios. Use preferiblemente los campos Elemento y Cualificador",
 
   // "error.validation.metadata.name.max-length": "This field may not contain more than 32 characters",
-  "error.validation.metadata.name.max-length": "Este campo no puede contener mas de 32 caracteres",
+  "error.validation.metadata.name.max-length": "Este campo no puede contener más de 32 caracteres",
 
   // "error.validation.metadata.namespace.max-length": "This field may not contain more than 256 characters",
-  "error.validation.metadata.namespace.max-length": "Este campo no puede contener mas de 256 caracteres",
+  "error.validation.metadata.namespace.max-length": "Este campo no puede contener más de 256 caracteres",
 
   // "error.validation.metadata.element.invalid-pattern": "This field cannot contain dots, commas or spaces. Please use the Qualifier field instead",
   "error.validation.metadata.element.invalid-pattern": "Este campo no puede contener puntos, comas o espacios. Use preferiblemente el campo Cualificador",
 
   // "error.validation.metadata.element.max-length": "This field may not contain more than 64 characters",
-  "error.validation.metadata.element.max-length": "Este campo no puede contener mas de 64 caracteres",
+  "error.validation.metadata.element.max-length": "Este campo no puede contener más de 64 caracteres",
 
   // "error.validation.metadata.qualifier.invalid-pattern": "This field cannot contain dots, commas or spaces",
   "error.validation.metadata.qualifier.invalid-pattern": "This field cannot contain dots, commas or spaces",
 
   // "error.validation.metadata.qualifier.max-length": "This field may not contain more than 64 characters",
-  "error.validation.metadata.qualifier.max-length": "Este campo no puede contener mas de 64 caracteres",
+  "error.validation.metadata.qualifier.max-length": "Este campo no puede contener más de 64 caracteres",
 
   // "feed.description": "Syndication feed",
   "feed.description": "Hilo de sindicación",
@@ -2980,7 +2980,7 @@
 
   // "footer.link.accessibility": "Accessibility settings",
   // TODO New key - Add a translation
-  "footer.link.accessibility": "Accessibility settings",
+  "footer.link.accessibility": "Ajustes de accesibilidad",
 
   // "footer.link.dspace": "DSpace software",
   "footer.link.dspace": "Software DSpace",
@@ -3025,7 +3025,7 @@
   "forgot-email.form.submit": "Restablecer contraseña",
 
   // "forgot-email.form.success.head": "Password reset email sent",
-  "forgot-email.form.success.head": "Se ha enviado el mensaje de restablecemieto de contraseña",
+  "forgot-email.form.success.head": "Se ha enviado el mensaje de restablecimiento de contraseña",
 
   // "forgot-email.form.success.content": "An email has been sent to {{ email }} containing a special URL and further instructions.",
   "forgot-email.form.success.content": "Se ha enviado un correo a {{ email }} que contiene una URL especial e instrucciones adicionales.",
@@ -3185,15 +3185,15 @@
 
   // "form.number-picker.label.Year": "Year",
   // TODO New key - Add a translation
-  "form.number-picker.label.Year": "Year",
+  "form.number-picker.label.Year": "Año",
 
   // "form.number-picker.label.Month": "Month",
   // TODO New key - Add a translation
-  "form.number-picker.label.Month": "Month",
+  "form.number-picker.label.Month": "Mes",
 
   // "form.number-picker.label.Day": "Day",
   // TODO New key - Add a translation
-  "form.number-picker.label.Day": "Day",
+  "form.number-picker.label.Day": "Día",
 
   // "form.repeatable.sort.tip": "Drop the item in the new position",
   "form.repeatable.sort.tip": "Suelte el ítem en la nueva posición",
@@ -3208,7 +3208,7 @@
   "grant-deny-request-copy.email.back": "Atrás",
 
   // "grant-deny-request-copy.email.message": "Optional additional message",
-  "grant-deny-request-copy.email.message": "Mensaje adicional (opcional)",
+  "grant-deny-request-copy.email.message": "Mensaje adicional opcional",
 
   // "grant-deny-request-copy.email.message.empty": "Please enter a message",
   "grant-deny-request-copy.email.message.empty": "Por favor, introduzca un mensaje",
@@ -3244,7 +3244,7 @@
   "grant-deny-request-copy.intro2": "Tras elegir una opción, le sugeriremos un texto de correo electrónico que usted puede editar.",
 
   // "grant-deny-request-copy.previous-decision": "This request was previously granted with a secure access token. You may revoke this access now to immediately invalidate the access token",
-  "grant-deny-request-copy.previous-decision": "Esta solicitud se concedió ya mediante  un token de acceso seguro. Puede revocar ahora este acceso para invalidarlo inmediatamente.",
+  "grant-deny-request-copy.previous-decision": "Esta solicitud se concedió ya mediante un token de acceso seguro. Puede revocar ahora este acceso para invalidarlo inmediatamente.",
 
   // "grant-deny-request-copy.processed": "This request has already been processed. You can use the button below to get back to the home page.",
   "grant-deny-request-copy.processed": "Esta solicitud ya fue procesada. Puede usar los botones inferiores para regresas a la página de inicio",
@@ -3368,79 +3368,79 @@
 
   // "info.accessibility-settings.breadcrumbs": "Accessibility settings",
   // TODO New key - Add a translation
-  "info.accessibility-settings.breadcrumbs": "Accessibility settings",
+  "info.accessibility-settings.breadcrumbs": "Ajustes de accesibilidad",
 
   // "info.accessibility-settings.cookie-warning": "Saving the accessibility settings is currently not possible. Either log in to save the settings in user data, or accept the 'Accessibility Settings' cookie using the 'Cookie Settings' menu at the bottom of the page. Once the cookie has been accepted, you can reload the page to remove this message.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.cookie-warning": "Saving the accessibility settings is currently not possible. Either log in to save the settings in user data, or accept the 'Accessibility Settings' cookie using the 'Cookie Settings' menu at the bottom of the page. Once the cookie has been accepted, you can reload the page to remove this message.",
+  "info.accessibility-settings.cookie-warning": "Actualmente no es posible guardar los ajustes de accesibilidad. Para guardarlos en los datos de su usuario, debe iniciar sesión o aceptar la cookie 'Ajustes de accesibilidad' desde el menú 'Configuración de cookies' situado en la parte inferior de la página. Una vez aceptada la cookie, puede recargar la página para eliminar este mensaje.",
 
   // "info.accessibility-settings.disableNotificationTimeOut.label": "Automatically close notifications after time out",
   // TODO New key - Add a translation
-  "info.accessibility-settings.disableNotificationTimeOut.label": "Automatically close notifications after time out",
+  "info.accessibility-settings.disableNotificationTimeOut.label": "Cerrar automáticamente las notificaciones tras un tiempo determinado",
 
   // "info.accessibility-settings.disableNotificationTimeOut.hint": "When this toggle is activated, notifications will close automatically after the time out passes. When deactivated, notifications will remain open until manually closed.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.disableNotificationTimeOut.hint": "When this toggle is activated, notifications will close automatically after the time out passes. When deactivated, notifications will remain open until manually closed.",
+  "info.accessibility-settings.disableNotificationTimeOut.hint": "Cuando esta opción está activada, las notificaciones se cerrarán automáticamente una vez transcurrido el tiempo establecido. Cuando está desactivada, las notificaciones permanecerán abiertas hasta que se cierren manualmente.",
 
   // "info.accessibility-settings.failed-notification": "Failed to save accessibility settings",
   // TODO New key - Add a translation
-  "info.accessibility-settings.failed-notification": "Failed to save accessibility settings",
+  "info.accessibility-settings.failed-notification": "No se han podido guardar los ajustes de accesibilidad.",
 
   // "info.accessibility-settings.invalid-form-notification": "Did not save. The form contains invalid values.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.invalid-form-notification": "Did not save. The form contains invalid values.",
+  "info.accessibility-settings.invalid-form-notification": "No se han guardado los cambios. El formulario contiene valores no válidos.",
 
   // "info.accessibility-settings.liveRegionTimeOut.label": "ARIA Live region time out (in seconds)",
   // TODO New key - Add a translation
-  "info.accessibility-settings.liveRegionTimeOut.label": "ARIA Live region time out (in seconds)",
+  "info.accessibility-settings.liveRegionTimeOut.label": "Tiempo de espera de la región viva de ARIA (en segundos)",
 
   // "info.accessibility-settings.liveRegionTimeOut.hint": "The duration after which a message in the ARIA live region disappears. ARIA live regions are not visible on the page, but provide announcements of notifications (or other actions) to screen readers.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.liveRegionTimeOut.hint": "The duration after which a message in the ARIA live region disappears. ARIA live regions are not visible on the page, but provide announcements of notifications (or other actions) to screen readers.",
+  "info.accessibility-settings.liveRegionTimeOut.hint": "Tiempo tras el cual desaparece un mensaje de la región viva de ARIA. Estas regiones no son visibles en la página, pero proporcionan anuncios de notificaciones (u otras acciones) a los lectores de pantalla.",
 
   // "info.accessibility-settings.liveRegionTimeOut.invalid": "Live region time out must be greater than 0",
   // TODO New key - Add a translation
-  "info.accessibility-settings.liveRegionTimeOut.invalid": "Live region time out must be greater than 0",
+  "info.accessibility-settings.liveRegionTimeOut.invalid": "El tiempo de espera de la región viva de ARIA debe ser superior a 0.",
 
   // "info.accessibility-settings.notificationTimeOut.label": "Notification time out (in seconds)",
   // TODO New key - Add a translation
-  "info.accessibility-settings.notificationTimeOut.label": "Notification time out (in seconds)",
+  "info.accessibility-settings.notificationTimeOut.label": "Duración de las notificaciones (en segundos)",
 
   // "info.accessibility-settings.notificationTimeOut.hint": "The duration after which a notification disappears.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.notificationTimeOut.hint": "The duration after which a notification disappears.",
+  "info.accessibility-settings.notificationTimeOut.hint": "Tiempo tras el cual desaparece una notificación.",
 
   // "info.accessibility-settings.notificationTimeOut.invalid": "Notification time out must be greater than 0",
   // TODO New key - Add a translation
-  "info.accessibility-settings.notificationTimeOut.invalid": "Notification time out must be greater than 0",
+  "info.accessibility-settings.notificationTimeOut.invalid": "La duración de las notificaciones debe ser superior a 0.",
 
   // "info.accessibility-settings.save-notification.cookie": "Successfully saved settings locally.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.save-notification.cookie": "Successfully saved settings locally.",
+  "info.accessibility-settings.save-notification.cookie": "Los ajustes se han guardado correctamente localmente.",
 
   // "info.accessibility-settings.save-notification.metadata": "Successfully saved settings on the user profile.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.save-notification.metadata": "Successfully saved settings on the user profile.",
+  "info.accessibility-settings.save-notification.metadata": "Los ajustes se han guardado correctamente en el perfil de usuario.",
 
   // "info.accessibility-settings.reset-failed": "Failed to reset. Either log in or accept the 'Accessibility Settings' cookie.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.reset-failed": "Failed to reset. Either log in or accept the 'Accessibility Settings' cookie.",
+  "info.accessibility-settings.reset-failed": "No se han podido restablecer los ajustes. Debe iniciar sesión o aceptar la cookie 'Ajustes de accesibilidad'.",
 
   // "info.accessibility-settings.reset-notification": "Successfully reset settings.",
   // TODO New key - Add a translation
-  "info.accessibility-settings.reset-notification": "Successfully reset settings.",
+  "info.accessibility-settings.reset-notification": "Los ajustes se han restablecido correctamente.",
 
   // "info.accessibility-settings.reset": "Reset accessibility settings",
   // TODO New key - Add a translation
-  "info.accessibility-settings.reset": "Reset accessibility settings",
+  "info.accessibility-settings.reset": "Restablecer los ajustes de accesibilidad",
 
   // "info.accessibility-settings.submit": "Save accessibility settings",
   // TODO New key - Add a translation
-  "info.accessibility-settings.submit": "Save accessibility settings",
+  "info.accessibility-settings.submit": "Guardar los ajustes de accesibilidad",
 
   // "info.accessibility-settings.title": "Accessibility settings",
   // TODO New key - Add a translation
-  "info.accessibility-settings.title": "Accessibility settings",
+  "info.accessibility-settings.title": "Ajustes de accesibilidad",
 
   // "info.end-user-agreement.accept": "I have read and I agree to the End User Agreement",
   "info.end-user-agreement.accept": "He leído y acepto el Acuerdo de usuario final.",
@@ -3470,13 +3470,13 @@
   "info.end-user-agreement.hosting-country": "los Estados Unidos de América",
 
   // "info.privacy.breadcrumbs": "Privacy Statement",
-  "info.privacy.breadcrumbs": "Declaracion de privacidad",
+  "info.privacy.breadcrumbs": "Declaración de privacidad",
 
   // "info.privacy.head": "Privacy Statement",
-  "info.privacy.head": "Declaracion de privacidad",
+  "info.privacy.head": "Declaración de privacidad",
 
   // "info.privacy.title": "Privacy Statement",
-  "info.privacy.title": "Declaracion de privacidad",
+  "info.privacy.title": "Declaración de privacidad",
 
   // "info.feedback.breadcrumbs": "Feedback",
   "info.feedback.breadcrumbs": "Sugerencias",
@@ -3488,13 +3488,13 @@
   "info.feedback.title": "Sugerencias",
 
   // "info.feedback.info": "Thanks for sharing your feedback about the DSpace system. Your comments are appreciated!",
-  "info.feedback.info": "Gracias por compartir sus sugerencias sobre el repositorio. ¡Tendremos en cuenta sus comentarios!",
+  "info.feedback.info": "Gracias por compartir sus sugerencias sobre el sistema DSpace. ¡Tendremos en cuenta sus comentarios!",
 
   // "info.feedback.email_help": "This address will be used to follow up on your feedback.",
   "info.feedback.email_help": "Esta dirección se usará para el seguimiento de su sugerencia.",
 
   // "info.feedback.send": "Send Feedback",
-  "info.feedback.send": "Envíar sugerencia",
+  "info.feedback.send": "Enviar sugerencia",
 
   // "info.feedback.comments": "Comments",
   "info.feedback.comments": "Comentarios",
@@ -3503,7 +3503,7 @@
   "info.feedback.email-label": "Su correo electrónico",
 
   // "info.feedback.create.success": "Feedback Sent Successfully!",
-  "info.feedback.create.success": "Envío exitoso de sugerencia",
+  "info.feedback.create.success": "¡Envío exitoso de sugerencia!",
 
   // "info.feedback.error.email.required": "A valid email address is required",
   "info.feedback.error.email.required": "se requiere una dirección válida de correo electrónico",
@@ -3543,7 +3543,7 @@
 
   // "item.badge.status": "Item status:",
   // TODO New key - Add a translation
-  "item.badge.status": "Item status:",
+  "item.badge.status": "Estado del ítem:",
 
   // "item.badge.private": "Non-discoverable",
   "item.badge.private": "Privado",
@@ -3700,7 +3700,7 @@
   "item.edit.bitstreams.upload-button": "Subir",
 
   // "item.edit.bitstreams.load-more.link": "Load more",
-  "item.edit.bitstreams.load-more.link": "Cargar mas",
+  "item.edit.bitstreams.load-more.link": "Cargar más",
 
   // "item.edit.delete.cancel": "Cancel",
   "item.edit.delete.cancel": "Cancelar",
@@ -3824,11 +3824,11 @@
 
   // "item.edit.item-mapper.notifications.add.error.forbidden.head": "Permission denied",
   // TODO New key - Add a translation
-  "item.edit.item-mapper.notifications.add.error.forbidden.head": "Permission denied",
+  "item.edit.item-mapper.notifications.add.error.forbidden.head": "Permiso denegado",
 
   // "item.edit.item-mapper.notifications.add.error.forbidden.content": "You do not have permission to map this item to a collection.",
   // TODO New key - Add a translation
-  "item.edit.item-mapper.notifications.add.error.forbidden.content": "You do not have permission to map this item to a collection.",
+  "item.edit.item-mapper.notifications.add.error.forbidden.content": "No tiene permiso para mapear este ítem a una colección.",
 
   // "item.edit.item-mapper.notifications.add.error.head": "Mapping errors",
   "item.edit.item-mapper.notifications.add.error.head": "Errores de mapeo",
@@ -3844,11 +3844,11 @@
 
   // "item.edit.item-mapper.notifications.remove.error.forbidden.head": "Permission denied",
   // TODO New key - Add a translation
-  "item.edit.item-mapper.notifications.remove.error.forbidden.head": "Permission denied",
+  "item.edit.item-mapper.notifications.remove.error.forbidden.head": "Permiso denegado",
 
   // "item.edit.item-mapper.notifications.remove.error.forbidden.content": "You do not have permission to remove this item from a collection.",
   // TODO New key - Add a translation
-  "item.edit.item-mapper.notifications.remove.error.forbidden.content": "You do not have permission to remove this item from a collection.",
+  "item.edit.item-mapper.notifications.remove.error.forbidden.content": "No tiene permiso para borrar este ítem de una colección.",
 
   // "item.edit.item-mapper.notifications.remove.error.head": "Removal of mapping errors",
   "item.edit.item-mapper.notifications.remove.error.head": "Eliminación de errores de mapeo",
@@ -4284,59 +4284,59 @@
 
   // "item.page.org-unit": "Organizational Unit",
   // TODO New key - Add a translation
-  "item.page.org-unit": "Organizational Unit",
+  "item.page.org-unit": "Unidad organizativa",
 
   // "item.page.org-units": "Organizational Units",
   // TODO New key - Add a translation
-  "item.page.org-units": "Organizational Units",
+  "item.page.org-units": "Unidades organizativas",
 
   // "item.page.project": "Research Project",
   // TODO New key - Add a translation
-  "item.page.project": "Research Project",
+  "item.page.project": "Proyecto de investigación",
 
   // "item.page.projects": "Research Projects",
   // TODO New key - Add a translation
-  "item.page.projects": "Research Projects",
+  "item.page.projects": "Proyectos de investigación",
 
   // "item.page.publication": "Publications",
   // TODO New key - Add a translation
-  "item.page.publication": "Publications",
+  "item.page.publication": "Publicaciones",
 
   // "item.page.publications": "Publications",
   // TODO New key - Add a translation
-  "item.page.publications": "Publications",
+  "item.page.publications": "Publicaciones",
 
   // "item.page.article": "Article",
   // TODO New key - Add a translation
-  "item.page.article": "Article",
+  "item.page.article": "Artículo",
 
   // "item.page.articles": "Articles",
   // TODO New key - Add a translation
-  "item.page.articles": "Articles",
+  "item.page.articles": "Artículos",
 
   // "item.page.journal": "Journal",
   // TODO New key - Add a translation
-  "item.page.journal": "Journal",
+  "item.page.journal": "Revista",
 
   // "item.page.journals": "Journals",
   // TODO New key - Add a translation
-  "item.page.journals": "Journals",
+  "item.page.journals": "Revistas",
 
   // "item.page.journal-issue": "Journal Issue",
   // TODO New key - Add a translation
-  "item.page.journal-issue": "Journal Issue",
+  "item.page.journal-issue": "Número de la revista",
 
   // "item.page.journal-issues": "Journal Issues",
   // TODO New key - Add a translation
-  "item.page.journal-issues": "Journal Issues",
+  "item.page.journal-issues": "Números de la revista",
 
   // "item.page.journal-volume": "Journal Volume",
   // TODO New key - Add a translation
-  "item.page.journal-volume": "Journal Volume",
+  "item.page.journal-volume": "Volumen de la revista",
 
   // "item.page.journal-volumes": "Journal Volumes",
   // TODO New key - Add a translation
-  "item.page.journal-volumes": "Journal Volumes",
+  "item.page.journal-volumes": "Volúmenes de la revista",
 
   // "item.page.journal-issn": "Journal ISSN",
   "item.page.journal-issn": "ISSN de la revista",
@@ -4345,7 +4345,7 @@
   "item.page.journal-title": "Título de la revista",
 
   // "item.page.publisher": "Publisher",
-  "item.page.publisher": "Editor",
+  "item.page.publisher": "Editorial",
 
   // "item.page.titleprefix": "Item: ",
   "item.page.titleprefix": "Ítem: ",
@@ -4370,22 +4370,22 @@
 
   // "item.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
   // TODO New key - Add a translation
-  "item.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
+  "item.qa-event-notification.check.notification-info.singular": "Hay {{num}} sugerencia pendiente relacionada con su cuenta",
 
   // "item.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
   // TODO New key - Add a translation
-  "item.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
+  "item.qa-event-notification.check.notification-info.plural": "Hay {{num}} sugerencias pendientes relacionadas con su cuenta",
 
   // "item.qa-event-notification-info.check.button": "View",
   "item.qa-event-notification-info.check.button": "Ver",
 
   // "mydspace.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
   // TODO New key - Add a translation
-  "mydspace.qa-event-notification.check.notification-info.singular": "There is {{num}} pending suggestion related to your account",
+  "mydspace.qa-event-notification.check.notification-info.singular": "Hay {{num}} sugerencia pendiente relacionada con su cuenta",
 
   // "mydspace.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
   // TODO New key - Add a translation
-  "mydspace.qa-event-notification.check.notification-info.plural": "There are {{num}} pending suggestions related to your account",
+  "mydspace.qa-event-notification.check.notification-info.plural": "Hay {{num}} sugerencias pendientes relacionadas con su cuenta",
 
   // "mydspace.qa-event-notification-info.check.button": "View",
   "mydspace.qa-event-notification-info.check.button": "Ver",
@@ -4449,7 +4449,7 @@
 
   // "item.page.authors": "Authors",
   // TODO New key - Add a translation
-  "item.page.authors": "Authors",
+  "item.page.authors": "Autores",
 
   // "item.page.citation": "Citation",
   "item.page.citation": "Citación",
@@ -4507,11 +4507,11 @@
 
   // "item.page.orcid-ico": "ORCID icon",
   // TODO New key - Add a translation
-  "item.page.orcid-ico": "ORCID icon",
+  "item.page.orcid-ico": "Icono ORCID",
 
   // "item.page.orcid-profile": "ORCID Profile",
   // TODO New key - Add a translation
-  "item.page.orcid-profile": "ORCID Profile",
+  "item.page.orcid-profile": "Perfil ORCID",
 
   // "item.page.person.search.title": "Articles by this author",
   "item.page.person.search.title": "Ítems de este autor/a",
@@ -4629,15 +4629,15 @@
 
   // "item.preview.dc.relation.hasversion": "Has version",
   // TODO New key - Add a translation
-  "item.preview.dc.relation.hasversion": "Has version",
+  "item.preview.dc.relation.hasversion": "Tiene una versión",
 
   // "item.preview.dc.relation.ispartofseries": "Is part of series",
   // TODO New key - Add a translation
-  "item.preview.dc.relation.ispartofseries": "Is part of series",
+  "item.preview.dc.relation.ispartofseries": "Forma parte de una serie",
 
   // "item.preview.dc.rights": "Rights",
   // TODO New key - Add a translation
-  "item.preview.dc.rights": "Rights",
+  "item.preview.dc.rights": "Derechos",
 
   // "item.preview.dc.identifier.other": "Other Identifier",
   // TODO Source message changed - Revise the translation
@@ -4659,7 +4659,7 @@
   "item.preview.dc.identifier.doi": "DOI",
 
   // "item.preview.dc.publisher": "Publisher:",
-  "item.preview.dc.publisher": "Editor:",
+  "item.preview.dc.publisher": "Editorial:",
 
   // "item.preview.person.familyName": "Surname:",
   "item.preview.person.familyName": "Apellido:",
@@ -5050,7 +5050,7 @@
   "journal.page.issn": "ISSN",
 
   // "journal.page.publisher": "Publisher",
-  "journal.page.publisher": "Editor",
+  "journal.page.publisher": "Editorial",
 
   // "journal.page.options": "Options",
   "journal.page.options": "Opciones",
@@ -5305,7 +5305,7 @@
   "menu.section.browse_community_by_issue_date": "Por fecha de publicación",
 
   // "menu.section.browse_community_by_title": "By Title",
-  "menu.section.browse_community_by_title": "Por titulo",
+  "menu.section.browse_community_by_title": "Por título",
 
   // "menu.section.browse_global": "All of DSpace",
   "menu.section.browse_global": "Todo DSpace",
@@ -5326,7 +5326,7 @@
   "menu.section.browse_global_by_nsi": "Por Norwegian Science Index",
 
   // "menu.section.browse_global_by_title": "By Title",
-  "menu.section.browse_global_by_title": "Por titulo",
+  "menu.section.browse_global_by_title": "Por título",
 
   // "menu.section.browse_global_communities_and_collections": "Communities & Collections",
   "menu.section.browse_global_communities_and_collections": "Comunidades",
@@ -5615,7 +5615,7 @@
 
   // "mydspace.status": "My DSpace status:",
   // TODO New key - Add a translation
-  "mydspace.status": "My DSpace status:",
+  "mydspace.status": "Estado de Mi DSpace:",
 
   // "mydspace.status.mydspaceArchived": "Archived",
   "mydspace.status.mydspaceArchived": "Archivado",
@@ -5715,7 +5715,7 @@
 
   // "listelement.badge.dso-type": "Item type:",
   // TODO New key - Add a translation
-  "listelement.badge.dso-type": "Item type:",
+  "listelement.badge.dso-type": "Tipo de ítem:",
 
   // "none.listelement.badge": "Item",
   "none.listelement.badge": "Ítem",
@@ -6076,7 +6076,7 @@
 
   // "process.new.parameter.integer.required": "Parameter value is required",
   // TODO New key - Add a translation
-  "process.new.parameter.integer.required": "Parameter value is required",
+  "process.new.parameter.integer.required": "Se requiere el valor del parámetro",
 
   // "process.new.parameter.string.required": "Parameter value is required",
   "process.new.parameter.string.required": "Se requiere el valor del parámetro",
@@ -6103,7 +6103,7 @@
   "process.new.notification.error.content": "Se produjo un error al crear este proceso.",
 
   // "process.new.notification.error.max-upload.content": "The file exceeds the maximum upload size",
-  "process.new.notification.error.max-upload.content": "El fichero sobrepasa el límte máximo de subida",
+  "process.new.notification.error.max-upload.content": "El fichero sobrepasa el límite máximo de subida",
 
   // "process.new.header": "Create a new process",
   "process.new.header": "Crea un nuevo proceso",
@@ -6270,7 +6270,7 @@
 
   // "process.bulk.delete.error.body": "The process with ID {{processId}} could not be deleted. The remaining processes will continue being deleted.",
   // TODO Source message changed - Revise the translation
-  "process.bulk.delete.error.body": "No se pudo eliminar el proceso con ID {{processId}}. El resto de procesos seguirán eliminándose. ",
+  "process.bulk.delete.error.body": "No se pudo eliminar el proceso con ID {{processId}}. El resto de procesos seguirán eliminándose.",
 
   // "process.bulk.delete.success": "{{count}} process(es) have been successfully deleted",
   // TODO Source message changed - Revise the translation
@@ -6281,15 +6281,15 @@
 
   // "profile.card.accessibility.content": "Accessibility settings can be configured on the accessibility settings page.",
   // TODO New key - Add a translation
-  "profile.card.accessibility.content": "Accessibility settings can be configured on the accessibility settings page.",
+  "profile.card.accessibility.content": "Los ajustes de accesibilidad se pueden configurar en la página de ajustes de accesibilidad.",
 
   // "profile.card.accessibility.header": "Accessibility",
   // TODO New key - Add a translation
-  "profile.card.accessibility.header": "Accessibility",
+  "profile.card.accessibility.header": "Accesibilidad",
 
   // "profile.card.accessibility.link": "Go to Accessibility Settings Page",
   // TODO New key - Add a translation
-  "profile.card.accessibility.link": "Go to Accessibility Settings Page",
+  "profile.card.accessibility.link": "Ir a la página de Ajustes de accesibilidad",
 
   // "profile.card.identify": "Identify",
   "profile.card.identify": "Identidad",
@@ -6433,7 +6433,7 @@
   "publication.page.journal-title": "Título de la revista",
 
   // "publication.page.publisher": "Publisher",
-  "publication.page.publisher": "Editor",
+  "publication.page.publisher": "Editorial",
 
   // "publication.page.options": "Options",
   "publication.page.options": "Opciones",
@@ -6698,107 +6698,107 @@
 
   // "relationships.Publication.isAuthorOfPublication.Person": "Authors (persons)",
   // TODO New key - Add a translation
-  "relationships.Publication.isAuthorOfPublication.Person": "Authors (persons)",
+  "relationships.Publication.isAuthorOfPublication.Person": "Autores (personas)",
 
   // "relationships.Publication.isProjectOfPublication.Project": "Research Projects",
   // TODO New key - Add a translation
-  "relationships.Publication.isProjectOfPublication.Project": "Research Projects",
+  "relationships.Publication.isProjectOfPublication.Project": "Proyectos de investigación",
 
   // "relationships.Publication.isOrgUnitOfPublication.OrgUnit": "Organizational Units",
   // TODO New key - Add a translation
-  "relationships.Publication.isOrgUnitOfPublication.OrgUnit": "Organizational Units",
+  "relationships.Publication.isOrgUnitOfPublication.OrgUnit": "Unidades organizativas",
 
   // "relationships.Publication.isAuthorOfPublication.OrgUnit": "Authors (organizational units)",
   // TODO New key - Add a translation
-  "relationships.Publication.isAuthorOfPublication.OrgUnit": "Authors (organizational units)",
+  "relationships.Publication.isAuthorOfPublication.OrgUnit": "Autores (unidades organizativas)",
 
   // "relationships.Publication.isJournalIssueOfPublication.JournalIssue": "Journal Issue",
   // TODO New key - Add a translation
-  "relationships.Publication.isJournalIssueOfPublication.JournalIssue": "Journal Issue",
+  "relationships.Publication.isJournalIssueOfPublication.JournalIssue": "Número de la revista",
 
   // "relationships.Publication.isContributorOfPublication.Person": "Contributor",
   // TODO New key - Add a translation
-  "relationships.Publication.isContributorOfPublication.Person": "Contributor",
+  "relationships.Publication.isContributorOfPublication.Person": "Colaborador",
 
   // "relationships.Publication.isContributorOfPublication.OrgUnit": "Contributor (organizational units)",
   // TODO New key - Add a translation
-  "relationships.Publication.isContributorOfPublication.OrgUnit": "Contributor (organizational units)",
+  "relationships.Publication.isContributorOfPublication.OrgUnit": "Colaborador (unidades organizativas)",
 
   // "relationships.Person.isPublicationOfAuthor.Publication": "Publications",
   // TODO New key - Add a translation
-  "relationships.Person.isPublicationOfAuthor.Publication": "Publications",
+  "relationships.Person.isPublicationOfAuthor.Publication": "Publicaciones",
 
   // "relationships.Person.isProjectOfPerson.Project": "Research Projects",
   // TODO New key - Add a translation
-  "relationships.Person.isProjectOfPerson.Project": "Research Projects",
+  "relationships.Person.isProjectOfPerson.Project": "Proyectos de investigación",
 
   // "relationships.Person.isOrgUnitOfPerson.OrgUnit": "Organizational Units",
   // TODO New key - Add a translation
-  "relationships.Person.isOrgUnitOfPerson.OrgUnit": "Organizational Units",
+  "relationships.Person.isOrgUnitOfPerson.OrgUnit": "Unidades organizativas",
 
   // "relationships.Person.isPublicationOfContributor.Publication": "Publications (contributor to)",
   // TODO New key - Add a translation
-  "relationships.Person.isPublicationOfContributor.Publication": "Publications (contributor to)",
+  "relationships.Person.isPublicationOfContributor.Publication": "Publicaciones (en las que ha colaborado)",
 
   // "relationships.Project.isPublicationOfProject.Publication": "Publications",
   // TODO New key - Add a translation
-  "relationships.Project.isPublicationOfProject.Publication": "Publications",
+  "relationships.Project.isPublicationOfProject.Publication": "Publicaciones",
 
   // "relationships.Project.isPersonOfProject.Person": "Authors",
   // TODO New key - Add a translation
-  "relationships.Project.isPersonOfProject.Person": "Authors",
+  "relationships.Project.isPersonOfProject.Person": "Autores",
 
   // "relationships.Project.isOrgUnitOfProject.OrgUnit": "Organizational Units",
   // TODO New key - Add a translation
-  "relationships.Project.isOrgUnitOfProject.OrgUnit": "Organizational Units",
+  "relationships.Project.isOrgUnitOfProject.OrgUnit": "Unidades organizativas",
 
   // "relationships.Project.isFundingAgencyOfProject.OrgUnit": "Funder",
   // TODO New key - Add a translation
-  "relationships.Project.isFundingAgencyOfProject.OrgUnit": "Funder",
+  "relationships.Project.isFundingAgencyOfProject.OrgUnit": "Financiador",
 
   // "relationships.OrgUnit.isPublicationOfOrgUnit.Publication": "Organisation Publications",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isPublicationOfOrgUnit.Publication": "Organisation Publications",
+  "relationships.OrgUnit.isPublicationOfOrgUnit.Publication": "Publicaciones de la organización",
 
   // "relationships.OrgUnit.isPersonOfOrgUnit.Person": "Authors",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isPersonOfOrgUnit.Person": "Authors",
+  "relationships.OrgUnit.isPersonOfOrgUnit.Person": "Autores",
 
   // "relationships.OrgUnit.isProjectOfOrgUnit.Project": "Research Projects",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isProjectOfOrgUnit.Project": "Research Projects",
+  "relationships.OrgUnit.isProjectOfOrgUnit.Project": "Proyectos de investigación",
 
   // "relationships.OrgUnit.isPublicationOfAuthor.Publication": "Authored Publications",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isPublicationOfAuthor.Publication": "Authored Publications",
+  "relationships.OrgUnit.isPublicationOfAuthor.Publication": "Publicaciones de su autoría",
 
   // "relationships.OrgUnit.isPublicationOfContributor.Publication": "Publications (contributor to)",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isPublicationOfContributor.Publication": "Publications (contributor to)",
+  "relationships.OrgUnit.isPublicationOfContributor.Publication": "Publicaciones (en las que ha colaborado)",
 
   // "relationships.OrgUnit.isProjectOfFundingAgency.Project": "Research Projects (funder of)",
   // TODO New key - Add a translation
-  "relationships.OrgUnit.isProjectOfFundingAgency.Project": "Research Projects (funder of)",
+  "relationships.OrgUnit.isProjectOfFundingAgency.Project": "Proyectos de investigación (que financia)",
 
   // "relationships.JournalIssue.isJournalVolumeOfIssue.JournalVolume": "Journal Volume",
   // TODO New key - Add a translation
-  "relationships.JournalIssue.isJournalVolumeOfIssue.JournalVolume": "Journal Volume",
+  "relationships.JournalIssue.isJournalVolumeOfIssue.JournalVolume": "Volumen de la revista",
 
   // "relationships.JournalIssue.isPublicationOfJournalIssue.Publication": "Publications",
   // TODO New key - Add a translation
-  "relationships.JournalIssue.isPublicationOfJournalIssue.Publication": "Publications",
+  "relationships.JournalIssue.isPublicationOfJournalIssue.Publication": "Publicaciones",
 
   // "relationships.JournalVolume.isJournalOfVolume.Journal": "Journals",
   // TODO New key - Add a translation
-  "relationships.JournalVolume.isJournalOfVolume.Journal": "Journals",
+  "relationships.JournalVolume.isJournalOfVolume.Journal": "Revistas",
 
   // "relationships.JournalVolume.isIssueOfJournalVolume.JournalIssue": "Journal Issue",
   // TODO New key - Add a translation
-  "relationships.JournalVolume.isIssueOfJournalVolume.JournalIssue": "Journal Issue",
+  "relationships.JournalVolume.isIssueOfJournalVolume.JournalIssue": "Número de la revista",
 
   // "relationships.Journal.isVolumeOfJournal.JournalVolume": "Journal Volume",
   // TODO New key - Add a translation
-  "relationships.Journal.isVolumeOfJournal.JournalVolume": "Journal Volume",
+  "relationships.Journal.isVolumeOfJournal.JournalVolume": "Volumen de la revista",
 
   // "repository.image.logo": "Repository logo",
   "repository.image.logo": "Logotipo del repositorio",
@@ -7141,11 +7141,11 @@
 
   // "search.filters.filter.creativeDatePublished.min.label": "Start",
   // TODO New key - Add a translation
-  "search.filters.filter.creativeDatePublished.min.label": "Start",
+  "search.filters.filter.creativeDatePublished.min.label": "Comienzo",
 
   // "search.filters.filter.creativeDatePublished.max.label": "End",
   // TODO New key - Add a translation
-  "search.filters.filter.creativeDatePublished.max.label": "End",
+  "search.filters.filter.creativeDatePublished.max.label": "Fin",
 
   // "search.filters.filter.creativeWorkEditor.head": "Editor",
   "search.filters.filter.creativeWorkEditor.head": "Editor",
@@ -7166,13 +7166,13 @@
   "search.filters.filter.creativeWorkKeywords.label": "Búsqueda de Materias",
 
   // "search.filters.filter.creativeWorkPublisher.head": "Publisher",
-  "search.filters.filter.creativeWorkPublisher.head": "Editor",
+  "search.filters.filter.creativeWorkPublisher.head": "Editorial",
 
   // "search.filters.filter.creativeWorkPublisher.placeholder": "Publisher",
-  "search.filters.filter.creativeWorkPublisher.placeholder": "Editor",
+  "search.filters.filter.creativeWorkPublisher.placeholder": "Editorial",
 
   // "search.filters.filter.creativeWorkPublisher.label": "Search publisher",
-  "search.filters.filter.creativeWorkPublisher.label": "Búsqueda de Editor",
+  "search.filters.filter.creativeWorkPublisher.label": "Búsqueda de Editorial",
 
   // "search.filters.filter.dateIssued.head": "Date",
   "search.filters.filter.dateIssued.head": "Fecha",
@@ -7314,11 +7314,11 @@
 
   // "search.filters.filter.organizationFoundingDate.min.label": "Start",
   // TODO New key - Add a translation
-  "search.filters.filter.organizationFoundingDate.min.label": "Start",
+  "search.filters.filter.organizationFoundingDate.min.label": "Comienzo",
 
   // "search.filters.filter.organizationFoundingDate.max.label": "End",
   // TODO New key - Add a translation
-  "search.filters.filter.organizationFoundingDate.max.label": "End",
+  "search.filters.filter.organizationFoundingDate.max.label": "Fin",
 
   // "search.filters.filter.scope.head": "Scope",
   "search.filters.filter.scope.head": "Alcance",
@@ -7708,7 +7708,7 @@
   "submission.import-external.title.JournalVolume": "Importar un volumen de revista desde una fuente externa",
 
   // "submission.import-external.title.OrgUnit": "Import a publisher from an external source",
-  "submission.import-external.title.OrgUnit": "Importar editor desde una fuente externa",
+  "submission.import-external.title.OrgUnit": "Importar editorial desde una fuente externa",
 
   // "submission.import-external.title.Person": "Import a person from an external source",
   "submission.import-external.title.Person": "Importar personas desde una fuente externa",
@@ -7723,7 +7723,7 @@
   "submission.import-external.title.none": "Importar metadatos desde una fuente externa",
 
   // "submission.import-external.page.hint": "Enter a query above to find items from the web to import in to DSpace.",
-  "submission.import-external.page.hint": "Introduzca una consulta arriba para buscar í de la web para importarlos a DSpace.",
+  "submission.import-external.page.hint": "Introduzca una consulta arriba para buscar ítems de la web para importarlos a DSpace.",
 
   // "submission.import-external.back-to-my-dspace": "Back to MyDSpace",
   "submission.import-external.back-to-my-dspace": "Volver a Mi DSpace",
@@ -7783,13 +7783,13 @@
   "submission.import-external.source.loading": "Cargando ...",
 
   // "submission.import-external.source.opfJournal": "Jisc Open policy finder Journals",
-  "submission.import-external.source.opfJournal": "Revistas SHERPA",
+  "submission.import-external.source.opfJournal": "Revistas Jisc Open Policy Finder",
 
   // "submission.import-external.source.opfJournalIssn": "Jisc Open policy finder Journals by ISSN",
-  "submission.import-external.source.opfJournalIssn": "Revistas SHERPA por ISSN",
+  "submission.import-external.source.opfJournalIssn": "Revistas Jisc Open Policy Finder por ISSN",
 
   // "submission.import-external.source.opfPublisher": "Jisc Open policy finder Publishers",
-  "submission.import-external.source.opfPublisher": "Editores SHERPA",
+  "submission.import-external.source.opfPublisher": "Editoriales Jisc Open Policy Finder",
 
   // "submission.import-external.source.openaire": "OpenAIRE Search by Authors",
   "submission.import-external.source.openaire": "Búsqueda de OpenAIRE por autores/as",
@@ -7972,10 +7972,10 @@
   "submission.sections.describe.relationship-lookup.external-source.import-modal.head.openaireFunding": "Importando desde OpenAIRE",
 
   // "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscJournal": "Importing from Jisc Open policy finder Journal",
-  "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscJournal": "Importar desde Sherpa Journal",
+  "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscJournal": "Importar desde Revista Jisc Open Policy Finder",
 
   // "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscPublisher": "Importing from Jisc Open policy finder Publisher",
-  "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscPublisher": "Importar desde Sherpa Publisher",
+  "submission.sections.describe.relationship-lookup.external-source.import-modal.head.jiscPublisher": "Importar desde Editorial Jisc Open Policy Finder",
 
   // "submission.sections.describe.relationship-lookup.external-source.import-modal.head.pubmed": "Importing from PubMed",
   "submission.sections.describe.relationship-lookup.external-source.import-modal.head.pubmed": "Importar desde PubMed",
@@ -8086,11 +8086,11 @@
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalIssueOfPublication": "Números de revista locales ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.JournalIssue": "Local Journal Issues ({{ count }})",
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.JournalIssue": "Números de revista locales  ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.JournalIssue": "Números de revista locales ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalVolumeOfIssue": "Local Journal Volumes ({{ count }})",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalVolumeOfIssue": "Local Journal Volumes ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalVolumeOfIssue": "Volúmenes de revista locales ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalVolumeOfPublication": "Local Journal Volumes ({{ count }})",
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isJournalVolumeOfPublication": "Volúmenes de revista locales ({{ count }})",
@@ -8099,10 +8099,10 @@
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.JournalVolume": "Volúmenes de revista locales ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournal": "Jisc Open policy finder Journals ({{ count }})",
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournal": "Revistas Sherpa ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournal": "Revistas Jisc Open Policy Finder ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscPublisher": "Jisc Open policy finder Publishers ({{ count }})",
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscPublisher": "Editores Sherpa ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscPublisher": "Editoriales Jisc Open Policy Finder ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.orcid": "ORCID ({{ count }})",
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.orcid": "ORCID ({{ count }})",
@@ -8138,7 +8138,7 @@
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.openaireFunding": "Búsqueda por financiador OpenAIRE ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournalIssn": "Jisc Open policy finder Journals by ISSN ({{ count }})",
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournalIssn": "Revistas Sherpa por ISSN ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.jiscJournalIssn": "Revistas Jisc Open Policy Finder por ISSN ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPerson": "OpenAlex ({{ count }})",
   // TODO New key - Add a translation
@@ -8146,19 +8146,19 @@
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexInstitution": "OpenAlex Search by Institution ({{ count }})",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexInstitution": "OpenAlex Search by Institution ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexInstitution": "Búsqueda OpenAlex por Institución ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPublisher": "OpenAlex Search by Publisher ({{ count }})",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPublisher": "OpenAlex Search by Publisher ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexPublisher": "Búsqueda OpenAlex por Editorial ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexFunder": "OpenAlex Search by Funder ({{ count }})",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexFunder": "OpenAlex Search by Funder ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.openalexFunder": "Búsqueda OpenAlex por Financiador ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.dataciteProject": "DataCite Search by Project ({{ count }})",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.dataciteProject": "DataCite Search by Project ({{ count }})",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.dataciteProject": "Búsqueda DataCite por Proyecto ({{ count }})",
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.isFundingAgencyOfPublication": "Search for Funding Agencies",
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isFundingAgencyOfPublication": "Búsqueda de agencias de financiación",
@@ -8183,7 +8183,7 @@
 
   // "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open policy finder of Journal",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open policy finder of Journal",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.opfJournal": "Jisc Open Policy Finder de la Revista",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.isProjectOfPublication": "Project",
   "submission.sections.describe.relationship-lookup.selection-tab.title.isProjectOfPublication": "Proyecto",
@@ -8196,7 +8196,7 @@
 
   // "submission.sections.describe.relationship-lookup.title.isPersonOfProject": "Person of the Project",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.title.isPersonOfProject": "Person of the Project",
+  "submission.sections.describe.relationship-lookup.title.isPersonOfProject": "Persona del Proyecto",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.search-form.placeholder": "Search...",
   "submission.sections.describe.relationship-lookup.selection-tab.search-form.placeholder": "Buscar...",
@@ -8215,7 +8215,7 @@
 
   // "submission.sections.describe.relationship-lookup.title.isJournalVolumeOfIssue": "Journal Volumes",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.title.isJournalVolumeOfIssue": "Journal Volumes",
+  "submission.sections.describe.relationship-lookup.title.isJournalVolumeOfIssue": "Volúmenes de la revista",
 
   // "submission.sections.describe.relationship-lookup.title.isJournalVolumeOfPublication": "Journal Volumes",
   "submission.sections.describe.relationship-lookup.title.isJournalVolumeOfPublication": "Volúmenes de la revista",
@@ -8282,7 +8282,7 @@
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.isJournalVolumeOfIssue": "Selected Journal Volume",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.isJournalVolumeOfIssue": "Selected Journal Volume",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.isJournalVolumeOfIssue": "Volumen de revista seleccionada",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.isJournalVolumeOfPublication": "Selected Journal Volume",
   "submission.sections.describe.relationship-lookup.selection-tab.title.isJournalVolumeOfPublication": "Volumen de revista seleccionada",
@@ -8376,27 +8376,27 @@
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPerson": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPerson": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPerson": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.openalexInstitution": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexInstitution": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexInstitution": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPublisher": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPublisher": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexPublisher": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.openalexFunder": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexFunder": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.openalexFunder": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.dataciteProject": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.dataciteProject": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.dataciteProject": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Search Results",
   // TODO New key - Add a translation
-  "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Search Results",
+  "submission.sections.describe.relationship-lookup.selection-tab.title.opfJournal": "Resultados de la búsqueda",
 
   // "submission.sections.describe.relationship-lookup.selection-tab.title": "Search Results",
   "submission.sections.describe.relationship-lookup.selection-tab.title": "Resultados de la búsqueda",
@@ -8646,7 +8646,7 @@
   "submission.sections.upload.header.policy.default.withlist": "Tenga en cuenta que los archivos cargados en la colección {{ collectionName }} serán accesibles, además de lo que se decida explícitamente para el fichero, para los siguientes grupos:",
 
   // "submission.sections.upload.info": "Here you will find all the files currently in the item. You can update the file metadata and access conditions or <strong>upload additional files by dragging & dropping them anywhere on the page.</strong>",
-  "submission.sections.upload.info": "Aquí encontrará todos los archivos que se encuentran actualmente en el ítem.  Puede actualizar los metadatos del fichero y las condiciones de acceso e <strong> incluir ficheros adicionales simplemente arrastrando-y-soltando en cualquier lugar de la página</strong>",
+  "submission.sections.upload.info": "Aquí encontrará todos los archivos que se encuentran actualmente en el ítem. Puede actualizar los metadatos del fichero y las condiciones de acceso o <strong>incluir ficheros adicionales simplemente arrastrando-y-soltando en cualquier lugar de la página</strong>",
 
   // "submission.sections.upload.no-entry": "No",
   "submission.sections.upload.no-entry": "No",
@@ -8745,7 +8745,7 @@
   "submission.sections.jisc.publication.information.url": "URL",
 
   // "submission.sections.jisc.publication.information.publishers": "Publisher",
-  "submission.sections.jisc.publication.information.publishers": "Editor",
+  "submission.sections.jisc.publication.information.publishers": "Editorial",
 
   // "submission.sections.jisc.publication.information.romeoPub": "Romeo Pub",
   "submission.sections.jisc.publication.information.romeoPub": "Romeo Pub",
@@ -8757,10 +8757,10 @@
   "submission.sections.jisc.publisher.policy": "Política editorial",
 
   // "submission.sections.jisc.publisher.policy.description": "The below information was found via Jisc Open policy finder. Based on the policies of your publisher, it provides advice regarding whether an embargo may be necessary and/or which files you are allowed to upload. If you have questions, please contact your site administrator via the feedback form in the footer.",
-  "submission.sections.jisc.publisher.policy.description": "La siguiente informacióm se encontró vía Open Policy Finder. En base a esas políticas, se proporcionan consejos sobre las necesidad de un embargo y de aquellos ficheros que puede utilizar. Si tiene dudas, por favor, contacte con el administrador del repositorio mediante el formulario de sugerencias.",
+  "submission.sections.jisc.publisher.policy.description": "La siguiente información se encontró vía Jisc Open Policy Finder. En base a esas políticas, se proporcionan consejos sobre las necesidad de un embargo y de aquellos ficheros que puede utilizar. Si tiene dudas, por favor, contacte con el administrador del repositorio mediante el formulario de sugerencias del footer.",
 
   // "submission.sections.jisc.publisher.policy.openaccess": "Open Access pathways permitted by this journal's policy are listed below by article version. Click on a pathway for a more detailed view",
-  "submission.sections.jisc.publisher.policy.openaccess": "Los caminos hacia el Acceso Abierto que esta revista permite se relacionan, por versión de artículo, abajo. Pulse en un camino para una visión mas detallada",
+  "submission.sections.jisc.publisher.policy.openaccess": "Los caminos hacia el Acceso Abierto que esta revista permite se relacionan, por versión de artículo, abajo. Pulse en un camino para una visión más detallada",
 
   // "submission.sections.jisc.publisher.policy.more.information": "For more information, please see the following links:",
   "submission.sections.jisc.publisher.policy.more.information": "Para más información, por favor, siga los siguientes enlaces:",
@@ -8781,7 +8781,7 @@
   "submission.sections.jisc.publisher.policy.license": "Licencia",
 
   // "submission.sections.jisc.publisher.policy.prerequisites": "Prerequisites",
-  "submission.sections.jisc.publisher.policy.prerequisites": "Prerequisitos",
+  "submission.sections.jisc.publisher.policy.prerequisites": "Prerrequisitos",
 
   // "submission.sections.jisc.publisher.policy.location": "Location",
   "submission.sections.jisc.publisher.policy.location": "Lugar",
@@ -8808,7 +8808,7 @@
   "submission.sections.jisc.record.information.uri": "URI",
 
   // "submission.sections.jisc.error.message": "There was an error retrieving Jisc Open policy finder information",
-  "submission.sections.jisc.error.message": "Hubo un error recuperando la información de Sherpa",
+  "submission.sections.jisc.error.message": "Hubo un error recuperando la información de Jisc Open Policy Finder",
 
   // "submission.submit.breadcrumbs": "New submission",
   "submission.submit.breadcrumbs": "Nuevo envío",
@@ -8881,7 +8881,7 @@
 
   // "submission.workflow.tasks.claimed.reject_help": "If you have reviewed the item and found it is <strong>not</strong> suitable for inclusion in the collection, select \"Reject\". You will then be asked to enter a message indicating why the item is unsuitable, and whether the submitter should change something and resubmit.",
   // TODO Source message changed - Revise the translation
-  "submission.workflow.tasks.claimed.reject_help": "Si ha revisado el ítem y ha encontrado que <strong> no </strong> es adecuado para su inclusión en la colección, seleccione \"Rechazar\". Luego, se le pedirá que introduzca un mensaje que indique por qué el ítem no es adecuado y si el remitente debe cambiar algo y volver a enviarlo.",
+  "submission.workflow.tasks.claimed.reject_help": "Si ha revisado el ítem y ha encontrado que <strong>no</strong> es adecuado para su inclusión en la colección, seleccione \"Rechazar\". Luego, se le pedirá que introduzca un mensaje que indique por qué el ítem no es adecuado y si el remitente debe cambiar algo y volver a enviarlo.",
 
   // "submission.workflow.tasks.claimed.return": "Return to pool",
   "submission.workflow.tasks.claimed.return": "Devolver al pool",
@@ -8957,7 +8957,7 @@
 
   // "subscriptions.unsubscribe": "Unsubscribe",
   // TODO New key - Add a translation
-  "subscriptions.unsubscribe": "Unsubscribe",
+  "subscriptions.unsubscribe": "Darse de baja",
 
   // "subscriptions.modal.title": "Subscriptions",
   "subscriptions.modal.title": "Suscripciones",
@@ -9323,10 +9323,10 @@
   "researcher.profile.status": "Estado:",
 
   // "researcherprofile.claim.not-authorized": "You are not authorized to claim this item. For more details contact the administrator(s).",
-  "researcherprofile.claim.not-authorized": "No está autorizado pare reclamar este ítem. Contacte con el administrador para mas detalles.",
+  "researcherprofile.claim.not-authorized": "No está autorizado pare reclamar este ítem. Contacte con el administrador para más detalles.",
 
   // "researcherprofile.error.claim.body": "An error occurred while claiming the profile, please try again later",
-  "researcherprofile.error.claim.body": "Hubo un error reclamando el perfil, por favor, inténtelo mas tarde",
+  "researcherprofile.error.claim.body": "Hubo un error reclamando el perfil, por favor, inténtelo más tarde",
 
   // "researcherprofile.error.claim.title": "Error",
   "researcherprofile.error.claim.title": "Error",
@@ -9371,7 +9371,7 @@
   "person.page.orcid.missing-authorizations-message": "Faltan las siguientes autorizaciones:",
 
   // "person.page.orcid.no-missing-authorizations-message": "Great! This box is empty, so you have granted all access rights to use all functions offers by your institution.",
-  "person.page.orcid.no-missing-authorizations-message": "¡Perfecto! esta caja está vacía, por lo que usted ha concedido todos los permisos de acceso para todas las funciones que usa su institución.",
+  "person.page.orcid.no-missing-authorizations-message": "¡Perfecto! Esta caja está vacía, por lo que usted ha concedido todos los permisos de acceso para todas las funciones que usa su institución.",
 
   // "person.page.orcid.no-orcid-message": "No ORCID iD associated yet. By clicking on the button below it is possible to link this profile with an ORCID account.",
   "person.page.orcid.no-orcid-message": "Aun no está asociado con un ORCID iD. Al pulsar en el botón inferior puede enlazar este perfil con una cuenta ORCID.",
@@ -9521,7 +9521,7 @@
   "person.page.orcid.sync-queue.send.unauthorized-error.content": "Pulse <a href='{{orcid}}'>aquí</a> para conceder de nuevo los permisos requeridos. Si el problema continuase, contacte con el administrador",
 
   // "person.page.orcid.sync-queue.send.bad-request-error": "The submission to ORCID failed because the resource sent to ORCID registry is not valid",
-  "person.page.orcid.sync-queue.send.bad-request-error": "El envío a ORCID falló debido a que el recurso que se envión no era válido",
+  "person.page.orcid.sync-queue.send.bad-request-error": "El envío a ORCID falló debido a que el recurso que se envió no era válido",
 
   // "person.page.orcid.sync-queue.send.error": "The submission to ORCID failed",
   "person.page.orcid.sync-queue.send.error": "Falló el envío a ORCID",
@@ -9794,7 +9794,7 @@
   "access-control-execute": "Ejecutar",
 
   // "access-control-add-more": "Add more",
-  "access-control-add-more": "Añadir mas",
+  "access-control-add-more": "Añadir más",
 
   // "access-control-remove": "Remove access condition",
   "access-control-remove": "Eliminar condición de acceso",
@@ -10265,19 +10265,19 @@
 
   // "request-status-alert-box.accepted": "The requested {{ offerType }} for <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> has been taken in charge.",
   // TODO Source message changed - Revise the translation
-  "request-status-alert-box.accepted": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'> {{ serviceName }}  </a> ha sido aceptada.",
+  "request-status-alert-box.accepted": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> ha sido aceptada.",
 
   // "request-status-alert-box.rejected": "The requested {{ offerType }} for <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> has been rejected.",
   // TODO Source message changed - Revise the translation
-  "request-status-alert-box.rejected": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'> {{ serviceName }}  </a> ha sido rechazada.",
+  "request-status-alert-box.rejected": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> ha sido rechazada.",
 
   // "request-status-alert-box.tentative_rejected": "The requested {{ offerType }} for <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> has been tentatively rejected. Revisions are required",
   // TODO Source message changed - Revise the translation
-  "request-status-alert-box.tentative_rejected": "La solicitud de {{{ offerType }} para <a href='{{serviceUrl}}' target='_blank'> {{ serviceName }}  </a> ha sido rechazada provisionalmente. Se requieren revisiones.",
+  "request-status-alert-box.tentative_rejected": "La solicitud de {{{ offerType }} para <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> ha sido rechazada provisionalmente. Se requieren revisiones.",
 
   // "request-status-alert-box.requested": "The requested {{ offerType }} for <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> is pending.",
   // TODO Source message changed - Revise the translation
-  "request-status-alert-box.requested": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'> {{ serviceName }}  </a> está pendiente.",
+  "request-status-alert-box.requested": "La solicitud de {{ offerType }} para <a href='{{serviceUrl}}' target='_blank'>{{ serviceName }}</a> está pendiente.",
 
   // "ldn-service-button-mark-inbound-deletion": "Mark supported pattern for deletion",
   "ldn-service-button-mark-inbound-deletion": "Marcar patrón soportado para eliminación",
@@ -10894,7 +10894,7 @@
 
   // "live-region.ordering.status": "{{ itemName }}, grabbed. Current position in list: {{ index }} of {{ length }}. Press up and down arrow keys to change position, SpaceBar to drop, Escape to cancel.",
   // TODO Source message changed - Revise the translation
-  "live-region.ordering.status": "{{ itemName }}, obtenido. Posición actual en la lista: {{ index }} de  {{ length }}. Use las teclas de flecha arriba y abajo para cambiar la posición, la Barra espaciadora para soltar, Escape para cancelar",
+  "live-region.ordering.status": "{{ itemName }}, obtenido. Posición actual en la lista: {{ index }} de {{ length }}. Use las teclas de flecha arriba y abajo para cambiar la posición, la Barra espaciadora para soltar, Escape para cancelar",
 
   // "live-region.ordering.moved": "{{ itemName }}, moved to position {{ index }} of {{ length }}. Press up and down arrow keys to change position, SpaceBar to drop, Escape to cancel.",
   "live-region.ordering.moved": "{{ itemName }}, movido a la posición {{ index }} de {{ length }}. Use las teclas de flecha arriba y abajo para cambiar la posición, la Barra espaciadora para soltar, Escape para cancelar.",
@@ -10978,13 +10978,13 @@
   "review-account-info.merge-data.notification.error": "Algo salió mal al actualizar la información de su cuenta",
 
   // "review-account-info.alert.error.content": "Something went wrong. Please try again later.",
-  "review-account-info.alert.error.content": "Algo salió mal. Por favor, inténtelo de nuevo mas tarde.",
+  "review-account-info.alert.error.content": "Algo salió mal. Por favor, inténtelo de nuevo más tarde.",
 
   // "external-login-page.provide-email.notifications.error": "Something went wrong.Email address was omitted or the operation is not valid.",
   "external-login-page.provide-email.notifications.error": "Algo salió mal. No se proporcionó dirección de correo electrónico o la operación no es válida.",
 
   // "external-login.error.notification": "There was an error while processing your request. Please try again later.",
-  "external-login.error.notification": "Ocurrió un error al procesar su solicitud. Inténtelo de nuevo mas tarde.",
+  "external-login.error.notification": "Ocurrió un error al procesar su solicitud. Inténtelo de nuevo más tarde.",
 
   // "external-login.connect-to-existing-account.label": "Connect to an existing user",
   "external-login.connect-to-existing-account.label": "Conectar con un usuario existente",
@@ -11057,11 +11057,11 @@
 
   // "metadata-export-search.submit.error.limit-exceeded": "Only the first {{limit}} items will be exported",
   // TODO New key - Add a translation
-  "metadata-export-search.submit.error.limit-exceeded": "Only the first {{limit}} items will be exported",
+  "metadata-export-search.submit.error.limit-exceeded": "Solo los primeros {{limit}} items serán exportados",
 
   // "file-download-link.request-copy": "Request a copy of ",
   // TODO New key - Add a translation
-  "file-download-link.request-copy": "Request a copy of ",
+  "file-download-link.request-copy": "Solicitar una copia de ",
 
   // "item.preview.organization.url": "URL",
   // TODO New key - Add a translation
@@ -11069,11 +11069,11 @@
 
   // "item.preview.organization.address.addressLocality": "City",
   // TODO New key - Add a translation
-  "item.preview.organization.address.addressLocality": "City",
+  "item.preview.organization.address.addressLocality": "Ciudad",
 
   // "item.preview.organization.alternateName": "Alternative name",
   // TODO New key - Add a translation
-  "item.preview.organization.alternateName": "Alternative name",
+  "item.preview.organization.alternateName": "Nombre alternativo",
 
   // "cc-license.commercial.label": "Allow commercial uses of your work?",
   // TODO New key - Add a translation
