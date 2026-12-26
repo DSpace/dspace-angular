@@ -26,6 +26,15 @@ export const environment: BuildConfig = {
       { pattern: '^/access-control/' },
       { pattern: '^/health$' },
     ],
+    // Names of query parameters for which SSR is skipped, whatever the path. By default these are the parameters of
+    // the search that is embedded in other pages (like item/entity pages). That search is not rendered on the server
+    // (see "enableSearchComponent"), so every combination of these parameters would be rendered (and cached) as a
+    // separate copy of the same page.
+    excludeQueryParamPatterns: [
+      { pattern: '^f\\.' },
+      { pattern: '^spc\\.' },
+      { pattern: '^view$' },
+    ],
     enableSearchComponent: false,
     enableBrowseComponent: false,
   },

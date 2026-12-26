@@ -48,6 +48,17 @@ ssr:
     - pattern: "^/statistics/?"
     - pattern: "^/access-control/"
     - pattern: "^/health$"
+  # Regexes matched against the NAMES of the query parameters of a request. SSR is skipped for a request (whatever its
+  # path) when at least one of its query parameters matches. By default these are the parameters of the search that is
+  # embedded in other pages, e.g. the related items on an entity page ("?spc.page=2", "?f.author=...", "?view=grid").
+  # That search is not rendered on the server (see "enableSearchComponent" below), so each combination of these
+  # parameters would otherwise be rendered, and cached, as a separate copy of the same page.
+  # The page itself (the URL without these parameters) is still rendered on the server, so this has no impact on SEO.
+  # If you set "enableSearchComponent" to true, you may want to empty this list.
+  excludeQueryParamPatterns:
+    - pattern: "^f\\."
+    - pattern: "^spc\\."
+    - pattern: "^view$"
 
   # Whether to enable rendering of Search component on SSR.
   # If set to true the component will be included in the HTML returned from the server side rendering.
