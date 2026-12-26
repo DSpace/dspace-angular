@@ -22,6 +22,19 @@ Disallow: /entities/*?f
 Disallow: /collections/*?f
 Disallow: /communities/*?spc.page
 
+# Avoid the combinatorial explosion of discovery URLs
+# Sorting (sf, sd), page size (rpp) and view mode (view) only change
+# the order or presentation of the same content, but every combination
+# creates a new URL that has to be rendered via SSR.
+Disallow: /*.sf=
+Disallow: /*.sd=
+Disallow: /*.rpp=
+Disallow: /*?view=
+Disallow: /*&view=
+# ignore discovery filters (f.{filterName}=...)
+Disallow: /*?f.
+Disallow: /*&f.
+
 # Optionally uncomment the following line ONLY if sitemaps are working
 # and you have verified that your site is being indexed correctly.
 # Disallow: /browse/*
