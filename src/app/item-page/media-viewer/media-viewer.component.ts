@@ -1,32 +1,49 @@
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  isPlatformBrowser,
+} from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
+  ElementRef,
+  Inject,
   Input,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MediaViewerConfig } from '@dspace/config/media-viewer-config.interface';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
+import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '@dspace/core/data/feature-authorization/feature-id';
 import { PaginatedList } from '@dspace/core/data/paginated-list.model';
 import { RemoteData } from '@dspace/core/data/remote-data';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
 import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
+import { FileService } from '@dspace/core/shared/file.service';
 import { followLink } from '@dspace/core/shared/follow-link-config.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { ItemRequest } from '@dspace/core/shared/item-request.model';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
-import { getFirstSucceededRemoteDataPayload } from '@dspace/core/shared/operators';
-import { hasValue } from '@dspace/shared/utils/empty.util';
+import { getFirstCompletedRemoteData } from '@dspace/core/shared/operators';
+import {
+  hasNoValue,
+  hasValue,
+  isEmpty,
+} from '@dspace/shared/utils/empty.util';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   BehaviorSubject,
+  forkJoin,
   Observable,
+  of,
   Subscription,
 } from 'rxjs';
 import {
   filter,
+  map,
+  switchMap,
   take,
 } from 'rxjs/operators';
 
@@ -67,6 +84,8 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
 
   thumbnailPlaceholder = './assets/images/replacement_document.svg';
 
+  imagePlaceholder = './assets/images/replacement_image.svg';
+
   thumbnailsRD$: Observable<RemoteData<PaginatedList<Bitstream>>>;
 
   subs: Subscription[] = [];
@@ -77,10 +96,15 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
     protected bitstreamDataService: BitstreamDataService,
     protected changeDetectorRef: ChangeDetectorRef,
     protected route: ActivatedRoute,
+    protected authorizationService: AuthorizationDataService,
+    protected fileService: FileService,
+    protected elementRef: ElementRef<HTMLElement>,
+    @Inject(PLATFORM_ID) protected platformId: any,
   ) {
   }
 
   ngOnDestroy(): void {
+    this.elementRef.nativeElement.removeEventListener?.('error', this.onImageError, true);
     this.subs.forEach((subscription: Subscription) => subscription.unsubscribe());
   }
 
@@ -94,39 +118,103 @@ export class MediaViewerComponent implements OnDestroy, OnInit {
       ...(this.mediaOptions.video ? ['audio', 'video'] : []),
     ];
     this.thumbnailsRD$ = this.loadRemoteData('THUMBNAIL');
-    this.subs.push(this.loadRemoteData('ORIGINAL').subscribe((bitstreamsRD: RemoteData<PaginatedList<Bitstream>>) => {
-      if (bitstreamsRD.payload.page.length === 0) {
-        this.isLoading = false;
-        this.mediaList$.next([]);
-      } else {
-        this.subs.push(this.thumbnailsRD$.subscribe((thumbnailsRD: RemoteData<PaginatedList<Bitstream>>) => {
-          for (
-            let index = 0;
-            index < bitstreamsRD.payload.page.length;
-            index++
-          ) {
-            this.subs.push(bitstreamsRD.payload.page[index].format
-              .pipe(getFirstSucceededRemoteDataPayload())
-              .subscribe((format: BitstreamFormat) => {
-                const mediaItem = this.createMediaViewerItem(
-                  bitstreamsRD.payload.page[index],
-                  format,
-                  thumbnailsRD.payload && thumbnailsRD.payload.page[index],
-                );
-                if (types.includes(mediaItem.format)) {
-                  this.mediaList$.next([...this.mediaList$.getValue(), mediaItem]);
-                } else if (format.mimetype === 'text/vtt') {
-                  this.captions$.next([...this.captions$.getValue(), bitstreamsRD.payload.page[index]]);
-                }
-              }));
-          }
-          this.isLoading = false;
-          this.changeDetectorRef.detectChanges();
-        }));
-      }
+    this.subs.push(this.loadRemoteData('ORIGINAL').pipe(
+      switchMap((bitstreamsRD: RemoteData<PaginatedList<Bitstream>>) => this.thumbnailsRD$.pipe(
+        switchMap((thumbnailsRD: RemoteData<PaginatedList<Bitstream>>) => {
+          const bitstreams: Bitstream[] = bitstreamsRD.payload?.page ?? [];
+          return isEmpty(bitstreams) ? of([]) : forkJoin(bitstreams.map((bitstream: Bitstream, index: number) =>
+            this.loadViewableItem(bitstream, thumbnailsRD.payload?.page[index], [...types, 'text'])));
+        }),
+      )),
+      map((items: MediaViewerItem[]) => items.filter((item: MediaViewerItem) => hasValue(item))),
+      switchMap((items: MediaViewerItem[]) => {
+        this.captions$.next(items.filter((item) => item.mimetype === 'text/vtt').map((item) => item.bitstream));
+        return this.authorizeFirstThumbnail(items.filter((item) => types.includes(item.format)));
+      }),
+    ).subscribe((mediaItems: MediaViewerItem[]) => {
+      this.mediaList$.next(mediaItems);
+      this.isLoading = false;
+      this.changeDetectorRef.detectChanges();
     }));
 
+    if (isPlatformBrowser(this.platformId)) {
+      // Error events don't bubble, so listen during the capture phase
+      this.elementRef.nativeElement.addEventListener('error', this.onImageError, true);
+    }
   }
+
+  /**
+   * Create the {@link MediaViewerItem} for a bitstream, or null if the media viewer can't show it, because it has
+   * another format or because the current user isn't allowed to download it
+   * @param bitstream the original bitstream
+   * @param thumbnail its thumbnail bitstream
+   * @param types     the first part of the mime types to include
+   */
+  protected loadViewableItem(bitstream: Bitstream, thumbnail: Bitstream, types: string[]): Observable<MediaViewerItem> {
+    return bitstream.format.pipe(
+      getFirstCompletedRemoteData(),
+      switchMap((formatRD: RemoteData<BitstreamFormat>) => {
+        const type: string = formatRD.payload?.mimetype?.split('/')[0];
+        if (!types.includes(type)) {
+          return of(null);
+        }
+        return this.canDownload(bitstream).pipe(
+          map((canDownload: boolean) =>
+            canDownload ? this.createMediaViewerItem(bitstream, formatRD.payload, thumbnail) : null),
+        );
+      }),
+    );
+  }
+
+  /**
+   * Whether the current user can download the given bitstream.
+   * A Request-a-Copy link grants access through its own token, which the authorization check doesn't know about.
+   */
+  protected canDownload(bitstream: Bitstream): Observable<boolean> {
+    if (hasValue(this.accessToken)) {
+      return of(true);
+    }
+    return this.authorizationService.isAuthorized(FeatureID.CanDownload, bitstream.self).pipe(take(1));
+  }
+
+  /**
+   * The browser doesn't send the user's credentials when it loads an image, so a restricted thumbnail needs a
+   * short-lived token. Only the first thumbnail is displayed, and it is displayed right away.
+   */
+  protected authorizeFirstThumbnail(items: MediaViewerItem[]): Observable<MediaViewerItem[]> {
+    if (!isPlatformBrowser(this.platformId) || hasNoValue(items[0]?.thumbnail)) {
+      return of(items);
+    }
+    return this.fileService.retrieveFileDownloadLink(items[0].thumbnail).pipe(
+      map((thumbnail: string) => [Object.assign(new MediaViewerItem(), items[0], { thumbnail }), ...items.slice(1)]),
+    );
+  }
+
+  /**
+   * Handle full-size images that fail to load, as the image gallery would otherwise keep showing its loading animation.
+   * The image may be restricted, so retry once with a short-lived token. These tokens expire within seconds, so they
+   * can only be requested when the image is displayed. If that doesn't help, show a placeholder.
+   */
+  protected onImageError = (event: Event): void => {
+    const image = event.target as HTMLImageElement;
+    const failedSrc: string = image.src;
+    const contentHref: string = this.mediaList$.getValue()
+      .map((item: MediaViewerItem) => item.bitstream._links.content.href)
+      .find((href: string) => failedSrc === href || failedSrc?.startsWith(href + '?'));
+
+    if (hasNoValue(contentHref)) {
+      return;
+    }
+    const newSrc$: Observable<string> = failedSrc === contentHref
+      ? this.fileService.retrieveFileDownloadLink(contentHref)
+      : of(this.imagePlaceholder);
+    this.subs.push(newSrc$.subscribe((newSrc: string) => {
+      // The user may have moved on to another image in the meantime
+      if (image.src === failedSrc) {
+        image.src = newSrc === failedSrc ? this.imagePlaceholder : newSrc;
+      }
+    }));
+  };
 
   /**
    * This method will retrieve the next page of Bitstreams from the external BitstreamDataService call.
