@@ -13,7 +13,9 @@ import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@dspace/core/auth/auth.service';
 import { BitstreamDataService } from '@dspace/core/data/bitstream-data.service';
 import { AuthorizationDataService } from '@dspace/core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '@dspace/core/data/feature-authorization/feature-id';
 import { Bitstream } from '@dspace/core/shared/bitstream.model';
+import { BitstreamFormat } from '@dspace/core/shared/bitstream-format.model';
 import { FileService } from '@dspace/core/shared/file.service';
 import { MediaViewerItem } from '@dspace/core/shared/media-viewer-item.model';
 import { ActivatedRouteStub } from '@dspace/core/testing/active-router.stub';
@@ -179,6 +181,123 @@ describe('MediaViewerComponent', () => {
         By.css('ds-thumbnail'),
       );
       expect(defaultThumbnail.nativeElement).toBeDefined();
+    });
+  });
+
+  describe('when the item contains restricted images', () => {
+    const createImage = (id: string): Bitstream => Object.assign(new Bitstream(), {
+      uuid: id,
+      format: createSuccessfulRemoteDataObject$(Object.assign(new BitstreamFormat(), { mimetype: 'image/png' })),
+      _links: { self: { href: `https://rest/bitstreams/${id}` }, content: { href: `https://rest/bitstreams/${id}/content` } },
+    });
+    const open = createImage('open');
+    const restricted = createImage('restricted');
+    const openThumbnail = createImage('open-thumbnail');
+    const restrictedThumbnail = createImage('restricted-thumbnail');
+
+    const init = (originals: Bitstream[], thumbnails: Bitstream[]) => {
+      bitstreamDataService.findAllByItemAndBundleName.and.callFake((_item, bundleName: string) =>
+        createSuccessfulRemoteDataObject$(createPaginatedList(bundleName === 'ORIGINAL' ? originals : thumbnails)));
+      fixture = TestBed.createComponent(MediaViewerComponent);
+      comp = fixture.componentInstance;
+      comp.mediaOptions = { image: true, video: false };
+      fixture.detectChanges();
+    };
+    const shownBitstreams = () => comp.mediaList$.getValue().map((item) => item.bitstream);
+
+    const failToLoad = (src: string): HTMLImageElement => {
+      const image = document.createElement('img');
+      // Don't let the browser request the image, the test decides when it fails
+      let currentSrc = src;
+      Object.defineProperty(image, 'src', { get: () => currentSrc, set: (value: string) => currentSrc = value });
+      fixture.nativeElement.appendChild(image);
+      image.dispatchEvent(new Event('error'));
+      return image;
+    };
+
+    beforeEach(() => {
+      fileService.retrieveFileDownloadLink.and.callFake((url: string) => of(url));
+    });
+
+    afterEach(() => {
+      bitstreamDataService.findAllByItemAndBundleName.and.returnValue(
+        createSuccessfulRemoteDataObject$(createPaginatedList([mockBitstream])));
+    });
+
+    describe('and the user is not allowed to download them', () => {
+      beforeEach(() => {
+        authorizationService.isAuthorized.and.callFake((_feature: FeatureID, url: string) => of(url === open.self));
+      });
+
+      it('should only show the other images, with their own thumbnail', () => {
+        init([restricted, open], [restrictedThumbnail, openThumbnail]);
+
+        expect(shownBitstreams()).toEqual([open]);
+        expect(comp.mediaList$.getValue()[0].thumbnail).toBe(openThumbnail._links.content.href);
+        expect(comp.isLoading).toBeFalse();
+      });
+
+      it('should show the default thumbnail when there are no other images', () => {
+        init([restricted], [restrictedThumbnail]);
+
+        expect(shownBitstreams()).toEqual([]);
+        expect(comp.isLoading).toBeFalse();
+        expect(fixture.debugElement.query(By.css('ds-thumbnail'))).toBeTruthy();
+      });
+
+      it('should show all images when using a Request-a-Copy link', () => {
+        (TestBed.inject(ActivatedRoute) as unknown as ActivatedRouteStub).testData = {
+          itemRequest: { accessToken: 'copy-token', accessExpired: false },
+        };
+        init([open, restricted], []);
+
+        expect(shownBitstreams()).toEqual([open, restricted]);
+      });
+    });
+
+    describe('and the user is allowed to download them', () => {
+      beforeEach(() => {
+        authorizationService.isAuthorized.and.returnValue(of(true));
+        fileService.retrieveFileDownloadLink.and.callFake((url: string) => of(url + '?authentication-token=short'));
+        init([restricted, open], [restrictedThumbnail, openThumbnail]);
+      });
+
+      it('should show all images in their original order', () => {
+        expect(shownBitstreams()).toEqual([restricted, open]);
+      });
+
+      it('should request a token for the displayed thumbnail only', () => {
+        expect(fileService.retrieveFileDownloadLink).toHaveBeenCalledOnceWith(restrictedThumbnail._links.content.href);
+        expect(comp.mediaList$.getValue()[0].thumbnail)
+          .toBe(restrictedThumbnail._links.content.href + '?authentication-token=short');
+      });
+
+      it('should retry with a token when an image fails to load', () => {
+        const image = failToLoad(restricted._links.content.href);
+
+        expect(image.src).toBe(restricted._links.content.href + '?authentication-token=short');
+      });
+
+      it('should show a placeholder when the image also fails to load with a token', () => {
+        const image = failToLoad(restricted._links.content.href);
+        image.dispatchEvent(new Event('error'));
+
+        expect(image.src).toBe(comp.imagePlaceholder);
+      });
+
+      it('should ignore other images that fail to load', () => {
+        const image = failToLoad('https://rest/bitstreams/other/content');
+
+        expect(image.src).toBe('https://rest/bitstreams/other/content');
+      });
+    });
+
+    it('should show a placeholder when an image fails to load for an anonymous user', () => {
+      authorizationService.isAuthorized.and.returnValue(of(true));
+      init([open], []);
+      const image = failToLoad(open._links.content.href);
+
+      expect(image.src).toBe(comp.imagePlaceholder);
     });
   });
 });
