@@ -5040,36 +5040,28 @@
   "mydspace.qa-event-notification-info.check.button": "View",
 
   // "workflow-item.search.result.delete-supervision.modal.header": "Delete Supervision Order",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.delete-supervision.modal.header": "Delete Supervision Order",
+  "workflow-item.search.result.delete-supervision.modal.header": "監督指示を削除",
 
   // "workflow-item.search.result.delete-supervision.modal.info": "Are you sure you want to delete Supervision Order",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.delete-supervision.modal.info": "Are you sure you want to delete Supervision Order",
+  "workflow-item.search.result.delete-supervision.modal.info": "監督指示を削除してもよろしいですか",
 
   // "workflow-item.search.result.delete-supervision.modal.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.delete-supervision.modal.cancel": "Cancel",
+  "workflow-item.search.result.delete-supervision.modal.cancel": "キャンセル",
 
   // "workflow-item.search.result.delete-supervision.modal.confirm": "Delete",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.delete-supervision.modal.confirm": "Delete",
+  "workflow-item.search.result.delete-supervision.modal.confirm": "削除",
 
   // "workflow-item.search.result.notification.deleted.success": "Successfully deleted supervision order \"{{name}}\"",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.notification.deleted.success": "Successfully deleted supervision order \"{{name}}\"",
+  "workflow-item.search.result.notification.deleted.success": "監督指示 \"{{name}}\" を削除しました",
 
   // "workflow-item.search.result.notification.deleted.failure": "Failed to delete supervision order \"{{name}}\"",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.notification.deleted.failure": "Failed to delete supervision order \"{{name}}\"",
+  "workflow-item.search.result.notification.deleted.failure": "監督指示 \"{{name}}\" を削除できませんでした",
 
   // "workflow-item.search.result.list.element.supervised-by": "Supervised by:",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.list.element.supervised-by": "Supervised by:",
+  "workflow-item.search.result.list.element.supervised-by": "監督者:",
 
   // "workflow-item.search.result.list.element.supervised.remove-tooltip": "Remove supervision group",
-  // TODO New key - Add a translation
-  "workflow-item.search.result.list.element.supervised.remove-tooltip": "Remove supervision group",
+  "workflow-item.search.result.list.element.supervised.remove-tooltip": "監督グループを削除",
 
   // "confidence.indicator.help-text.accepted": "This authority value has been confirmed as accurate by an interactive user",
   // TODO New key - Add a translation
@@ -10440,80 +10432,61 @@
   "supervision.search.results.head": "Workflow and Workspace tasks",
 
   // "workflow-item.edit.breadcrumbs": "Edit workflowitem",
-  // TODO New key - Add a translation
-  "workflow-item.edit.breadcrumbs": "Edit workflowitem",
+  "workflow-item.edit.breadcrumbs": "ワークフローアイテムを編集",
 
   // "workflow-item.edit.title": "Edit workflowitem",
-  // TODO New key - Add a translation
-  "workflow-item.edit.title": "Edit workflowitem",
+  "workflow-item.edit.title": "ワークフローアイテムを編集",
 
   // "workflow-item.delete.notification.success.title": "Deleted",
-  // TODO New key - Add a translation
-  "workflow-item.delete.notification.success.title": "Deleted",
+  "workflow-item.delete.notification.success.title": "削除しました",
 
   // "workflow-item.delete.notification.success.content": "This workflow item was successfully deleted",
-  // TODO New key - Add a translation
-  "workflow-item.delete.notification.success.content": "This workflow item was successfully deleted",
+  "workflow-item.delete.notification.success.content": "このワークフローアイテムを削除しました",
 
   // "workflow-item.delete.notification.error.title": "Something went wrong",
-  // TODO New key - Add a translation
-  "workflow-item.delete.notification.error.title": "Something went wrong",
+  "workflow-item.delete.notification.error.title": "問題が発生しました",
 
   // "workflow-item.delete.notification.error.content": "The workflow item could not be deleted",
-  // TODO New key - Add a translation
-  "workflow-item.delete.notification.error.content": "The workflow item could not be deleted",
+  "workflow-item.delete.notification.error.content": "ワークフローアイテムを削除できませんでした",
 
   // "workflow-item.delete.title": "Delete workflow item",
-  // TODO New key - Add a translation
-  "workflow-item.delete.title": "Delete workflow item",
+  "workflow-item.delete.title": "ワークフローアイテムを削除",
 
   // "workflow-item.delete.header": "Delete workflow item",
-  // TODO New key - Add a translation
-  "workflow-item.delete.header": "Delete workflow item",
+  "workflow-item.delete.header": "ワークフローアイテムを削除",
 
   // "workflow-item.delete.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "workflow-item.delete.button.cancel": "Cancel",
+  "workflow-item.delete.button.cancel": "キャンセル",
 
   // "workflow-item.delete.button.confirm": "Delete",
-  // TODO New key - Add a translation
-  "workflow-item.delete.button.confirm": "Delete",
+  "workflow-item.delete.button.confirm": "削除",
 
   // "workflow-item.send-back.notification.success.title": "Sent back to submitter",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.notification.success.title": "Sent back to submitter",
+  "workflow-item.send-back.notification.success.title": "提出者に差し戻しました",
 
   // "workflow-item.send-back.notification.success.content": "This workflow item was successfully sent back to the submitter",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.notification.success.content": "This workflow item was successfully sent back to the submitter",
+  "workflow-item.send-back.notification.success.content": "このワークフローアイテムを提出者に差し戻しました",
 
   // "workflow-item.send-back.notification.error.title": "Something went wrong",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.notification.error.title": "Something went wrong",
+  "workflow-item.send-back.notification.error.title": "問題が発生しました",
 
   // "workflow-item.send-back.notification.error.content": "The workflow item could not be sent back to the submitter",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.notification.error.content": "The workflow item could not be sent back to the submitter",
+  "workflow-item.send-back.notification.error.content": "ワークフローアイテムを提出者に差し戻せませんでした",
 
   // "workflow-item.send-back.title": "Send workflow item back to submitter",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.title": "Send workflow item back to submitter",
+  "workflow-item.send-back.title": "ワークフローアイテムを提出者に差し戻す",
 
   // "workflow-item.send-back.header": "Send workflow item back to submitter",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.header": "Send workflow item back to submitter",
+  "workflow-item.send-back.header": "ワークフローアイテムを提出者に差し戻す",
 
   // "workflow-item.send-back.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.button.cancel": "Cancel",
+  "workflow-item.send-back.button.cancel": "キャンセル",
 
   // "workflow-item.send-back.button.confirm": "Send back",
-  // TODO New key - Add a translation
-  "workflow-item.send-back.button.confirm": "Send back",
+  "workflow-item.send-back.button.confirm": "差し戻す",
 
   // "workflow-item.view.breadcrumbs": "Workflow View",
-  // TODO New key - Add a translation
-  "workflow-item.view.breadcrumbs": "Workflow View",
+  "workflow-item.view.breadcrumbs": "ワークフロー表示",
 
   // "workspace-item.view.breadcrumbs": "Workspace View",
   // TODO New key - Add a translation
@@ -10556,72 +10529,55 @@
   "workspace-item.delete.notification.error.content": "The workspace item could not be deleted",
 
   // "workflow-item.advanced.title": "Advanced workflow",
-  // TODO New key - Add a translation
-  "workflow-item.advanced.title": "Advanced workflow",
+  "workflow-item.advanced.title": "高度なワークフロー",
 
   // "workflow-item.selectrevieweraction.notification.success.title": "Selected reviewer",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.notification.success.title": "Selected reviewer",
+  "workflow-item.selectrevieweraction.notification.success.title": "査読者を選択しました",
 
   // "workflow-item.selectrevieweraction.notification.success.content": "The reviewer for this workflow item has been successfully selected",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.notification.success.content": "The reviewer for this workflow item has been successfully selected",
+  "workflow-item.selectrevieweraction.notification.success.content": "このワークフローアイテムの査読者を選択しました",
 
   // "workflow-item.selectrevieweraction.notification.error.title": "Something went wrong",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.notification.error.title": "Something went wrong",
+  "workflow-item.selectrevieweraction.notification.error.title": "問題が発生しました",
 
   // "workflow-item.selectrevieweraction.notification.error.content": "Couldn't select the reviewer for this workflow item",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.notification.error.content": "Couldn't select the reviewer for this workflow item",
+  "workflow-item.selectrevieweraction.notification.error.content": "このワークフローアイテムの査読者を選択できませんでした",
 
   // "workflow-item.selectrevieweraction.title": "Select Reviewer",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.title": "Select Reviewer",
+  "workflow-item.selectrevieweraction.title": "査読者を選択",
 
   // "workflow-item.selectrevieweraction.header": "Select Reviewer",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.header": "Select Reviewer",
+  "workflow-item.selectrevieweraction.header": "査読者を選択",
 
   // "workflow-item.selectrevieweraction.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.button.cancel": "Cancel",
+  "workflow-item.selectrevieweraction.button.cancel": "キャンセル",
 
   // "workflow-item.selectrevieweraction.button.confirm": "Confirm",
-  // TODO New key - Add a translation
-  "workflow-item.selectrevieweraction.button.confirm": "Confirm",
+  "workflow-item.selectrevieweraction.button.confirm": "確定",
 
   // "workflow-item.scorereviewaction.notification.success.title": "Rating review",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.notification.success.title": "Rating review",
+  "workflow-item.scorereviewaction.notification.success.title": "査読評価",
 
   // "workflow-item.scorereviewaction.notification.success.content": "The rating for this item workflow item has been successfully submitted",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.notification.success.content": "The rating for this item workflow item has been successfully submitted",
+  "workflow-item.scorereviewaction.notification.success.content": "このワークフローアイテムの評価を送信しました",
 
   // "workflow-item.scorereviewaction.notification.error.title": "Something went wrong",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.notification.error.title": "Something went wrong",
+  "workflow-item.scorereviewaction.notification.error.title": "問題が発生しました",
 
   // "workflow-item.scorereviewaction.notification.error.content": "Couldn't rate this item",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.notification.error.content": "Couldn't rate this item",
+  "workflow-item.scorereviewaction.notification.error.content": "このアイテムを評価できませんでした",
 
   // "workflow-item.scorereviewaction.title": "Rate this item",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.title": "Rate this item",
+  "workflow-item.scorereviewaction.title": "このアイテムを評価",
 
   // "workflow-item.scorereviewaction.header": "Rate this item",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.header": "Rate this item",
+  "workflow-item.scorereviewaction.header": "このアイテムを評価",
 
   // "workflow-item.scorereviewaction.button.cancel": "Cancel",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.button.cancel": "Cancel",
+  "workflow-item.scorereviewaction.button.cancel": "キャンセル",
 
   // "workflow-item.scorereviewaction.button.confirm": "Confirm",
-  // TODO New key - Add a translation
-  "workflow-item.scorereviewaction.button.confirm": "Confirm",
+  "workflow-item.scorereviewaction.button.confirm": "確定",
 
   // "idle-modal.header": "Session will expire soon",
   // TODO New key - Add a translation
@@ -11334,20 +11290,16 @@
   "ldn-registered-services.new.breadcrumbs": "Registered Services",
 
   // "ldn-service.overview.table.enabled": "Enabled",
-  // TODO New key - Add a translation
-  "ldn-service.overview.table.enabled": "Enabled",
+  "ldn-service.overview.table.enabled": "有効",
 
   // "ldn-service.overview.table.disabled": "Disabled",
-  // TODO New key - Add a translation
-  "ldn-service.overview.table.disabled": "Disabled",
+  "ldn-service.overview.table.disabled": "無効",
 
   // "ldn-service.overview.table.clickToEnable": "Click to enable",
-  // TODO New key - Add a translation
-  "ldn-service.overview.table.clickToEnable": "Click to enable",
+  "ldn-service.overview.table.clickToEnable": "クリックして有効化",
 
   // "ldn-service.overview.table.clickToDisable": "Click to disable",
-  // TODO New key - Add a translation
-  "ldn-service.overview.table.clickToDisable": "Click to disable",
+  "ldn-service.overview.table.clickToDisable": "クリックして無効化",
 
   // "ldn-edit-registered-service.title": "Edit Service",
   // TODO New key - Add a translation
@@ -11438,164 +11390,124 @@
   "ldn-new-service.form.placeholder.score": "Please enter a value between 0 and 1. Use the “.” as decimal separator",
 
   // "ldn-service.form.label.placeholder.default-select": "Select a pattern",
-  // TODO New key - Add a translation
-  "ldn-service.form.label.placeholder.default-select": "Select a pattern",
+  "ldn-service.form.label.placeholder.default-select": "パターンを選択",
 
   // "ldn-service.form.pattern.ack-accept.label": "Acknowledge and Accept",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-accept.label": "Acknowledge and Accept",
+  "ldn-service.form.pattern.ack-accept.label": "確認して受け入れる",
 
   // "ldn-service.form.pattern.ack-accept.description": "This pattern is used to acknowledge and accept a request (offer). It implies an intention to act on the request.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-accept.description": "This pattern is used to acknowledge and accept a request (offer). It implies an intention to act on the request.",
+  "ldn-service.form.pattern.ack-accept.description": "このパターンは、リクエスト（提案）を確認して受け入れるために使用されます。リクエストに対応する意図を示します。",
 
   // "ldn-service.form.pattern.ack-accept.category": "Acknowledgements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-accept.category": "Acknowledgements",
+  "ldn-service.form.pattern.ack-accept.category": "確認",
 
   // "ldn-service.form.pattern.ack-reject.label": "Acknowledge and Reject",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-reject.label": "Acknowledge and Reject",
+  "ldn-service.form.pattern.ack-reject.label": "確認して却下する",
 
   // "ldn-service.form.pattern.ack-reject.description": "This pattern is used to acknowledge and reject a request (offer). It signifies no further action regarding the request.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-reject.description": "This pattern is used to acknowledge and reject a request (offer). It signifies no further action regarding the request.",
+  "ldn-service.form.pattern.ack-reject.description": "このパターンは、リクエスト（提案）を確認して却下するために使用されます。リクエストに対してこれ以上の対応を行わないことを示します。",
 
   // "ldn-service.form.pattern.ack-reject.category": "Acknowledgements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-reject.category": "Acknowledgements",
+  "ldn-service.form.pattern.ack-reject.category": "確認",
 
   // "ldn-service.form.pattern.ack-tentative-accept.label": "Acknowledge and Tentatively Accept",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-accept.label": "Acknowledge and Tentatively Accept",
+  "ldn-service.form.pattern.ack-tentative-accept.label": "確認して暫定的に受け入れる",
 
   // "ldn-service.form.pattern.ack-tentative-accept.description": "This pattern is used to acknowledge and tentatively accept a request (offer). It implies an intention to act, which may change.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-accept.description": "This pattern is used to acknowledge and tentatively accept a request (offer). It implies an intention to act, which may change.",
+  "ldn-service.form.pattern.ack-tentative-accept.description": "このパターンは、リクエスト（提案）を確認して暫定的に受け入れるために使用されます。対応する意図を示しますが、変更される可能性があります。",
 
   // "ldn-service.form.pattern.ack-tentative-accept.category": "Acknowledgements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-accept.category": "Acknowledgements",
+  "ldn-service.form.pattern.ack-tentative-accept.category": "確認",
 
   // "ldn-service.form.pattern.ack-tentative-reject.label": "Acknowledge and Tentatively Reject",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-reject.label": "Acknowledge and Tentatively Reject",
+  "ldn-service.form.pattern.ack-tentative-reject.label": "確認して暫定的に却下する",
 
   // "ldn-service.form.pattern.ack-tentative-reject.description": "This pattern is used to acknowledge and tentatively reject a request (offer). It signifies no further action, subject to change.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-reject.description": "This pattern is used to acknowledge and tentatively reject a request (offer). It signifies no further action, subject to change.",
+  "ldn-service.form.pattern.ack-tentative-reject.description": "このパターンは、リクエスト（提案）を確認して暫定的に却下するために使用されます。変更の可能性はありますが、これ以上の対応を行わないことを示します。",
 
   // "ldn-service.form.pattern.ack-tentative-reject.category": "Acknowledgements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.ack-tentative-reject.category": "Acknowledgements",
+  "ldn-service.form.pattern.ack-tentative-reject.category": "確認",
 
   // "ldn-service.form.pattern.announce-endorsement.label": "Announce Endorsement",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-endorsement.label": "Announce Endorsement",
+  "ldn-service.form.pattern.announce-endorsement.label": "推奨を通知する",
 
   // "ldn-service.form.pattern.announce-endorsement.description": "This pattern is used to announce the existence of an endorsement, referencing the endorsed resource.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-endorsement.description": "This pattern is used to announce the existence of an endorsement, referencing the endorsed resource.",
+  "ldn-service.form.pattern.announce-endorsement.description": "このパターンは、推奨されたリソースを参照して、推奨の存在を通知するために使用されます。",
 
   // "ldn-service.form.pattern.announce-endorsement.category": "Announcements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-endorsement.category": "Announcements",
+  "ldn-service.form.pattern.announce-endorsement.category": "通知",
 
   // "ldn-service.form.pattern.announce-ingest.label": "Announce Ingest",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-ingest.label": "Announce Ingest",
+  "ldn-service.form.pattern.announce-ingest.label": "取り込みを通知する",
 
   // "ldn-service.form.pattern.announce-ingest.description": "This pattern is used to announce that a resource has been ingested.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-ingest.description": "This pattern is used to announce that a resource has been ingested.",
+  "ldn-service.form.pattern.announce-ingest.description": "このパターンは、リソースが取り込まれたことを通知するために使用されます。",
 
   // "ldn-service.form.pattern.announce-ingest.category": "Announcements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-ingest.category": "Announcements",
+  "ldn-service.form.pattern.announce-ingest.category": "通知",
 
   // "ldn-service.form.pattern.announce-relationship.label": "Announce Relationship",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-relationship.label": "Announce Relationship",
+  "ldn-service.form.pattern.announce-relationship.label": "関係を通知する",
 
   // "ldn-service.form.pattern.announce-relationship.description": "This pattern is used to announce a relationship between two resources.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-relationship.description": "This pattern is used to announce a relationship between two resources.",
+  "ldn-service.form.pattern.announce-relationship.description": "このパターンは、2 つのリソース間の関係を通知するために使用されます。",
 
   // "ldn-service.form.pattern.announce-relationship.category": "Announcements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-relationship.category": "Announcements",
+  "ldn-service.form.pattern.announce-relationship.category": "通知",
 
   // "ldn-service.form.pattern.announce-review.label": "Announce Review",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-review.label": "Announce Review",
+  "ldn-service.form.pattern.announce-review.label": "査読を通知する",
 
   // "ldn-service.form.pattern.announce-review.description": "This pattern is used to announce the existence of a review, referencing the reviewed resource.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-review.description": "This pattern is used to announce the existence of a review, referencing the reviewed resource.",
+  "ldn-service.form.pattern.announce-review.description": "このパターンは、査読されたリソースを参照して、査読の存在を通知するために使用されます。",
 
   // "ldn-service.form.pattern.announce-review.category": "Announcements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-review.category": "Announcements",
+  "ldn-service.form.pattern.announce-review.category": "通知",
 
   // "ldn-service.form.pattern.announce-service-result.label": "Announce Service Result",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-service-result.label": "Announce Service Result",
+  "ldn-service.form.pattern.announce-service-result.label": "サービス結果を通知する",
 
   // "ldn-service.form.pattern.announce-service-result.description": "This pattern is used to announce the existence of a 'service result', referencing the relevant resource.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-service-result.description": "This pattern is used to announce the existence of a 'service result', referencing the relevant resource.",
+  "ldn-service.form.pattern.announce-service-result.description": "このパターンは、関連するリソースを参照して、「サービス結果」の存在を通知するために使用されます。",
 
   // "ldn-service.form.pattern.announce-service-result.category": "Announcements",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.announce-service-result.category": "Announcements",
+  "ldn-service.form.pattern.announce-service-result.category": "通知",
 
   // "ldn-service.form.pattern.request-endorsement.label": "Request Endorsement",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-endorsement.label": "Request Endorsement",
+  "ldn-service.form.pattern.request-endorsement.label": "推奨をリクエストする",
 
   // "ldn-service.form.pattern.request-endorsement.description": "This pattern is used to request endorsement of a resource owned by the origin system.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-endorsement.description": "This pattern is used to request endorsement of a resource owned by the origin system.",
+  "ldn-service.form.pattern.request-endorsement.description": "このパターンは、送信元システムが所有するリソースの推奨をリクエストするために使用されます。",
 
   // "ldn-service.form.pattern.request-endorsement.category": "Requests",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-endorsement.category": "Requests",
+  "ldn-service.form.pattern.request-endorsement.category": "リクエスト",
 
   // "ldn-service.form.pattern.request-ingest.label": "Request Ingest",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-ingest.label": "Request Ingest",
+  "ldn-service.form.pattern.request-ingest.label": "取り込みをリクエストする",
 
   // "ldn-service.form.pattern.request-ingest.description": "This pattern is used to request that the target system ingest a resource.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-ingest.description": "This pattern is used to request that the target system ingest a resource.",
+  "ldn-service.form.pattern.request-ingest.description": "このパターンは、対象システムにリソースの取り込みをリクエストするために使用されます。",
 
   // "ldn-service.form.pattern.request-ingest.category": "Requests",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-ingest.category": "Requests",
+  "ldn-service.form.pattern.request-ingest.category": "リクエスト",
 
   // "ldn-service.form.pattern.request-review.label": "Request Review",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-review.label": "Request Review",
+  "ldn-service.form.pattern.request-review.label": "査読をリクエストする",
 
   // "ldn-service.form.pattern.request-review.description": "This pattern is used to request a review of a resource owned by the origin system.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-review.description": "This pattern is used to request a review of a resource owned by the origin system.",
+  "ldn-service.form.pattern.request-review.description": "このパターンは、送信元システムが所有するリソースの査読をリクエストするために使用されます。",
 
   // "ldn-service.form.pattern.request-review.category": "Requests",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.request-review.category": "Requests",
+  "ldn-service.form.pattern.request-review.category": "リクエスト",
 
   // "ldn-service.form.pattern.undo-offer.label": "Undo Offer",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.undo-offer.label": "Undo Offer",
+  "ldn-service.form.pattern.undo-offer.label": "提案を取り消す",
 
   // "ldn-service.form.pattern.undo-offer.description": "This pattern is used to undo (retract) an offer previously made.",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.undo-offer.description": "This pattern is used to undo (retract) an offer previously made.",
+  "ldn-service.form.pattern.undo-offer.description": "このパターンは、以前に行った提案を取り消す（撤回する）ために使用されます。",
 
   // "ldn-service.form.pattern.undo-offer.category": "Undo",
-  // TODO New key - Add a translation
-  "ldn-service.form.pattern.undo-offer.category": "Undo",
+  "ldn-service.form.pattern.undo-offer.category": "取り消し",
 
   // "ldn-new-service.form.label.placeholder.selectedItemFilter": "No Item Filter Selected",
   // TODO New key - Add a translation
@@ -11806,8 +11718,7 @@
   "ldn-edit-service.breadcrumbs": "Edit Service",
 
   // "ldn-service.control-constaint-select-none": "Select none",
-  // TODO New key - Add a translation
-  "ldn-service.control-constaint-select-none": "Select none",
+  "ldn-service.control-constaint-select-none": "どれも選択しない",
 
   // "ldn-register-new-service.notification.error.title": "Error",
   // TODO New key - Add a translation
