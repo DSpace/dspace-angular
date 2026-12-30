@@ -10,7 +10,6 @@ describe('TranslateBrowserLoader', () => {
   const PREFIX = 'assets/i18n/';
   const SUFFIX = '.json';
 
-  let transferState: { get: jasmine.Spy; set: jasmine.Spy };
   let http: { get: jasmine.Spy };
   let loader: TranslateBrowserLoader;
   let originalThemes: typeof environment.themes;
@@ -20,12 +19,8 @@ describe('TranslateBrowserLoader', () => {
   const isBaseRequest = (url: string): boolean => url.startsWith(`${PREFIX}en`) && url.endsWith(SUFFIX);
 
   beforeEach(() => {
-    transferState = {
-      get: jasmine.createSpy('get'),
-      set: jasmine.createSpy('set'),
-    };
     http = { get: jasmine.createSpy('get') };
-    loader = new TranslateBrowserLoader(transferState as any, http as any, PREFIX, SUFFIX);
+    loader = new TranslateBrowserLoader(http as any, PREFIX, SUFFIX);
     // Default to every configured theme having an override, so the merge expectations
     // below need no setup; tests that check which files are requested override this.
     themeLanguages = spyOn(loader as any, 'themeLanguages').and.callFake(() => {
@@ -43,20 +38,8 @@ describe('TranslateBrowserLoader', () => {
     environment.themes = originalThemes;
   });
 
-  it('returns the cached translations from the TransferState without any HTTP call', (done) => {
-    const cached = { 'home.title': 'Cached' };
-    transferState.get.and.returnValue({ en: cached });
-
-    loader.getTranslation('en').subscribe((messages) => {
-      expect(messages).toEqual(cached);
-      expect(http.get).not.toHaveBeenCalled();
-      done();
-    });
-  });
-
   it('fetches the base file and merges theme overrides on top (theme keys win)', (done) => {
     environment.themes = [{ name: 'custom' }];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ 'home.title': 'Base', 'home.subtitle': 'Base sub' }));
@@ -75,7 +58,6 @@ describe('TranslateBrowserLoader', () => {
 
   it('falls back to the base translations when a theme override file is missing', (done) => {
     environment.themes = [{ name: 'custom' }];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ 'home.title': 'Base' }));
@@ -95,7 +77,6 @@ describe('TranslateBrowserLoader', () => {
 
   it('warns and returns no translations when the base file cannot be loaded', (done) => {
     environment.themes = [];
-    transferState.get.and.returnValue({});
     http.get.and.returnValue(throwError(() => new Error('404')));
 
     loader.getTranslation('en').subscribe((messages) => {
@@ -107,7 +88,6 @@ describe('TranslateBrowserLoader', () => {
 
   it('applies overrides in inheritance order so descendant themes win over ancestors', (done) => {
     environment.themes = [{ name: 'child-theme', extends: 'parent-theme' }, { name: 'parent-theme' }];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ key: 'base' }));
@@ -129,7 +109,6 @@ describe('TranslateBrowserLoader', () => {
 
   it('returns the base translations unchanged when no themes are configured', (done) => {
     environment.themes = [];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ 'home.title': 'Base' }));
@@ -150,7 +129,6 @@ describe('TranslateBrowserLoader', () => {
       { name: 'parent-theme' },
       { name: 'sibling-theme', extends: 'parent-theme' },
     ];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ key: 'base' }));
@@ -178,7 +156,6 @@ describe('TranslateBrowserLoader', () => {
       { name: 'child-theme', extends: 'parent-theme' },
       { name: 'parent-theme' },
     ];
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ 'key.a': 'base-a', 'key.b': 'base-b' }));
@@ -203,7 +180,6 @@ describe('TranslateBrowserLoader', () => {
     // Requesting a file that was never built costs a 404 and delays the first render.
     environment.themes = [{ name: 'dspace' }];
     themeLanguages.and.returnValue({});
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ 'home.title': 'Base' }));
@@ -226,7 +202,6 @@ describe('TranslateBrowserLoader', () => {
     ];
     // Only the ancestor ships an override, so the active child theme must not be requested.
     themeLanguages.and.returnValue({ 'parent-theme': ['en'] });
-    transferState.get.and.returnValue({});
     http.get.and.callFake((url: string) => {
       if (isBaseRequest(url)) {
         return of(JSON.stringify({ key: 'base' }));
