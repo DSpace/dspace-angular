@@ -8,7 +8,9 @@ import {
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  SecurityContext,
 } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { FacetValue } from '@dspace/core/shared/search/models/facet-value.model';
 import { FacetValues } from '@dspace/core/shared/search/models/facet-values.model';
@@ -100,6 +102,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
   constructor(private elRef: ElementRef,
               @Inject(PLATFORM_ID) private platformId: string,
               private router: Router,
+              protected sanitizer: DomSanitizer,
               private translateService: TranslateService) {
   }
 
@@ -262,7 +265,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
     if (isEmpty(points)) {
       this.map.setZoom(1);
       const marker = new L.marker(this.DEFAULT_CENTRE_POINT, { opacity: 0 });
-      marker.bindTooltip('<span class="fs-4 no-results-tooltip">' + this.translateService.instant('search.results.geospatial-map.empty') + '</span>', { permanent: true, offset: [0, 0], direction: 'top' });
+      marker.bindTooltip('<span class="fs-4 no-results-tooltip">' + this.sanitizer.sanitize(SecurityContext.HTML, this.translateService.instant('search.results.geospatial-map.empty')) + '</span>', { permanent: true, offset: [0, 0], direction: 'top' });
       this.map.addLayer(marker);
       return;
     }
@@ -276,7 +279,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
       // Basic tooltip here just shows label and count
       const marker = L.marker([latitude, longitude], {
         icon: new L.Icon.Default(),
-      }).bindTooltip(point.label + '<br/>(' + point.count + ' ' + this.translateService.instant('browse.metadata.map.count.items')
+      }).bindTooltip(point.label + '<br/>(' + point.count + ' ' + this.sanitizer.sanitize(SecurityContext.HTML, this.translateService.instant('browse.metadata.map.count.items'))
         + ')', {
         permanent: false,
         direction: 'top',
@@ -311,7 +314,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
       points.forEach(point => {
         const marker = L.marker([point.latitude, point.longitude], {
           icon: new L.Icon.Default(),
-        }).bindTooltip(point.title, {
+        }).bindTooltip(this.sanitizer.sanitize(SecurityContext.HTML, point.title), {
           permanent: false,
           direction: 'top',
         }).on('click', () => {
@@ -326,7 +329,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
       // If there are no points to draw, instead zoom out and show a tooltip
       this.map.setZoom(1);
       const marker = new L.marker(this.DEFAULT_CENTRE_POINT, { opacity: 0 });
-      marker.bindTooltip('<span class="fs-4 no-results-tooltip">' + this.translateService.instant('search.results.geospatial-map.empty') + '</span>', { permanent: true, offset: [0, 0], direction: 'top' });
+      marker.bindTooltip('<span class="fs-4 no-results-tooltip">' + this.sanitizer.sanitize(SecurityContext.HTML, this.translateService.instant('search.results.geospatial-map.empty')) + '</span>', { permanent: true, offset: [0, 0], direction: 'top' });
       this.map.addLayer(marker);
     }
   }
