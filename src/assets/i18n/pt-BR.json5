@@ -6723,6 +6723,15 @@
   // "publication.search.title": "Publication Search",
   "publication.search.title": "Buscar Publicação",
 
+  // "media-viewer.caption-settings": "Caption settings",
+  "media-viewer.caption-settings": "Configurações das legendas",
+
+  // "media-viewer.caption-size": "Larger captions",
+  "media-viewer.caption-size": "Legendas maiores",
+
+  // "media-viewer.caption-contrast": "White captions on a black background",
+  "media-viewer.caption-contrast": "Legendas brancas com fundo preto",
+
   // "media-viewer.next": "Next",
   "media-viewer.next": "Próximo",
 

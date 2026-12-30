@@ -1,4 +1,7 @@
+@let capInfos = getMediaCap(medias[currentIndex].bitstream.name, captions);
 <video
+  [class.large-captions]="largeCaptions"
+  [class.contrast-captions]="contrastCaptions"
   crossorigin="anonymous"
   [src]="constructHref(medias[currentIndex].bitstream._links.content.href)"
   id="singleVideo"
@@ -9,13 +12,23 @@
   preload="none"
   controls
   >
-  @if (getMediaCap(medias[currentIndex].bitstream.name, captions); as capInfos) {
-    @for (capInfo of capInfos; track capInfo) {
-      <track [src]="capInfo.src" [label]="capInfo.langLabel" [srclang]="capInfo.srclang" />
-    }
+  @for (capInfo of capInfos; track capInfo.src) {
+    <track [src]="capInfo.src" [label]="capInfo.langLabel" [srclang]="capInfo.srclang" />
   }
-
 </video>
+@if (capInfos.length) {
+  <details class="mb-2">
+    <summary>{{ 'media-viewer.caption-settings' | translate }}</summary>
+    <label class="d-block">
+      <input type="checkbox" #size [checked]="largeCaptions" (change)="largeCaptions = size.checked">
+      {{ 'media-viewer.caption-size' | translate }}
+    </label>
+    <label class="d-block">
+      <input type="checkbox" #contrast [checked]="contrastCaptions" (change)="contrastCaptions = contrast.checked">
+      {{ 'media-viewer.caption-contrast' | translate }}
+    </label>
+  </details>
+}
 @if (medias?.length > 1) {
   <div class="buttons">
     <button

@@ -4,6 +4,15 @@ video {
   max-width: 340px;
 }
 
+video.large-captions::cue {
+  font-size: 150%;
+}
+
+video.contrast-captions::cue {
+  background-color: black;
+  color: white;
+}
+
 .buttons {
   display: flex;
   gap: .25rem;

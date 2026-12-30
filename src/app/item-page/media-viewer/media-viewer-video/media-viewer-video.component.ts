@@ -36,6 +36,9 @@ export class MediaViewerVideoComponent {
 
   currentIndex = 0;
 
+  largeCaptions = false;
+  contrastCaptions = false;
+
   replacements = {
     video: './assets/images/replacement_video.svg',
     audio: './assets/images/replacement_audio.svg',
