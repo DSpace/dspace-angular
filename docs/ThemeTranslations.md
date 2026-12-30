@@ -71,14 +71,16 @@ This also means that when one instance serves several themes selected by `regex`
 
 ## Server-side rendering
 
-Under SSR the server loader reads the base file and the theme overrides from disk, merges them,
-and stores the result in the Angular `TransferState`. The browser reuses that state, so no extra
-request for theme translations is made after the initial page load.
+Under SSR the server loader reads the base file and the theme overrides from disk and merges them to
+render the page. The messages are not embedded in the page. Instead, the server adds a
+`<link rel="preload">` element to the document head for the base file and for each theme override
+file, so the browser starts downloading them while the application is still bootstrapping.
 
-When no `TransferState` is available, the browser loader fetches the base file and the theme
-override files over HTTP and merges them client-side. This happens with client-side rendering
-(for example `npm run start:dev`) and on pages excluded from SSR through `ssr.excludePathPatterns`,
-such as `/search` in the default configuration.
+The browser loader always fetches the base file and the theme override files over HTTP and merges
+them client-side. On server-side rendered pages it reuses the preloaded responses. Without SSR (for
+example `npm run start:dev`, or pages excluded through `ssr.excludePathPatterns`, such as `/search`
+in the default configuration) there are no preload links. The files are requested when the
+application starts.
 
 A missing override file is ignored. A file that cannot be loaded or parsed is skipped with a
 warning - in the server log under SSR, and in the browser console otherwise - so a syntax error in

@@ -1,8 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { TransferState } from '@angular/core';
 import { AppConfig } from '@dspace/config/app-config.interface';
 import { getDefaultThemeConfig } from '@dspace/config/config.util';
-import { hasValue } from '@dspace/shared/utils/empty.util';
 import { TranslateLoader } from '@ngx-translate/core';
 import JSON5 from 'json5';
 import {
@@ -16,15 +14,14 @@ import {
 } from 'rxjs/operators';
 
 import { environment } from '../environments/environment';
-import {
-  NGX_TRANSLATE_STATE,
-  NgxTranslateState,
-} from './ngx-translate-state';
 import { resolveActiveThemeChain } from './theme-i18n.util';
+import {
+  getThemeTranslationFileUrl,
+  getTranslationFileName,
+} from './translation-file-name';
 
 /**
- * A TranslateLoader for ngx-translate to retrieve i18n messages from the TransferState, or download
- * them if they're not available there.
+ * A TranslateLoader for ngx-translate to retrieve i18n messages using HttpClient.
  *
  * Also fetches per-theme translation overrides from `assets/<theme>/i18n/<lang>.json5` for the
  * active theme and its ancestors (root → active), merging them on top of the base translations
@@ -35,7 +32,6 @@ import { resolveActiveThemeChain } from './theme-i18n.util';
  */
 export class TranslateBrowserLoader implements TranslateLoader {
   constructor(
-    protected transferState: TransferState,
     protected http: HttpClient,
     protected prefix?: string,
     protected suffix?: string,
@@ -43,20 +39,11 @@ export class TranslateBrowserLoader implements TranslateLoader {
   }
 
   /**
-   * Return the i18n messages for a given language, first try to find them in the TransferState
-   * retrieve them using HttpClient if they're not available there
+   * Return the i18n messages for a given language, including the overrides of the active theme
    *
    * @param lang the language code
    */
   getTranslation(lang: string): Observable<any> {
-    // Get the ngx-translate messages from the transfer state, to speed up the initial page load
-    // client side. The server has already merged theme overrides into this state.
-    const state = this.transferState.get<NgxTranslateState>(NGX_TRANSLATE_STATE, {});
-    const messages = state[lang];
-    if (hasValue(messages)) {
-      return of(messages);
-    }
-
     // Fetch base translations + the active theme's override files (root ancestor → active theme).
     // Only the active theme's inheritance chain is loaded; sibling themes are excluded.
     const base$ = this.fetchBase(lang);
@@ -80,10 +67,7 @@ export class TranslateBrowserLoader implements TranslateLoader {
    * Fetch the base i18n file (the hashed JSON produced by the build pipeline).
    */
   protected fetchBase(lang: string): Observable<Record<string, string>> {
-    const translationHash: string = environment.production
-      ? `.${(process.env.languageHashes as any)[lang + '.json5']}`
-      : '';
-    const url = `${this.prefix}${lang}${translationHash}${this.suffix}`;
+    const url = `${this.prefix}${getTranslationFileName(lang, this.suffix)}`;
     return this.http.get(url, { responseType: 'text' }).pipe(
       map((json: any) => JSON.parse(json)),
       catchError((error: unknown) => {
@@ -99,7 +83,7 @@ export class TranslateBrowserLoader implements TranslateLoader {
    * Returns an empty object if the file is missing (most themes won't override every language).
    */
   protected fetchThemeOverride(themeName: string, lang: string): Observable<Record<string, string>> {
-    const url = `assets/${themeName}/i18n/${lang}.json5`;
+    const url = getThemeTranslationFileUrl(themeName, lang);
     return this.http.get(url, { responseType: 'text' }).pipe(
       map((text: string) => JSON5.parse(text) as Record<string, string>),
       catchError((error: unknown) => {
