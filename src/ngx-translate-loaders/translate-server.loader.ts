@@ -64,8 +64,9 @@ export class TranslateServerLoader implements TranslateLoader {
     link.setAttribute('rel', 'preload');
     // translation file is requested via HttpClient (XHR): "fetch" ensures preloaded response is reused for that request
     link.setAttribute('as', 'fetch');
-    // required for "fetch" preloads, so the preloaded response matches the HttpClient request
-    link.setAttribute('crossorigin', 'anonymous');
+    // must match the credentials mode of the HttpClient request (XsrfInterceptor sets "withCredentials: true" on every
+    // request), otherwise the browser ignores the preloaded response
+    link.setAttribute('crossorigin', 'use-credentials');
     link.setAttribute('href', href);
     const base = head.querySelector('base');
     head.insertBefore(link, base ? base.nextSibling : head.firstChild);
