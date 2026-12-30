@@ -96,6 +96,44 @@ describe('MediaViewerVideoComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('only offers caption settings for a video with a matching track', () => {
+    expect(fixture.nativeElement.querySelector('details')).toBeNull();
+    component.captions = [Object.assign(new Bitstream(), {
+      _links: mockBitstream._links,
+      name: 'other.mp4-en.vtt',
+    })];
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('details')).toBeNull();
+  });
+
+  it('allows independent caption adjustments without replacing the active track', () => {
+    component.captions = [Object.assign(new Bitstream(), {
+      _links: mockBitstream._links,
+      name: mockBitstream.name + '-en.vtt',
+    })];
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const video = element.querySelector('video');
+    const track = video.querySelector('track');
+    const controls = element.querySelectorAll<HTMLInputElement>('details input');
+    expect(track).toBeTruthy();
+    expect(controls.length).toBe(2);
+    expect(video.classList.contains('large-captions')).toBeFalse();
+    expect(video.classList.contains('contrast-captions')).toBeFalse();
+    controls[0].click();
+    fixture.detectChanges();
+    expect(video.classList.contains('large-captions')).toBeTrue();
+    expect(video.classList.contains('contrast-captions')).toBeFalse();
+    controls[1].click();
+    fixture.detectChanges();
+    expect(video.classList.contains('contrast-captions')).toBeTrue();
+    controls[0].click();
+    fixture.detectChanges();
+    expect(video.classList.contains('large-captions')).toBeFalse();
+    expect(video.classList.contains('contrast-captions')).toBeTrue();
+    expect(video.querySelector('track')).toBe(track);
+  });
+
   describe('should show controller buttons when the having mode then one video', () => {
     beforeEach(() => {
       component.medias = mockMediaViewerItems;
