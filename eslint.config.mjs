@@ -293,6 +293,7 @@ export default tseslint.config(
           ],
         },
       ],
+      'dspace-angular-ts/change-detection-strategy-required': 'error',
       'dspace-angular-ts/no-default-standalone-value': 'error',
       'dspace-angular-ts/themed-component-selectors': 'error',
       'dspace-angular-ts/themed-component-usages': 'error',

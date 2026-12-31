@@ -11,6 +11,7 @@ import {
 } from '../../util/structure';
 /* eslint-disable import/no-namespace */
 import * as aliasImports from './alias-imports';
+import * as changeDetectionStrategyRequired from './change-detection-strategy-required';
 import * as noDefaultStandaloneValue from './no-default-standalone-value';
 import * as sortStandaloneImports from './sort-standalone-imports';
 import * as themedComponentSelectors from './themed-component-selectors';
@@ -21,6 +22,7 @@ import * as uniqueDecorators from './unique-decorators';
 
 const index = [
   aliasImports,
+  changeDetectionStrategyRequired,
   noDefaultStandaloneValue,
   sortStandaloneImports,
   themedComponentSelectors,
