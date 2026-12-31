@@ -4,7 +4,9 @@ import {
 } from '@angular/core';
 import {
   ComponentFixture,
+  fakeAsync,
   TestBed,
+  tick,
   waitForAsync,
 } from '@angular/core/testing';
 import { getMockTranslateService } from '@dspace/core/testing/translate.service.mock';
@@ -106,6 +108,50 @@ describe('GeospatialMapComponent', () => {
       expect(layerCount).toEqual(4);
     });
 
+  });
+
+  describe('GeospatialMapComponent for points and bounding boxes in the same metadata field', () => {
+    const point = 'POINT(21.0122 52.2297)';
+    const bbox = '{east=45.0, south=34.5, north=72.0, west=-25.0, accuracyLevel=0}';
+    const otherBbox = '{east=60.0, south=10.0, north=20.0, west=50.0}';
+
+    // Both inputs receive every value of the field, as the item page field component does
+    const drawMap = (values: string[]) => {
+      fixture = TestBed.createComponent(GeospatialMapComponent);
+      component = fixture.componentInstance;
+      component.coordinates = values;
+      component.bbox = values;
+      component.ngOnInit();
+      component.ngAfterViewInit();
+      const fitBounds: jasmine.Spy = spyOn(component.leafletMap, 'fitBounds');
+      tick(500);
+      return fitBounds;
+    };
+
+    it('should tell points and bounding boxes apart without logging errors', fakeAsync(() => {
+      const errorSpy = spyOn(console, 'error');
+      const warnSpy = spyOn(console, 'warn');
+      drawMap([point, bbox]);
+      expect(component.parsedCoordinates).toEqual([{ type: 'Point', coordinates: [21.0122, 52.2297] }]);
+      expect(component.parsedBoundingBoxes).toEqual([bbox]);
+      expect(errorSpy).not.toHaveBeenCalled();
+      expect(warnSpy).not.toHaveBeenCalled();
+    }));
+
+    it('should fit the map to both the point and the bounding box', fakeAsync(() => {
+      const fitBounds = drawMap([point, bbox]);
+      expect(fitBounds.calls.mostRecent().args[0].toBBoxString()).toEqual('-25,34.5,45,72');
+    }));
+
+    it('should fit the map to all bounding boxes when there are no points', fakeAsync(() => {
+      const fitBounds = drawMap([bbox, otherBbox]);
+      expect(fitBounds.calls.mostRecent().args[0].toBBoxString()).toEqual('-25,10,60,72');
+    }));
+
+    it('should not fit the map when there is nothing valid to draw', fakeAsync(() => {
+      const fitBounds = drawMap(['Montevideo']);
+      expect(fitBounds).not.toHaveBeenCalled();
+    }));
   });
 
   describe('GeospatialMapComponent for search results', () => {

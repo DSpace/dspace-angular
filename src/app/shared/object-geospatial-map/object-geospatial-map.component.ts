@@ -20,7 +20,10 @@ import { environment } from '../../../environments/environment';
 import { fadeIn } from '../animations/fade';
 import { GeospatialMapComponent } from '../geospatial-map/geospatial-map.component';
 import { GeospatialMapDetail } from '../geospatial-map/models/geospatial-map-detail.model';
-import { parseGeoJsonFromMetadataValue } from '../utils/geospatial.functions';
+import {
+  isBoundingBoxValue,
+  parseGeoJsonFromMetadataValue,
+} from '../utils/geospatial.functions';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Default,
@@ -71,7 +74,8 @@ export class ObjectGeospatialMapComponent {
           for (let j = 0; j < m.length; j++) {
             const dso = (obj as ItemSearchResult).indexableObject as Item;
             const value = m[j].value;
-            if (hasValue(value) && hasValue(dso)) {
+            // Bounding boxes may share the field with points, but only points are drawn here
+            if (hasValue(value) && hasValue(dso) && !isBoundingBoxValue(value)) {
               const mapDetail = this.parseMapDetail(value, dso);
               if (hasValue(mapDetail)) {
                 mapInfo.push(mapDetail);

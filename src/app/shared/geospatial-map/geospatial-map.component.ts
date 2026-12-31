@@ -27,6 +27,10 @@ import {
 } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
+import {
+  isBoundingBoxValue,
+  isWktPointValue,
+} from '../utils/geospatial.functions';
 import { GeospatialMapDetail } from './models/geospatial-map-detail.model';
 
 @Component({
@@ -107,12 +111,13 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
   }
 
   ngOnInit() {
-    // Filter out missing or undefined / null values from inputs
+    // Filter out missing or undefined / null values from inputs. Points and bounding boxes may come from the
+    // same metadata field, so skip the values that belong to the other type.
     if (hasValue(this.coordinates)) {
-      this.parsedCoordinates = this.coordinates.map(c => this.parseAndValidatePoint(c)).filter(Boolean);
+      this.parsedCoordinates = this.coordinates.filter(c => !isBoundingBoxValue(c)).map(c => this.parseAndValidatePoint(c)).filter(Boolean);
     }
     if (hasValue(this.bbox)) {
-      this.parsedBoundingBoxes = this.bbox.map(b => b).filter(Boolean);
+      this.parsedBoundingBoxes = this.bbox.filter(b => hasValue(b) && !isWktPointValue(b));
     }
   }
 
@@ -194,7 +199,6 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
    * @private
    */
   private drawSimpleValueMarkers(L) {
-    let bounds = this.map.getBounds();
     // Construct GeoJSON points, iterate and add markers to the map or cluster
     const points = this.parsedCoordinates;
     const markers = L.markerClusterGroup();
@@ -213,26 +217,26 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     // Set bounds based on farthest points
-    bounds = L.latLngBounds(points.map(p => [p.coordinates[1], p.coordinates[0]]));
+    const bounds = L.latLngBounds(points.map(p => [p.coordinates[1], p.coordinates[0]]));
 
-    // Draw bounding boxes, if present
-    let bboxBounds;
+    // Draw bounding boxes, if present, and extend the map bounds to include them
     if (isNotEmpty(this.parsedBoundingBoxes)) {
       this.parsedBoundingBoxes.forEach(b => {
         if (hasValue(b)) {
-          bboxBounds = this.renderBoundingBox(L, b);
+          const bboxBounds = this.renderBoundingBox(L, b);
+          if (hasValue(bboxBounds)) {
+            bounds.extend(L.latLngBounds(bboxBounds));
+          }
         }
       });
     }
 
     // Map bounds / zoom fitting tends to be smoother when done after a short delay
     setTimeout(() => {
-      if (bboxBounds && this.coordinates.length === 1) {
-        // One point, at least one bbox, use its bounds. Otherwise, use the calculation based on points.
-        bounds = bboxBounds;
-      }
       this.map.invalidateSize(true);
-      this.map.fitBounds(bounds);
+      if (bounds.isValid()) {
+        this.map.fitBounds(bounds);
+      }
     }, 500);
   }
 
@@ -407,7 +411,7 @@ export class GeospatialMapComponent implements AfterViewInit, OnInit, OnDestroy 
       try {
         return wktToGeoJSON(value.toUpperCase());
       } catch (e) {
-        console.warn(`Could not parse point from WKT string: ${value.points}, error: ${(e as Error).message}`);
+        console.warn(`Could not parse point from WKT string: ${value}, error: ${(e as Error).message}`);
       }
       return point;
     }
