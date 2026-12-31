@@ -91,8 +91,9 @@ const getDefaultConfigPath = () => {
  * Get the path of an environment-specific config file.
  *
  * @param env   the environment to get the config file for
+ * @returns     the path of the config file, or undefined if no such file exists
  */
-const getEnvConfigFilePath = (env: Environment) => {
+const getEnvConfigFilePath = (env: Environment): string | undefined => {
 
   // determine app config filename variations
   let envVariations;
@@ -108,21 +109,17 @@ const getEnvConfigFilePath = (env: Environment) => {
       envVariations = ['dev', 'development'];
   }
 
-  let envLocalConfigPath;
-
   // check if any environment variations of app config exist
   for (const envVariation of envVariations) {
-    envLocalConfigPath = join(CONFIG_PATH, `config.${envVariation}.yml`);
-    if (existsSync(envLocalConfigPath)) {
-      break;
-    }
-    envLocalConfigPath = join(CONFIG_PATH, `config.${envVariation}.yaml`);
-    if (existsSync(envLocalConfigPath)) {
-      break;
+    for (const extension of ['yml', 'yaml']) {
+      const envLocalConfigPath = join(CONFIG_PATH, `config.${envVariation}.${extension}`);
+      if (existsSync(envLocalConfigPath)) {
+        return envLocalConfigPath;
+      }
     }
   }
 
-  return envLocalConfigPath;
+  return undefined;
 };
 
 const overrideWithConfig = (config: Config, pathToConfig: string) => {
@@ -221,10 +218,10 @@ export const buildAppConfig = (destConfigPath?: string, mapping?: ServerHashedFi
 
   // override with env config
   const localConfigPath = getEnvConfigFilePath(env);
-  if (existsSync(localConfigPath)) {
+  if (isNotEmpty(localConfigPath)) {
     overrideWithConfig(appConfig, localConfigPath);
   } else {
-    console.warn(`Unable to find env config file at ${localConfigPath}`);
+    console.warn(`Unable to find env config file for the ${env} environment in ${CONFIG_PATH}`);
   }
 
   // override with external config if specified by environment variable `DSPACE_APP_CONFIG_PATH`
